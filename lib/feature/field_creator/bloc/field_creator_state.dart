@@ -1,0 +1,15 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:platform_admin/domain/model/field_type.dart';
+import 'package:platform_admin/domain/model/permission_set.dart';
+import 'package:platform_admin/feature/field_creator/bloc/field_creator_step.dart';
+
+part 'field_creator_state.freezed.dart';
+
+@freezed
+abstract class FieldCreatorState with _$FieldCreatorState {
+  const factory FieldCreatorState({
+    @Default(FieldType.values) List<FieldType> fieldTypes,
+    @Default(FieldCreatorStep.selectField()) FieldCreatorStep step,
+    @Default(<PermissionSet>[]) List<PermissionSet> permissions,
+  }) = _FieldCreatorState;
+}

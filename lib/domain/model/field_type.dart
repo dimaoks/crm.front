@@ -1,0 +1,18 @@
+enum FieldType {
+  plainText,
+  email,
+  phone,
+  // url,
+  // textArea,
+  // richText,
+  // integer,
+  // decimal,
+  // reference,
+  // singleSelect,
+  // multiSelect,
+  // boolean,
+  // dateTime,
+  // time,
+  // formula,
+  // file,
+}
