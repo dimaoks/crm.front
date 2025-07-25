@@ -43,7 +43,7 @@ jobs:
         with:
           context: .
           file: docker/Dockerfile
-          target: proxima-crm-platform-adt
+          target: build
           platforms: linux/amd64
           push: true
           tags: ${{ steps.platform-adt-meta.outputs.tags }}

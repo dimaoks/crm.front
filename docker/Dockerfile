@@ -14,5 +14,5 @@ RUN MODE='' gomplate -f ./build/web/flutter_bootstrap.js -o ./build/web/flutter_
 FROM scratch AS build-out
 COPY --from=builder /app/build/web /
 
-FROM nginx:1.25-alpine
+FROM nginx:1.25-alpine AS build
 COPY --from=builder /app/build/web /usr/share/nginx/html
