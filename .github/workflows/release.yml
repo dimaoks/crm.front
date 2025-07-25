@@ -2,14 +2,14 @@ name: release
 
 on:
   workflow_call:
+    secrets:
+      GH_PAT:
+        required: true
 
 jobs:
   docker:
     name: Release docker image
     runs-on: self-hosted
-    permissions:
-      packages: write
-      contents: read
     env:
       DOCKER_REGISTRY: 'ghcr.io/proxima-research'
     steps:
@@ -35,7 +35,7 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          password: ${{ secrets.GH_PAT }}
 
       - name: Build and push Platform Admin Tool image
         uses: docker/build-push-action@v6
