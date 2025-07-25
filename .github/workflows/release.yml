@@ -9,6 +9,7 @@ jobs:
     runs-on: self-hosted
     permissions:
       packages: write
+      contents: read
     env:
       DOCKER_REGISTRY: 'ghcr.io/proxima-research'
     steps:
