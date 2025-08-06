@@ -13,29 +13,16 @@ class EmailConfigurationBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: false,
-        leading: BackButton(onPressed: () => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.cancel())),
-        title: const Text('Configure Properties'),
-        actions: [
-          TextButton(
-            onPressed: () => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.goToSecurity()),
-            child: const Text('Next'),
-          ),
-        ],
-      ),
-      body: BaseConfigurationBody(
-        configuration: configuration,
-        additionalFields: [
-          CheckboxField(
-            name: 'Unique',
-            value: configuration.unique,
-            onChanged: (_) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleUnique()),
-            hint: 'Do not allow duplicate values.',
-          ),
-        ],
-      ),
+    return BaseConfigurationBody(
+      configuration: configuration,
+      additionalFields: [
+        CheckboxField(
+          name: 'Unique',
+          value: configuration.unique,
+          onChanged: (_) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleUnique()),
+          hint: 'Do not allow duplicate values.',
+        ),
+      ],
     );
   }
 }

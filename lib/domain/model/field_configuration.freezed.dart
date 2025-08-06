@@ -91,13 +91,24 @@ extension FieldConfigurationPatterns on FieldConfiguration {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( PlainTextFieldConfiguration value)?  plainText,TResult Function( EmailFieldConfiguration value)?  email,TResult Function( PhoneFieldConfiguration value)?  phone,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( PlainTextFieldConfiguration value)?  plainText,TResult Function( EmailFieldConfiguration value)?  email,TResult Function( PhoneFieldConfiguration value)?  phone,TResult Function( UrlFieldConfiguration value)?  url,TResult Function( TextAreaFieldConfiguration value)?  textArea,TResult Function( RichTextFieldConfiguration value)?  richText,TResult Function( IntegerFieldConfiguration value)?  integer,TResult Function( BooleanFieldConfiguration value)?  boolean,TResult Function( DateFieldConfiguration value)?  date,TResult Function( DateTimeFieldConfiguration value)?  dateTime,TResult Function( TimeFieldConfiguration value)?  time,TResult Function( ReferenceFieldConfiguration value)?  reference,TResult Function( SingleSelectFieldConfiguration value)?  singleSelect,TResult Function( MultiSelectFieldConfiguration value)?  multiSelect,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case PlainTextFieldConfiguration() when plainText != null:
 return plainText(_that);case EmailFieldConfiguration() when email != null:
 return email(_that);case PhoneFieldConfiguration() when phone != null:
-return phone(_that);case _:
+return phone(_that);case UrlFieldConfiguration() when url != null:
+return url(_that);case TextAreaFieldConfiguration() when textArea != null:
+return textArea(_that);case RichTextFieldConfiguration() when richText != null:
+return richText(_that);case IntegerFieldConfiguration() when integer != null:
+return integer(_that);case BooleanFieldConfiguration() when boolean != null:
+return boolean(_that);case DateFieldConfiguration() when date != null:
+return date(_that);case DateTimeFieldConfiguration() when dateTime != null:
+return dateTime(_that);case TimeFieldConfiguration() when time != null:
+return time(_that);case ReferenceFieldConfiguration() when reference != null:
+return reference(_that);case SingleSelectFieldConfiguration() when singleSelect != null:
+return singleSelect(_that);case MultiSelectFieldConfiguration() when multiSelect != null:
+return multiSelect(_that);case _:
   return orElse();
 
 }
@@ -115,13 +126,24 @@ return phone(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( PlainTextFieldConfiguration value)  plainText,required TResult Function( EmailFieldConfiguration value)  email,required TResult Function( PhoneFieldConfiguration value)  phone,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( PlainTextFieldConfiguration value)  plainText,required TResult Function( EmailFieldConfiguration value)  email,required TResult Function( PhoneFieldConfiguration value)  phone,required TResult Function( UrlFieldConfiguration value)  url,required TResult Function( TextAreaFieldConfiguration value)  textArea,required TResult Function( RichTextFieldConfiguration value)  richText,required TResult Function( IntegerFieldConfiguration value)  integer,required TResult Function( BooleanFieldConfiguration value)  boolean,required TResult Function( DateFieldConfiguration value)  date,required TResult Function( DateTimeFieldConfiguration value)  dateTime,required TResult Function( TimeFieldConfiguration value)  time,required TResult Function( ReferenceFieldConfiguration value)  reference,required TResult Function( SingleSelectFieldConfiguration value)  singleSelect,required TResult Function( MultiSelectFieldConfiguration value)  multiSelect,}){
 final _that = this;
 switch (_that) {
 case PlainTextFieldConfiguration():
 return plainText(_that);case EmailFieldConfiguration():
 return email(_that);case PhoneFieldConfiguration():
-return phone(_that);}
+return phone(_that);case UrlFieldConfiguration():
+return url(_that);case TextAreaFieldConfiguration():
+return textArea(_that);case RichTextFieldConfiguration():
+return richText(_that);case IntegerFieldConfiguration():
+return integer(_that);case BooleanFieldConfiguration():
+return boolean(_that);case DateFieldConfiguration():
+return date(_that);case DateTimeFieldConfiguration():
+return dateTime(_that);case TimeFieldConfiguration():
+return time(_that);case ReferenceFieldConfiguration():
+return reference(_that);case SingleSelectFieldConfiguration():
+return singleSelect(_that);case MultiSelectFieldConfiguration():
+return multiSelect(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -135,13 +157,24 @@ return phone(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( PlainTextFieldConfiguration value)?  plainText,TResult? Function( EmailFieldConfiguration value)?  email,TResult? Function( PhoneFieldConfiguration value)?  phone,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( PlainTextFieldConfiguration value)?  plainText,TResult? Function( EmailFieldConfiguration value)?  email,TResult? Function( PhoneFieldConfiguration value)?  phone,TResult? Function( UrlFieldConfiguration value)?  url,TResult? Function( TextAreaFieldConfiguration value)?  textArea,TResult? Function( RichTextFieldConfiguration value)?  richText,TResult? Function( IntegerFieldConfiguration value)?  integer,TResult? Function( BooleanFieldConfiguration value)?  boolean,TResult? Function( DateFieldConfiguration value)?  date,TResult? Function( DateTimeFieldConfiguration value)?  dateTime,TResult? Function( TimeFieldConfiguration value)?  time,TResult? Function( ReferenceFieldConfiguration value)?  reference,TResult? Function( SingleSelectFieldConfiguration value)?  singleSelect,TResult? Function( MultiSelectFieldConfiguration value)?  multiSelect,}){
 final _that = this;
 switch (_that) {
 case PlainTextFieldConfiguration() when plainText != null:
 return plainText(_that);case EmailFieldConfiguration() when email != null:
 return email(_that);case PhoneFieldConfiguration() when phone != null:
-return phone(_that);case _:
+return phone(_that);case UrlFieldConfiguration() when url != null:
+return url(_that);case TextAreaFieldConfiguration() when textArea != null:
+return textArea(_that);case RichTextFieldConfiguration() when richText != null:
+return richText(_that);case IntegerFieldConfiguration() when integer != null:
+return integer(_that);case BooleanFieldConfiguration() when boolean != null:
+return boolean(_that);case DateFieldConfiguration() when date != null:
+return date(_that);case DateTimeFieldConfiguration() when dateTime != null:
+return dateTime(_that);case TimeFieldConfiguration() when time != null:
+return time(_that);case ReferenceFieldConfiguration() when reference != null:
+return reference(_that);case SingleSelectFieldConfiguration() when singleSelect != null:
+return singleSelect(_that);case MultiSelectFieldConfiguration() when multiSelect != null:
+return multiSelect(_that);case _:
   return null;
 
 }
@@ -158,12 +191,23 @@ return phone(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String label,  String description,  bool required,  String type,  String subtype,  int maxLength,  Map<String, FieldPermission> permissions)?  plainText,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  bool unique,  Map<String, FieldPermission> permissions)?  email,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  phone,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String label,  String description,  bool required,  String type,  String subtype,  int maxLength,  Map<String, FieldPermission> permissions)?  plainText,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  bool unique,  Map<String, FieldPermission> permissions)?  email,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  phone,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  url,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  int maxLength,  Map<String, FieldPermission> permissions)?  textArea,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  richText,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  int minValue,  Map<String, FieldPermission> permissions)?  integer,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  bool defaultValue,  Map<String, FieldPermission> permissions)?  boolean,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  date,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  dateTime,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  time,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  List<ObjectMetadata> targetObjects,  ObjectMetadata? targetObject,  OnDeleteAction onDeleteAction,  Map<String, FieldPermission> permissions)?  reference,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  bool useGlobalPicklist,  String? globalPicklistName,  List<String> values,  Map<String, FieldPermission> permissions)?  singleSelect,TResult Function( String label,  String description,  bool required,  String type,  String subtype,  bool useGlobalPicklist,  String? globalPicklistName,  List<String> values,  Map<String, FieldPermission> permissions)?  multiSelect,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case PlainTextFieldConfiguration() when plainText != null:
 return plainText(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.maxLength,_that.permissions);case EmailFieldConfiguration() when email != null:
 return email(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.unique,_that.permissions);case PhoneFieldConfiguration() when phone != null:
-return phone(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case _:
+return phone(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case UrlFieldConfiguration() when url != null:
+return url(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case TextAreaFieldConfiguration() when textArea != null:
+return textArea(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.maxLength,_that.permissions);case RichTextFieldConfiguration() when richText != null:
+return richText(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case IntegerFieldConfiguration() when integer != null:
+return integer(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.minValue,_that.permissions);case BooleanFieldConfiguration() when boolean != null:
+return boolean(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.defaultValue,_that.permissions);case DateFieldConfiguration() when date != null:
+return date(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case DateTimeFieldConfiguration() when dateTime != null:
+return dateTime(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case TimeFieldConfiguration() when time != null:
+return time(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case ReferenceFieldConfiguration() when reference != null:
+return reference(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.targetObjects,_that.targetObject,_that.onDeleteAction,_that.permissions);case SingleSelectFieldConfiguration() when singleSelect != null:
+return singleSelect(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.useGlobalPicklist,_that.globalPicklistName,_that.values,_that.permissions);case MultiSelectFieldConfiguration() when multiSelect != null:
+return multiSelect(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.useGlobalPicklist,_that.globalPicklistName,_that.values,_that.permissions);case _:
   return orElse();
 
 }
@@ -181,12 +225,23 @@ return phone(_that.label,_that.description,_that.required,_that.type,_that.subty
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  int maxLength,  Map<String, FieldPermission> permissions)  plainText,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  bool unique,  Map<String, FieldPermission> permissions)  email,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)  phone,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  int maxLength,  Map<String, FieldPermission> permissions)  plainText,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  bool unique,  Map<String, FieldPermission> permissions)  email,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)  phone,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)  url,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  int maxLength,  Map<String, FieldPermission> permissions)  textArea,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)  richText,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  int minValue,  Map<String, FieldPermission> permissions)  integer,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  bool defaultValue,  Map<String, FieldPermission> permissions)  boolean,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)  date,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)  dateTime,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)  time,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  List<ObjectMetadata> targetObjects,  ObjectMetadata? targetObject,  OnDeleteAction onDeleteAction,  Map<String, FieldPermission> permissions)  reference,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  bool useGlobalPicklist,  String? globalPicklistName,  List<String> values,  Map<String, FieldPermission> permissions)  singleSelect,required TResult Function( String label,  String description,  bool required,  String type,  String subtype,  bool useGlobalPicklist,  String? globalPicklistName,  List<String> values,  Map<String, FieldPermission> permissions)  multiSelect,}) {final _that = this;
 switch (_that) {
 case PlainTextFieldConfiguration():
 return plainText(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.maxLength,_that.permissions);case EmailFieldConfiguration():
 return email(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.unique,_that.permissions);case PhoneFieldConfiguration():
-return phone(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);}
+return phone(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case UrlFieldConfiguration():
+return url(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case TextAreaFieldConfiguration():
+return textArea(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.maxLength,_that.permissions);case RichTextFieldConfiguration():
+return richText(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case IntegerFieldConfiguration():
+return integer(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.minValue,_that.permissions);case BooleanFieldConfiguration():
+return boolean(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.defaultValue,_that.permissions);case DateFieldConfiguration():
+return date(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case DateTimeFieldConfiguration():
+return dateTime(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case TimeFieldConfiguration():
+return time(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case ReferenceFieldConfiguration():
+return reference(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.targetObjects,_that.targetObject,_that.onDeleteAction,_that.permissions);case SingleSelectFieldConfiguration():
+return singleSelect(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.useGlobalPicklist,_that.globalPicklistName,_that.values,_that.permissions);case MultiSelectFieldConfiguration():
+return multiSelect(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.useGlobalPicklist,_that.globalPicklistName,_that.values,_that.permissions);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -200,12 +255,23 @@ return phone(_that.label,_that.description,_that.required,_that.type,_that.subty
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  int maxLength,  Map<String, FieldPermission> permissions)?  plainText,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  bool unique,  Map<String, FieldPermission> permissions)?  email,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  phone,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  int maxLength,  Map<String, FieldPermission> permissions)?  plainText,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  bool unique,  Map<String, FieldPermission> permissions)?  email,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  phone,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  url,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  int maxLength,  Map<String, FieldPermission> permissions)?  textArea,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  richText,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  int minValue,  Map<String, FieldPermission> permissions)?  integer,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  bool defaultValue,  Map<String, FieldPermission> permissions)?  boolean,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  date,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  dateTime,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  Map<String, FieldPermission> permissions)?  time,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  List<ObjectMetadata> targetObjects,  ObjectMetadata? targetObject,  OnDeleteAction onDeleteAction,  Map<String, FieldPermission> permissions)?  reference,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  bool useGlobalPicklist,  String? globalPicklistName,  List<String> values,  Map<String, FieldPermission> permissions)?  singleSelect,TResult? Function( String label,  String description,  bool required,  String type,  String subtype,  bool useGlobalPicklist,  String? globalPicklistName,  List<String> values,  Map<String, FieldPermission> permissions)?  multiSelect,}) {final _that = this;
 switch (_that) {
 case PlainTextFieldConfiguration() when plainText != null:
 return plainText(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.maxLength,_that.permissions);case EmailFieldConfiguration() when email != null:
 return email(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.unique,_that.permissions);case PhoneFieldConfiguration() when phone != null:
-return phone(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case _:
+return phone(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case UrlFieldConfiguration() when url != null:
+return url(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case TextAreaFieldConfiguration() when textArea != null:
+return textArea(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.maxLength,_that.permissions);case RichTextFieldConfiguration() when richText != null:
+return richText(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case IntegerFieldConfiguration() when integer != null:
+return integer(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.minValue,_that.permissions);case BooleanFieldConfiguration() when boolean != null:
+return boolean(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.defaultValue,_that.permissions);case DateFieldConfiguration() when date != null:
+return date(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case DateTimeFieldConfiguration() when dateTime != null:
+return dateTime(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case TimeFieldConfiguration() when time != null:
+return time(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.permissions);case ReferenceFieldConfiguration() when reference != null:
+return reference(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.targetObjects,_that.targetObject,_that.onDeleteAction,_that.permissions);case SingleSelectFieldConfiguration() when singleSelect != null:
+return singleSelect(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.useGlobalPicklist,_that.globalPicklistName,_that.values,_that.permissions);case MultiSelectFieldConfiguration() when multiSelect != null:
+return multiSelect(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.useGlobalPicklist,_that.globalPicklistName,_that.values,_that.permissions);case _:
   return null;
 
 }
@@ -441,6 +507,907 @@ as String,required: null == required ? _self.required : required // ignore: cast
 as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
 as String,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
+as Map<String, FieldPermission>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class UrlFieldConfiguration extends FieldConfiguration {
+  const UrlFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Text', final  String subtype = 'URL', final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}}): _permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required);
+  
+
+ final  Map<String, FieldPermission> _permissions;
+@override@JsonKey() Map<String, FieldPermission> get permissions {
+  if (_permissions is EqualUnmodifiableMapView) return _permissions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_permissions);
+}
+
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UrlFieldConfigurationCopyWith<UrlFieldConfiguration> get copyWith => _$UrlFieldConfigurationCopyWithImpl<UrlFieldConfiguration>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UrlFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&const DeepCollectionEquality().equals(other._permissions, _permissions));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,label,description,required,type,subtype,const DeepCollectionEquality().hash(_permissions));
+
+@override
+String toString() {
+  return 'FieldConfiguration.url(label: $label, description: $description, required: $required, type: $type, subtype: $subtype, permissions: $permissions)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UrlFieldConfigurationCopyWith<$Res> implements $FieldConfigurationCopyWith<$Res> {
+  factory $UrlFieldConfigurationCopyWith(UrlFieldConfiguration value, $Res Function(UrlFieldConfiguration) _then) = _$UrlFieldConfigurationCopyWithImpl;
+@override @useResult
+$Res call({
+ String label, String description, bool required, String type, String subtype, Map<String, FieldPermission> permissions
+});
+
+
+
+
+}
+/// @nodoc
+class _$UrlFieldConfigurationCopyWithImpl<$Res>
+    implements $UrlFieldConfigurationCopyWith<$Res> {
+  _$UrlFieldConfigurationCopyWithImpl(this._self, this._then);
+
+  final UrlFieldConfiguration _self;
+  final $Res Function(UrlFieldConfiguration) _then;
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? type = null,Object? subtype = null,Object? permissions = null,}) {
+  return _then(UrlFieldConfiguration(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,required: null == required ? _self.required : required // ignore: cast_nullable_to_non_nullable
+as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
+as String,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
+as Map<String, FieldPermission>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class TextAreaFieldConfiguration extends FieldConfiguration {
+  const TextAreaFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Text', final  String subtype = 'TextArea', this.maxLength = 1000, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}}): _permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required);
+  
+
+@JsonKey() final  int maxLength;
+ final  Map<String, FieldPermission> _permissions;
+@override@JsonKey() Map<String, FieldPermission> get permissions {
+  if (_permissions is EqualUnmodifiableMapView) return _permissions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_permissions);
+}
+
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TextAreaFieldConfigurationCopyWith<TextAreaFieldConfiguration> get copyWith => _$TextAreaFieldConfigurationCopyWithImpl<TextAreaFieldConfiguration>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TextAreaFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&(identical(other.maxLength, maxLength) || other.maxLength == maxLength)&&const DeepCollectionEquality().equals(other._permissions, _permissions));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,label,description,required,type,subtype,maxLength,const DeepCollectionEquality().hash(_permissions));
+
+@override
+String toString() {
+  return 'FieldConfiguration.textArea(label: $label, description: $description, required: $required, type: $type, subtype: $subtype, maxLength: $maxLength, permissions: $permissions)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $TextAreaFieldConfigurationCopyWith<$Res> implements $FieldConfigurationCopyWith<$Res> {
+  factory $TextAreaFieldConfigurationCopyWith(TextAreaFieldConfiguration value, $Res Function(TextAreaFieldConfiguration) _then) = _$TextAreaFieldConfigurationCopyWithImpl;
+@override @useResult
+$Res call({
+ String label, String description, bool required, String type, String subtype, int maxLength, Map<String, FieldPermission> permissions
+});
+
+
+
+
+}
+/// @nodoc
+class _$TextAreaFieldConfigurationCopyWithImpl<$Res>
+    implements $TextAreaFieldConfigurationCopyWith<$Res> {
+  _$TextAreaFieldConfigurationCopyWithImpl(this._self, this._then);
+
+  final TextAreaFieldConfiguration _self;
+  final $Res Function(TextAreaFieldConfiguration) _then;
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? type = null,Object? subtype = null,Object? maxLength = null,Object? permissions = null,}) {
+  return _then(TextAreaFieldConfiguration(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,required: null == required ? _self.required : required // ignore: cast_nullable_to_non_nullable
+as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
+as String,maxLength: null == maxLength ? _self.maxLength : maxLength // ignore: cast_nullable_to_non_nullable
+as int,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
+as Map<String, FieldPermission>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class RichTextFieldConfiguration extends FieldConfiguration {
+  const RichTextFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Text', final  String subtype = 'RichText', final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}}): _permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required);
+  
+
+ final  Map<String, FieldPermission> _permissions;
+@override@JsonKey() Map<String, FieldPermission> get permissions {
+  if (_permissions is EqualUnmodifiableMapView) return _permissions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_permissions);
+}
+
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$RichTextFieldConfigurationCopyWith<RichTextFieldConfiguration> get copyWith => _$RichTextFieldConfigurationCopyWithImpl<RichTextFieldConfiguration>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RichTextFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&const DeepCollectionEquality().equals(other._permissions, _permissions));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,label,description,required,type,subtype,const DeepCollectionEquality().hash(_permissions));
+
+@override
+String toString() {
+  return 'FieldConfiguration.richText(label: $label, description: $description, required: $required, type: $type, subtype: $subtype, permissions: $permissions)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $RichTextFieldConfigurationCopyWith<$Res> implements $FieldConfigurationCopyWith<$Res> {
+  factory $RichTextFieldConfigurationCopyWith(RichTextFieldConfiguration value, $Res Function(RichTextFieldConfiguration) _then) = _$RichTextFieldConfigurationCopyWithImpl;
+@override @useResult
+$Res call({
+ String label, String description, bool required, String type, String subtype, Map<String, FieldPermission> permissions
+});
+
+
+
+
+}
+/// @nodoc
+class _$RichTextFieldConfigurationCopyWithImpl<$Res>
+    implements $RichTextFieldConfigurationCopyWith<$Res> {
+  _$RichTextFieldConfigurationCopyWithImpl(this._self, this._then);
+
+  final RichTextFieldConfiguration _self;
+  final $Res Function(RichTextFieldConfiguration) _then;
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? type = null,Object? subtype = null,Object? permissions = null,}) {
+  return _then(RichTextFieldConfiguration(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,required: null == required ? _self.required : required // ignore: cast_nullable_to_non_nullable
+as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
+as String,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
+as Map<String, FieldPermission>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class IntegerFieldConfiguration extends FieldConfiguration {
+  const IntegerFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Number', final  String subtype = 'Integer', this.minValue = 0, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}}): _permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required);
+  
+
+@JsonKey() final  int minValue;
+ final  Map<String, FieldPermission> _permissions;
+@override@JsonKey() Map<String, FieldPermission> get permissions {
+  if (_permissions is EqualUnmodifiableMapView) return _permissions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_permissions);
+}
+
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$IntegerFieldConfigurationCopyWith<IntegerFieldConfiguration> get copyWith => _$IntegerFieldConfigurationCopyWithImpl<IntegerFieldConfiguration>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is IntegerFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&(identical(other.minValue, minValue) || other.minValue == minValue)&&const DeepCollectionEquality().equals(other._permissions, _permissions));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,label,description,required,type,subtype,minValue,const DeepCollectionEquality().hash(_permissions));
+
+@override
+String toString() {
+  return 'FieldConfiguration.integer(label: $label, description: $description, required: $required, type: $type, subtype: $subtype, minValue: $minValue, permissions: $permissions)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $IntegerFieldConfigurationCopyWith<$Res> implements $FieldConfigurationCopyWith<$Res> {
+  factory $IntegerFieldConfigurationCopyWith(IntegerFieldConfiguration value, $Res Function(IntegerFieldConfiguration) _then) = _$IntegerFieldConfigurationCopyWithImpl;
+@override @useResult
+$Res call({
+ String label, String description, bool required, String type, String subtype, int minValue, Map<String, FieldPermission> permissions
+});
+
+
+
+
+}
+/// @nodoc
+class _$IntegerFieldConfigurationCopyWithImpl<$Res>
+    implements $IntegerFieldConfigurationCopyWith<$Res> {
+  _$IntegerFieldConfigurationCopyWithImpl(this._self, this._then);
+
+  final IntegerFieldConfiguration _self;
+  final $Res Function(IntegerFieldConfiguration) _then;
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? type = null,Object? subtype = null,Object? minValue = null,Object? permissions = null,}) {
+  return _then(IntegerFieldConfiguration(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,required: null == required ? _self.required : required // ignore: cast_nullable_to_non_nullable
+as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
+as String,minValue: null == minValue ? _self.minValue : minValue // ignore: cast_nullable_to_non_nullable
+as int,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
+as Map<String, FieldPermission>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class BooleanFieldConfiguration extends FieldConfiguration {
+  const BooleanFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Boolean', final  String subtype = 'Checkbox', this.defaultValue = false, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}}): _permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required);
+  
+
+@JsonKey() final  bool defaultValue;
+ final  Map<String, FieldPermission> _permissions;
+@override@JsonKey() Map<String, FieldPermission> get permissions {
+  if (_permissions is EqualUnmodifiableMapView) return _permissions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_permissions);
+}
+
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BooleanFieldConfigurationCopyWith<BooleanFieldConfiguration> get copyWith => _$BooleanFieldConfigurationCopyWithImpl<BooleanFieldConfiguration>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BooleanFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&(identical(other.defaultValue, defaultValue) || other.defaultValue == defaultValue)&&const DeepCollectionEquality().equals(other._permissions, _permissions));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,label,description,required,type,subtype,defaultValue,const DeepCollectionEquality().hash(_permissions));
+
+@override
+String toString() {
+  return 'FieldConfiguration.boolean(label: $label, description: $description, required: $required, type: $type, subtype: $subtype, defaultValue: $defaultValue, permissions: $permissions)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BooleanFieldConfigurationCopyWith<$Res> implements $FieldConfigurationCopyWith<$Res> {
+  factory $BooleanFieldConfigurationCopyWith(BooleanFieldConfiguration value, $Res Function(BooleanFieldConfiguration) _then) = _$BooleanFieldConfigurationCopyWithImpl;
+@override @useResult
+$Res call({
+ String label, String description, bool required, String type, String subtype, bool defaultValue, Map<String, FieldPermission> permissions
+});
+
+
+
+
+}
+/// @nodoc
+class _$BooleanFieldConfigurationCopyWithImpl<$Res>
+    implements $BooleanFieldConfigurationCopyWith<$Res> {
+  _$BooleanFieldConfigurationCopyWithImpl(this._self, this._then);
+
+  final BooleanFieldConfiguration _self;
+  final $Res Function(BooleanFieldConfiguration) _then;
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? type = null,Object? subtype = null,Object? defaultValue = null,Object? permissions = null,}) {
+  return _then(BooleanFieldConfiguration(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,required: null == required ? _self.required : required // ignore: cast_nullable_to_non_nullable
+as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
+as String,defaultValue: null == defaultValue ? _self.defaultValue : defaultValue // ignore: cast_nullable_to_non_nullable
+as bool,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
+as Map<String, FieldPermission>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class DateFieldConfiguration extends FieldConfiguration {
+  const DateFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'DateTime', final  String subtype = 'Date', final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}}): _permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required);
+  
+
+ final  Map<String, FieldPermission> _permissions;
+@override@JsonKey() Map<String, FieldPermission> get permissions {
+  if (_permissions is EqualUnmodifiableMapView) return _permissions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_permissions);
+}
+
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DateFieldConfigurationCopyWith<DateFieldConfiguration> get copyWith => _$DateFieldConfigurationCopyWithImpl<DateFieldConfiguration>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DateFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&const DeepCollectionEquality().equals(other._permissions, _permissions));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,label,description,required,type,subtype,const DeepCollectionEquality().hash(_permissions));
+
+@override
+String toString() {
+  return 'FieldConfiguration.date(label: $label, description: $description, required: $required, type: $type, subtype: $subtype, permissions: $permissions)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DateFieldConfigurationCopyWith<$Res> implements $FieldConfigurationCopyWith<$Res> {
+  factory $DateFieldConfigurationCopyWith(DateFieldConfiguration value, $Res Function(DateFieldConfiguration) _then) = _$DateFieldConfigurationCopyWithImpl;
+@override @useResult
+$Res call({
+ String label, String description, bool required, String type, String subtype, Map<String, FieldPermission> permissions
+});
+
+
+
+
+}
+/// @nodoc
+class _$DateFieldConfigurationCopyWithImpl<$Res>
+    implements $DateFieldConfigurationCopyWith<$Res> {
+  _$DateFieldConfigurationCopyWithImpl(this._self, this._then);
+
+  final DateFieldConfiguration _self;
+  final $Res Function(DateFieldConfiguration) _then;
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? type = null,Object? subtype = null,Object? permissions = null,}) {
+  return _then(DateFieldConfiguration(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,required: null == required ? _self.required : required // ignore: cast_nullable_to_non_nullable
+as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
+as String,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
+as Map<String, FieldPermission>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class DateTimeFieldConfiguration extends FieldConfiguration {
+  const DateTimeFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'DateTime', final  String subtype = 'DateTime', final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}}): _permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required);
+  
+
+ final  Map<String, FieldPermission> _permissions;
+@override@JsonKey() Map<String, FieldPermission> get permissions {
+  if (_permissions is EqualUnmodifiableMapView) return _permissions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_permissions);
+}
+
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DateTimeFieldConfigurationCopyWith<DateTimeFieldConfiguration> get copyWith => _$DateTimeFieldConfigurationCopyWithImpl<DateTimeFieldConfiguration>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DateTimeFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&const DeepCollectionEquality().equals(other._permissions, _permissions));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,label,description,required,type,subtype,const DeepCollectionEquality().hash(_permissions));
+
+@override
+String toString() {
+  return 'FieldConfiguration.dateTime(label: $label, description: $description, required: $required, type: $type, subtype: $subtype, permissions: $permissions)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DateTimeFieldConfigurationCopyWith<$Res> implements $FieldConfigurationCopyWith<$Res> {
+  factory $DateTimeFieldConfigurationCopyWith(DateTimeFieldConfiguration value, $Res Function(DateTimeFieldConfiguration) _then) = _$DateTimeFieldConfigurationCopyWithImpl;
+@override @useResult
+$Res call({
+ String label, String description, bool required, String type, String subtype, Map<String, FieldPermission> permissions
+});
+
+
+
+
+}
+/// @nodoc
+class _$DateTimeFieldConfigurationCopyWithImpl<$Res>
+    implements $DateTimeFieldConfigurationCopyWith<$Res> {
+  _$DateTimeFieldConfigurationCopyWithImpl(this._self, this._then);
+
+  final DateTimeFieldConfiguration _self;
+  final $Res Function(DateTimeFieldConfiguration) _then;
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? type = null,Object? subtype = null,Object? permissions = null,}) {
+  return _then(DateTimeFieldConfiguration(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,required: null == required ? _self.required : required // ignore: cast_nullable_to_non_nullable
+as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
+as String,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
+as Map<String, FieldPermission>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class TimeFieldConfiguration extends FieldConfiguration {
+  const TimeFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'DateTime', final  String subtype = 'Time', final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}}): _permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required);
+  
+
+ final  Map<String, FieldPermission> _permissions;
+@override@JsonKey() Map<String, FieldPermission> get permissions {
+  if (_permissions is EqualUnmodifiableMapView) return _permissions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_permissions);
+}
+
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TimeFieldConfigurationCopyWith<TimeFieldConfiguration> get copyWith => _$TimeFieldConfigurationCopyWithImpl<TimeFieldConfiguration>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TimeFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&const DeepCollectionEquality().equals(other._permissions, _permissions));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,label,description,required,type,subtype,const DeepCollectionEquality().hash(_permissions));
+
+@override
+String toString() {
+  return 'FieldConfiguration.time(label: $label, description: $description, required: $required, type: $type, subtype: $subtype, permissions: $permissions)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $TimeFieldConfigurationCopyWith<$Res> implements $FieldConfigurationCopyWith<$Res> {
+  factory $TimeFieldConfigurationCopyWith(TimeFieldConfiguration value, $Res Function(TimeFieldConfiguration) _then) = _$TimeFieldConfigurationCopyWithImpl;
+@override @useResult
+$Res call({
+ String label, String description, bool required, String type, String subtype, Map<String, FieldPermission> permissions
+});
+
+
+
+
+}
+/// @nodoc
+class _$TimeFieldConfigurationCopyWithImpl<$Res>
+    implements $TimeFieldConfigurationCopyWith<$Res> {
+  _$TimeFieldConfigurationCopyWithImpl(this._self, this._then);
+
+  final TimeFieldConfiguration _self;
+  final $Res Function(TimeFieldConfiguration) _then;
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? type = null,Object? subtype = null,Object? permissions = null,}) {
+  return _then(TimeFieldConfiguration(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,required: null == required ? _self.required : required // ignore: cast_nullable_to_non_nullable
+as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
+as String,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
+as Map<String, FieldPermission>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class ReferenceFieldConfiguration extends FieldConfiguration {
+  const ReferenceFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Reference', final  String subtype = 'Lookup', final  List<ObjectMetadata> targetObjects = const <ObjectMetadata>[], this.targetObject, this.onDeleteAction = OnDeleteAction.setNull, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}}): _targetObjects = targetObjects,_permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required);
+  
+
+ final  List<ObjectMetadata> _targetObjects;
+@JsonKey() List<ObjectMetadata> get targetObjects {
+  if (_targetObjects is EqualUnmodifiableListView) return _targetObjects;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_targetObjects);
+}
+
+ final  ObjectMetadata? targetObject;
+@JsonKey() final  OnDeleteAction onDeleteAction;
+ final  Map<String, FieldPermission> _permissions;
+@override@JsonKey() Map<String, FieldPermission> get permissions {
+  if (_permissions is EqualUnmodifiableMapView) return _permissions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_permissions);
+}
+
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ReferenceFieldConfigurationCopyWith<ReferenceFieldConfiguration> get copyWith => _$ReferenceFieldConfigurationCopyWithImpl<ReferenceFieldConfiguration>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReferenceFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&const DeepCollectionEquality().equals(other._targetObjects, _targetObjects)&&(identical(other.targetObject, targetObject) || other.targetObject == targetObject)&&(identical(other.onDeleteAction, onDeleteAction) || other.onDeleteAction == onDeleteAction)&&const DeepCollectionEquality().equals(other._permissions, _permissions));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,label,description,required,type,subtype,const DeepCollectionEquality().hash(_targetObjects),targetObject,onDeleteAction,const DeepCollectionEquality().hash(_permissions));
+
+@override
+String toString() {
+  return 'FieldConfiguration.reference(label: $label, description: $description, required: $required, type: $type, subtype: $subtype, targetObjects: $targetObjects, targetObject: $targetObject, onDeleteAction: $onDeleteAction, permissions: $permissions)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ReferenceFieldConfigurationCopyWith<$Res> implements $FieldConfigurationCopyWith<$Res> {
+  factory $ReferenceFieldConfigurationCopyWith(ReferenceFieldConfiguration value, $Res Function(ReferenceFieldConfiguration) _then) = _$ReferenceFieldConfigurationCopyWithImpl;
+@override @useResult
+$Res call({
+ String label, String description, bool required, String type, String subtype, List<ObjectMetadata> targetObjects, ObjectMetadata? targetObject, OnDeleteAction onDeleteAction, Map<String, FieldPermission> permissions
+});
+
+
+$ObjectMetadataCopyWith<$Res>? get targetObject;
+
+}
+/// @nodoc
+class _$ReferenceFieldConfigurationCopyWithImpl<$Res>
+    implements $ReferenceFieldConfigurationCopyWith<$Res> {
+  _$ReferenceFieldConfigurationCopyWithImpl(this._self, this._then);
+
+  final ReferenceFieldConfiguration _self;
+  final $Res Function(ReferenceFieldConfiguration) _then;
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? type = null,Object? subtype = null,Object? targetObjects = null,Object? targetObject = freezed,Object? onDeleteAction = null,Object? permissions = null,}) {
+  return _then(ReferenceFieldConfiguration(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,required: null == required ? _self.required : required // ignore: cast_nullable_to_non_nullable
+as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
+as String,targetObjects: null == targetObjects ? _self._targetObjects : targetObjects // ignore: cast_nullable_to_non_nullable
+as List<ObjectMetadata>,targetObject: freezed == targetObject ? _self.targetObject : targetObject // ignore: cast_nullable_to_non_nullable
+as ObjectMetadata?,onDeleteAction: null == onDeleteAction ? _self.onDeleteAction : onDeleteAction // ignore: cast_nullable_to_non_nullable
+as OnDeleteAction,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
+as Map<String, FieldPermission>,
+  ));
+}
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ObjectMetadataCopyWith<$Res>? get targetObject {
+    if (_self.targetObject == null) {
+    return null;
+  }
+
+  return $ObjectMetadataCopyWith<$Res>(_self.targetObject!, (value) {
+    return _then(_self.copyWith(targetObject: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class SingleSelectFieldConfiguration extends FieldConfiguration {
+  const SingleSelectFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Picklist', final  String subtype = 'MultiSelect', this.useGlobalPicklist = false, this.globalPicklistName, final  List<String> values = const <String>[], final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}}): _values = values,_permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required);
+  
+
+@JsonKey() final  bool useGlobalPicklist;
+ final  String? globalPicklistName;
+ final  List<String> _values;
+@JsonKey() List<String> get values {
+  if (_values is EqualUnmodifiableListView) return _values;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_values);
+}
+
+ final  Map<String, FieldPermission> _permissions;
+@override@JsonKey() Map<String, FieldPermission> get permissions {
+  if (_permissions is EqualUnmodifiableMapView) return _permissions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_permissions);
+}
+
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SingleSelectFieldConfigurationCopyWith<SingleSelectFieldConfiguration> get copyWith => _$SingleSelectFieldConfigurationCopyWithImpl<SingleSelectFieldConfiguration>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SingleSelectFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&(identical(other.useGlobalPicklist, useGlobalPicklist) || other.useGlobalPicklist == useGlobalPicklist)&&(identical(other.globalPicklistName, globalPicklistName) || other.globalPicklistName == globalPicklistName)&&const DeepCollectionEquality().equals(other._values, _values)&&const DeepCollectionEquality().equals(other._permissions, _permissions));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,label,description,required,type,subtype,useGlobalPicklist,globalPicklistName,const DeepCollectionEquality().hash(_values),const DeepCollectionEquality().hash(_permissions));
+
+@override
+String toString() {
+  return 'FieldConfiguration.singleSelect(label: $label, description: $description, required: $required, type: $type, subtype: $subtype, useGlobalPicklist: $useGlobalPicklist, globalPicklistName: $globalPicklistName, values: $values, permissions: $permissions)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SingleSelectFieldConfigurationCopyWith<$Res> implements $FieldConfigurationCopyWith<$Res> {
+  factory $SingleSelectFieldConfigurationCopyWith(SingleSelectFieldConfiguration value, $Res Function(SingleSelectFieldConfiguration) _then) = _$SingleSelectFieldConfigurationCopyWithImpl;
+@override @useResult
+$Res call({
+ String label, String description, bool required, String type, String subtype, bool useGlobalPicklist, String? globalPicklistName, List<String> values, Map<String, FieldPermission> permissions
+});
+
+
+
+
+}
+/// @nodoc
+class _$SingleSelectFieldConfigurationCopyWithImpl<$Res>
+    implements $SingleSelectFieldConfigurationCopyWith<$Res> {
+  _$SingleSelectFieldConfigurationCopyWithImpl(this._self, this._then);
+
+  final SingleSelectFieldConfiguration _self;
+  final $Res Function(SingleSelectFieldConfiguration) _then;
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? type = null,Object? subtype = null,Object? useGlobalPicklist = null,Object? globalPicklistName = freezed,Object? values = null,Object? permissions = null,}) {
+  return _then(SingleSelectFieldConfiguration(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,required: null == required ? _self.required : required // ignore: cast_nullable_to_non_nullable
+as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
+as String,useGlobalPicklist: null == useGlobalPicklist ? _self.useGlobalPicklist : useGlobalPicklist // ignore: cast_nullable_to_non_nullable
+as bool,globalPicklistName: freezed == globalPicklistName ? _self.globalPicklistName : globalPicklistName // ignore: cast_nullable_to_non_nullable
+as String?,values: null == values ? _self._values : values // ignore: cast_nullable_to_non_nullable
+as List<String>,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
+as Map<String, FieldPermission>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class MultiSelectFieldConfiguration extends FieldConfiguration {
+  const MultiSelectFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Picklist', final  String subtype = 'SingleSelect', this.useGlobalPicklist = false, this.globalPicklistName, final  List<String> values = const <String>[], final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}}): _values = values,_permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required);
+  
+
+@JsonKey() final  bool useGlobalPicklist;
+ final  String? globalPicklistName;
+ final  List<String> _values;
+@JsonKey() List<String> get values {
+  if (_values is EqualUnmodifiableListView) return _values;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_values);
+}
+
+ final  Map<String, FieldPermission> _permissions;
+@override@JsonKey() Map<String, FieldPermission> get permissions {
+  if (_permissions is EqualUnmodifiableMapView) return _permissions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_permissions);
+}
+
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MultiSelectFieldConfigurationCopyWith<MultiSelectFieldConfiguration> get copyWith => _$MultiSelectFieldConfigurationCopyWithImpl<MultiSelectFieldConfiguration>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MultiSelectFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&(identical(other.useGlobalPicklist, useGlobalPicklist) || other.useGlobalPicklist == useGlobalPicklist)&&(identical(other.globalPicklistName, globalPicklistName) || other.globalPicklistName == globalPicklistName)&&const DeepCollectionEquality().equals(other._values, _values)&&const DeepCollectionEquality().equals(other._permissions, _permissions));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,label,description,required,type,subtype,useGlobalPicklist,globalPicklistName,const DeepCollectionEquality().hash(_values),const DeepCollectionEquality().hash(_permissions));
+
+@override
+String toString() {
+  return 'FieldConfiguration.multiSelect(label: $label, description: $description, required: $required, type: $type, subtype: $subtype, useGlobalPicklist: $useGlobalPicklist, globalPicklistName: $globalPicklistName, values: $values, permissions: $permissions)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $MultiSelectFieldConfigurationCopyWith<$Res> implements $FieldConfigurationCopyWith<$Res> {
+  factory $MultiSelectFieldConfigurationCopyWith(MultiSelectFieldConfiguration value, $Res Function(MultiSelectFieldConfiguration) _then) = _$MultiSelectFieldConfigurationCopyWithImpl;
+@override @useResult
+$Res call({
+ String label, String description, bool required, String type, String subtype, bool useGlobalPicklist, String? globalPicklistName, List<String> values, Map<String, FieldPermission> permissions
+});
+
+
+
+
+}
+/// @nodoc
+class _$MultiSelectFieldConfigurationCopyWithImpl<$Res>
+    implements $MultiSelectFieldConfigurationCopyWith<$Res> {
+  _$MultiSelectFieldConfigurationCopyWithImpl(this._self, this._then);
+
+  final MultiSelectFieldConfiguration _self;
+  final $Res Function(MultiSelectFieldConfiguration) _then;
+
+/// Create a copy of FieldConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? type = null,Object? subtype = null,Object? useGlobalPicklist = null,Object? globalPicklistName = freezed,Object? values = null,Object? permissions = null,}) {
+  return _then(MultiSelectFieldConfiguration(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,required: null == required ? _self.required : required // ignore: cast_nullable_to_non_nullable
+as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
+as String,useGlobalPicklist: null == useGlobalPicklist ? _self.useGlobalPicklist : useGlobalPicklist // ignore: cast_nullable_to_non_nullable
+as bool,globalPicklistName: freezed == globalPicklistName ? _self.globalPicklistName : globalPicklistName // ignore: cast_nullable_to_non_nullable
+as String?,values: null == values ? _self._values : values // ignore: cast_nullable_to_non_nullable
+as List<String>,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
 as Map<String, FieldPermission>,
   ));
 }

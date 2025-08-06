@@ -13,37 +13,24 @@ class PlainTextConfigurationBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: false,
-        leading: BackButton(onPressed: () => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.cancel())),
-        title: const Text('Configure Properties'),
-        actions: [
-          TextButton(
-            onPressed: () => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.goToSecurity()),
-            child: const Text('Next'),
+    return BaseConfigurationBody(
+      configuration: configuration,
+      additionalFields: [
+        TextFormField(
+          maxLines: 1,
+          initialValue: configuration.maxLength.toString(),
+          onChanged: (value) =>
+              context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateMaxLength(maxLength: value)),
+          keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          decoration: InputDecoration(
+            labelText: 'Length',
+            hintText: 'Enter your length here',
+            alignLabelWithHint: true,
+            border: OutlineInputBorder(),
           ),
-        ],
-      ),
-      body: BaseConfigurationBody(
-        configuration: configuration,
-        additionalFields: [
-          TextFormField(
-            maxLines: 1,
-            initialValue: configuration.maxLength.toString(),
-            onChanged: (value) =>
-                context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateMaxLength(maxLength: value)),
-            keyboardType: TextInputType.number,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            decoration: InputDecoration(
-              labelText: 'Length',
-              hintText: 'Enter your length here',
-              alignLabelWithHint: true,
-              border: OutlineInputBorder(),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

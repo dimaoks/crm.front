@@ -5,6 +5,8 @@ part 'field_creator_step.freezed.dart';
 
 @freezed
 sealed class FieldCreatorStep with _$FieldCreatorStep {
+  const FieldCreatorStep._();
+
   const factory FieldCreatorStep.selectField() = SelectField;
 
   const factory FieldCreatorStep.configureSelectedField({required FieldConfiguration fieldConfiguration}) =
@@ -13,5 +15,9 @@ sealed class FieldCreatorStep with _$FieldCreatorStep {
   const factory FieldCreatorStep.setFieldLevelSecurity({required FieldConfiguration fieldConfiguration}) =
       SetFieldLevelSecurity;
 
-  const factory FieldCreatorStep.preview({required FieldConfiguration fieldConfiguration}) = PreviewFieldConfiguration;
+  FieldConfiguration? get fieldConfiguration => switch (this) {
+    ConfigureSelectedField(:final fieldConfiguration) => fieldConfiguration,
+    SetFieldLevelSecurity(:final fieldConfiguration) => fieldConfiguration,
+    _ => null,
+  };
 }

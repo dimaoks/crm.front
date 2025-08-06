@@ -55,22 +55,27 @@ extension FieldCreatorEventPatterns on FieldCreatorEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchFieldCreatorEvent value)?  fetch,TResult Function( SelectFieldTypeEvent value)?  selectFieldType,TResult Function( CancelFieldCreatorEvent value)?  cancel,TResult Function( GoToSecurityEvent value)?  goToSecurity,TResult Function( UpdateLabelEvent value)?  updateLabel,TResult Function( UpdateDescriptionEvent value)?  updateDescription,TResult Function( ToggleFieldRequiredEvent value)?  toggleFieldRequired,TResult Function( ToggleUniqueEvent value)?  toggleUnique,TResult Function( UpdateMaxLengthEvent value)?  updateMaxLength,TResult Function( ToggleReadPermissionEvent value)?  toggleReadPermission,TResult Function( ToggleWritePermissionEvent value)?  toggleWritePermission,TResult Function( SaveFieldConfigurationEvent value)?  save,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchFieldCreatorEvent value)?  fetch,TResult Function( SelectFieldTypeEvent value)?  selectFieldType,TResult Function( EditFieldConfigurationEvent value)?  editFieldConfiguration,TResult Function( EditSelectedFieldEvent value)?  editSelectedField,TResult Function( GoToSecurityEvent value)?  goToSecurity,TResult Function( UpdateLabelEvent value)?  updateLabel,TResult Function( UpdateDescriptionEvent value)?  updateDescription,TResult Function( ToggleFieldRequiredEvent value)?  toggleFieldRequired,TResult Function( ToggleDefaultValueEvent value)?  toggleDefaultValue,TResult Function( ToggleUniqueEvent value)?  toggleUnique,TResult Function( UpdateMaxLengthEvent value)?  updateMaxLength,TResult Function( UpdateMinValueEvent value)?  updateMinValue,TResult Function( ToggleReadPermissionEvent value)?  toggleReadPermission,TResult Function( ToggleWritePermissionEvent value)?  toggleWritePermission,TResult Function( FetchTargetObjectsEvent value)?  fetchTargetObjects,TResult Function( UpdateTargetObjectEvent value)?  updateTargetObject,TResult Function( UpdateOnDeleteActionEvent value)?  updateOnDeleteAction,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent() when fetch != null:
 return fetch(_that);case SelectFieldTypeEvent() when selectFieldType != null:
-return selectFieldType(_that);case CancelFieldCreatorEvent() when cancel != null:
-return cancel(_that);case GoToSecurityEvent() when goToSecurity != null:
+return selectFieldType(_that);case EditFieldConfigurationEvent() when editFieldConfiguration != null:
+return editFieldConfiguration(_that);case EditSelectedFieldEvent() when editSelectedField != null:
+return editSelectedField(_that);case GoToSecurityEvent() when goToSecurity != null:
 return goToSecurity(_that);case UpdateLabelEvent() when updateLabel != null:
 return updateLabel(_that);case UpdateDescriptionEvent() when updateDescription != null:
 return updateDescription(_that);case ToggleFieldRequiredEvent() when toggleFieldRequired != null:
-return toggleFieldRequired(_that);case ToggleUniqueEvent() when toggleUnique != null:
+return toggleFieldRequired(_that);case ToggleDefaultValueEvent() when toggleDefaultValue != null:
+return toggleDefaultValue(_that);case ToggleUniqueEvent() when toggleUnique != null:
 return toggleUnique(_that);case UpdateMaxLengthEvent() when updateMaxLength != null:
-return updateMaxLength(_that);case ToggleReadPermissionEvent() when toggleReadPermission != null:
+return updateMaxLength(_that);case UpdateMinValueEvent() when updateMinValue != null:
+return updateMinValue(_that);case ToggleReadPermissionEvent() when toggleReadPermission != null:
 return toggleReadPermission(_that);case ToggleWritePermissionEvent() when toggleWritePermission != null:
-return toggleWritePermission(_that);case SaveFieldConfigurationEvent() when save != null:
-return save(_that);case _:
+return toggleWritePermission(_that);case FetchTargetObjectsEvent() when fetchTargetObjects != null:
+return fetchTargetObjects(_that);case UpdateTargetObjectEvent() when updateTargetObject != null:
+return updateTargetObject(_that);case UpdateOnDeleteActionEvent() when updateOnDeleteAction != null:
+return updateOnDeleteAction(_that);case _:
   return orElse();
 
 }
@@ -88,22 +93,27 @@ return save(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchFieldCreatorEvent value)  fetch,required TResult Function( SelectFieldTypeEvent value)  selectFieldType,required TResult Function( CancelFieldCreatorEvent value)  cancel,required TResult Function( GoToSecurityEvent value)  goToSecurity,required TResult Function( UpdateLabelEvent value)  updateLabel,required TResult Function( UpdateDescriptionEvent value)  updateDescription,required TResult Function( ToggleFieldRequiredEvent value)  toggleFieldRequired,required TResult Function( ToggleUniqueEvent value)  toggleUnique,required TResult Function( UpdateMaxLengthEvent value)  updateMaxLength,required TResult Function( ToggleReadPermissionEvent value)  toggleReadPermission,required TResult Function( ToggleWritePermissionEvent value)  toggleWritePermission,required TResult Function( SaveFieldConfigurationEvent value)  save,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchFieldCreatorEvent value)  fetch,required TResult Function( SelectFieldTypeEvent value)  selectFieldType,required TResult Function( EditFieldConfigurationEvent value)  editFieldConfiguration,required TResult Function( EditSelectedFieldEvent value)  editSelectedField,required TResult Function( GoToSecurityEvent value)  goToSecurity,required TResult Function( UpdateLabelEvent value)  updateLabel,required TResult Function( UpdateDescriptionEvent value)  updateDescription,required TResult Function( ToggleFieldRequiredEvent value)  toggleFieldRequired,required TResult Function( ToggleDefaultValueEvent value)  toggleDefaultValue,required TResult Function( ToggleUniqueEvent value)  toggleUnique,required TResult Function( UpdateMaxLengthEvent value)  updateMaxLength,required TResult Function( UpdateMinValueEvent value)  updateMinValue,required TResult Function( ToggleReadPermissionEvent value)  toggleReadPermission,required TResult Function( ToggleWritePermissionEvent value)  toggleWritePermission,required TResult Function( FetchTargetObjectsEvent value)  fetchTargetObjects,required TResult Function( UpdateTargetObjectEvent value)  updateTargetObject,required TResult Function( UpdateOnDeleteActionEvent value)  updateOnDeleteAction,}){
 final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent():
 return fetch(_that);case SelectFieldTypeEvent():
-return selectFieldType(_that);case CancelFieldCreatorEvent():
-return cancel(_that);case GoToSecurityEvent():
+return selectFieldType(_that);case EditFieldConfigurationEvent():
+return editFieldConfiguration(_that);case EditSelectedFieldEvent():
+return editSelectedField(_that);case GoToSecurityEvent():
 return goToSecurity(_that);case UpdateLabelEvent():
 return updateLabel(_that);case UpdateDescriptionEvent():
 return updateDescription(_that);case ToggleFieldRequiredEvent():
-return toggleFieldRequired(_that);case ToggleUniqueEvent():
+return toggleFieldRequired(_that);case ToggleDefaultValueEvent():
+return toggleDefaultValue(_that);case ToggleUniqueEvent():
 return toggleUnique(_that);case UpdateMaxLengthEvent():
-return updateMaxLength(_that);case ToggleReadPermissionEvent():
+return updateMaxLength(_that);case UpdateMinValueEvent():
+return updateMinValue(_that);case ToggleReadPermissionEvent():
 return toggleReadPermission(_that);case ToggleWritePermissionEvent():
-return toggleWritePermission(_that);case SaveFieldConfigurationEvent():
-return save(_that);}
+return toggleWritePermission(_that);case FetchTargetObjectsEvent():
+return fetchTargetObjects(_that);case UpdateTargetObjectEvent():
+return updateTargetObject(_that);case UpdateOnDeleteActionEvent():
+return updateOnDeleteAction(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -117,22 +127,27 @@ return save(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchFieldCreatorEvent value)?  fetch,TResult? Function( SelectFieldTypeEvent value)?  selectFieldType,TResult? Function( CancelFieldCreatorEvent value)?  cancel,TResult? Function( GoToSecurityEvent value)?  goToSecurity,TResult? Function( UpdateLabelEvent value)?  updateLabel,TResult? Function( UpdateDescriptionEvent value)?  updateDescription,TResult? Function( ToggleFieldRequiredEvent value)?  toggleFieldRequired,TResult? Function( ToggleUniqueEvent value)?  toggleUnique,TResult? Function( UpdateMaxLengthEvent value)?  updateMaxLength,TResult? Function( ToggleReadPermissionEvent value)?  toggleReadPermission,TResult? Function( ToggleWritePermissionEvent value)?  toggleWritePermission,TResult? Function( SaveFieldConfigurationEvent value)?  save,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchFieldCreatorEvent value)?  fetch,TResult? Function( SelectFieldTypeEvent value)?  selectFieldType,TResult? Function( EditFieldConfigurationEvent value)?  editFieldConfiguration,TResult? Function( EditSelectedFieldEvent value)?  editSelectedField,TResult? Function( GoToSecurityEvent value)?  goToSecurity,TResult? Function( UpdateLabelEvent value)?  updateLabel,TResult? Function( UpdateDescriptionEvent value)?  updateDescription,TResult? Function( ToggleFieldRequiredEvent value)?  toggleFieldRequired,TResult? Function( ToggleDefaultValueEvent value)?  toggleDefaultValue,TResult? Function( ToggleUniqueEvent value)?  toggleUnique,TResult? Function( UpdateMaxLengthEvent value)?  updateMaxLength,TResult? Function( UpdateMinValueEvent value)?  updateMinValue,TResult? Function( ToggleReadPermissionEvent value)?  toggleReadPermission,TResult? Function( ToggleWritePermissionEvent value)?  toggleWritePermission,TResult? Function( FetchTargetObjectsEvent value)?  fetchTargetObjects,TResult? Function( UpdateTargetObjectEvent value)?  updateTargetObject,TResult? Function( UpdateOnDeleteActionEvent value)?  updateOnDeleteAction,}){
 final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent() when fetch != null:
 return fetch(_that);case SelectFieldTypeEvent() when selectFieldType != null:
-return selectFieldType(_that);case CancelFieldCreatorEvent() when cancel != null:
-return cancel(_that);case GoToSecurityEvent() when goToSecurity != null:
+return selectFieldType(_that);case EditFieldConfigurationEvent() when editFieldConfiguration != null:
+return editFieldConfiguration(_that);case EditSelectedFieldEvent() when editSelectedField != null:
+return editSelectedField(_that);case GoToSecurityEvent() when goToSecurity != null:
 return goToSecurity(_that);case UpdateLabelEvent() when updateLabel != null:
 return updateLabel(_that);case UpdateDescriptionEvent() when updateDescription != null:
 return updateDescription(_that);case ToggleFieldRequiredEvent() when toggleFieldRequired != null:
-return toggleFieldRequired(_that);case ToggleUniqueEvent() when toggleUnique != null:
+return toggleFieldRequired(_that);case ToggleDefaultValueEvent() when toggleDefaultValue != null:
+return toggleDefaultValue(_that);case ToggleUniqueEvent() when toggleUnique != null:
 return toggleUnique(_that);case UpdateMaxLengthEvent() when updateMaxLength != null:
-return updateMaxLength(_that);case ToggleReadPermissionEvent() when toggleReadPermission != null:
+return updateMaxLength(_that);case UpdateMinValueEvent() when updateMinValue != null:
+return updateMinValue(_that);case ToggleReadPermissionEvent() when toggleReadPermission != null:
 return toggleReadPermission(_that);case ToggleWritePermissionEvent() when toggleWritePermission != null:
-return toggleWritePermission(_that);case SaveFieldConfigurationEvent() when save != null:
-return save(_that);case _:
+return toggleWritePermission(_that);case FetchTargetObjectsEvent() when fetchTargetObjects != null:
+return fetchTargetObjects(_that);case UpdateTargetObjectEvent() when updateTargetObject != null:
+return updateTargetObject(_that);case UpdateOnDeleteActionEvent() when updateOnDeleteAction != null:
+return updateOnDeleteAction(_that);case _:
   return null;
 
 }
@@ -149,21 +164,26 @@ return save(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  fetch,TResult Function( FieldType fieldType)?  selectFieldType,TResult Function()?  cancel,TResult Function()?  goToSecurity,TResult Function( String label)?  updateLabel,TResult Function( String description)?  updateDescription,TResult Function()?  toggleFieldRequired,TResult Function()?  toggleUnique,TResult Function( String maxLength)?  updateMaxLength,TResult Function( String permissionId)?  toggleReadPermission,TResult Function( String permissionId)?  toggleWritePermission,TResult Function()?  save,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  fetch,TResult Function( FieldType fieldType)?  selectFieldType,TResult Function()?  editFieldConfiguration,TResult Function()?  editSelectedField,TResult Function()?  goToSecurity,TResult Function( String label)?  updateLabel,TResult Function( String description)?  updateDescription,TResult Function()?  toggleFieldRequired,TResult Function()?  toggleDefaultValue,TResult Function()?  toggleUnique,TResult Function( String maxLength)?  updateMaxLength,TResult Function( String minValue)?  updateMinValue,TResult Function( String permissionId)?  toggleReadPermission,TResult Function( String permissionId)?  toggleWritePermission,TResult Function()?  fetchTargetObjects,TResult Function( ObjectMetadata targetObject)?  updateTargetObject,TResult Function( OnDeleteAction onDeleteAction)?  updateOnDeleteAction,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent() when fetch != null:
 return fetch();case SelectFieldTypeEvent() when selectFieldType != null:
-return selectFieldType(_that.fieldType);case CancelFieldCreatorEvent() when cancel != null:
-return cancel();case GoToSecurityEvent() when goToSecurity != null:
+return selectFieldType(_that.fieldType);case EditFieldConfigurationEvent() when editFieldConfiguration != null:
+return editFieldConfiguration();case EditSelectedFieldEvent() when editSelectedField != null:
+return editSelectedField();case GoToSecurityEvent() when goToSecurity != null:
 return goToSecurity();case UpdateLabelEvent() when updateLabel != null:
 return updateLabel(_that.label);case UpdateDescriptionEvent() when updateDescription != null:
 return updateDescription(_that.description);case ToggleFieldRequiredEvent() when toggleFieldRequired != null:
-return toggleFieldRequired();case ToggleUniqueEvent() when toggleUnique != null:
+return toggleFieldRequired();case ToggleDefaultValueEvent() when toggleDefaultValue != null:
+return toggleDefaultValue();case ToggleUniqueEvent() when toggleUnique != null:
 return toggleUnique();case UpdateMaxLengthEvent() when updateMaxLength != null:
-return updateMaxLength(_that.maxLength);case ToggleReadPermissionEvent() when toggleReadPermission != null:
+return updateMaxLength(_that.maxLength);case UpdateMinValueEvent() when updateMinValue != null:
+return updateMinValue(_that.minValue);case ToggleReadPermissionEvent() when toggleReadPermission != null:
 return toggleReadPermission(_that.permissionId);case ToggleWritePermissionEvent() when toggleWritePermission != null:
-return toggleWritePermission(_that.permissionId);case SaveFieldConfigurationEvent() when save != null:
-return save();case _:
+return toggleWritePermission(_that.permissionId);case FetchTargetObjectsEvent() when fetchTargetObjects != null:
+return fetchTargetObjects();case UpdateTargetObjectEvent() when updateTargetObject != null:
+return updateTargetObject(_that.targetObject);case UpdateOnDeleteActionEvent() when updateOnDeleteAction != null:
+return updateOnDeleteAction(_that.onDeleteAction);case _:
   return orElse();
 
 }
@@ -181,21 +201,26 @@ return save();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  fetch,required TResult Function( FieldType fieldType)  selectFieldType,required TResult Function()  cancel,required TResult Function()  goToSecurity,required TResult Function( String label)  updateLabel,required TResult Function( String description)  updateDescription,required TResult Function()  toggleFieldRequired,required TResult Function()  toggleUnique,required TResult Function( String maxLength)  updateMaxLength,required TResult Function( String permissionId)  toggleReadPermission,required TResult Function( String permissionId)  toggleWritePermission,required TResult Function()  save,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  fetch,required TResult Function( FieldType fieldType)  selectFieldType,required TResult Function()  editFieldConfiguration,required TResult Function()  editSelectedField,required TResult Function()  goToSecurity,required TResult Function( String label)  updateLabel,required TResult Function( String description)  updateDescription,required TResult Function()  toggleFieldRequired,required TResult Function()  toggleDefaultValue,required TResult Function()  toggleUnique,required TResult Function( String maxLength)  updateMaxLength,required TResult Function( String minValue)  updateMinValue,required TResult Function( String permissionId)  toggleReadPermission,required TResult Function( String permissionId)  toggleWritePermission,required TResult Function()  fetchTargetObjects,required TResult Function( ObjectMetadata targetObject)  updateTargetObject,required TResult Function( OnDeleteAction onDeleteAction)  updateOnDeleteAction,}) {final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent():
 return fetch();case SelectFieldTypeEvent():
-return selectFieldType(_that.fieldType);case CancelFieldCreatorEvent():
-return cancel();case GoToSecurityEvent():
+return selectFieldType(_that.fieldType);case EditFieldConfigurationEvent():
+return editFieldConfiguration();case EditSelectedFieldEvent():
+return editSelectedField();case GoToSecurityEvent():
 return goToSecurity();case UpdateLabelEvent():
 return updateLabel(_that.label);case UpdateDescriptionEvent():
 return updateDescription(_that.description);case ToggleFieldRequiredEvent():
-return toggleFieldRequired();case ToggleUniqueEvent():
+return toggleFieldRequired();case ToggleDefaultValueEvent():
+return toggleDefaultValue();case ToggleUniqueEvent():
 return toggleUnique();case UpdateMaxLengthEvent():
-return updateMaxLength(_that.maxLength);case ToggleReadPermissionEvent():
+return updateMaxLength(_that.maxLength);case UpdateMinValueEvent():
+return updateMinValue(_that.minValue);case ToggleReadPermissionEvent():
 return toggleReadPermission(_that.permissionId);case ToggleWritePermissionEvent():
-return toggleWritePermission(_that.permissionId);case SaveFieldConfigurationEvent():
-return save();}
+return toggleWritePermission(_that.permissionId);case FetchTargetObjectsEvent():
+return fetchTargetObjects();case UpdateTargetObjectEvent():
+return updateTargetObject(_that.targetObject);case UpdateOnDeleteActionEvent():
+return updateOnDeleteAction(_that.onDeleteAction);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -209,21 +234,26 @@ return save();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  fetch,TResult? Function( FieldType fieldType)?  selectFieldType,TResult? Function()?  cancel,TResult? Function()?  goToSecurity,TResult? Function( String label)?  updateLabel,TResult? Function( String description)?  updateDescription,TResult? Function()?  toggleFieldRequired,TResult? Function()?  toggleUnique,TResult? Function( String maxLength)?  updateMaxLength,TResult? Function( String permissionId)?  toggleReadPermission,TResult? Function( String permissionId)?  toggleWritePermission,TResult? Function()?  save,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  fetch,TResult? Function( FieldType fieldType)?  selectFieldType,TResult? Function()?  editFieldConfiguration,TResult? Function()?  editSelectedField,TResult? Function()?  goToSecurity,TResult? Function( String label)?  updateLabel,TResult? Function( String description)?  updateDescription,TResult? Function()?  toggleFieldRequired,TResult? Function()?  toggleDefaultValue,TResult? Function()?  toggleUnique,TResult? Function( String maxLength)?  updateMaxLength,TResult? Function( String minValue)?  updateMinValue,TResult? Function( String permissionId)?  toggleReadPermission,TResult? Function( String permissionId)?  toggleWritePermission,TResult? Function()?  fetchTargetObjects,TResult? Function( ObjectMetadata targetObject)?  updateTargetObject,TResult? Function( OnDeleteAction onDeleteAction)?  updateOnDeleteAction,}) {final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent() when fetch != null:
 return fetch();case SelectFieldTypeEvent() when selectFieldType != null:
-return selectFieldType(_that.fieldType);case CancelFieldCreatorEvent() when cancel != null:
-return cancel();case GoToSecurityEvent() when goToSecurity != null:
+return selectFieldType(_that.fieldType);case EditFieldConfigurationEvent() when editFieldConfiguration != null:
+return editFieldConfiguration();case EditSelectedFieldEvent() when editSelectedField != null:
+return editSelectedField();case GoToSecurityEvent() when goToSecurity != null:
 return goToSecurity();case UpdateLabelEvent() when updateLabel != null:
 return updateLabel(_that.label);case UpdateDescriptionEvent() when updateDescription != null:
 return updateDescription(_that.description);case ToggleFieldRequiredEvent() when toggleFieldRequired != null:
-return toggleFieldRequired();case ToggleUniqueEvent() when toggleUnique != null:
+return toggleFieldRequired();case ToggleDefaultValueEvent() when toggleDefaultValue != null:
+return toggleDefaultValue();case ToggleUniqueEvent() when toggleUnique != null:
 return toggleUnique();case UpdateMaxLengthEvent() when updateMaxLength != null:
-return updateMaxLength(_that.maxLength);case ToggleReadPermissionEvent() when toggleReadPermission != null:
+return updateMaxLength(_that.maxLength);case UpdateMinValueEvent() when updateMinValue != null:
+return updateMinValue(_that.minValue);case ToggleReadPermissionEvent() when toggleReadPermission != null:
 return toggleReadPermission(_that.permissionId);case ToggleWritePermissionEvent() when toggleWritePermission != null:
-return toggleWritePermission(_that.permissionId);case SaveFieldConfigurationEvent() when save != null:
-return save();case _:
+return toggleWritePermission(_that.permissionId);case FetchTargetObjectsEvent() when fetchTargetObjects != null:
+return fetchTargetObjects();case UpdateTargetObjectEvent() when updateTargetObject != null:
+return updateTargetObject(_that.targetObject);case UpdateOnDeleteActionEvent() when updateOnDeleteAction != null:
+return updateOnDeleteAction(_that.onDeleteAction);case _:
   return null;
 
 }
@@ -332,8 +362,8 @@ as FieldType,
 /// @nodoc
 
 
-class CancelFieldCreatorEvent implements FieldCreatorEvent {
-  const CancelFieldCreatorEvent();
+class EditFieldConfigurationEvent implements FieldCreatorEvent {
+  const EditFieldConfigurationEvent();
   
 
 
@@ -343,7 +373,7 @@ class CancelFieldCreatorEvent implements FieldCreatorEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CancelFieldCreatorEvent);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EditFieldConfigurationEvent);
 }
 
 
@@ -352,7 +382,39 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'FieldCreatorEvent.cancel()';
+  return 'FieldCreatorEvent.editFieldConfiguration()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class EditSelectedFieldEvent implements FieldCreatorEvent {
+  const EditSelectedFieldEvent();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EditSelectedFieldEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.editSelectedField()';
 }
 
 
@@ -560,6 +622,38 @@ String toString() {
 /// @nodoc
 
 
+class ToggleDefaultValueEvent implements FieldCreatorEvent {
+  const ToggleDefaultValueEvent();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToggleDefaultValueEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.toggleDefaultValue()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
 class ToggleUniqueEvent implements FieldCreatorEvent {
   const ToggleUniqueEvent();
   
@@ -648,6 +742,72 @@ class _$UpdateMaxLengthEventCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? maxLength = null,}) {
   return _then(UpdateMaxLengthEvent(
 maxLength: null == maxLength ? _self.maxLength : maxLength // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class UpdateMinValueEvent implements FieldCreatorEvent {
+  const UpdateMinValueEvent({required this.minValue});
+  
+
+ final  String minValue;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdateMinValueEventCopyWith<UpdateMinValueEvent> get copyWith => _$UpdateMinValueEventCopyWithImpl<UpdateMinValueEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateMinValueEvent&&(identical(other.minValue, minValue) || other.minValue == minValue));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,minValue);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.updateMinValue(minValue: $minValue)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdateMinValueEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $UpdateMinValueEventCopyWith(UpdateMinValueEvent value, $Res Function(UpdateMinValueEvent) _then) = _$UpdateMinValueEventCopyWithImpl;
+@useResult
+$Res call({
+ String minValue
+});
+
+
+
+
+}
+/// @nodoc
+class _$UpdateMinValueEventCopyWithImpl<$Res>
+    implements $UpdateMinValueEventCopyWith<$Res> {
+  _$UpdateMinValueEventCopyWithImpl(this._self, this._then);
+
+  final UpdateMinValueEvent _self;
+  final $Res Function(UpdateMinValueEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? minValue = null,}) {
+  return _then(UpdateMinValueEvent(
+minValue: null == minValue ? _self.minValue : minValue // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -790,8 +950,8 @@ as String,
 /// @nodoc
 
 
-class SaveFieldConfigurationEvent implements FieldCreatorEvent {
-  const SaveFieldConfigurationEvent();
+class FetchTargetObjectsEvent implements FieldCreatorEvent {
+  const FetchTargetObjectsEvent();
   
 
 
@@ -801,7 +961,7 @@ class SaveFieldConfigurationEvent implements FieldCreatorEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SaveFieldConfigurationEvent);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FetchTargetObjectsEvent);
 }
 
 
@@ -810,7 +970,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'FieldCreatorEvent.save()';
+  return 'FieldCreatorEvent.fetchTargetObjects()';
 }
 
 
@@ -818,5 +978,146 @@ String toString() {
 
 
 
+
+/// @nodoc
+
+
+class UpdateTargetObjectEvent implements FieldCreatorEvent {
+  const UpdateTargetObjectEvent({required this.targetObject});
+  
+
+ final  ObjectMetadata targetObject;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdateTargetObjectEventCopyWith<UpdateTargetObjectEvent> get copyWith => _$UpdateTargetObjectEventCopyWithImpl<UpdateTargetObjectEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateTargetObjectEvent&&(identical(other.targetObject, targetObject) || other.targetObject == targetObject));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,targetObject);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.updateTargetObject(targetObject: $targetObject)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdateTargetObjectEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $UpdateTargetObjectEventCopyWith(UpdateTargetObjectEvent value, $Res Function(UpdateTargetObjectEvent) _then) = _$UpdateTargetObjectEventCopyWithImpl;
+@useResult
+$Res call({
+ ObjectMetadata targetObject
+});
+
+
+$ObjectMetadataCopyWith<$Res> get targetObject;
+
+}
+/// @nodoc
+class _$UpdateTargetObjectEventCopyWithImpl<$Res>
+    implements $UpdateTargetObjectEventCopyWith<$Res> {
+  _$UpdateTargetObjectEventCopyWithImpl(this._self, this._then);
+
+  final UpdateTargetObjectEvent _self;
+  final $Res Function(UpdateTargetObjectEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? targetObject = null,}) {
+  return _then(UpdateTargetObjectEvent(
+targetObject: null == targetObject ? _self.targetObject : targetObject // ignore: cast_nullable_to_non_nullable
+as ObjectMetadata,
+  ));
+}
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ObjectMetadataCopyWith<$Res> get targetObject {
+  
+  return $ObjectMetadataCopyWith<$Res>(_self.targetObject, (value) {
+    return _then(_self.copyWith(targetObject: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class UpdateOnDeleteActionEvent implements FieldCreatorEvent {
+  const UpdateOnDeleteActionEvent({required this.onDeleteAction});
+  
+
+ final  OnDeleteAction onDeleteAction;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdateOnDeleteActionEventCopyWith<UpdateOnDeleteActionEvent> get copyWith => _$UpdateOnDeleteActionEventCopyWithImpl<UpdateOnDeleteActionEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateOnDeleteActionEvent&&(identical(other.onDeleteAction, onDeleteAction) || other.onDeleteAction == onDeleteAction));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,onDeleteAction);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.updateOnDeleteAction(onDeleteAction: $onDeleteAction)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdateOnDeleteActionEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $UpdateOnDeleteActionEventCopyWith(UpdateOnDeleteActionEvent value, $Res Function(UpdateOnDeleteActionEvent) _then) = _$UpdateOnDeleteActionEventCopyWithImpl;
+@useResult
+$Res call({
+ OnDeleteAction onDeleteAction
+});
+
+
+
+
+}
+/// @nodoc
+class _$UpdateOnDeleteActionEventCopyWithImpl<$Res>
+    implements $UpdateOnDeleteActionEventCopyWith<$Res> {
+  _$UpdateOnDeleteActionEventCopyWithImpl(this._self, this._then);
+
+  final UpdateOnDeleteActionEvent _self;
+  final $Res Function(UpdateOnDeleteActionEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? onDeleteAction = null,}) {
+  return _then(UpdateOnDeleteActionEvent(
+onDeleteAction: null == onDeleteAction ? _self.onDeleteAction : onDeleteAction // ignore: cast_nullable_to_non_nullable
+as OnDeleteAction,
+  ));
+}
+
+
+}
 
 // dart format on

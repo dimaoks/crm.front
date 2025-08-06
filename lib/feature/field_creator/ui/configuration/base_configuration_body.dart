@@ -13,43 +13,41 @@ class BaseConfigurationBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      child: Column(
-        spacing: 8,
-        children: [
-          TextField(
-            maxLines: 1,
-            maxLength: 64,
-            onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateLabel(label: value)),
-            decoration: InputDecoration(
-              labelText: 'label',
-              hintText: 'Enter your text here',
-              border: OutlineInputBorder(),
-            ),
+    return Column(
+      spacing: 8,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          maxLines: 1,
+          maxLength: 64,
+          onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateLabel(label: value)),
+          decoration: InputDecoration(
+            labelText: 'label',
+            hintText: 'Enter your text here',
+            border: OutlineInputBorder(),
           ),
-          TextField(
-            minLines: 3,
-            maxLines: 5,
-            maxLength: 256,
-            onChanged: (value) =>
-                context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateDescription(description: value)),
-            decoration: InputDecoration(
-              labelText: 'Description',
-              hintText: 'Enter your text here',
-              alignLabelWithHint: true,
-              border: OutlineInputBorder(),
-            ),
+        ),
+        TextField(
+          minLines: 3,
+          maxLines: 5,
+          maxLength: 256,
+          onChanged: (value) =>
+              context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateDescription(description: value)),
+          decoration: InputDecoration(
+            labelText: 'Description',
+            hintText: 'Enter your text here',
+            alignLabelWithHint: true,
+            border: OutlineInputBorder(),
           ),
-          CheckboxField(
-            name: 'Required',
-            value: configuration.required,
-            onChanged: (_) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleFieldRequired()),
-            hint: 'Always require a value in this field in order to save a record',
-          ),
-          ...additionalFields,
-        ],
-      ),
+        ),
+        CheckboxField(
+          name: 'Required',
+          value: configuration.required,
+          onChanged: (_) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleFieldRequired()),
+          hint: 'Always require a value in this field in order to save a record',
+        ),
+        ...additionalFields,
+      ],
     );
   }
 }

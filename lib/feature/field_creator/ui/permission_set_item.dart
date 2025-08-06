@@ -21,7 +21,7 @@ class PermissionSetItem extends StatelessWidget {
           width: 100,
           child: Center(
             child: Checkbox(
-              value: fieldPermission?.read,
+              value: fieldPermission?.read ?? false,
               onChanged: (_) =>
                   context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleReadPermission(permissionSet.id)),
             ),
@@ -31,7 +31,7 @@ class PermissionSetItem extends StatelessWidget {
           width: 100,
           child: Center(
             child: Checkbox(
-              value: fieldPermission?.write,
+              value: fieldPermission?.write ?? false,
               onChanged: (_) =>
                   context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleWritePermission(permissionSet.id)),
             ),
