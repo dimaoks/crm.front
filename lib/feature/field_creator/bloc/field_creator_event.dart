@@ -1,7 +1,11 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:platform_admin/domain/model/currency_code.dart';
+import 'package:platform_admin/domain/model/display_format.dart';
 import 'package:platform_admin/domain/model/field_type.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/model/on_delete_action.dart';
+import 'package:platform_admin/domain/model/picklist.dart';
+import 'package:platform_admin/domain/model/picklist_option.dart';
 
 part 'field_creator_event.freezed.dart';
 
@@ -41,4 +45,21 @@ sealed class FieldCreatorEvent with _$FieldCreatorEvent {
 
   const factory FieldCreatorEvent.updateOnDeleteAction({required OnDeleteAction onDeleteAction}) =
       UpdateOnDeleteActionEvent;
+
+  const factory FieldCreatorEvent.fetchPicklists() = FetchPicklistsEvent;
+
+  const factory FieldCreatorEvent.updatePicklist({required Picklist? picklist}) = UpdatePicklistEvent;
+
+  const factory FieldCreatorEvent.addPicklistOption({required String option}) = AddPicklistOptionEvent;
+
+  const factory FieldCreatorEvent.removePicklistOption({required PicklistOption option}) = RemovePicklistOptionEvent;
+
+  const factory FieldCreatorEvent.updateDisplayFormat({required DisplayFormat displayFormat}) =
+      UpdateDisplayFormatEvent;
+
+  const factory FieldCreatorEvent.updateCurrencyCode({required CurrencyCode currencyCode}) = UpdateCurrencyCodeEvent;
+
+  const factory FieldCreatorEvent.updatePrecision({required String precision}) = UpdatePrecisionEvent;
+
+  const factory FieldCreatorEvent.updateScale({required String scale}) = UpdateScaleEvent;
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:platform_admin/common/ui/checkbox_field.dart';
+import 'package:platform_admin/common/ui/platform_switch.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
@@ -16,8 +16,8 @@ class EmailConfigurationBody extends StatelessWidget {
     return BaseConfigurationBody(
       configuration: configuration,
       additionalFields: [
-        CheckboxField(
-          name: 'Unique',
+        PlatformSwitch(
+          label: 'Unique',
           value: configuration.unique,
           onChanged: (_) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleUnique()),
           hint: 'Do not allow duplicate values.',

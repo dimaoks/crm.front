@@ -55,7 +55,7 @@ extension FieldCreatorEventPatterns on FieldCreatorEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchFieldCreatorEvent value)?  fetch,TResult Function( SelectFieldTypeEvent value)?  selectFieldType,TResult Function( EditFieldConfigurationEvent value)?  editFieldConfiguration,TResult Function( EditSelectedFieldEvent value)?  editSelectedField,TResult Function( GoToSecurityEvent value)?  goToSecurity,TResult Function( UpdateLabelEvent value)?  updateLabel,TResult Function( UpdateDescriptionEvent value)?  updateDescription,TResult Function( ToggleFieldRequiredEvent value)?  toggleFieldRequired,TResult Function( ToggleDefaultValueEvent value)?  toggleDefaultValue,TResult Function( ToggleUniqueEvent value)?  toggleUnique,TResult Function( UpdateMaxLengthEvent value)?  updateMaxLength,TResult Function( UpdateMinValueEvent value)?  updateMinValue,TResult Function( ToggleReadPermissionEvent value)?  toggleReadPermission,TResult Function( ToggleWritePermissionEvent value)?  toggleWritePermission,TResult Function( FetchTargetObjectsEvent value)?  fetchTargetObjects,TResult Function( UpdateTargetObjectEvent value)?  updateTargetObject,TResult Function( UpdateOnDeleteActionEvent value)?  updateOnDeleteAction,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchFieldCreatorEvent value)?  fetch,TResult Function( SelectFieldTypeEvent value)?  selectFieldType,TResult Function( EditFieldConfigurationEvent value)?  editFieldConfiguration,TResult Function( EditSelectedFieldEvent value)?  editSelectedField,TResult Function( GoToSecurityEvent value)?  goToSecurity,TResult Function( UpdateLabelEvent value)?  updateLabel,TResult Function( UpdateDescriptionEvent value)?  updateDescription,TResult Function( ToggleFieldRequiredEvent value)?  toggleFieldRequired,TResult Function( ToggleDefaultValueEvent value)?  toggleDefaultValue,TResult Function( ToggleUniqueEvent value)?  toggleUnique,TResult Function( UpdateMaxLengthEvent value)?  updateMaxLength,TResult Function( UpdateMinValueEvent value)?  updateMinValue,TResult Function( ToggleReadPermissionEvent value)?  toggleReadPermission,TResult Function( ToggleWritePermissionEvent value)?  toggleWritePermission,TResult Function( FetchTargetObjectsEvent value)?  fetchTargetObjects,TResult Function( UpdateTargetObjectEvent value)?  updateTargetObject,TResult Function( UpdateOnDeleteActionEvent value)?  updateOnDeleteAction,TResult Function( FetchPicklistsEvent value)?  fetchPicklists,TResult Function( UpdatePicklistEvent value)?  updatePicklist,TResult Function( AddPicklistOptionEvent value)?  addPicklistOption,TResult Function( RemovePicklistOptionEvent value)?  removePicklistOption,TResult Function( UpdateDisplayFormatEvent value)?  updateDisplayFormat,TResult Function( UpdateCurrencyCodeEvent value)?  updateCurrencyCode,TResult Function( UpdatePrecisionEvent value)?  updatePrecision,TResult Function( UpdateScaleEvent value)?  updateScale,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent() when fetch != null:
@@ -75,7 +75,15 @@ return toggleReadPermission(_that);case ToggleWritePermissionEvent() when toggle
 return toggleWritePermission(_that);case FetchTargetObjectsEvent() when fetchTargetObjects != null:
 return fetchTargetObjects(_that);case UpdateTargetObjectEvent() when updateTargetObject != null:
 return updateTargetObject(_that);case UpdateOnDeleteActionEvent() when updateOnDeleteAction != null:
-return updateOnDeleteAction(_that);case _:
+return updateOnDeleteAction(_that);case FetchPicklistsEvent() when fetchPicklists != null:
+return fetchPicklists(_that);case UpdatePicklistEvent() when updatePicklist != null:
+return updatePicklist(_that);case AddPicklistOptionEvent() when addPicklistOption != null:
+return addPicklistOption(_that);case RemovePicklistOptionEvent() when removePicklistOption != null:
+return removePicklistOption(_that);case UpdateDisplayFormatEvent() when updateDisplayFormat != null:
+return updateDisplayFormat(_that);case UpdateCurrencyCodeEvent() when updateCurrencyCode != null:
+return updateCurrencyCode(_that);case UpdatePrecisionEvent() when updatePrecision != null:
+return updatePrecision(_that);case UpdateScaleEvent() when updateScale != null:
+return updateScale(_that);case _:
   return orElse();
 
 }
@@ -93,7 +101,7 @@ return updateOnDeleteAction(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchFieldCreatorEvent value)  fetch,required TResult Function( SelectFieldTypeEvent value)  selectFieldType,required TResult Function( EditFieldConfigurationEvent value)  editFieldConfiguration,required TResult Function( EditSelectedFieldEvent value)  editSelectedField,required TResult Function( GoToSecurityEvent value)  goToSecurity,required TResult Function( UpdateLabelEvent value)  updateLabel,required TResult Function( UpdateDescriptionEvent value)  updateDescription,required TResult Function( ToggleFieldRequiredEvent value)  toggleFieldRequired,required TResult Function( ToggleDefaultValueEvent value)  toggleDefaultValue,required TResult Function( ToggleUniqueEvent value)  toggleUnique,required TResult Function( UpdateMaxLengthEvent value)  updateMaxLength,required TResult Function( UpdateMinValueEvent value)  updateMinValue,required TResult Function( ToggleReadPermissionEvent value)  toggleReadPermission,required TResult Function( ToggleWritePermissionEvent value)  toggleWritePermission,required TResult Function( FetchTargetObjectsEvent value)  fetchTargetObjects,required TResult Function( UpdateTargetObjectEvent value)  updateTargetObject,required TResult Function( UpdateOnDeleteActionEvent value)  updateOnDeleteAction,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchFieldCreatorEvent value)  fetch,required TResult Function( SelectFieldTypeEvent value)  selectFieldType,required TResult Function( EditFieldConfigurationEvent value)  editFieldConfiguration,required TResult Function( EditSelectedFieldEvent value)  editSelectedField,required TResult Function( GoToSecurityEvent value)  goToSecurity,required TResult Function( UpdateLabelEvent value)  updateLabel,required TResult Function( UpdateDescriptionEvent value)  updateDescription,required TResult Function( ToggleFieldRequiredEvent value)  toggleFieldRequired,required TResult Function( ToggleDefaultValueEvent value)  toggleDefaultValue,required TResult Function( ToggleUniqueEvent value)  toggleUnique,required TResult Function( UpdateMaxLengthEvent value)  updateMaxLength,required TResult Function( UpdateMinValueEvent value)  updateMinValue,required TResult Function( ToggleReadPermissionEvent value)  toggleReadPermission,required TResult Function( ToggleWritePermissionEvent value)  toggleWritePermission,required TResult Function( FetchTargetObjectsEvent value)  fetchTargetObjects,required TResult Function( UpdateTargetObjectEvent value)  updateTargetObject,required TResult Function( UpdateOnDeleteActionEvent value)  updateOnDeleteAction,required TResult Function( FetchPicklistsEvent value)  fetchPicklists,required TResult Function( UpdatePicklistEvent value)  updatePicklist,required TResult Function( AddPicklistOptionEvent value)  addPicklistOption,required TResult Function( RemovePicklistOptionEvent value)  removePicklistOption,required TResult Function( UpdateDisplayFormatEvent value)  updateDisplayFormat,required TResult Function( UpdateCurrencyCodeEvent value)  updateCurrencyCode,required TResult Function( UpdatePrecisionEvent value)  updatePrecision,required TResult Function( UpdateScaleEvent value)  updateScale,}){
 final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent():
@@ -113,7 +121,15 @@ return toggleReadPermission(_that);case ToggleWritePermissionEvent():
 return toggleWritePermission(_that);case FetchTargetObjectsEvent():
 return fetchTargetObjects(_that);case UpdateTargetObjectEvent():
 return updateTargetObject(_that);case UpdateOnDeleteActionEvent():
-return updateOnDeleteAction(_that);}
+return updateOnDeleteAction(_that);case FetchPicklistsEvent():
+return fetchPicklists(_that);case UpdatePicklistEvent():
+return updatePicklist(_that);case AddPicklistOptionEvent():
+return addPicklistOption(_that);case RemovePicklistOptionEvent():
+return removePicklistOption(_that);case UpdateDisplayFormatEvent():
+return updateDisplayFormat(_that);case UpdateCurrencyCodeEvent():
+return updateCurrencyCode(_that);case UpdatePrecisionEvent():
+return updatePrecision(_that);case UpdateScaleEvent():
+return updateScale(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -127,7 +143,7 @@ return updateOnDeleteAction(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchFieldCreatorEvent value)?  fetch,TResult? Function( SelectFieldTypeEvent value)?  selectFieldType,TResult? Function( EditFieldConfigurationEvent value)?  editFieldConfiguration,TResult? Function( EditSelectedFieldEvent value)?  editSelectedField,TResult? Function( GoToSecurityEvent value)?  goToSecurity,TResult? Function( UpdateLabelEvent value)?  updateLabel,TResult? Function( UpdateDescriptionEvent value)?  updateDescription,TResult? Function( ToggleFieldRequiredEvent value)?  toggleFieldRequired,TResult? Function( ToggleDefaultValueEvent value)?  toggleDefaultValue,TResult? Function( ToggleUniqueEvent value)?  toggleUnique,TResult? Function( UpdateMaxLengthEvent value)?  updateMaxLength,TResult? Function( UpdateMinValueEvent value)?  updateMinValue,TResult? Function( ToggleReadPermissionEvent value)?  toggleReadPermission,TResult? Function( ToggleWritePermissionEvent value)?  toggleWritePermission,TResult? Function( FetchTargetObjectsEvent value)?  fetchTargetObjects,TResult? Function( UpdateTargetObjectEvent value)?  updateTargetObject,TResult? Function( UpdateOnDeleteActionEvent value)?  updateOnDeleteAction,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchFieldCreatorEvent value)?  fetch,TResult? Function( SelectFieldTypeEvent value)?  selectFieldType,TResult? Function( EditFieldConfigurationEvent value)?  editFieldConfiguration,TResult? Function( EditSelectedFieldEvent value)?  editSelectedField,TResult? Function( GoToSecurityEvent value)?  goToSecurity,TResult? Function( UpdateLabelEvent value)?  updateLabel,TResult? Function( UpdateDescriptionEvent value)?  updateDescription,TResult? Function( ToggleFieldRequiredEvent value)?  toggleFieldRequired,TResult? Function( ToggleDefaultValueEvent value)?  toggleDefaultValue,TResult? Function( ToggleUniqueEvent value)?  toggleUnique,TResult? Function( UpdateMaxLengthEvent value)?  updateMaxLength,TResult? Function( UpdateMinValueEvent value)?  updateMinValue,TResult? Function( ToggleReadPermissionEvent value)?  toggleReadPermission,TResult? Function( ToggleWritePermissionEvent value)?  toggleWritePermission,TResult? Function( FetchTargetObjectsEvent value)?  fetchTargetObjects,TResult? Function( UpdateTargetObjectEvent value)?  updateTargetObject,TResult? Function( UpdateOnDeleteActionEvent value)?  updateOnDeleteAction,TResult? Function( FetchPicklistsEvent value)?  fetchPicklists,TResult? Function( UpdatePicklistEvent value)?  updatePicklist,TResult? Function( AddPicklistOptionEvent value)?  addPicklistOption,TResult? Function( RemovePicklistOptionEvent value)?  removePicklistOption,TResult? Function( UpdateDisplayFormatEvent value)?  updateDisplayFormat,TResult? Function( UpdateCurrencyCodeEvent value)?  updateCurrencyCode,TResult? Function( UpdatePrecisionEvent value)?  updatePrecision,TResult? Function( UpdateScaleEvent value)?  updateScale,}){
 final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent() when fetch != null:
@@ -147,7 +163,15 @@ return toggleReadPermission(_that);case ToggleWritePermissionEvent() when toggle
 return toggleWritePermission(_that);case FetchTargetObjectsEvent() when fetchTargetObjects != null:
 return fetchTargetObjects(_that);case UpdateTargetObjectEvent() when updateTargetObject != null:
 return updateTargetObject(_that);case UpdateOnDeleteActionEvent() when updateOnDeleteAction != null:
-return updateOnDeleteAction(_that);case _:
+return updateOnDeleteAction(_that);case FetchPicklistsEvent() when fetchPicklists != null:
+return fetchPicklists(_that);case UpdatePicklistEvent() when updatePicklist != null:
+return updatePicklist(_that);case AddPicklistOptionEvent() when addPicklistOption != null:
+return addPicklistOption(_that);case RemovePicklistOptionEvent() when removePicklistOption != null:
+return removePicklistOption(_that);case UpdateDisplayFormatEvent() when updateDisplayFormat != null:
+return updateDisplayFormat(_that);case UpdateCurrencyCodeEvent() when updateCurrencyCode != null:
+return updateCurrencyCode(_that);case UpdatePrecisionEvent() when updatePrecision != null:
+return updatePrecision(_that);case UpdateScaleEvent() when updateScale != null:
+return updateScale(_that);case _:
   return null;
 
 }
@@ -164,7 +188,7 @@ return updateOnDeleteAction(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  fetch,TResult Function( FieldType fieldType)?  selectFieldType,TResult Function()?  editFieldConfiguration,TResult Function()?  editSelectedField,TResult Function()?  goToSecurity,TResult Function( String label)?  updateLabel,TResult Function( String description)?  updateDescription,TResult Function()?  toggleFieldRequired,TResult Function()?  toggleDefaultValue,TResult Function()?  toggleUnique,TResult Function( String maxLength)?  updateMaxLength,TResult Function( String minValue)?  updateMinValue,TResult Function( String permissionId)?  toggleReadPermission,TResult Function( String permissionId)?  toggleWritePermission,TResult Function()?  fetchTargetObjects,TResult Function( ObjectMetadata targetObject)?  updateTargetObject,TResult Function( OnDeleteAction onDeleteAction)?  updateOnDeleteAction,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  fetch,TResult Function( FieldType fieldType)?  selectFieldType,TResult Function()?  editFieldConfiguration,TResult Function()?  editSelectedField,TResult Function()?  goToSecurity,TResult Function( String label)?  updateLabel,TResult Function( String description)?  updateDescription,TResult Function()?  toggleFieldRequired,TResult Function()?  toggleDefaultValue,TResult Function()?  toggleUnique,TResult Function( String maxLength)?  updateMaxLength,TResult Function( String minValue)?  updateMinValue,TResult Function( String permissionId)?  toggleReadPermission,TResult Function( String permissionId)?  toggleWritePermission,TResult Function()?  fetchTargetObjects,TResult Function( ObjectMetadata targetObject)?  updateTargetObject,TResult Function( OnDeleteAction onDeleteAction)?  updateOnDeleteAction,TResult Function()?  fetchPicklists,TResult Function( Picklist? picklist)?  updatePicklist,TResult Function( String option)?  addPicklistOption,TResult Function( PicklistOption option)?  removePicklistOption,TResult Function( DisplayFormat displayFormat)?  updateDisplayFormat,TResult Function( CurrencyCode currencyCode)?  updateCurrencyCode,TResult Function( String precision)?  updatePrecision,TResult Function( String scale)?  updateScale,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent() when fetch != null:
 return fetch();case SelectFieldTypeEvent() when selectFieldType != null:
@@ -183,7 +207,15 @@ return toggleReadPermission(_that.permissionId);case ToggleWritePermissionEvent(
 return toggleWritePermission(_that.permissionId);case FetchTargetObjectsEvent() when fetchTargetObjects != null:
 return fetchTargetObjects();case UpdateTargetObjectEvent() when updateTargetObject != null:
 return updateTargetObject(_that.targetObject);case UpdateOnDeleteActionEvent() when updateOnDeleteAction != null:
-return updateOnDeleteAction(_that.onDeleteAction);case _:
+return updateOnDeleteAction(_that.onDeleteAction);case FetchPicklistsEvent() when fetchPicklists != null:
+return fetchPicklists();case UpdatePicklistEvent() when updatePicklist != null:
+return updatePicklist(_that.picklist);case AddPicklistOptionEvent() when addPicklistOption != null:
+return addPicklistOption(_that.option);case RemovePicklistOptionEvent() when removePicklistOption != null:
+return removePicklistOption(_that.option);case UpdateDisplayFormatEvent() when updateDisplayFormat != null:
+return updateDisplayFormat(_that.displayFormat);case UpdateCurrencyCodeEvent() when updateCurrencyCode != null:
+return updateCurrencyCode(_that.currencyCode);case UpdatePrecisionEvent() when updatePrecision != null:
+return updatePrecision(_that.precision);case UpdateScaleEvent() when updateScale != null:
+return updateScale(_that.scale);case _:
   return orElse();
 
 }
@@ -201,7 +233,7 @@ return updateOnDeleteAction(_that.onDeleteAction);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  fetch,required TResult Function( FieldType fieldType)  selectFieldType,required TResult Function()  editFieldConfiguration,required TResult Function()  editSelectedField,required TResult Function()  goToSecurity,required TResult Function( String label)  updateLabel,required TResult Function( String description)  updateDescription,required TResult Function()  toggleFieldRequired,required TResult Function()  toggleDefaultValue,required TResult Function()  toggleUnique,required TResult Function( String maxLength)  updateMaxLength,required TResult Function( String minValue)  updateMinValue,required TResult Function( String permissionId)  toggleReadPermission,required TResult Function( String permissionId)  toggleWritePermission,required TResult Function()  fetchTargetObjects,required TResult Function( ObjectMetadata targetObject)  updateTargetObject,required TResult Function( OnDeleteAction onDeleteAction)  updateOnDeleteAction,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  fetch,required TResult Function( FieldType fieldType)  selectFieldType,required TResult Function()  editFieldConfiguration,required TResult Function()  editSelectedField,required TResult Function()  goToSecurity,required TResult Function( String label)  updateLabel,required TResult Function( String description)  updateDescription,required TResult Function()  toggleFieldRequired,required TResult Function()  toggleDefaultValue,required TResult Function()  toggleUnique,required TResult Function( String maxLength)  updateMaxLength,required TResult Function( String minValue)  updateMinValue,required TResult Function( String permissionId)  toggleReadPermission,required TResult Function( String permissionId)  toggleWritePermission,required TResult Function()  fetchTargetObjects,required TResult Function( ObjectMetadata targetObject)  updateTargetObject,required TResult Function( OnDeleteAction onDeleteAction)  updateOnDeleteAction,required TResult Function()  fetchPicklists,required TResult Function( Picklist? picklist)  updatePicklist,required TResult Function( String option)  addPicklistOption,required TResult Function( PicklistOption option)  removePicklistOption,required TResult Function( DisplayFormat displayFormat)  updateDisplayFormat,required TResult Function( CurrencyCode currencyCode)  updateCurrencyCode,required TResult Function( String precision)  updatePrecision,required TResult Function( String scale)  updateScale,}) {final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent():
 return fetch();case SelectFieldTypeEvent():
@@ -220,7 +252,15 @@ return toggleReadPermission(_that.permissionId);case ToggleWritePermissionEvent(
 return toggleWritePermission(_that.permissionId);case FetchTargetObjectsEvent():
 return fetchTargetObjects();case UpdateTargetObjectEvent():
 return updateTargetObject(_that.targetObject);case UpdateOnDeleteActionEvent():
-return updateOnDeleteAction(_that.onDeleteAction);}
+return updateOnDeleteAction(_that.onDeleteAction);case FetchPicklistsEvent():
+return fetchPicklists();case UpdatePicklistEvent():
+return updatePicklist(_that.picklist);case AddPicklistOptionEvent():
+return addPicklistOption(_that.option);case RemovePicklistOptionEvent():
+return removePicklistOption(_that.option);case UpdateDisplayFormatEvent():
+return updateDisplayFormat(_that.displayFormat);case UpdateCurrencyCodeEvent():
+return updateCurrencyCode(_that.currencyCode);case UpdatePrecisionEvent():
+return updatePrecision(_that.precision);case UpdateScaleEvent():
+return updateScale(_that.scale);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -234,7 +274,7 @@ return updateOnDeleteAction(_that.onDeleteAction);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  fetch,TResult? Function( FieldType fieldType)?  selectFieldType,TResult? Function()?  editFieldConfiguration,TResult? Function()?  editSelectedField,TResult? Function()?  goToSecurity,TResult? Function( String label)?  updateLabel,TResult? Function( String description)?  updateDescription,TResult? Function()?  toggleFieldRequired,TResult? Function()?  toggleDefaultValue,TResult? Function()?  toggleUnique,TResult? Function( String maxLength)?  updateMaxLength,TResult? Function( String minValue)?  updateMinValue,TResult? Function( String permissionId)?  toggleReadPermission,TResult? Function( String permissionId)?  toggleWritePermission,TResult? Function()?  fetchTargetObjects,TResult? Function( ObjectMetadata targetObject)?  updateTargetObject,TResult? Function( OnDeleteAction onDeleteAction)?  updateOnDeleteAction,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  fetch,TResult? Function( FieldType fieldType)?  selectFieldType,TResult? Function()?  editFieldConfiguration,TResult? Function()?  editSelectedField,TResult? Function()?  goToSecurity,TResult? Function( String label)?  updateLabel,TResult? Function( String description)?  updateDescription,TResult? Function()?  toggleFieldRequired,TResult? Function()?  toggleDefaultValue,TResult? Function()?  toggleUnique,TResult? Function( String maxLength)?  updateMaxLength,TResult? Function( String minValue)?  updateMinValue,TResult? Function( String permissionId)?  toggleReadPermission,TResult? Function( String permissionId)?  toggleWritePermission,TResult? Function()?  fetchTargetObjects,TResult? Function( ObjectMetadata targetObject)?  updateTargetObject,TResult? Function( OnDeleteAction onDeleteAction)?  updateOnDeleteAction,TResult? Function()?  fetchPicklists,TResult? Function( Picklist? picklist)?  updatePicklist,TResult? Function( String option)?  addPicklistOption,TResult? Function( PicklistOption option)?  removePicklistOption,TResult? Function( DisplayFormat displayFormat)?  updateDisplayFormat,TResult? Function( CurrencyCode currencyCode)?  updateCurrencyCode,TResult? Function( String precision)?  updatePrecision,TResult? Function( String scale)?  updateScale,}) {final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent() when fetch != null:
 return fetch();case SelectFieldTypeEvent() when selectFieldType != null:
@@ -253,7 +293,15 @@ return toggleReadPermission(_that.permissionId);case ToggleWritePermissionEvent(
 return toggleWritePermission(_that.permissionId);case FetchTargetObjectsEvent() when fetchTargetObjects != null:
 return fetchTargetObjects();case UpdateTargetObjectEvent() when updateTargetObject != null:
 return updateTargetObject(_that.targetObject);case UpdateOnDeleteActionEvent() when updateOnDeleteAction != null:
-return updateOnDeleteAction(_that.onDeleteAction);case _:
+return updateOnDeleteAction(_that.onDeleteAction);case FetchPicklistsEvent() when fetchPicklists != null:
+return fetchPicklists();case UpdatePicklistEvent() when updatePicklist != null:
+return updatePicklist(_that.picklist);case AddPicklistOptionEvent() when addPicklistOption != null:
+return addPicklistOption(_that.option);case RemovePicklistOptionEvent() when removePicklistOption != null:
+return removePicklistOption(_that.option);case UpdateDisplayFormatEvent() when updateDisplayFormat != null:
+return updateDisplayFormat(_that.displayFormat);case UpdateCurrencyCodeEvent() when updateCurrencyCode != null:
+return updateCurrencyCode(_that.currencyCode);case UpdatePrecisionEvent() when updatePrecision != null:
+return updatePrecision(_that.precision);case UpdateScaleEvent() when updateScale != null:
+return updateScale(_that.scale);case _:
   return null;
 
 }
@@ -1114,6 +1162,530 @@ class _$UpdateOnDeleteActionEventCopyWithImpl<$Res>
   return _then(UpdateOnDeleteActionEvent(
 onDeleteAction: null == onDeleteAction ? _self.onDeleteAction : onDeleteAction // ignore: cast_nullable_to_non_nullable
 as OnDeleteAction,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class FetchPicklistsEvent implements FieldCreatorEvent {
+  const FetchPicklistsEvent();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FetchPicklistsEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.fetchPicklists()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class UpdatePicklistEvent implements FieldCreatorEvent {
+  const UpdatePicklistEvent({required this.picklist});
+  
+
+ final  Picklist? picklist;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdatePicklistEventCopyWith<UpdatePicklistEvent> get copyWith => _$UpdatePicklistEventCopyWithImpl<UpdatePicklistEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdatePicklistEvent&&(identical(other.picklist, picklist) || other.picklist == picklist));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,picklist);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.updatePicklist(picklist: $picklist)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdatePicklistEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $UpdatePicklistEventCopyWith(UpdatePicklistEvent value, $Res Function(UpdatePicklistEvent) _then) = _$UpdatePicklistEventCopyWithImpl;
+@useResult
+$Res call({
+ Picklist? picklist
+});
+
+
+$PicklistCopyWith<$Res>? get picklist;
+
+}
+/// @nodoc
+class _$UpdatePicklistEventCopyWithImpl<$Res>
+    implements $UpdatePicklistEventCopyWith<$Res> {
+  _$UpdatePicklistEventCopyWithImpl(this._self, this._then);
+
+  final UpdatePicklistEvent _self;
+  final $Res Function(UpdatePicklistEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? picklist = freezed,}) {
+  return _then(UpdatePicklistEvent(
+picklist: freezed == picklist ? _self.picklist : picklist // ignore: cast_nullable_to_non_nullable
+as Picklist?,
+  ));
+}
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PicklistCopyWith<$Res>? get picklist {
+    if (_self.picklist == null) {
+    return null;
+  }
+
+  return $PicklistCopyWith<$Res>(_self.picklist!, (value) {
+    return _then(_self.copyWith(picklist: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class AddPicklistOptionEvent implements FieldCreatorEvent {
+  const AddPicklistOptionEvent({required this.option});
+  
+
+ final  String option;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AddPicklistOptionEventCopyWith<AddPicklistOptionEvent> get copyWith => _$AddPicklistOptionEventCopyWithImpl<AddPicklistOptionEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddPicklistOptionEvent&&(identical(other.option, option) || other.option == option));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,option);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.addPicklistOption(option: $option)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AddPicklistOptionEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $AddPicklistOptionEventCopyWith(AddPicklistOptionEvent value, $Res Function(AddPicklistOptionEvent) _then) = _$AddPicklistOptionEventCopyWithImpl;
+@useResult
+$Res call({
+ String option
+});
+
+
+
+
+}
+/// @nodoc
+class _$AddPicklistOptionEventCopyWithImpl<$Res>
+    implements $AddPicklistOptionEventCopyWith<$Res> {
+  _$AddPicklistOptionEventCopyWithImpl(this._self, this._then);
+
+  final AddPicklistOptionEvent _self;
+  final $Res Function(AddPicklistOptionEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? option = null,}) {
+  return _then(AddPicklistOptionEvent(
+option: null == option ? _self.option : option // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class RemovePicklistOptionEvent implements FieldCreatorEvent {
+  const RemovePicklistOptionEvent({required this.option});
+  
+
+ final  PicklistOption option;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$RemovePicklistOptionEventCopyWith<RemovePicklistOptionEvent> get copyWith => _$RemovePicklistOptionEventCopyWithImpl<RemovePicklistOptionEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RemovePicklistOptionEvent&&(identical(other.option, option) || other.option == option));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,option);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.removePicklistOption(option: $option)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $RemovePicklistOptionEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $RemovePicklistOptionEventCopyWith(RemovePicklistOptionEvent value, $Res Function(RemovePicklistOptionEvent) _then) = _$RemovePicklistOptionEventCopyWithImpl;
+@useResult
+$Res call({
+ PicklistOption option
+});
+
+
+$PicklistOptionCopyWith<$Res> get option;
+
+}
+/// @nodoc
+class _$RemovePicklistOptionEventCopyWithImpl<$Res>
+    implements $RemovePicklistOptionEventCopyWith<$Res> {
+  _$RemovePicklistOptionEventCopyWithImpl(this._self, this._then);
+
+  final RemovePicklistOptionEvent _self;
+  final $Res Function(RemovePicklistOptionEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? option = null,}) {
+  return _then(RemovePicklistOptionEvent(
+option: null == option ? _self.option : option // ignore: cast_nullable_to_non_nullable
+as PicklistOption,
+  ));
+}
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PicklistOptionCopyWith<$Res> get option {
+  
+  return $PicklistOptionCopyWith<$Res>(_self.option, (value) {
+    return _then(_self.copyWith(option: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class UpdateDisplayFormatEvent implements FieldCreatorEvent {
+  const UpdateDisplayFormatEvent({required this.displayFormat});
+  
+
+ final  DisplayFormat displayFormat;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdateDisplayFormatEventCopyWith<UpdateDisplayFormatEvent> get copyWith => _$UpdateDisplayFormatEventCopyWithImpl<UpdateDisplayFormatEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateDisplayFormatEvent&&(identical(other.displayFormat, displayFormat) || other.displayFormat == displayFormat));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,displayFormat);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.updateDisplayFormat(displayFormat: $displayFormat)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdateDisplayFormatEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $UpdateDisplayFormatEventCopyWith(UpdateDisplayFormatEvent value, $Res Function(UpdateDisplayFormatEvent) _then) = _$UpdateDisplayFormatEventCopyWithImpl;
+@useResult
+$Res call({
+ DisplayFormat displayFormat
+});
+
+
+$DisplayFormatCopyWith<$Res> get displayFormat;
+
+}
+/// @nodoc
+class _$UpdateDisplayFormatEventCopyWithImpl<$Res>
+    implements $UpdateDisplayFormatEventCopyWith<$Res> {
+  _$UpdateDisplayFormatEventCopyWithImpl(this._self, this._then);
+
+  final UpdateDisplayFormatEvent _self;
+  final $Res Function(UpdateDisplayFormatEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? displayFormat = null,}) {
+  return _then(UpdateDisplayFormatEvent(
+displayFormat: null == displayFormat ? _self.displayFormat : displayFormat // ignore: cast_nullable_to_non_nullable
+as DisplayFormat,
+  ));
+}
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DisplayFormatCopyWith<$Res> get displayFormat {
+  
+  return $DisplayFormatCopyWith<$Res>(_self.displayFormat, (value) {
+    return _then(_self.copyWith(displayFormat: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class UpdateCurrencyCodeEvent implements FieldCreatorEvent {
+  const UpdateCurrencyCodeEvent({required this.currencyCode});
+  
+
+ final  CurrencyCode currencyCode;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdateCurrencyCodeEventCopyWith<UpdateCurrencyCodeEvent> get copyWith => _$UpdateCurrencyCodeEventCopyWithImpl<UpdateCurrencyCodeEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateCurrencyCodeEvent&&(identical(other.currencyCode, currencyCode) || other.currencyCode == currencyCode));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,currencyCode);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.updateCurrencyCode(currencyCode: $currencyCode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdateCurrencyCodeEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $UpdateCurrencyCodeEventCopyWith(UpdateCurrencyCodeEvent value, $Res Function(UpdateCurrencyCodeEvent) _then) = _$UpdateCurrencyCodeEventCopyWithImpl;
+@useResult
+$Res call({
+ CurrencyCode currencyCode
+});
+
+
+
+
+}
+/// @nodoc
+class _$UpdateCurrencyCodeEventCopyWithImpl<$Res>
+    implements $UpdateCurrencyCodeEventCopyWith<$Res> {
+  _$UpdateCurrencyCodeEventCopyWithImpl(this._self, this._then);
+
+  final UpdateCurrencyCodeEvent _self;
+  final $Res Function(UpdateCurrencyCodeEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? currencyCode = null,}) {
+  return _then(UpdateCurrencyCodeEvent(
+currencyCode: null == currencyCode ? _self.currencyCode : currencyCode // ignore: cast_nullable_to_non_nullable
+as CurrencyCode,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class UpdatePrecisionEvent implements FieldCreatorEvent {
+  const UpdatePrecisionEvent({required this.precision});
+  
+
+ final  String precision;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdatePrecisionEventCopyWith<UpdatePrecisionEvent> get copyWith => _$UpdatePrecisionEventCopyWithImpl<UpdatePrecisionEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdatePrecisionEvent&&(identical(other.precision, precision) || other.precision == precision));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,precision);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.updatePrecision(precision: $precision)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdatePrecisionEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $UpdatePrecisionEventCopyWith(UpdatePrecisionEvent value, $Res Function(UpdatePrecisionEvent) _then) = _$UpdatePrecisionEventCopyWithImpl;
+@useResult
+$Res call({
+ String precision
+});
+
+
+
+
+}
+/// @nodoc
+class _$UpdatePrecisionEventCopyWithImpl<$Res>
+    implements $UpdatePrecisionEventCopyWith<$Res> {
+  _$UpdatePrecisionEventCopyWithImpl(this._self, this._then);
+
+  final UpdatePrecisionEvent _self;
+  final $Res Function(UpdatePrecisionEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? precision = null,}) {
+  return _then(UpdatePrecisionEvent(
+precision: null == precision ? _self.precision : precision // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class UpdateScaleEvent implements FieldCreatorEvent {
+  const UpdateScaleEvent({required this.scale});
+  
+
+ final  String scale;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdateScaleEventCopyWith<UpdateScaleEvent> get copyWith => _$UpdateScaleEventCopyWithImpl<UpdateScaleEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateScaleEvent&&(identical(other.scale, scale) || other.scale == scale));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,scale);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.updateScale(scale: $scale)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdateScaleEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $UpdateScaleEventCopyWith(UpdateScaleEvent value, $Res Function(UpdateScaleEvent) _then) = _$UpdateScaleEventCopyWithImpl;
+@useResult
+$Res call({
+ String scale
+});
+
+
+
+
+}
+/// @nodoc
+class _$UpdateScaleEventCopyWithImpl<$Res>
+    implements $UpdateScaleEventCopyWith<$Res> {
+  _$UpdateScaleEventCopyWithImpl(this._self, this._then);
+
+  final UpdateScaleEvent _self;
+  final $Res Function(UpdateScaleEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? scale = null,}) {
+  return _then(UpdateScaleEvent(
+scale: null == scale ? _self.scale : scale // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 

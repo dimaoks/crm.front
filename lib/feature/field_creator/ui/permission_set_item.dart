@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/theme/app_color_light.dart';
+import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/domain/model/field_permission.dart';
 import 'package:platform_admin/domain/model/permission_set.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
@@ -13,31 +15,90 @@ class PermissionSetItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      spacing: 8,
-      children: [
-        Expanded(child: Text(permissionSet.label)),
-        SizedBox(
-          width: 100,
-          child: Center(
-            child: Checkbox(
-              value: fieldPermission?.read ?? false,
-              onChanged: (_) =>
-                  context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleReadPermission(permissionSet.id)),
+    final write = fieldPermission?.write ?? false;
+    final read = fieldPermission?.read ?? false;
+
+    return DecoratedBox(
+      decoration: BoxDecoration(color: AppColorLight.pxBackground, borderRadius: BorderRadius.circular(4)),
+      child: Padding(
+        padding: const EdgeInsets.all(4),
+        child: Row(
+          spacing: 4,
+          children: [
+            Expanded(
+              child: Text(permissionSet.label, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
             ),
-          ),
-        ),
-        SizedBox(
-          width: 100,
-          child: Center(
-            child: Checkbox(
-              value: fieldPermission?.write ?? false,
-              onChanged: (_) =>
-                  context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleWritePermission(permissionSet.id)),
+            DecoratedBox(
+              decoration: read
+                  ? BoxDecoration(
+                      color: AppColorLight.foregroundWhite,
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(color: Color(0x1A111111)),
+                      boxShadow: [BoxShadow(color: Color(0x1A536BFF), blurRadius: 1, offset: Offset(0, 1))],
+                    )
+                  : BoxDecoration(),
+              child: SizedBox(
+                width: 150,
+                child: Row(
+                  children: [
+                    Checkbox(
+                      value: read,
+                      onChanged: (_) => context.read<FieldCreatorBloc>().add(
+                        FieldCreatorEvent.toggleReadPermission(permissionSet.id),
+                      ),
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      visualDensity: VisualDensity.compact,
+                      fillColor: WidgetStateProperty.resolveWith((states) {
+                        if (states.contains(WidgetState.selected)) {
+                          return AppColorLight.pxAction;
+                        }
+                        return AppColorLight.pxBackground;
+                      }),
+                      side: BorderSide(color: AppColorLight.gray3),
+                      checkColor: AppColorLight.foregroundWhite,
+                    ),
+                    Text('Read', style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+                  ],
+                ),
+              ),
             ),
-          ),
+            SizedBox(
+              width: 150,
+              child: DecoratedBox(
+                decoration: write
+                    ? BoxDecoration(
+                        color: AppColorLight.foregroundWhite,
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(color: Color(0x1A111111)),
+                        boxShadow: [BoxShadow(color: Color(0x1A536BFF), blurRadius: 1, offset: Offset(0, 1))],
+                      )
+                    : BoxDecoration(),
+                child: Row(
+                  children: [
+                    Checkbox(
+                      value: write,
+                      onChanged: (_) => context.read<FieldCreatorBloc>().add(
+                        FieldCreatorEvent.toggleWritePermission(permissionSet.id),
+                      ),
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      visualDensity: VisualDensity.compact,
+                      fillColor: WidgetStateProperty.resolveWith((states) {
+                        if (states.contains(WidgetState.selected)) {
+                          return AppColorLight.pxAction;
+                        }
+                        return AppColorLight.pxBackground;
+                      }),
+                      side: BorderSide(color: AppColorLight.gray3),
+                      checkColor: AppColorLight.foregroundWhite,
+                    ),
+                    Text('Write', style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

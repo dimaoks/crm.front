@@ -1,7 +1,12 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/domain/model/display_format.dart';
+import 'package:platform_admin/domain/model/field.dart';
 import 'package:platform_admin/domain/model/field_permission.dart';
+import 'package:platform_admin/domain/model/field_type.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/model/on_delete_action.dart';
+import 'package:platform_admin/domain/model/picklist.dart';
 
 part 'field_configuration.freezed.dart';
 
@@ -15,6 +20,24 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     required this.required,
   });
 
+  factory FieldConfiguration.fromFieldType(FieldType fieldType) => switch (fieldType) {
+    FieldType.plainText => FieldConfiguration.plainText(),
+    FieldType.email => FieldConfiguration.email(),
+    FieldType.phone => FieldConfiguration.phone(),
+    FieldType.url => FieldConfiguration.url(),
+    FieldType.textArea => FieldConfiguration.textArea(),
+    FieldType.richText => FieldConfiguration.richText(),
+    FieldType.integer => FieldConfiguration.integer(),
+    FieldType.decimal => FieldConfiguration.decimal(),
+    FieldType.boolean => FieldConfiguration.boolean(),
+    FieldType.date => FieldConfiguration.date(),
+    FieldType.dateTime => FieldConfiguration.dateTime(),
+    FieldType.time => FieldConfiguration.time(),
+    FieldType.reference => FieldConfiguration.reference(),
+    FieldType.singleSelect => FieldConfiguration.singleSelect(),
+    FieldType.multiSelect => FieldConfiguration.multiSelect(),
+  };
+
   const factory FieldConfiguration.plainText({
     @Default('') String label,
     @Default('') String description,
@@ -22,6 +45,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('Text') String type,
     @Default('PlainText') String subtype,
     @Default(10) int maxLength,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
   }) = PlainTextFieldConfiguration;
 
@@ -32,6 +56,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('Text') String type,
     @Default('Email') String subtype,
     @Default(true) bool unique,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
   }) = EmailFieldConfiguration;
 
@@ -41,6 +66,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default(false) bool required,
     @Default('Text') String type,
     @Default('Phone') String subtype,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
   }) = PhoneFieldConfiguration;
 
@@ -50,6 +76,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default(false) bool required,
     @Default('Text') String type,
     @Default('URL') String subtype,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
   }) = UrlFieldConfiguration;
 
@@ -60,6 +87,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('Text') String type,
     @Default('TextArea') String subtype,
     @Default(1000) int maxLength,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
   }) = TextAreaFieldConfiguration;
 
@@ -69,6 +97,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default(false) bool required,
     @Default('Text') String type,
     @Default('RichText') String subtype,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
   }) = RichTextFieldConfiguration;
 
@@ -79,8 +108,20 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('Number') String type,
     @Default('Integer') String subtype,
     @Default(0) int minValue,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
   }) = IntegerFieldConfiguration;
+
+  const factory FieldConfiguration.decimal({
+    @Default('') String label,
+    @Default('') String description,
+    @Default(false) bool required,
+    @Default('Number') String type,
+    @Default('Decimal') String subtype,
+    @Default(DisplayFormat.decimal()) DisplayFormat displayFormat,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
+    @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+  }) = DecimalFieldConfiguration;
 
   const factory FieldConfiguration.boolean({
     @Default('') String label,
@@ -89,6 +130,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('Boolean') String type,
     @Default('Checkbox') String subtype,
     @Default(false) bool defaultValue,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
   }) = BooleanFieldConfiguration;
 
@@ -98,6 +140,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default(false) bool required,
     @Default('DateTime') String type,
     @Default('Date') String subtype,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
   }) = DateFieldConfiguration;
 
@@ -107,6 +150,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default(false) bool required,
     @Default('DateTime') String type,
     @Default('DateTime') String subtype,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
   }) = DateTimeFieldConfiguration;
 
@@ -116,6 +160,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default(false) bool required,
     @Default('DateTime') String type,
     @Default('Time') String subtype,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
   }) = TimeFieldConfiguration;
 
@@ -128,6 +173,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default(<ObjectMetadata>[]) List<ObjectMetadata> targetObjects,
     ObjectMetadata? targetObject,
     @Default(OnDeleteAction.setNull) OnDeleteAction onDeleteAction,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
   }) = ReferenceFieldConfiguration;
 
@@ -135,24 +181,26 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String label,
     @Default('') String description,
     @Default(false) bool required,
+    @Default(true) bool restrictToList,
     @Default('Picklist') String type,
     @Default('MultiSelect') String subtype,
-    @Default(false) bool useGlobalPicklist,
-    String? globalPicklistName,
-    @Default(<String>[]) List<String> values,
+    @Default(<Picklist>[]) List<Picklist> values,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(Picklist(id: '', name: 'Create a custom set…', options: [])) Picklist picklist,
   }) = SingleSelectFieldConfiguration;
 
   const factory FieldConfiguration.multiSelect({
     @Default('') String label,
     @Default('') String description,
     @Default(false) bool required,
+    @Default(true) bool restrictToList,
     @Default('Picklist') String type,
     @Default('SingleSelect') String subtype,
-    @Default(false) bool useGlobalPicklist,
-    String? globalPicklistName,
-    @Default(<String>[]) List<String> values,
+    @Default(<Picklist>[]) List<Picklist> values,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(Picklist(id: '', name: 'Create a custom set…', options: [])) Picklist picklist,
   }) = MultiSelectFieldConfiguration;
 
   @override
@@ -168,6 +216,42 @@ sealed class FieldConfiguration with _$FieldConfiguration {
 
   String get apiName => '${label}__c';
 
+  String get name => switch (this) {
+    PlainTextFieldConfiguration() => 'Plain Text',
+    EmailFieldConfiguration() => 'Email',
+    PhoneFieldConfiguration() => 'Phone',
+    UrlFieldConfiguration() => 'URL',
+    TextAreaFieldConfiguration() => 'Text Area',
+    RichTextFieldConfiguration() => 'Rich Text',
+    IntegerFieldConfiguration() => 'Integer',
+    BooleanFieldConfiguration() => 'Boolean',
+    DateFieldConfiguration() => 'Date',
+    DateTimeFieldConfiguration() => 'DateTime',
+    TimeFieldConfiguration() => 'Time',
+    ReferenceFieldConfiguration() => 'Lookup',
+    SingleSelectFieldConfiguration() => 'Single Select',
+    MultiSelectFieldConfiguration() => 'Multi Select',
+    DecimalFieldConfiguration() => 'Decimal',
+  };
+
+  SvgGenImage? get icon => switch (this) {
+    PlainTextFieldConfiguration() => Assets.icons.textbox,
+    EmailFieldConfiguration() => Assets.icons.at,
+    PhoneFieldConfiguration() => Assets.icons.phone,
+    UrlFieldConfiguration() => Assets.icons.link,
+    TextAreaFieldConfiguration() => Assets.icons.article,
+    RichTextFieldConfiguration() => Assets.icons.textT,
+    IntegerFieldConfiguration() => Assets.icons.numberZero,
+    BooleanFieldConfiguration() => Assets.icons.toggleRight,
+    DateFieldConfiguration() => Assets.icons.calendarDots,
+    DateTimeFieldConfiguration() => Assets.icons.calendarClock,
+    TimeFieldConfiguration() => Assets.icons.clock,
+    ReferenceFieldConfiguration() => Assets.icons.listMagnifyingGlass,
+    SingleSelectFieldConfiguration() => Assets.icons.listCheck,
+    MultiSelectFieldConfiguration() => Assets.icons.listChecks,
+    DecimalFieldConfiguration() => Assets.icons.numberDecimal,
+  };
+
   Map<String, dynamic> get config => switch (this) {
     PlainTextFieldConfiguration(:final maxLength) => {'maxLength': maxLength},
     EmailFieldConfiguration(:final unique) => {'unique': unique},
@@ -176,6 +260,20 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     TextAreaFieldConfiguration(:final maxLength) => {'maxLength': maxLength},
     RichTextFieldConfiguration() => {},
     IntegerFieldConfiguration(:final minValue) => {"minValue": minValue},
+    DecimalFieldConfiguration(:final displayFormat) => switch (displayFormat) {
+      CurrencyDisplayFormat(:final precision, :final scale, :final currencyCode) => {
+        "precision": precision,
+        "scale": scale,
+        "displayFormat": "Currency",
+        "currencyCode": currencyCode.toJson(),
+      },
+      DecimalDisplayFormat(:final precision, :final scale) => {"precision": precision, "scale": scale},
+    },
+
+    //       "precision": 18,
+    // "scale": 2,
+    // "displayFormat": "Currency",
+    // "currencyCode": "USD"
     DateFieldConfiguration() => {},
     DateTimeFieldConfiguration() => {},
     TimeFieldConfiguration() => {},
@@ -184,27 +282,27 @@ sealed class FieldConfiguration with _$FieldConfiguration {
       if (targetObject != null) 'targetObject': targetObject.apiName,
       'onDeleteAction': onDeleteAction.name,
     },
-    SingleSelectFieldConfiguration(:final useGlobalPicklist, :final globalPicklistName) => {
-      if (useGlobalPicklist) 'pickList': globalPicklistName,
-      if (!useGlobalPicklist) ...{
-        "restrictToList": true,
+    SingleSelectFieldConfiguration(:final restrictToList, :final picklist) => {
+      if (restrictToList) 'restrictToList': restrictToList,
+      if (restrictToList)
         "valueSet": [
           {"label": "Cardiology", "apiValue": "Cardiology", "isDefault": false},
           {"label": "Oncology", "apiValue": "Oncology", "isDefault": false},
           {"label": "Neurology", "apiValue": "Neurology", "isDefault": false},
-        ],
-      },
+        ]
+      else if (picklist.id.isNotEmpty)
+        'valueSetId': picklist.id,
     },
-    MultiSelectFieldConfiguration(:final useGlobalPicklist, :final globalPicklistName) => {
-      if (useGlobalPicklist) 'pickList': globalPicklistName,
-      if (!useGlobalPicklist) ...{
-        "restrictToList": true,
+    MultiSelectFieldConfiguration(:final restrictToList, :final picklist) => {
+      if (restrictToList) 'restrictToList': restrictToList,
+      if (!restrictToList)
         "valueSet": [
           {"label": "Cardiology", "apiValue": "Cardiology", "isDefault": false},
           {"label": "Oncology", "apiValue": "Oncology", "isDefault": false},
           {"label": "Neurology", "apiValue": "Neurology", "isDefault": false},
-        ],
-      },
+        ]
+      else if (picklist.id.isNotEmpty)
+        'valueSetId': picklist.id,
     },
   };
 

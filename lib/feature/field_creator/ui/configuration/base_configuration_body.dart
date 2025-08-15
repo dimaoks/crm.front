@@ -1,52 +1,74 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:platform_admin/common/ui/checkbox_field.dart';
+import 'package:platform_admin/common/theme/app_color_light.dart';
+import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/common/ui/platform_divider.dart';
+import 'package:platform_admin/common/ui/platform_switch.dart';
+import 'package:platform_admin/common/ui/platform_text_field.dart';
+import 'package:platform_admin/domain/model/field.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
 
-class BaseConfigurationBody extends StatelessWidget {
+class BaseConfigurationBody extends StatefulWidget {
   const BaseConfigurationBody({super.key, required this.configuration, this.additionalFields = const []});
 
   final FieldConfiguration configuration;
   final List<Widget> additionalFields;
 
   @override
+  State<BaseConfigurationBody> createState() => _BaseConfigurationBodyState();
+}
+
+class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
+  late final TextEditingController _apiNameController = TextEditingController(text: widget.configuration.apiName);
+
+  @override
+  void dispose() {
+    _apiNameController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant BaseConfigurationBody oldWidget) {
+    if (oldWidget.configuration.apiName != widget.configuration.apiName) {
+      _apiNameController.text = widget.configuration.apiName;
+    }
+    super.didUpdateWidget(oldWidget);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: 8,
+      spacing: 16,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextField(
-          maxLines: 1,
-          maxLength: 64,
+        PlatformTextField(
+          label: 'Label',
+          required: true,
+          initialValue: widget.configuration.label,
+          hasError: widget.configuration.errors[Field.label] ?? false,
           onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateLabel(label: value)),
-          decoration: InputDecoration(
-            labelText: 'label',
-            hintText: 'Enter your text here',
-            border: OutlineInputBorder(),
-          ),
         ),
-        TextField(
-          minLines: 3,
-          maxLines: 5,
-          maxLength: 256,
+        PlatformTextField(label: 'API name', readOnly: true, canCopy: true, controller: _apiNameController),
+        PlatformTextField(
+          label: 'Description',
+          minLines: 4,
+          maxLines: 4,
           onChanged: (value) =>
               context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateDescription(description: value)),
-          decoration: InputDecoration(
-            labelText: 'Description',
-            hintText: 'Enter your text here',
-            alignLabelWithHint: true,
-            border: OutlineInputBorder(),
-          ),
         ),
-        CheckboxField(
-          name: 'Required',
-          value: configuration.required,
+        PlatformSwitch(
+          label: 'Required',
+          value: widget.configuration.required,
           onChanged: (_) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleFieldRequired()),
           hint: 'Always require a value in this field in order to save a record',
         ),
-        ...additionalFields,
+        if (widget.additionalFields.isNotEmpty) ...[
+          PlatformDivider(),
+          Text('Field specific values', style: AppTypography.pxH2.copyWith(color: AppColorLight.gray2)),
+          ...widget.additionalFields,
+        ],
       ],
     );
   }

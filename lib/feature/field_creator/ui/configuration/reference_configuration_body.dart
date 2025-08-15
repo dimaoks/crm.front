@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/theme/app_color_light.dart';
+import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/common/ui/platform_dropdown_field.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/model/on_delete_action.dart';
@@ -23,9 +26,8 @@ class _ReferenceConfigurationBodyState extends State<ReferenceConfigurationBody>
   }
 
   void _updateOnDeleteAction(OnDeleteAction? value) {
-    if (value != null) {
-      context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateOnDeleteAction(onDeleteAction: value));
-    }
+    if (value == null) return;
+    context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateOnDeleteAction(onDeleteAction: value));
   }
 
   @override
@@ -33,27 +35,37 @@ class _ReferenceConfigurationBodyState extends State<ReferenceConfigurationBody>
     return BaseConfigurationBody(
       configuration: widget.configuration,
       additionalFields: [
-        const SizedBox(height: 16),
-        DropdownButtonFormField(
-          decoration: const InputDecoration(
-            labelText: 'Target Object',
-            hintText: 'Select an object',
-            border: OutlineInputBorder(),
-          ),
-          value: widget.configuration.targetObject,
-          items: widget.configuration.targetObjects
-              .map((object) => DropdownMenuItem<ObjectMetadata>(value: object, child: Text(object.label)))
-              .toList(),
+        PlatformDropdownField<ObjectMetadata>(
+          items: widget.configuration.targetObjects,
+          hintText: 'Select an option',
+          label: 'Target object',
+          required: true,
           onChanged: _updateTargetObject,
+          itemBuilder: (item) => Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            child: Text(item.label, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+          ),
+          labelBuilder: (item) => item?.label,
+          // headerBuilder: (context) => Padding(
+          //   padding: const EdgeInsets.all(4),
+          //   child: PlatformSearchTextField(
+          //     onChanged: (value) => setState(() {
+          //       items = _items.where((item) => item.toLowerCase().contains(value.toLowerCase())).toList();
+          //     }),
+          //   ),
+          // ),
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<OnDeleteAction>(
-          decoration: const InputDecoration(labelText: 'On Delete Action', border: OutlineInputBorder()),
-          value: widget.configuration.onDeleteAction,
-          items: OnDeleteAction.values
-              .map((action) => DropdownMenuItem<OnDeleteAction>(value: action, child: Text(action.name)))
-              .toList(),
+        PlatformDropdownField<OnDeleteAction>(
+          items: OnDeleteAction.values,
+          hintText: 'Select an option',
+          label: 'On Delete Action',
+          required: true,
           onChanged: _updateOnDeleteAction,
+          itemBuilder: (item) => Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            child: Text(item.name, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+          ),
+          labelBuilder: (item) => item?.name,
         ),
       ],
     );

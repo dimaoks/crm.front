@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:platform_admin/domain/model/display_format.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 
 part 'field_creator_step.freezed.dart';
@@ -7,7 +8,7 @@ part 'field_creator_step.freezed.dart';
 sealed class FieldCreatorStep with _$FieldCreatorStep {
   const FieldCreatorStep._();
 
-  const factory FieldCreatorStep.selectField() = SelectField;
+  const factory FieldCreatorStep.selectField({FieldConfiguration? fieldConfiguration}) = SelectField;
 
   const factory FieldCreatorStep.configureSelectedField({required FieldConfiguration fieldConfiguration}) =
       ConfigureSelectedField;
@@ -15,9 +16,31 @@ sealed class FieldCreatorStep with _$FieldCreatorStep {
   const factory FieldCreatorStep.setFieldLevelSecurity({required FieldConfiguration fieldConfiguration}) =
       SetFieldLevelSecurity;
 
-  FieldConfiguration? get fieldConfiguration => switch (this) {
-    ConfigureSelectedField(:final fieldConfiguration) => fieldConfiguration,
-    SetFieldLevelSecurity(:final fieldConfiguration) => fieldConfiguration,
-    _ => null,
+  bool get valid => switch (this) {
+    SelectField() => true,
+    ConfigureSelectedField() => switch (fieldConfiguration) {
+      PlainTextFieldConfiguration(:final maxLength, :final label) => label.isNotEmpty && maxLength > 0,
+      EmailFieldConfiguration(:final label) => label.isNotEmpty,
+      PhoneFieldConfiguration(:final label) => label.isNotEmpty,
+      UrlFieldConfiguration(:final label) => label.isNotEmpty,
+      TextAreaFieldConfiguration(:final label, :final maxLength) => label.isNotEmpty && maxLength > 0,
+      RichTextFieldConfiguration(:final label) => label.isNotEmpty,
+      IntegerFieldConfiguration(:final label) => label.isNotEmpty,
+      DecimalFieldConfiguration(:final label, :final displayFormat) =>
+        label.isNotEmpty &&
+            switch (displayFormat) {
+              CurrencyDisplayFormat(:final precision, :final scale) => precision > 0 && scale >= 0,
+              DecimalDisplayFormat(:final precision, :final scale) => precision > 0 && scale >= 0,
+            },
+      BooleanFieldConfiguration() => false,
+      DateFieldConfiguration() => false,
+      DateTimeFieldConfiguration() => false,
+      TimeFieldConfiguration() => false,
+      ReferenceFieldConfiguration(:final label, :final targetObject) => label.isNotEmpty && targetObject != null,
+      SingleSelectFieldConfiguration(:final label, :final picklist) => label.isNotEmpty && picklist.options.isNotEmpty,
+      MultiSelectFieldConfiguration(:final label, :final picklist) => label.isNotEmpty && picklist.options.isNotEmpty,
+      null => false,
+    },
+    SetFieldLevelSecurity() => true,
   };
 }

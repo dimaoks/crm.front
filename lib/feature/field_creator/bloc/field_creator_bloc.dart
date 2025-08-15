@@ -1,8 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/bloc/base_bloc.dart';
+import 'package:platform_admin/domain/model/display_format.dart';
+import 'package:platform_admin/domain/model/field.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/domain/model/field_permission.dart';
 import 'package:platform_admin/domain/model/field_type.dart';
+import 'package:platform_admin/domain/model/picklist.dart';
+import 'package:platform_admin/domain/model/picklist_option.dart';
 import 'package:platform_admin/domain/repository/metadata_repository.dart';
 import 'package:platform_admin/domain/repository/permission_repository.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
@@ -31,6 +35,14 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     on<FetchTargetObjectsEvent>(_onFetchTargetObjects);
     on<UpdateTargetObjectEvent>(_onUpdateTargetObject);
     on<UpdateOnDeleteActionEvent>(_onUpdateOnDeleteAction);
+    on<FetchPicklistsEvent>(_onFetchPicklists);
+    on<UpdatePicklistEvent>(_onUpdatePicklist);
+    on<AddPicklistOptionEvent>(_onAddPicklistOption);
+    on<RemovePicklistOptionEvent>(_onRemovePicklistOption);
+    on<UpdateDisplayFormatEvent>(_onUpdateDisplayFormat);
+    on<UpdateCurrencyCodeEvent>(_onUpdateCurrencyCode);
+    on<UpdatePrecisionEvent>(_onUpdatePrecision);
+    on<UpdateScaleEvent>(_onUpdateScale);
   }
 
   final PermissionRepository _permissionRepository;
@@ -44,31 +56,23 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
   }
 
   void _onSelectFieldType(SelectFieldTypeEvent event, Emitter<FieldCreatorState> emit) {
-    emit(
-      state.copyWith(
-        step: FieldCreatorStep.configureSelectedField(
-          fieldConfiguration: switch (event.fieldType) {
-            FieldType.plainText => FieldConfiguration.plainText(),
-            FieldType.email => FieldConfiguration.email(),
-            FieldType.phone => FieldConfiguration.phone(),
-            FieldType.url => FieldConfiguration.url(),
-            FieldType.textArea => FieldConfiguration.textArea(),
-            FieldType.richText => FieldConfiguration.richText(),
-            FieldType.integer => FieldConfiguration.integer(),
-            FieldType.boolean => FieldConfiguration.boolean(),
-            FieldType.date => FieldConfiguration.date(),
-            FieldType.dateTime => FieldConfiguration.dateTime(),
-            FieldType.time => FieldConfiguration.time(),
-            FieldType.reference => FieldConfiguration.reference(),
-            FieldType.singleSelect => FieldConfiguration.singleSelect(),
-            FieldType.multiSelect => FieldConfiguration.multiSelect(),
-          },
-        ),
-      ),
-    );
+    final fieldConfiguration = state.step.fieldConfiguration;
+
+    final label = fieldConfiguration?.label ?? '';
+    final description = fieldConfiguration?.description ?? '';
+    final required = fieldConfiguration?.required ?? false;
+    final permissions = fieldConfiguration?.permissions ?? <String, FieldPermission>{};
+
+    final updatedFieldConfiguration = FieldConfiguration.fromFieldType(
+      event.fieldType,
+    ).copyWith(description: description, label: label, required: required, permissions: permissions);
+
+    emit(state.copyWith(step: FieldCreatorStep.configureSelectedField(fieldConfiguration: updatedFieldConfiguration)));
 
     if (event.fieldType == FieldType.reference) {
       add(FieldCreatorEvent.fetchTargetObjects());
+    } else if (event.fieldType == FieldType.singleSelect || event.fieldType == FieldType.multiSelect) {
+      add(FieldCreatorEvent.fetchPicklists());
     }
   }
 
@@ -81,7 +85,8 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
   }
 
   void _onEditSelectedField(EditSelectedFieldEvent event, Emitter<FieldCreatorState> emit) {
-    emit(state.copyWith(step: FieldCreatorStep.selectField()));
+    final fieldConfiguration = state.step.fieldConfiguration;
+    emit(state.copyWith(step: FieldCreatorStep.selectField(fieldConfiguration: fieldConfiguration)));
   }
 
   void _onUpdateLabel(UpdateLabelEvent event, Emitter<FieldCreatorState> emit) {
@@ -90,9 +95,13 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
 
     final fieldConfiguration = currentStep.fieldConfiguration;
 
+    final errors = <Field, bool>{...fieldConfiguration.errors, Field.label: event.label.isEmpty};
+
     emit(
       state.copyWith(
-        step: currentStep.copyWith(fieldConfiguration: fieldConfiguration.copyWith(label: event.label)),
+        step: currentStep.copyWith(
+          fieldConfiguration: fieldConfiguration.copyWith(label: event.label, errors: errors),
+        ),
       ),
     );
   }
@@ -146,15 +155,16 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     if (currentStep is! ConfigureSelectedField) return;
 
     final fieldConfiguration = currentStep.fieldConfiguration;
-    if (fieldConfiguration is! PlainTextFieldConfiguration || fieldConfiguration is! TextAreaFieldConfiguration) return;
+    final maxLength = int.tryParse(event.maxLength) ?? 0;
+    final errors = <Field, bool>{...fieldConfiguration.errors, Field.maxLength: maxLength <= 0};
 
-    emit(
-      state.copyWith(
-        step: currentStep.copyWith(
-          fieldConfiguration: fieldConfiguration.copyWith(maxLength: int.tryParse(event.maxLength) ?? 0),
-        ),
-      ),
-    );
+    final updatedFieldConfiguration = switch (fieldConfiguration) {
+      PlainTextFieldConfiguration() => fieldConfiguration.copyWith(maxLength: maxLength, errors: errors),
+      TextAreaFieldConfiguration() => fieldConfiguration.copyWith(maxLength: maxLength, errors: errors),
+      _ => fieldConfiguration,
+    };
+
+    emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: updatedFieldConfiguration)));
   }
 
   void _onUpdateMinValue(UpdateMinValueEvent event, Emitter<FieldCreatorState> emit) {
@@ -191,12 +201,13 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     final currentStep = state.step;
     if (currentStep is! ConfigureSelectedField) return;
 
-    final fieldConfiguration = currentStep.fieldConfiguration.copyWith(
-      permissions: {
-        for (final permission in state.permissions)
-          permission.id: FieldPermission(id: permission.id, read: false, write: false),
-      },
-    );
+    final permissions = <String, FieldPermission>{};
+    for (final permission in state.permissions) {
+      permissions[permission.id] =
+          currentStep.fieldConfiguration.permissions[permission.id] ?? FieldPermission.fromPermissionSet(permission);
+    }
+
+    final fieldConfiguration = currentStep.fieldConfiguration.copyWith(permissions: permissions);
 
     emit(state.copyWith(step: FieldCreatorStep.setFieldLevelSecurity(fieldConfiguration: fieldConfiguration)));
   }
@@ -303,5 +314,205 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
         ),
       ),
     );
+  }
+
+  void _onFetchPicklists(FetchPicklistsEvent event, Emitter<FieldCreatorState> emit) {
+    bool isSingleOrMultiSelectConfiguration() {
+      final currentStep = state.step;
+      if (currentStep is! ConfigureSelectedField) return false;
+
+      final fieldConfiguration = currentStep.fieldConfiguration;
+      return fieldConfiguration is SingleSelectFieldConfiguration ||
+          fieldConfiguration is MultiSelectFieldConfiguration;
+    }
+
+    executeLogic(() async {
+      if (!isSingleOrMultiSelectConfiguration()) return;
+
+      final picklists = [
+        Picklist(
+          id: '1',
+          name: 'Picklist 1',
+          options: [
+            PicklistOption(name: 'Option 1', apiValue: 'option_1'),
+            PicklistOption(name: 'Option 2', apiValue: 'option_2'),
+          ],
+        ),
+        Picklist(
+          id: '2',
+          name: 'Picklist 2',
+          options: [
+            PicklistOption(name: 'Option 3', apiValue: 'option_3'),
+            PicklistOption(name: 'Option 4', apiValue: 'option_4'),
+          ],
+        ),
+      ];
+
+      final currentStep = state.step;
+      if (currentStep is! ConfigureSelectedField) return;
+
+      final fieldConfiguration = switch (currentStep.fieldConfiguration) {
+        SingleSelectFieldConfiguration config => config.copyWith(values: picklists),
+        MultiSelectFieldConfiguration config => config.copyWith(values: picklists),
+        _ => currentStep.fieldConfiguration,
+      };
+
+      emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
+    });
+  }
+
+  void _onUpdatePicklist(UpdatePicklistEvent event, Emitter<FieldCreatorState> emit) {
+    final currentStep = state.step;
+    if (currentStep is! ConfigureSelectedField) return;
+
+    final fieldConfiguration = switch (currentStep.fieldConfiguration) {
+      SingleSelectFieldConfiguration config => config.copyWith(
+        picklist: event.picklist ?? Picklist.empty(),
+        restrictToList: event.picklist == null || (event.picklist?.id.isEmpty ?? false),
+      ),
+      MultiSelectFieldConfiguration config => config.copyWith(
+        picklist: event.picklist ?? Picklist.empty(),
+        restrictToList: event.picklist == null || (event.picklist?.id.isEmpty ?? false),
+      ),
+      _ => currentStep.fieldConfiguration,
+    };
+
+    emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
+  }
+
+  void _onAddPicklistOption(AddPicklistOptionEvent event, Emitter<FieldCreatorState> emit) {
+    final currentStep = state.step;
+    if (currentStep is! ConfigureSelectedField) return;
+
+    final fieldConfiguration = switch (currentStep.fieldConfiguration) {
+      SingleSelectFieldConfiguration config => config.copyWith(
+        picklist: config.picklist.copyWith(
+          options: [
+            ...config.picklist.options,
+            PicklistOption(name: event.option, apiValue: event.option),
+          ],
+        ),
+      ),
+      MultiSelectFieldConfiguration config => config.copyWith(
+        picklist: config.picklist.copyWith(
+          options: [
+            ...config.picklist.options,
+            PicklistOption(name: event.option, apiValue: event.option),
+          ],
+        ),
+      ),
+      _ => currentStep.fieldConfiguration,
+    };
+
+    emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
+  }
+
+  void _onRemovePicklistOption(RemovePicklistOptionEvent event, Emitter<FieldCreatorState> emit) {
+    final currentStep = state.step;
+    if (currentStep is! ConfigureSelectedField) return;
+
+    final fieldConfiguration = switch (currentStep.fieldConfiguration) {
+      SingleSelectFieldConfiguration config => config.copyWith(
+        picklist: config.picklist.copyWith(
+          options: [...config.picklist.options.where((option) => option != event.option)],
+        ),
+      ),
+      MultiSelectFieldConfiguration config => config.copyWith(
+        picklist: config.picklist.copyWith(
+          options: [...config.picklist.options.where((option) => option != event.option)],
+        ),
+      ),
+      _ => currentStep.fieldConfiguration,
+    };
+
+    emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
+  }
+
+  void _onUpdateDisplayFormat(UpdateDisplayFormatEvent event, Emitter<FieldCreatorState> emit) {
+    final currentStep = state.step;
+    if (currentStep is! ConfigureSelectedField) return;
+
+    final fieldConfiguration = switch (currentStep.fieldConfiguration) {
+      DecimalFieldConfiguration config => config.copyWith(displayFormat: event.displayFormat),
+      _ => currentStep.fieldConfiguration,
+    };
+
+    emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
+  }
+
+  void _onUpdateCurrencyCode(UpdateCurrencyCodeEvent event, Emitter<FieldCreatorState> emit) {
+    final currentStep = state.step;
+    if (currentStep is! ConfigureSelectedField) return;
+
+    final fieldConfiguration = switch (currentStep.fieldConfiguration) {
+      DecimalFieldConfiguration config => config.copyWith(
+        displayFormat: DisplayFormat.currency(
+          currencyCode: event.currencyCode,
+          precision: config.displayFormat.precision,
+          scale: config.displayFormat.scale,
+        ),
+      ),
+      _ => currentStep.fieldConfiguration,
+    };
+
+    emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
+  }
+
+  void _onUpdatePrecision(UpdatePrecisionEvent event, Emitter<FieldCreatorState> emit) {
+    final currentStep = state.step;
+    if (currentStep is! ConfigureSelectedField) return;
+
+    final precision = int.tryParse(event.precision);
+
+    if (precision == null) {
+      emit(
+        state.copyWith(
+          step: currentStep.copyWith(
+            fieldConfiguration: currentStep.fieldConfiguration.copyWith(
+              errors: {...currentStep.fieldConfiguration.errors, Field.precision: true},
+            ),
+          ),
+        ),
+      );
+    } else {
+      final fieldConfiguration = switch (currentStep.fieldConfiguration) {
+        DecimalFieldConfiguration config => config.copyWith(
+          displayFormat: config.displayFormat.copyWith(precision: precision),
+          errors: {...config.errors, Field.precision: false},
+        ),
+        _ => currentStep.fieldConfiguration,
+      };
+
+      emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
+    }
+  }
+
+  void _onUpdateScale(UpdateScaleEvent event, Emitter<FieldCreatorState> emit) {
+    final currentStep = state.step;
+    if (currentStep is! ConfigureSelectedField) return;
+
+    final scale = int.tryParse(event.scale);
+
+    if (scale == null) {
+      emit(
+        state.copyWith(
+          step: currentStep.copyWith(
+            fieldConfiguration: currentStep.fieldConfiguration.copyWith(
+              errors: {...currentStep.fieldConfiguration.errors, Field.scale: true},
+            ),
+          ),
+        ),
+      );
+    } else {
+      final fieldConfiguration = switch (currentStep.fieldConfiguration) {
+        DecimalFieldConfiguration config => config.copyWith(
+          displayFormat: config.displayFormat.copyWith(scale: scale),
+          errors: {...config.errors, Field.scale: false},
+        ),
+        _ => currentStep.fieldConfiguration,
+      };
+
+      emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
+    }
   }
 }

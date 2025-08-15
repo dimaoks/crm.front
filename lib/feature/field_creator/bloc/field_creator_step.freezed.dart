@@ -14,30 +14,73 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FieldCreatorStep {
 
-
+ FieldConfiguration? get fieldConfiguration;
+/// Create a copy of FieldCreatorStep
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$FieldCreatorStepCopyWith<FieldCreatorStep> get copyWith => _$FieldCreatorStepCopyWithImpl<FieldCreatorStep>(this as FieldCreatorStep, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FieldCreatorStep);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FieldCreatorStep&&(identical(other.fieldConfiguration, fieldConfiguration) || other.fieldConfiguration == fieldConfiguration));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode => Object.hash(runtimeType,fieldConfiguration);
 
 @override
 String toString() {
-  return 'FieldCreatorStep()';
+  return 'FieldCreatorStep(fieldConfiguration: $fieldConfiguration)';
 }
 
 
 }
 
 /// @nodoc
-class $FieldCreatorStepCopyWith<$Res>  {
-$FieldCreatorStepCopyWith(FieldCreatorStep _, $Res Function(FieldCreatorStep) __);
+abstract mixin class $FieldCreatorStepCopyWith<$Res>  {
+  factory $FieldCreatorStepCopyWith(FieldCreatorStep value, $Res Function(FieldCreatorStep) _then) = _$FieldCreatorStepCopyWithImpl;
+@useResult
+$Res call({
+ FieldConfiguration fieldConfiguration
+});
+
+
+$FieldConfigurationCopyWith<$Res>? get fieldConfiguration;
+
+}
+/// @nodoc
+class _$FieldCreatorStepCopyWithImpl<$Res>
+    implements $FieldCreatorStepCopyWith<$Res> {
+  _$FieldCreatorStepCopyWithImpl(this._self, this._then);
+
+  final FieldCreatorStep _self;
+  final $Res Function(FieldCreatorStep) _then;
+
+/// Create a copy of FieldCreatorStep
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? fieldConfiguration = null,}) {
+  return _then(_self.copyWith(
+fieldConfiguration: null == fieldConfiguration ? _self.fieldConfiguration! : fieldConfiguration // ignore: cast_nullable_to_non_nullable
+as FieldConfiguration,
+  ));
+}
+/// Create a copy of FieldCreatorStep
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$FieldConfigurationCopyWith<$Res>? get fieldConfiguration {
+    if (_self.fieldConfiguration == null) {
+    return null;
+  }
+
+  return $FieldConfigurationCopyWith<$Res>(_self.fieldConfiguration!, (value) {
+    return _then(_self.copyWith(fieldConfiguration: value));
+  });
+}
 }
 
 
@@ -122,10 +165,10 @@ return setFieldLevelSecurity(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  selectField,TResult Function( FieldConfiguration fieldConfiguration)?  configureSelectedField,TResult Function( FieldConfiguration fieldConfiguration)?  setFieldLevelSecurity,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( FieldConfiguration? fieldConfiguration)?  selectField,TResult Function( FieldConfiguration fieldConfiguration)?  configureSelectedField,TResult Function( FieldConfiguration fieldConfiguration)?  setFieldLevelSecurity,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SelectField() when selectField != null:
-return selectField();case ConfigureSelectedField() when configureSelectedField != null:
+return selectField(_that.fieldConfiguration);case ConfigureSelectedField() when configureSelectedField != null:
 return configureSelectedField(_that.fieldConfiguration);case SetFieldLevelSecurity() when setFieldLevelSecurity != null:
 return setFieldLevelSecurity(_that.fieldConfiguration);case _:
   return orElse();
@@ -145,10 +188,10 @@ return setFieldLevelSecurity(_that.fieldConfiguration);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  selectField,required TResult Function( FieldConfiguration fieldConfiguration)  configureSelectedField,required TResult Function( FieldConfiguration fieldConfiguration)  setFieldLevelSecurity,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( FieldConfiguration? fieldConfiguration)  selectField,required TResult Function( FieldConfiguration fieldConfiguration)  configureSelectedField,required TResult Function( FieldConfiguration fieldConfiguration)  setFieldLevelSecurity,}) {final _that = this;
 switch (_that) {
 case SelectField():
-return selectField();case ConfigureSelectedField():
+return selectField(_that.fieldConfiguration);case ConfigureSelectedField():
 return configureSelectedField(_that.fieldConfiguration);case SetFieldLevelSecurity():
 return setFieldLevelSecurity(_that.fieldConfiguration);}
 }
@@ -164,10 +207,10 @@ return setFieldLevelSecurity(_that.fieldConfiguration);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  selectField,TResult? Function( FieldConfiguration fieldConfiguration)?  configureSelectedField,TResult? Function( FieldConfiguration fieldConfiguration)?  setFieldLevelSecurity,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( FieldConfiguration? fieldConfiguration)?  selectField,TResult? Function( FieldConfiguration fieldConfiguration)?  configureSelectedField,TResult? Function( FieldConfiguration fieldConfiguration)?  setFieldLevelSecurity,}) {final _that = this;
 switch (_that) {
 case SelectField() when selectField != null:
-return selectField();case ConfigureSelectedField() when configureSelectedField != null:
+return selectField(_that.fieldConfiguration);case ConfigureSelectedField() when configureSelectedField != null:
 return configureSelectedField(_that.fieldConfiguration);case SetFieldLevelSecurity() when setFieldLevelSecurity != null:
 return setFieldLevelSecurity(_that.fieldConfiguration);case _:
   return null;
@@ -181,33 +224,79 @@ return setFieldLevelSecurity(_that.fieldConfiguration);case _:
 
 
 class SelectField extends FieldCreatorStep {
-  const SelectField(): super._();
+  const SelectField({this.fieldConfiguration}): super._();
   
 
+@override final  FieldConfiguration? fieldConfiguration;
 
-
+/// Create a copy of FieldCreatorStep
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SelectFieldCopyWith<SelectField> get copyWith => _$SelectFieldCopyWithImpl<SelectField>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SelectField);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SelectField&&(identical(other.fieldConfiguration, fieldConfiguration) || other.fieldConfiguration == fieldConfiguration));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode => Object.hash(runtimeType,fieldConfiguration);
 
 @override
 String toString() {
-  return 'FieldCreatorStep.selectField()';
+  return 'FieldCreatorStep.selectField(fieldConfiguration: $fieldConfiguration)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class $SelectFieldCopyWith<$Res> implements $FieldCreatorStepCopyWith<$Res> {
+  factory $SelectFieldCopyWith(SelectField value, $Res Function(SelectField) _then) = _$SelectFieldCopyWithImpl;
+@override @useResult
+$Res call({
+ FieldConfiguration? fieldConfiguration
+});
 
 
+@override $FieldConfigurationCopyWith<$Res>? get fieldConfiguration;
+
+}
+/// @nodoc
+class _$SelectFieldCopyWithImpl<$Res>
+    implements $SelectFieldCopyWith<$Res> {
+  _$SelectFieldCopyWithImpl(this._self, this._then);
+
+  final SelectField _self;
+  final $Res Function(SelectField) _then;
+
+/// Create a copy of FieldCreatorStep
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? fieldConfiguration = freezed,}) {
+  return _then(SelectField(
+fieldConfiguration: freezed == fieldConfiguration ? _self.fieldConfiguration : fieldConfiguration // ignore: cast_nullable_to_non_nullable
+as FieldConfiguration?,
+  ));
+}
+
+/// Create a copy of FieldCreatorStep
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$FieldConfigurationCopyWith<$Res>? get fieldConfiguration {
+    if (_self.fieldConfiguration == null) {
+    return null;
+  }
+
+  return $FieldConfigurationCopyWith<$Res>(_self.fieldConfiguration!, (value) {
+    return _then(_self.copyWith(fieldConfiguration: value));
+  });
+}
+}
 
 /// @nodoc
 
@@ -216,11 +305,11 @@ class ConfigureSelectedField extends FieldCreatorStep {
   const ConfigureSelectedField({required this.fieldConfiguration}): super._();
   
 
- final  FieldConfiguration fieldConfiguration;
+@override final  FieldConfiguration fieldConfiguration;
 
 /// Create a copy of FieldCreatorStep
 /// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
+@override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $ConfigureSelectedFieldCopyWith<ConfigureSelectedField> get copyWith => _$ConfigureSelectedFieldCopyWithImpl<ConfigureSelectedField>(this, _$identity);
 
@@ -246,13 +335,13 @@ String toString() {
 /// @nodoc
 abstract mixin class $ConfigureSelectedFieldCopyWith<$Res> implements $FieldCreatorStepCopyWith<$Res> {
   factory $ConfigureSelectedFieldCopyWith(ConfigureSelectedField value, $Res Function(ConfigureSelectedField) _then) = _$ConfigureSelectedFieldCopyWithImpl;
-@useResult
+@override @useResult
 $Res call({
  FieldConfiguration fieldConfiguration
 });
 
 
-$FieldConfigurationCopyWith<$Res> get fieldConfiguration;
+@override $FieldConfigurationCopyWith<$Res> get fieldConfiguration;
 
 }
 /// @nodoc
@@ -265,7 +354,7 @@ class _$ConfigureSelectedFieldCopyWithImpl<$Res>
 
 /// Create a copy of FieldCreatorStep
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? fieldConfiguration = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? fieldConfiguration = null,}) {
   return _then(ConfigureSelectedField(
 fieldConfiguration: null == fieldConfiguration ? _self.fieldConfiguration : fieldConfiguration // ignore: cast_nullable_to_non_nullable
 as FieldConfiguration,
@@ -291,11 +380,11 @@ class SetFieldLevelSecurity extends FieldCreatorStep {
   const SetFieldLevelSecurity({required this.fieldConfiguration}): super._();
   
 
- final  FieldConfiguration fieldConfiguration;
+@override final  FieldConfiguration fieldConfiguration;
 
 /// Create a copy of FieldCreatorStep
 /// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
+@override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $SetFieldLevelSecurityCopyWith<SetFieldLevelSecurity> get copyWith => _$SetFieldLevelSecurityCopyWithImpl<SetFieldLevelSecurity>(this, _$identity);
 
@@ -321,13 +410,13 @@ String toString() {
 /// @nodoc
 abstract mixin class $SetFieldLevelSecurityCopyWith<$Res> implements $FieldCreatorStepCopyWith<$Res> {
   factory $SetFieldLevelSecurityCopyWith(SetFieldLevelSecurity value, $Res Function(SetFieldLevelSecurity) _then) = _$SetFieldLevelSecurityCopyWithImpl;
-@useResult
+@override @useResult
 $Res call({
  FieldConfiguration fieldConfiguration
 });
 
 
-$FieldConfigurationCopyWith<$Res> get fieldConfiguration;
+@override $FieldConfigurationCopyWith<$Res> get fieldConfiguration;
 
 }
 /// @nodoc
@@ -340,7 +429,7 @@ class _$SetFieldLevelSecurityCopyWithImpl<$Res>
 
 /// Create a copy of FieldCreatorStep
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? fieldConfiguration = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? fieldConfiguration = null,}) {
   return _then(SetFieldLevelSecurity(
 fieldConfiguration: null == fieldConfiguration ? _self.fieldConfiguration : fieldConfiguration // ignore: cast_nullable_to_non_nullable
 as FieldConfiguration,
