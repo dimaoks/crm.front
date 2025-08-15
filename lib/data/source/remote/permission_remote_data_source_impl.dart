@@ -2,7 +2,7 @@ import 'package:platform_admin/data/model/permission_set_dto.dart';
 import 'package:platform_admin/domain/source/remote/permission_remote_data_source.dart';
 
 final class PermissionRemoteDataSourceImpl extends PermissionRemoteDataSource {
-  PermissionRemoteDataSourceImpl();
+  const PermissionRemoteDataSourceImpl();
 
   @override
   Future<List<PermissionSetDto>> getPermissionSets() async => [

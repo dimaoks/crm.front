@@ -41,6 +41,7 @@ dependencies:
   interactive_json_preview: ^0.1.0
   flutter_svg: ^2.2.0
   google_fonts: ^6.3.0
+  get_it: ^8.2.0
 
 dev_dependencies:
   flutter_test:

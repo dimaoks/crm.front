@@ -3,7 +3,7 @@ import 'package:platform_admin/domain/repository/permission_repository.dart';
 import 'package:platform_admin/domain/source/remote/permission_remote_data_source.dart';
 
 final class PermissionRepositoryImpl extends PermissionRepository {
-  PermissionRepositoryImpl({required PermissionRemoteDataSource remoteDataSource})
+  const PermissionRepositoryImpl({required PermissionRemoteDataSource remoteDataSource})
     : _remoteDataSource = remoteDataSource;
 
   final PermissionRemoteDataSource _remoteDataSource;
