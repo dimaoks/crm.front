@@ -71,7 +71,6 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldEmitCorrectState_whenEditFieldConfigurationEventIsAdded',
         build: () {
-          // Спочатку створюємо поле
           bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
           return bloc;
         },
@@ -91,7 +90,6 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldPreserveExistingConfiguration_whenSelectFieldTypeEventIsAdded',
         build: () {
-          // Спочатку створюємо поле з label
           bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
           bloc.add(const FieldCreatorEvent.updateLabel(label: 'Test Field'));
           return bloc;
@@ -100,7 +98,7 @@ void main() {
         expect: () => [
           isA<FieldCreatorState>().having((state) => state.step.fieldConfiguration?.label, 'label', 'Test Field'),
         ],
-        skip: 2, // Пропускаємо початкові стани
+        skip: 2,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -130,7 +128,7 @@ void main() {
         build: () => bloc,
         act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.singleSelect)),
         expect: () => [isA<FieldCreatorState>().having((state) => state.step, 'step', isA<ConfigureSelectedField>())],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -138,7 +136,7 @@ void main() {
         build: () => bloc,
         act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.multiSelect)),
         expect: () => [isA<FieldCreatorState>().having((state) => state.step, 'step', isA<ConfigureSelectedField>())],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
     });
 
@@ -153,7 +151,7 @@ void main() {
         expect: () => [
           isA<FieldCreatorState>().having((state) => state.step.fieldConfiguration?.label, 'label', 'New Label'),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -170,7 +168,7 @@ void main() {
             true,
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -187,7 +185,7 @@ void main() {
             'New Description',
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -200,7 +198,7 @@ void main() {
         expect: () => [
           isA<FieldCreatorState>().having((state) => state.step.fieldConfiguration?.required, 'required', true),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -217,7 +215,7 @@ void main() {
             true,
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -228,7 +226,7 @@ void main() {
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.toggleDefaultValue()),
         expect: () => [],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -245,7 +243,7 @@ void main() {
             false,
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -256,7 +254,7 @@ void main() {
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.toggleUnique()),
         expect: () => [],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
     });
 
@@ -275,7 +273,7 @@ void main() {
             200,
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -292,7 +290,7 @@ void main() {
             true,
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -303,7 +301,7 @@ void main() {
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateMaxLength(maxLength: '200')),
         expect: () => [],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -320,7 +318,7 @@ void main() {
             10,
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -331,7 +329,7 @@ void main() {
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateMinValue(minValue: '10')),
         expect: () => [],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -348,7 +346,7 @@ void main() {
             0,
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
     });
 
@@ -365,7 +363,7 @@ void main() {
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.goToSecurity()),
         expect: () => [isA<FieldCreatorState>().having((state) => state.step, 'step', isA<SetFieldLevelSecurity>())],
-        skip: 2, // Пропускаємо початкові стани
+        skip: 2,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -386,7 +384,7 @@ void main() {
             1,
           ),
         ],
-        skip: 2, // Пропускаємо початкові стани
+        skip: 2,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -397,7 +395,7 @@ void main() {
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.editSelectedField()),
         expect: () => [isA<FieldCreatorState>().having((state) => state.step, 'step', isA<SelectField>())],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
     });
 
@@ -421,7 +419,7 @@ void main() {
             true,
           ),
         ],
-        skip: 3, // Пропускаємо початкові стани
+        skip: 3,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -445,7 +443,7 @@ void main() {
             false,
           ),
         ],
-        skip: 5, // Пропускаємо початкові стани
+        skip: 5,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -468,7 +466,7 @@ void main() {
             true,
           ),
         ],
-        skip: 4, // Пропускаємо початкові стани
+        skip: 4,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -490,7 +488,7 @@ void main() {
             true,
           ),
         ],
-        skip: 3, // Пропускаємо початкові стани
+        skip: 3,
       );
     });
 
@@ -515,7 +513,7 @@ void main() {
             2,
           ),
         ],
-        skip: 2, // Пропускаємо початкові стани
+        skip: 2,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -526,7 +524,7 @@ void main() {
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.fetchTargetObjects()),
         expect: () => [],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -547,7 +545,7 @@ void main() {
             'Account',
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -564,7 +562,7 @@ void main() {
             OnDeleteAction.cascade,
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
     });
 
@@ -583,7 +581,7 @@ void main() {
             2,
           ),
         ],
-        skip: 2, // Пропускаємо початкові стани
+        skip: 2,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -594,7 +592,7 @@ void main() {
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.fetchPicklists()),
         expect: () => [],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -619,7 +617,7 @@ void main() {
             'custom',
           ),
         ],
-        skip: 2, // Пропускаємо початкові стани
+        skip: 2,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -636,7 +634,7 @@ void main() {
             true,
           ),
         ],
-        skip: 2, // Пропускаємо початкові стани
+        skip: 2,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -653,7 +651,7 @@ void main() {
             1,
           ),
         ],
-        skip: 2, // Пропускаємо початкові стани
+        skip: 2,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -676,7 +674,7 @@ void main() {
             1,
           ),
         ],
-        skip: 4, // Пропускаємо початкові стани
+        skip: 4,
       );
     });
 
@@ -697,7 +695,7 @@ void main() {
             isA<CurrencyDisplayFormat>(),
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -710,7 +708,7 @@ void main() {
           const FieldCreatorEvent.updateDisplayFormat(displayFormat: CurrencyDisplayFormat(precision: 15, scale: 3)),
         ),
         expect: () => [],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -727,7 +725,7 @@ void main() {
             isA<CurrencyDisplayFormat>(),
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -744,7 +742,7 @@ void main() {
             15,
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -761,7 +759,7 @@ void main() {
             true,
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -778,7 +776,7 @@ void main() {
             3,
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -795,7 +793,7 @@ void main() {
             true,
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
     });
 
@@ -829,7 +827,7 @@ void main() {
             true,
           ),
         ],
-        skip: 2, // Пропускаємо початкові стани
+        skip: 2,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -846,7 +844,7 @@ void main() {
             0,
           ),
         ],
-        skip: 1, // Пропускаємо початковий стан
+        skip: 1,
       );
     });
   });
