@@ -9,25 +9,23 @@ class AddButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(7),
-      onTap: onPressed,
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(7),
-          border: Border.all(color: AppColorLight.pxAction),
-        ),
-        padding: EdgeInsets.symmetric(horizontal: 8),
-        height: 32,
-        child: Row(
-          spacing: 4,
-          children: [
-            Assets.icons.plus.svg(width: 24, height: 24),
-            Text('Add', style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.pxAction)),
-          ],
-        ),
+  Widget build(BuildContext context) => InkWell(
+    borderRadius: BorderRadius.circular(7),
+    onTap: onPressed,
+    child: Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(7),
+        border: Border.all(color: AppColorLight.pxAction),
       ),
-    );
-  }
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      height: 32,
+      child: Row(
+        spacing: 4,
+        children: [
+          Assets.icons.plus.svg(width: 24, height: 24),
+          Text('Add', style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.pxAction)),
+        ],
+      ),
+    ),
+  );
 }

@@ -33,10 +33,10 @@ class PermissionSetItem extends StatelessWidget {
                   ? BoxDecoration(
                       color: AppColorLight.foregroundWhite,
                       borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: Color(0x1A111111)),
-                      boxShadow: [BoxShadow(color: Color(0x1A536BFF), blurRadius: 1, offset: Offset(0, 1))],
+                      border: Border.all(color: const Color(0x1A111111)),
+                      boxShadow: const [BoxShadow(color: Color(0x1A536BFF), blurRadius: 1, offset: Offset(0, 1))],
                     )
-                  : BoxDecoration(),
+                  : const BoxDecoration(),
               child: SizedBox(
                 width: 150,
                 child: Row(
@@ -54,7 +54,7 @@ class PermissionSetItem extends StatelessWidget {
                         }
                         return AppColorLight.pxBackground;
                       }),
-                      side: BorderSide(color: AppColorLight.gray3),
+                      side: const BorderSide(color: AppColorLight.gray3),
                       checkColor: AppColorLight.foregroundWhite,
                     ),
                     Text('Read', style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
@@ -69,10 +69,10 @@ class PermissionSetItem extends StatelessWidget {
                     ? BoxDecoration(
                         color: AppColorLight.foregroundWhite,
                         borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: Color(0x1A111111)),
-                        boxShadow: [BoxShadow(color: Color(0x1A536BFF), blurRadius: 1, offset: Offset(0, 1))],
+                        border: Border.all(color: const Color(0x1A111111)),
+                        boxShadow: const [BoxShadow(color: Color(0x1A536BFF), blurRadius: 1, offset: Offset(0, 1))],
                       )
-                    : BoxDecoration(),
+                    : const BoxDecoration(),
                 child: Row(
                   children: [
                     Checkbox(
@@ -88,7 +88,7 @@ class PermissionSetItem extends StatelessWidget {
                         }
                         return AppColorLight.pxBackground;
                       }),
-                      side: BorderSide(color: AppColorLight.gray3),
+                      side: const BorderSide(color: AppColorLight.gray3),
                       checkColor: AppColorLight.foregroundWhite,
                     ),
                     Text('Write', style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),

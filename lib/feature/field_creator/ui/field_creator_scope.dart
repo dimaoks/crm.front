@@ -13,13 +13,11 @@ class FieldCreatorScope extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => FieldCreatorBloc(
-        permissionRepository: PermissionRepositoryImpl(remoteDataSource: PermissionRemoteDataSourceImpl()),
-        metadataRepository: MetadataRepositoryImpl(remoteDataSource: MetadataRemoteDataSourceImpl()),
-      )..add(const FieldCreatorEvent.fetch()),
-      child: child,
-    );
-  }
+  Widget build(BuildContext context) => BlocProvider(
+    create: (context) => FieldCreatorBloc(
+      permissionRepository: PermissionRepositoryImpl(remoteDataSource: PermissionRemoteDataSourceImpl()),
+      metadataRepository: const MetadataRepositoryImpl(remoteDataSource: MetadataRemoteDataSourceImpl()),
+    )..add(const FieldCreatorEvent.fetch()),
+    child: child,
+  );
 }

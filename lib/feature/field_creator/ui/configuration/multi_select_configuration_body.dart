@@ -12,24 +12,22 @@ class MultiSelectConfigurationBody extends StatelessWidget {
   final MultiSelectFieldConfiguration configuration;
 
   @override
-  Widget build(BuildContext context) {
-    return BaseConfigurationBody(
-      configuration: configuration,
-      additionalFields: [
-        PlatformPicklistField(
-          label: 'Values',
-          items: configuration.values,
-          required: true,
-          hasDefault: false,
-          value: configuration.picklist,
-          onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updatePicklist(picklist: value)),
-          onAddPicklistOption: (value) =>
-              context.read<FieldCreatorBloc>().add(FieldCreatorEvent.addPicklistOption(option: value)),
-          onRemovePicklistOption: (value) =>
-              context.read<FieldCreatorBloc>().add(FieldCreatorEvent.removePicklistOption(option: value)),
-          emptyListPlaceholder: 'The list is empty. Start by adding a new value.',
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => BaseConfigurationBody(
+    configuration: configuration,
+    additionalFields: [
+      PlatformPicklistField(
+        label: 'Values',
+        items: configuration.values,
+        required: true,
+        hasDefault: false,
+        value: configuration.picklist,
+        onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updatePicklist(picklist: value)),
+        onAddPicklistOption: (value) =>
+            context.read<FieldCreatorBloc>().add(FieldCreatorEvent.addPicklistOption(option: value)),
+        onRemovePicklistOption: (value) =>
+            context.read<FieldCreatorBloc>().add(FieldCreatorEvent.removePicklistOption(option: value)),
+        emptyListPlaceholder: 'The list is empty. Start by adding a new value.',
+      ),
+    ],
+  );
 }

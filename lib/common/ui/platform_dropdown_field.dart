@@ -78,7 +78,7 @@ class _PlatformDropdownFieldState<T> extends State<PlatformDropdownField<T>> {
       _updateControllerText();
     }
 
-    if (!DeepCollectionEquality().equals(oldWidget.items, widget.items)) {
+    if (!const DeepCollectionEquality().equals(oldWidget.items, widget.items)) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (mounted) _itemsNotifier.value = widget.items;
       });
@@ -89,17 +89,15 @@ class _PlatformDropdownFieldState<T> extends State<PlatformDropdownField<T>> {
     _value = widget.labelBuilder(widget.value);
   }
 
-  OverlayEntry _createOutsideOverlayEntry() {
-    return OverlayEntry(
-      builder: (context) => Positioned.fill(
-        child: GestureDetector(
-          behavior: HitTestBehavior.translucent,
-          onTap: () => _hideOverlay(),
-          onHorizontalDragStart: (_) => _hideOverlay(),
-        ),
+  OverlayEntry _createOutsideOverlayEntry() => OverlayEntry(
+    builder: (context) => Positioned.fill(
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: () => _hideOverlay(),
+        onHorizontalDragStart: (_) => _hideOverlay(),
       ),
-    );
-  }
+    ),
+  );
 
   void _showOverlay() {
     if (_overlayEntry != null) return;
@@ -128,20 +126,20 @@ class _PlatformDropdownFieldState<T> extends State<PlatformDropdownField<T>> {
                   borderRadius: BorderRadius.circular(8),
                   color: AppColorLight.foregroundWhite,
                   border: Border.all(color: AppColorLight.foregroundWhite),
-                  boxShadow: [BoxShadow(offset: Offset(0, 4), blurRadius: 48, color: Color(0x1A21212A))],
+                  boxShadow: const [BoxShadow(offset: Offset(0, 4), blurRadius: 48, color: Color(0x1A21212A))],
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    widget.headerBuilder?.call(context, _hideOverlay) ?? SizedBox.shrink(),
+                    widget.headerBuilder?.call(context, _hideOverlay) ?? const SizedBox.shrink(),
                     Flexible(
                       child: ValueListenableBuilder<List<T>>(
                         valueListenable: _itemsNotifier,
                         builder: (context, items, _) => ListView.separated(
-                          padding: EdgeInsets.symmetric(horizontal: 4),
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
                           shrinkWrap: true,
                           itemCount: items.length,
-                          separatorBuilder: (context, index) => PlatformDivider(height: 1),
+                          separatorBuilder: (context, index) => const PlatformDivider(height: 1),
                           itemBuilder: (context, index) {
                             final item = items[index];
                             return GestureDetector(
@@ -229,7 +227,7 @@ class _PlatformDropdownFieldState<T> extends State<PlatformDropdownField<T>> {
                 borderRadius: BorderRadius.circular(4),
                 border: Border.all(color: hasError ? AppColorLight.pxAlert : AppColorLight.gray5),
               ),
-              padding: EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
 
               child: Row(
                 spacing: 8,

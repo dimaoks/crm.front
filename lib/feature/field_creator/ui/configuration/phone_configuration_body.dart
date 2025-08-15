@@ -8,7 +8,5 @@ class PhoneConfigurationBody extends StatelessWidget {
   final PhoneFieldConfiguration configuration;
 
   @override
-  Widget build(BuildContext context) {
-    return BaseConfigurationBody(configuration: configuration);
-  }
+  Widget build(BuildContext context) => BaseConfigurationBody(configuration: configuration);
 }

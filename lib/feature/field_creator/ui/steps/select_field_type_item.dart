@@ -12,38 +12,36 @@ class SelectFieldTypeItem extends StatelessWidget {
   final FieldType fieldType;
 
   @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.selectFieldType(fieldType: fieldType)),
-      child: Container(
-        padding: const EdgeInsets.all(6),
-        decoration: BoxDecoration(
-          border: Border.all(
-            color: AppColorLight.pxSubtleShadeBorders,
-            width: 1,
-            strokeAlign: BorderSide.strokeAlignInside,
-          ),
-          color: AppColorLight.pxHoverAccent,
-          borderRadius: BorderRadius.circular(4),
-          boxShadow: [BoxShadow(color: Color(0x1A536BFF), blurRadius: 1, spreadRadius: 0, offset: const Offset(0, 1))],
+  Widget build(BuildContext context) => InkWell(
+    onTap: () => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.selectFieldType(fieldType: fieldType)),
+    child: Container(
+      padding: const EdgeInsets.all(6),
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: AppColorLight.pxSubtleShadeBorders,
+          width: 1,
+          strokeAlign: BorderSide.strokeAlignInside,
         ),
-        child: Row(
-          children: [
-            SizedBox.square(
-              dimension: 20,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColorLight.gray4, width: 1),
-                ),
+        color: AppColorLight.pxHoverAccent,
+        borderRadius: BorderRadius.circular(4),
+        boxShadow: const [BoxShadow(color: Color(0x1A536BFF), blurRadius: 1, spreadRadius: 0, offset: Offset(0, 1))],
+      ),
+      child: Row(
+        children: [
+          SizedBox.square(
+            dimension: 20,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: AppColorLight.gray4, width: 1),
               ),
             ),
-            SizedBox(width: 8),
-            Padding(padding: const EdgeInsets.only(right: 4), child: fieldType.icon.svg(width: 18, height: 18)),
-            Text(fieldType.label, style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1)),
-          ],
-        ),
+          ),
+          const SizedBox(width: 8),
+          Padding(padding: const EdgeInsets.only(right: 4), child: fieldType.icon.svg(width: 18, height: 18)),
+          Text(fieldType.label, style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1)),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }

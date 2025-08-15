@@ -14,21 +14,18 @@ class TextAreaConfigurationBody extends StatelessWidget {
   final TextAreaFieldConfiguration configuration;
 
   @override
-  Widget build(BuildContext context) {
-    return BaseConfigurationBody(
-      configuration: configuration,
-      additionalFields: [
-        PlatformTextField(
-          label: 'Max length',
-          required: true,
-          initialValue: configuration.maxLength.toString(),
-          hasError: configuration.errors[Field.maxLength] ?? false,
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          onChanged: (value) =>
-              context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateMaxLength(maxLength: value)),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => BaseConfigurationBody(
+    configuration: configuration,
+    additionalFields: [
+      PlatformTextField(
+        label: 'Max length',
+        required: true,
+        initialValue: configuration.maxLength.toString(),
+        hasError: configuration.errors[Field.maxLength] ?? false,
+        keyboardType: TextInputType.number,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+        onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateMaxLength(maxLength: value)),
+      ),
+    ],
+  );
 }

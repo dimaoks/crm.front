@@ -21,21 +21,21 @@ sealed class FieldConfiguration with _$FieldConfiguration {
   });
 
   factory FieldConfiguration.fromFieldType(FieldType fieldType) => switch (fieldType) {
-    FieldType.plainText => FieldConfiguration.plainText(),
-    FieldType.email => FieldConfiguration.email(),
-    FieldType.phone => FieldConfiguration.phone(),
-    FieldType.url => FieldConfiguration.url(),
-    FieldType.textArea => FieldConfiguration.textArea(),
-    FieldType.richText => FieldConfiguration.richText(),
-    FieldType.integer => FieldConfiguration.integer(),
-    FieldType.decimal => FieldConfiguration.decimal(),
-    FieldType.boolean => FieldConfiguration.boolean(),
-    FieldType.date => FieldConfiguration.date(),
-    FieldType.dateTime => FieldConfiguration.dateTime(),
-    FieldType.time => FieldConfiguration.time(),
-    FieldType.reference => FieldConfiguration.reference(),
-    FieldType.singleSelect => FieldConfiguration.singleSelect(),
-    FieldType.multiSelect => FieldConfiguration.multiSelect(),
+    FieldType.plainText => const FieldConfiguration.plainText(),
+    FieldType.email => const FieldConfiguration.email(),
+    FieldType.phone => const FieldConfiguration.phone(),
+    FieldType.url => const FieldConfiguration.url(),
+    FieldType.textArea => const FieldConfiguration.textArea(),
+    FieldType.richText => const FieldConfiguration.richText(),
+    FieldType.integer => const FieldConfiguration.integer(),
+    FieldType.decimal => const FieldConfiguration.decimal(),
+    FieldType.boolean => const FieldConfiguration.boolean(),
+    FieldType.date => const FieldConfiguration.date(),
+    FieldType.dateTime => const FieldConfiguration.dateTime(),
+    FieldType.time => const FieldConfiguration.time(),
+    FieldType.reference => const FieldConfiguration.reference(),
+    FieldType.singleSelect => const FieldConfiguration.singleSelect(),
+    FieldType.multiSelect => const FieldConfiguration.multiSelect(),
   };
 
   const factory FieldConfiguration.plainText({
@@ -259,15 +259,15 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     UrlFieldConfiguration() => {},
     TextAreaFieldConfiguration(:final maxLength) => {'maxLength': maxLength},
     RichTextFieldConfiguration() => {},
-    IntegerFieldConfiguration(:final minValue) => {"minValue": minValue},
+    IntegerFieldConfiguration(:final minValue) => {'minValue': minValue},
     DecimalFieldConfiguration(:final displayFormat) => switch (displayFormat) {
       CurrencyDisplayFormat(:final precision, :final scale, :final currencyCode) => {
-        "precision": precision,
-        "scale": scale,
-        "displayFormat": "Currency",
-        "currencyCode": currencyCode.toJson(),
+        'precision': precision,
+        'scale': scale,
+        'displayFormat': 'Currency',
+        'currencyCode': currencyCode.toJson(),
       },
-      DecimalDisplayFormat(:final precision, :final scale) => {"precision": precision, "scale": scale},
+      DecimalDisplayFormat(:final precision, :final scale) => {'precision': precision, 'scale': scale},
     },
 
     //       "precision": 18,
@@ -285,10 +285,10 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     SingleSelectFieldConfiguration(:final restrictToList, :final picklist) => {
       if (restrictToList) 'restrictToList': restrictToList,
       if (restrictToList)
-        "valueSet": [
-          {"label": "Cardiology", "apiValue": "Cardiology", "isDefault": false},
-          {"label": "Oncology", "apiValue": "Oncology", "isDefault": false},
-          {"label": "Neurology", "apiValue": "Neurology", "isDefault": false},
+        'valueSet': [
+          {'label': 'Cardiology', 'apiValue': 'Cardiology', 'isDefault': false},
+          {'label': 'Oncology', 'apiValue': 'Oncology', 'isDefault': false},
+          {'label': 'Neurology', 'apiValue': 'Neurology', 'isDefault': false},
         ]
       else if (picklist.id.isNotEmpty)
         'valueSetId': picklist.id,
@@ -296,26 +296,24 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     MultiSelectFieldConfiguration(:final restrictToList, :final picklist) => {
       if (restrictToList) 'restrictToList': restrictToList,
       if (!restrictToList)
-        "valueSet": [
-          {"label": "Cardiology", "apiValue": "Cardiology", "isDefault": false},
-          {"label": "Oncology", "apiValue": "Oncology", "isDefault": false},
-          {"label": "Neurology", "apiValue": "Neurology", "isDefault": false},
+        'valueSet': [
+          {'label': 'Cardiology', 'apiValue': 'Cardiology', 'isDefault': false},
+          {'label': 'Oncology', 'apiValue': 'Oncology', 'isDefault': false},
+          {'label': 'Neurology', 'apiValue': 'Neurology', 'isDefault': false},
         ]
       else if (picklist.id.isNotEmpty)
         'valueSetId': picklist.id,
     },
   };
 
-  Map<String, dynamic> toJson() {
-    return {
-      "label": label,
-      "apiName": apiName,
-      "description": description,
-      "required": required,
-      "type": type,
-      "subtype": subtype,
-      "config": config,
-      'permissions': permissions.entries.map((e) => e.value.toJson()).toList(),
-    };
-  }
+  Map<String, dynamic> toJson() => {
+    'label': label,
+    'apiName': apiName,
+    'description': description,
+    'required': required,
+    'type': type,
+    'subtype': subtype,
+    'config': config,
+    'permissions': permissions.entries.map((e) => e.value.toJson()).toList(),
+  };
 }

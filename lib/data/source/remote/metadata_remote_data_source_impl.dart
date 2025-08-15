@@ -23,7 +23,5 @@ final class MetadataRemoteDataSourceImpl implements MetadataRemoteDataSource {
   const MetadataRemoteDataSourceImpl();
 
   @override
-  Future<List<ObjectMetadataDto>> getObjects() async {
-    return _mockObjects;
-  }
+  Future<List<ObjectMetadataDto>> getObjects() async => _mockObjects;
 }

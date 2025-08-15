@@ -38,38 +38,36 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      spacing: 16,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        PlatformTextField(
-          label: 'Label',
-          required: true,
-          initialValue: widget.configuration.label,
-          hasError: widget.configuration.errors[Field.label] ?? false,
-          onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateLabel(label: value)),
-        ),
-        PlatformTextField(label: 'API name', readOnly: true, canCopy: true, controller: _apiNameController),
-        PlatformTextField(
-          label: 'Description',
-          minLines: 4,
-          maxLines: 4,
-          onChanged: (value) =>
-              context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateDescription(description: value)),
-        ),
-        PlatformSwitch(
-          label: 'Required',
-          value: widget.configuration.required,
-          onChanged: (_) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleFieldRequired()),
-          hint: 'Always require a value in this field in order to save a record',
-        ),
-        if (widget.additionalFields.isNotEmpty) ...[
-          PlatformDivider(),
-          Text('Field specific values', style: AppTypography.pxH2.copyWith(color: AppColorLight.gray2)),
-          ...widget.additionalFields,
-        ],
+  Widget build(BuildContext context) => Column(
+    spacing: 16,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      PlatformTextField(
+        label: 'Label',
+        required: true,
+        initialValue: widget.configuration.label,
+        hasError: widget.configuration.errors[Field.label] ?? false,
+        onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateLabel(label: value)),
+      ),
+      PlatformTextField(label: 'API name', readOnly: true, canCopy: true, controller: _apiNameController),
+      PlatformTextField(
+        label: 'Description',
+        minLines: 4,
+        maxLines: 4,
+        onChanged: (value) =>
+            context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateDescription(description: value)),
+      ),
+      PlatformSwitch(
+        label: 'Required',
+        value: widget.configuration.required,
+        onChanged: (_) => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.toggleFieldRequired()),
+        hint: 'Always require a value in this field in order to save a record',
+      ),
+      if (widget.additionalFields.isNotEmpty) ...[
+        const PlatformDivider(),
+        Text('Field specific values', style: AppTypography.pxH2.copyWith(color: AppColorLight.gray2)),
+        ...widget.additionalFields,
       ],
-    );
-  }
+    ],
+  );
 }

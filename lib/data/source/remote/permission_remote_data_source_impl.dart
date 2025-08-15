@@ -5,11 +5,9 @@ final class PermissionRemoteDataSourceImpl extends PermissionRemoteDataSource {
   PermissionRemoteDataSourceImpl();
 
   @override
-  Future<List<PermissionSetDto>> getPermissionSets() async {
-    return [
-      PermissionSetDto(id: 'perm_set_admin_001', label: 'System Administrator'),
-      PermissionSetDto(id: 'perm_set_medical_rep_002', label: 'Medical Rep'),
-      PermissionSetDto(id: 'perm_set_msl_003', label: 'Medical Science Liaison'),
-    ];
-  }
+  Future<List<PermissionSetDto>> getPermissionSets() async => [
+    const PermissionSetDto(id: 'perm_set_admin_001', label: 'System Administrator'),
+    const PermissionSetDto(id: 'perm_set_medical_rep_002', label: 'Medical Rep'),
+    const PermissionSetDto(id: 'perm_set_msl_003', label: 'Medical Science Liaison'),
+  ];
 }

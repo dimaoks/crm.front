@@ -74,7 +74,6 @@ linter:
     no_self_assignments: true
     await_only_futures: true
     avoid_web_libraries_in_flutter: true
-    prefer_relative_imports: true
     avoid_escaping_inner_quotes: true
     use_key_in_widget_constructors: true
     avoid_void_async: true

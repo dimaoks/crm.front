@@ -12,24 +12,22 @@ class IntegerConfigurationBody extends StatelessWidget {
   final IntegerFieldConfiguration configuration;
 
   @override
-  Widget build(BuildContext context) {
-    return BaseConfigurationBody(
-      configuration: configuration,
-      additionalFields: [
-        TextFormField(
-          maxLines: 1,
-          initialValue: configuration.minValue.toString(),
-          onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateMinValue(minValue: value)),
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          decoration: InputDecoration(
-            labelText: 'Min Value',
-            hintText: 'Enter your min value here',
-            alignLabelWithHint: true,
-            border: OutlineInputBorder(),
-          ),
+  Widget build(BuildContext context) => BaseConfigurationBody(
+    configuration: configuration,
+    additionalFields: [
+      TextFormField(
+        maxLines: 1,
+        initialValue: configuration.minValue.toString(),
+        onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateMinValue(minValue: value)),
+        keyboardType: TextInputType.number,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+        decoration: const InputDecoration(
+          labelText: 'Min Value',
+          hintText: 'Enter your min value here',
+          alignLabelWithHint: true,
+          border: OutlineInputBorder(),
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
 }

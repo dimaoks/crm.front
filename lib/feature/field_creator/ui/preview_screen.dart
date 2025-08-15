@@ -7,10 +7,8 @@ class PreviewScreen extends StatelessWidget {
   final Map<String, dynamic> configuration;
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Preview'), centerTitle: false),
-      body: InteractiveJsonPreview(data: configuration),
-    );
-  }
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Preview'), centerTitle: false),
+    body: InteractiveJsonPreview(data: configuration),
+  );
 }

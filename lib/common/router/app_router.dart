@@ -10,7 +10,7 @@ final class AppRouter {
     routes: [
       GoRoute(
         path: '/',
-        builder: (_, _) => FieldCreatorScope(child: FieldCreatorScreen()),
+        builder: (_, _) => const FieldCreatorScope(child: FieldCreatorScreen()),
         routes: [
           GoRoute(
             path: 'preview',

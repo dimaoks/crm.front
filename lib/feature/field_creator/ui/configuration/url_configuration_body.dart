@@ -8,7 +8,5 @@ class UrlConfigurationBody extends StatelessWidget {
   final UrlFieldConfiguration configuration;
 
   @override
-  Widget build(BuildContext context) {
-    return BaseConfigurationBody(configuration: configuration);
-  }
+  Widget build(BuildContext context) => BaseConfigurationBody(configuration: configuration);
 }

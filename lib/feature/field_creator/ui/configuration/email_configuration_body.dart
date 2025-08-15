@@ -12,17 +12,15 @@ class EmailConfigurationBody extends StatelessWidget {
   final EmailFieldConfiguration configuration;
 
   @override
-  Widget build(BuildContext context) {
-    return BaseConfigurationBody(
-      configuration: configuration,
-      additionalFields: [
-        PlatformSwitch(
-          label: 'Unique',
-          value: configuration.unique,
-          onChanged: (_) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleUnique()),
-          hint: 'Do not allow duplicate values.',
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => BaseConfigurationBody(
+    configuration: configuration,
+    additionalFields: [
+      PlatformSwitch(
+        label: 'Unique',
+        value: configuration.unique,
+        onChanged: (_) => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.toggleUnique()),
+        hint: 'Do not allow duplicate values.',
+      ),
+    ],
+  );
 }
