@@ -175,7 +175,6 @@ void main() {
           ]),
         ],
         verify: (_) => verify(() => mockRepository.getObjects()).called(2),
-        wait: const Duration(milliseconds: 200),
       );
     });
 
