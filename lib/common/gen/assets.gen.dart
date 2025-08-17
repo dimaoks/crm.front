@@ -41,6 +41,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/copy.svg
   SvgGenImage get copy => const SvgGenImage('assets/icons/copy.svg');
 
+  /// File path: assets/icons/cube.svg
+  SvgGenImage get cube => const SvgGenImage('assets/icons/cube.svg');
+
   /// File path: assets/icons/link.svg
   SvgGenImage get link => const SvgGenImage('assets/icons/link.svg');
 
@@ -77,6 +80,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/search.svg
   SvgGenImage get search => const SvgGenImage('assets/icons/search.svg');
 
+  /// File path: assets/icons/shapes.svg
+  SvgGenImage get shapes => const SvgGenImage('assets/icons/shapes.svg');
+
   /// File path: assets/icons/textT.svg
   SvgGenImage get textT => const SvgGenImage('assets/icons/textT.svg');
 
@@ -96,6 +102,7 @@ class $AssetsIconsGen {
     caretUpDown,
     clock,
     copy,
+    cube,
     link,
     listCheck,
     listChecks,
@@ -108,6 +115,7 @@ class $AssetsIconsGen {
     plus,
     required,
     search,
+    shapes,
     textT,
     textbox,
     toggleRight,

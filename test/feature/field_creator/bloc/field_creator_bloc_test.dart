@@ -7,6 +7,7 @@ import 'package:platform_admin/domain/model/field.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/domain/model/field_type.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
+import 'package:platform_admin/domain/model/object_type.dart';
 import 'package:platform_admin/domain/model/on_delete_action.dart';
 import 'package:platform_admin/domain/model/permission_set.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
@@ -106,8 +107,20 @@ void main() {
         build: () {
           when(() => mockMetadataRepository.getObjects()).thenAnswer(
             (_) async => [
-              const ObjectMetadata(label: 'Account', apiName: 'Account'),
-              const ObjectMetadata(label: 'Contact', apiName: 'Contact'),
+              const ObjectMetadata(
+                id: '1',
+                label: 'Account',
+                apiName: 'Account',
+                type: ObjectType.custom,
+                description: 'Account object',
+              ),
+              const ObjectMetadata(
+                id: '1',
+                label: 'Contact',
+                apiName: 'Contact',
+                type: ObjectType.custom,
+                description: 'Contact object',
+              ),
             ],
           );
           return bloc;
@@ -499,8 +512,20 @@ void main() {
           bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.reference));
           when(() => mockMetadataRepository.getObjects()).thenAnswer(
             (_) async => [
-              const ObjectMetadata(label: 'Account', apiName: 'Account'),
-              const ObjectMetadata(label: 'Contact', apiName: 'Contact'),
+              const ObjectMetadata(
+                id: '1',
+                label: 'Account',
+                apiName: 'Account',
+                type: ObjectType.custom,
+                description: 'Account object',
+              ),
+              const ObjectMetadata(
+                id: '2',
+                label: 'Contact',
+                apiName: 'Contact',
+                type: ObjectType.custom,
+                description: 'Contact object',
+              ),
             ],
           );
           return bloc;
@@ -535,7 +560,13 @@ void main() {
         },
         act: (bloc) => bloc.add(
           const FieldCreatorEvent.updateTargetObject(
-            targetObject: ObjectMetadata(label: 'Account', apiName: 'Account'),
+            targetObject: ObjectMetadata(
+              id: '1',
+              label: 'Account',
+              apiName: 'Account',
+              type: ObjectType.custom,
+              description: 'Account object',
+            ),
           ),
         ),
         expect: () => [

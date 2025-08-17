@@ -4,6 +4,8 @@ import 'package:platform_admin/data/repository/metadata_repository_impl.dart';
 import 'package:platform_admin/data/repository/permission_repository_impl.dart';
 import 'package:platform_admin/data/source/remote/metadata_remote_data_source_impl.dart';
 import 'package:platform_admin/data/source/remote/permission_remote_data_source_impl.dart';
+import 'package:platform_admin/domain/repository/metadata_repository.dart';
+import 'package:platform_admin/domain/repository/permission_repository.dart';
 
 final class FieldCreatorModule extends DiModule {
   const FieldCreatorModule();
@@ -21,10 +23,12 @@ final class FieldCreatorModule extends DiModule {
 
     getIt.pushNewScope(scopeName: _scopeName);
 
-    getIt.registerCachedFactory(
+    getIt.registerCachedFactory<PermissionRepository>(
       () => const PermissionRepositoryImpl(remoteDataSource: PermissionRemoteDataSourceImpl()),
     );
-    getIt.registerCachedFactory(() => const MetadataRepositoryImpl(remoteDataSource: MetadataRemoteDataSourceImpl()));
+    getIt.registerCachedFactory<MetadataRepository>(
+      () => const MetadataRepositoryImpl(remoteDataSource: MetadataRemoteDataSourceImpl()),
+    );
   }
 
   @override

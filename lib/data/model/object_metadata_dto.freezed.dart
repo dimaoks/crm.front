@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ObjectMetadataDto {
 
- String get label; String get apiName;
+ String get id; String get label; String get apiName; String get type; String get description;
 /// Create a copy of ObjectMetadataDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $ObjectMetadataDtoCopyWith<ObjectMetadataDto> get copyWith => _$ObjectMetadataDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ObjectMetadataDto&&(identical(other.label, label) || other.label == label)&&(identical(other.apiName, apiName) || other.apiName == apiName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ObjectMetadataDto&&(identical(other.id, id) || other.id == id)&&(identical(other.label, label) || other.label == label)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,label,apiName);
+int get hashCode => Object.hash(runtimeType,id,label,apiName,type,description);
 
 @override
 String toString() {
-  return 'ObjectMetadataDto(label: $label, apiName: $apiName)';
+  return 'ObjectMetadataDto(id: $id, label: $label, apiName: $apiName, type: $type, description: $description)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $ObjectMetadataDtoCopyWith<$Res>  {
   factory $ObjectMetadataDtoCopyWith(ObjectMetadataDto value, $Res Function(ObjectMetadataDto) _then) = _$ObjectMetadataDtoCopyWithImpl;
 @useResult
 $Res call({
- String label, String apiName
+ String id, String label, String apiName, String type, String description
 });
 
 
@@ -65,10 +65,13 @@ class _$ObjectMetadataDtoCopyWithImpl<$Res>
 
 /// Create a copy of ObjectMetadataDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? label = null,Object? apiName = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? label = null,Object? apiName = null,Object? type = null,Object? description = null,}) {
   return _then(_self.copyWith(
-label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String,apiName: null == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -154,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String label,  String apiName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String label,  String apiName,  String type,  String description)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ObjectMetadataDto() when $default != null:
-return $default(_that.label,_that.apiName);case _:
+return $default(_that.id,_that.label,_that.apiName,_that.type,_that.description);case _:
   return orElse();
 
 }
@@ -175,10 +178,10 @@ return $default(_that.label,_that.apiName);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String label,  String apiName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String label,  String apiName,  String type,  String description)  $default,) {final _that = this;
 switch (_that) {
 case _ObjectMetadataDto():
-return $default(_that.label,_that.apiName);case _:
+return $default(_that.id,_that.label,_that.apiName,_that.type,_that.description);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +198,10 @@ return $default(_that.label,_that.apiName);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String label,  String apiName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String label,  String apiName,  String type,  String description)?  $default,) {final _that = this;
 switch (_that) {
 case _ObjectMetadataDto() when $default != null:
-return $default(_that.label,_that.apiName);case _:
+return $default(_that.id,_that.label,_that.apiName,_that.type,_that.description);case _:
   return null;
 
 }
@@ -210,11 +213,14 @@ return $default(_that.label,_that.apiName);case _:
 @JsonSerializable()
 
 class _ObjectMetadataDto implements ObjectMetadataDto {
-  const _ObjectMetadataDto({required this.label, required this.apiName});
+  const _ObjectMetadataDto({required this.id, required this.label, required this.apiName, required this.type, required this.description});
   factory _ObjectMetadataDto.fromJson(Map<String, dynamic> json) => _$ObjectMetadataDtoFromJson(json);
 
+@override final  String id;
 @override final  String label;
 @override final  String apiName;
+@override final  String type;
+@override final  String description;
 
 /// Create a copy of ObjectMetadataDto
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +235,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ObjectMetadataDto&&(identical(other.label, label) || other.label == label)&&(identical(other.apiName, apiName) || other.apiName == apiName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ObjectMetadataDto&&(identical(other.id, id) || other.id == id)&&(identical(other.label, label) || other.label == label)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,label,apiName);
+int get hashCode => Object.hash(runtimeType,id,label,apiName,type,description);
 
 @override
 String toString() {
-  return 'ObjectMetadataDto(label: $label, apiName: $apiName)';
+  return 'ObjectMetadataDto(id: $id, label: $label, apiName: $apiName, type: $type, description: $description)';
 }
 
 
@@ -249,7 +255,7 @@ abstract mixin class _$ObjectMetadataDtoCopyWith<$Res> implements $ObjectMetadat
   factory _$ObjectMetadataDtoCopyWith(_ObjectMetadataDto value, $Res Function(_ObjectMetadataDto) _then) = __$ObjectMetadataDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String label, String apiName
+ String id, String label, String apiName, String type, String description
 });
 
 
@@ -266,10 +272,13 @@ class __$ObjectMetadataDtoCopyWithImpl<$Res>
 
 /// Create a copy of ObjectMetadataDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? apiName = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? label = null,Object? apiName = null,Object? type = null,Object? description = null,}) {
   return _then(_ObjectMetadataDto(
-label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String,apiName: null == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

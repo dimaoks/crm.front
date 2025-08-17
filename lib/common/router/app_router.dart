@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
-import 'package:platform_admin/feature/field_creator/di/field_creator_scope.dart';
-import 'package:platform_admin/feature/field_creator/ui/field_creator_screen.dart';
-import 'package:platform_admin/feature/field_creator/ui/preview_screen.dart';
+import 'package:platform_admin/feature/object/ui/object_screen.dart';
+import 'package:platform_admin/feature/object_list/di/object_list_scope.dart';
+import 'package:platform_admin/feature/object_list/ui/object_list_screen.dart';
 
 final class AppRouter {
   const AppRouter._();
@@ -10,13 +10,8 @@ final class AppRouter {
     routes: [
       GoRoute(
         path: '/',
-        builder: (_, _) => const FieldCreatorScope(child: FieldCreatorScreen()),
-        routes: [
-          GoRoute(
-            path: 'preview',
-            builder: (context, state) => PreviewScreen(configuration: state.extra as Map<String, dynamic>),
-          ),
-        ],
+        builder: (_, _) => const ObjectListScope(child: ObjectListScreen()),
+        routes: [GoRoute(path: ':id', builder: (_, __) => const ObjectScreen())],
       ),
     ],
   );

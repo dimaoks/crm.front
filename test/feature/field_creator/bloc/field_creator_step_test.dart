@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:platform_admin/domain/model/display_format.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
+import 'package:platform_admin/domain/model/object_type.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
 import 'package:platform_admin/domain/model/picklist_option.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_step.dart';
@@ -280,7 +281,13 @@ void main() {
           const step = FieldCreatorStep.configureSelectedField(
             fieldConfiguration: ReferenceFieldConfiguration(
               label: 'Reference Field',
-              targetObject: ObjectMetadata(label: 'Account', apiName: 'Account'),
+              targetObject: ObjectMetadata(
+                id: '1',
+                label: 'Account',
+                apiName: 'Account',
+                type: ObjectType.custom,
+                description: 'Account object',
+              ),
             ),
           );
           expect(step.valid, isTrue);
@@ -290,7 +297,13 @@ void main() {
           const step = FieldCreatorStep.configureSelectedField(
             fieldConfiguration: ReferenceFieldConfiguration(
               label: '',
-              targetObject: ObjectMetadata(label: 'Account', apiName: 'Account'),
+              targetObject: ObjectMetadata(
+                id: '1',
+                label: 'Account',
+                apiName: 'Account',
+                type: ObjectType.custom,
+                description: 'Account object',
+              ),
             ),
           );
           expect(step.valid, isFalse);
