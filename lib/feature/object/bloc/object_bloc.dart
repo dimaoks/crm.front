@@ -96,7 +96,7 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
             ...field.permissions.entries.map(
               (e) => {
                 'definition': {
-                  'permissionSetId': e.value.id,
+                  'permissionSetApiName': e.value.id,
                   'permissions': [
                     {
                       'component': '${object.value.apiName}.${field.apiName}',
