@@ -47,7 +47,7 @@ class _PlatformPicklistFieldState extends State<PlatformPicklistField> {
 
   @override
   Widget build(BuildContext context) {
-    final border = OutlineInputBorder(borderSide: BorderSide(color: AppColorLight.gray5, width: 1));
+    const border = OutlineInputBorder(borderSide: BorderSide(color: AppColorLight.gray5, width: 1));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -80,7 +80,7 @@ class _PlatformPicklistFieldState extends State<PlatformPicklistField> {
                   ),
                 ),
               ),
-              PlatformDivider(height: 4, thickness: 4),
+              const PlatformDivider(height: 4, thickness: 4),
             ],
           ),
         ),
@@ -120,13 +120,13 @@ class _PlatformPicklistFieldState extends State<PlatformPicklistField> {
                   Expanded(
                     child: TextFormField(
                       controller: _controller,
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         focusColor: AppColorLight.gray4,
                         fillColor: AppColorLight.pxShadedBackground,
                         border: border,
                         enabledBorder: border,
                         focusedBorder: border,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 7),
                         constraints: BoxConstraints(maxHeight: 32),
                       ),
                       cursorHeight: 14,
@@ -153,12 +153,12 @@ class _PlatformPicklistFieldState extends State<PlatformPicklistField> {
                 padding: const EdgeInsets.only(top: 2, left: 8),
                 child: Text(
                   'You may enter multiple values separated by line breaks',
-                  style: AppTypography.pxFineprint.copyWith(color: AppColorLight.gray3),
+                  style: AppTypography.pxFinePrint.copyWith(color: AppColorLight.gray3),
                 ),
               ),
             ],
           ),
-          secondChild: SizedBox.shrink(),
+          secondChild: const SizedBox.shrink(),
           crossFadeState: widget.value.id.isEmpty ? CrossFadeState.showFirst : CrossFadeState.showSecond,
           duration: Durations.medium1,
         ),

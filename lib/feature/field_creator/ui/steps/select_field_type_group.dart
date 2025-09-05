@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:platform_admin/domain/model/field_type.dart';
+import 'package:platform_admin/domain/model/field_subtype.dart';
 import 'package:platform_admin/feature/field_creator/ui/steps/select_field_type_group_item.dart';
 import 'package:platform_admin/feature/field_creator/ui/steps/select_field_type_item.dart';
 
@@ -7,66 +7,64 @@ class SelectFieldTypeGroup extends StatelessWidget {
   const SelectFieldTypeGroup({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: Column(
-        spacing: 16,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SelectFieldTypeGroupItem(
-            title: 'Text inputs',
-            children: [
-              SelectFieldTypeItem(fieldType: FieldType.plainText),
-              SelectFieldTypeItem(fieldType: FieldType.email),
-              SelectFieldTypeItem(fieldType: FieldType.phone),
-              SelectFieldTypeItem(fieldType: FieldType.url),
-              SelectFieldTypeItem(fieldType: FieldType.textArea),
-              SelectFieldTypeItem(fieldType: FieldType.richText),
-            ],
-          ),
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.only(bottom: 16),
+    child: Column(
+      spacing: 16,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SelectFieldTypeGroupItem(
+          title: 'Text inputs',
+          children: [
+            SelectFieldTypeItem(fieldType: FieldSubtype.plainText),
+            SelectFieldTypeItem(fieldType: FieldSubtype.email),
+            SelectFieldTypeItem(fieldType: FieldSubtype.phone),
+            SelectFieldTypeItem(fieldType: FieldSubtype.url),
+            SelectFieldTypeItem(fieldType: FieldSubtype.textArea),
+            SelectFieldTypeItem(fieldType: FieldSubtype.richText),
+          ],
+        ),
 
-          SelectFieldTypeGroupItem(
-            title: 'Number inputs',
-            children: [
-              SelectFieldTypeItem(fieldType: FieldType.integer),
-              SelectFieldTypeItem(fieldType: FieldType.decimal),
-            ],
-          ),
+        SelectFieldTypeGroupItem(
+          title: 'Number inputs',
+          children: [
+            SelectFieldTypeItem(fieldType: FieldSubtype.integer),
+            SelectFieldTypeItem(fieldType: FieldSubtype.decimal),
+          ],
+        ),
 
-          SelectFieldTypeGroupItem(
-            title: 'Reference',
-            children: [SelectFieldTypeItem(fieldType: FieldType.reference)],
-          ),
+        SelectFieldTypeGroupItem(
+          title: 'Reference',
+          children: [SelectFieldTypeItem(fieldType: FieldSubtype.reference)],
+        ),
 
-          SelectFieldTypeGroupItem(
-            title: 'Lists',
-            children: [
-              SelectFieldTypeItem(fieldType: FieldType.singleSelect),
-              SelectFieldTypeItem(fieldType: FieldType.multiSelect),
-            ],
-          ),
+        SelectFieldTypeGroupItem(
+          title: 'Lists',
+          children: [
+            SelectFieldTypeItem(fieldType: FieldSubtype.singleSelect),
+            SelectFieldTypeItem(fieldType: FieldSubtype.multiSelect),
+          ],
+        ),
 
-          SelectFieldTypeGroupItem(
-            title: 'Date and time',
-            children: [
-              SelectFieldTypeItem(fieldType: FieldType.date),
-              SelectFieldTypeItem(fieldType: FieldType.time),
-              SelectFieldTypeItem(fieldType: FieldType.dateTime),
-            ],
-          ),
+        SelectFieldTypeGroupItem(
+          title: 'Date and time',
+          children: [
+            SelectFieldTypeItem(fieldType: FieldSubtype.date),
+            SelectFieldTypeItem(fieldType: FieldSubtype.time),
+            SelectFieldTypeItem(fieldType: FieldSubtype.dateTime),
+          ],
+        ),
 
-          SelectFieldTypeGroupItem(
-            title: 'Misc',
-            children: [
-              SelectFieldTypeItem(fieldType: FieldType.boolean),
+        SelectFieldTypeGroupItem(
+          title: 'Misc',
+          children: [
+            SelectFieldTypeItem(fieldType: FieldSubtype.boolean),
 
-              // SelectFieldTypeItem(fieldType: FieldType.formula),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
+            // SelectFieldTypeItem(fieldType: FieldType.formula),
+          ],
+        ),
+      ],
+    ),
+  );
 }

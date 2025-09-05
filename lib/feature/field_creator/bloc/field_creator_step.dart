@@ -16,6 +16,11 @@ sealed class FieldCreatorStep with _$FieldCreatorStep {
   const factory FieldCreatorStep.setFieldLevelSecurity({required FieldConfiguration fieldConfiguration}) =
       SetFieldLevelSecurity;
 
+  const factory FieldCreatorStep.editSelectedField({
+    required FieldConfiguration fieldConfiguration,
+    required FieldConfiguration originalFieldConfiguration,
+  }) = EditSelectedField;
+
   bool get valid => switch (this) {
     SelectField() => true,
     ConfigureSelectedField() => switch (fieldConfiguration) {
@@ -42,5 +47,14 @@ sealed class FieldCreatorStep with _$FieldCreatorStep {
       null => false,
     },
     SetFieldLevelSecurity() => true,
+    EditSelectedField(:final fieldConfiguration, :final originalFieldConfiguration) =>
+      fieldConfiguration.label.isNotEmpty &&
+          fieldConfiguration.permissions.isNotEmpty &&
+          (fieldConfiguration.label != originalFieldConfiguration.label ||
+              fieldConfiguration.description != originalFieldConfiguration.description ||
+              !const DeepCollectionEquality().equals(
+                fieldConfiguration.permissions.values.toList(),
+                originalFieldConfiguration.permissions.values.toList(),
+              )),
   };
 }

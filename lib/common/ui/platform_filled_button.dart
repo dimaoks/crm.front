@@ -25,28 +25,28 @@ class PlatformFilledButton extends StatelessWidget {
           decoration: BoxDecoration(
             boxShadow: isEnabled
                 ? [
-                    BoxShadow(
+                    const BoxShadow(
                       offset: Offset(0, 4),
                       blurRadius: 4,
                       spreadRadius: 0,
                       color: AppColorLight.white25,
                       blurStyle: BlurStyle.inner,
                     ),
-                    BoxShadow(
+                    const BoxShadow(
                       offset: Offset(0, 2),
                       blurRadius: 0,
                       spreadRadius: 0,
                       color: Color(0xFF006DFF),
                       blurStyle: BlurStyle.inner,
                     ),
-                    BoxShadow(
+                    const BoxShadow(
                       offset: Offset(-2, 0),
                       blurRadius: 0,
                       spreadRadius: 0,
                       color: Color(0xFF006DFF),
                       blurStyle: BlurStyle.inner,
                     ),
-                    BoxShadow(
+                    const BoxShadow(
                       offset: Offset(2, 0),
                       blurRadius: 0,
                       spreadRadius: 0,
@@ -57,7 +57,7 @@ class PlatformFilledButton extends StatelessWidget {
                 : [],
           ),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
             child: Text(label, style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.foregroundWhite)),
           ),
         ),

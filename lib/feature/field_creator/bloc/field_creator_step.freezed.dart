@@ -98,13 +98,14 @@ extension FieldCreatorStepPatterns on FieldCreatorStep {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SelectField value)?  selectField,TResult Function( ConfigureSelectedField value)?  configureSelectedField,TResult Function( SetFieldLevelSecurity value)?  setFieldLevelSecurity,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SelectField value)?  selectField,TResult Function( ConfigureSelectedField value)?  configureSelectedField,TResult Function( SetFieldLevelSecurity value)?  setFieldLevelSecurity,TResult Function( EditSelectedField value)?  editSelectedField,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case SelectField() when selectField != null:
 return selectField(_that);case ConfigureSelectedField() when configureSelectedField != null:
 return configureSelectedField(_that);case SetFieldLevelSecurity() when setFieldLevelSecurity != null:
-return setFieldLevelSecurity(_that);case _:
+return setFieldLevelSecurity(_that);case EditSelectedField() when editSelectedField != null:
+return editSelectedField(_that);case _:
   return orElse();
 
 }
@@ -122,13 +123,14 @@ return setFieldLevelSecurity(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SelectField value)  selectField,required TResult Function( ConfigureSelectedField value)  configureSelectedField,required TResult Function( SetFieldLevelSecurity value)  setFieldLevelSecurity,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SelectField value)  selectField,required TResult Function( ConfigureSelectedField value)  configureSelectedField,required TResult Function( SetFieldLevelSecurity value)  setFieldLevelSecurity,required TResult Function( EditSelectedField value)  editSelectedField,}){
 final _that = this;
 switch (_that) {
 case SelectField():
 return selectField(_that);case ConfigureSelectedField():
 return configureSelectedField(_that);case SetFieldLevelSecurity():
-return setFieldLevelSecurity(_that);}
+return setFieldLevelSecurity(_that);case EditSelectedField():
+return editSelectedField(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -142,13 +144,14 @@ return setFieldLevelSecurity(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SelectField value)?  selectField,TResult? Function( ConfigureSelectedField value)?  configureSelectedField,TResult? Function( SetFieldLevelSecurity value)?  setFieldLevelSecurity,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SelectField value)?  selectField,TResult? Function( ConfigureSelectedField value)?  configureSelectedField,TResult? Function( SetFieldLevelSecurity value)?  setFieldLevelSecurity,TResult? Function( EditSelectedField value)?  editSelectedField,}){
 final _that = this;
 switch (_that) {
 case SelectField() when selectField != null:
 return selectField(_that);case ConfigureSelectedField() when configureSelectedField != null:
 return configureSelectedField(_that);case SetFieldLevelSecurity() when setFieldLevelSecurity != null:
-return setFieldLevelSecurity(_that);case _:
+return setFieldLevelSecurity(_that);case EditSelectedField() when editSelectedField != null:
+return editSelectedField(_that);case _:
   return null;
 
 }
@@ -165,12 +168,13 @@ return setFieldLevelSecurity(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( FieldConfiguration? fieldConfiguration)?  selectField,TResult Function( FieldConfiguration fieldConfiguration)?  configureSelectedField,TResult Function( FieldConfiguration fieldConfiguration)?  setFieldLevelSecurity,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( FieldConfiguration? fieldConfiguration)?  selectField,TResult Function( FieldConfiguration fieldConfiguration)?  configureSelectedField,TResult Function( FieldConfiguration fieldConfiguration)?  setFieldLevelSecurity,TResult Function( FieldConfiguration fieldConfiguration,  FieldConfiguration originalFieldConfiguration)?  editSelectedField,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SelectField() when selectField != null:
 return selectField(_that.fieldConfiguration);case ConfigureSelectedField() when configureSelectedField != null:
 return configureSelectedField(_that.fieldConfiguration);case SetFieldLevelSecurity() when setFieldLevelSecurity != null:
-return setFieldLevelSecurity(_that.fieldConfiguration);case _:
+return setFieldLevelSecurity(_that.fieldConfiguration);case EditSelectedField() when editSelectedField != null:
+return editSelectedField(_that.fieldConfiguration,_that.originalFieldConfiguration);case _:
   return orElse();
 
 }
@@ -188,12 +192,13 @@ return setFieldLevelSecurity(_that.fieldConfiguration);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( FieldConfiguration? fieldConfiguration)  selectField,required TResult Function( FieldConfiguration fieldConfiguration)  configureSelectedField,required TResult Function( FieldConfiguration fieldConfiguration)  setFieldLevelSecurity,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( FieldConfiguration? fieldConfiguration)  selectField,required TResult Function( FieldConfiguration fieldConfiguration)  configureSelectedField,required TResult Function( FieldConfiguration fieldConfiguration)  setFieldLevelSecurity,required TResult Function( FieldConfiguration fieldConfiguration,  FieldConfiguration originalFieldConfiguration)  editSelectedField,}) {final _that = this;
 switch (_that) {
 case SelectField():
 return selectField(_that.fieldConfiguration);case ConfigureSelectedField():
 return configureSelectedField(_that.fieldConfiguration);case SetFieldLevelSecurity():
-return setFieldLevelSecurity(_that.fieldConfiguration);}
+return setFieldLevelSecurity(_that.fieldConfiguration);case EditSelectedField():
+return editSelectedField(_that.fieldConfiguration,_that.originalFieldConfiguration);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -207,12 +212,13 @@ return setFieldLevelSecurity(_that.fieldConfiguration);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( FieldConfiguration? fieldConfiguration)?  selectField,TResult? Function( FieldConfiguration fieldConfiguration)?  configureSelectedField,TResult? Function( FieldConfiguration fieldConfiguration)?  setFieldLevelSecurity,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( FieldConfiguration? fieldConfiguration)?  selectField,TResult? Function( FieldConfiguration fieldConfiguration)?  configureSelectedField,TResult? Function( FieldConfiguration fieldConfiguration)?  setFieldLevelSecurity,TResult? Function( FieldConfiguration fieldConfiguration,  FieldConfiguration originalFieldConfiguration)?  editSelectedField,}) {final _that = this;
 switch (_that) {
 case SelectField() when selectField != null:
 return selectField(_that.fieldConfiguration);case ConfigureSelectedField() when configureSelectedField != null:
 return configureSelectedField(_that.fieldConfiguration);case SetFieldLevelSecurity() when setFieldLevelSecurity != null:
-return setFieldLevelSecurity(_that.fieldConfiguration);case _:
+return setFieldLevelSecurity(_that.fieldConfiguration);case EditSelectedField() when editSelectedField != null:
+return editSelectedField(_that.fieldConfiguration,_that.originalFieldConfiguration);case _:
   return null;
 
 }
@@ -444,6 +450,92 @@ $FieldConfigurationCopyWith<$Res> get fieldConfiguration {
   
   return $FieldConfigurationCopyWith<$Res>(_self.fieldConfiguration, (value) {
     return _then(_self.copyWith(fieldConfiguration: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class EditSelectedField extends FieldCreatorStep {
+  const EditSelectedField({required this.fieldConfiguration, required this.originalFieldConfiguration}): super._();
+  
+
+@override final  FieldConfiguration fieldConfiguration;
+ final  FieldConfiguration originalFieldConfiguration;
+
+/// Create a copy of FieldCreatorStep
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$EditSelectedFieldCopyWith<EditSelectedField> get copyWith => _$EditSelectedFieldCopyWithImpl<EditSelectedField>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EditSelectedField&&(identical(other.fieldConfiguration, fieldConfiguration) || other.fieldConfiguration == fieldConfiguration)&&(identical(other.originalFieldConfiguration, originalFieldConfiguration) || other.originalFieldConfiguration == originalFieldConfiguration));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,fieldConfiguration,originalFieldConfiguration);
+
+@override
+String toString() {
+  return 'FieldCreatorStep.editSelectedField(fieldConfiguration: $fieldConfiguration, originalFieldConfiguration: $originalFieldConfiguration)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $EditSelectedFieldCopyWith<$Res> implements $FieldCreatorStepCopyWith<$Res> {
+  factory $EditSelectedFieldCopyWith(EditSelectedField value, $Res Function(EditSelectedField) _then) = _$EditSelectedFieldCopyWithImpl;
+@override @useResult
+$Res call({
+ FieldConfiguration fieldConfiguration, FieldConfiguration originalFieldConfiguration
+});
+
+
+@override $FieldConfigurationCopyWith<$Res> get fieldConfiguration;$FieldConfigurationCopyWith<$Res> get originalFieldConfiguration;
+
+}
+/// @nodoc
+class _$EditSelectedFieldCopyWithImpl<$Res>
+    implements $EditSelectedFieldCopyWith<$Res> {
+  _$EditSelectedFieldCopyWithImpl(this._self, this._then);
+
+  final EditSelectedField _self;
+  final $Res Function(EditSelectedField) _then;
+
+/// Create a copy of FieldCreatorStep
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? fieldConfiguration = null,Object? originalFieldConfiguration = null,}) {
+  return _then(EditSelectedField(
+fieldConfiguration: null == fieldConfiguration ? _self.fieldConfiguration : fieldConfiguration // ignore: cast_nullable_to_non_nullable
+as FieldConfiguration,originalFieldConfiguration: null == originalFieldConfiguration ? _self.originalFieldConfiguration : originalFieldConfiguration // ignore: cast_nullable_to_non_nullable
+as FieldConfiguration,
+  ));
+}
+
+/// Create a copy of FieldCreatorStep
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$FieldConfigurationCopyWith<$Res> get fieldConfiguration {
+  
+  return $FieldConfigurationCopyWith<$Res>(_self.fieldConfiguration, (value) {
+    return _then(_self.copyWith(fieldConfiguration: value));
+  });
+}/// Create a copy of FieldCreatorStep
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$FieldConfigurationCopyWith<$Res> get originalFieldConfiguration {
+  
+  return $FieldConfigurationCopyWith<$Res>(_self.originalFieldConfiguration, (value) {
+    return _then(_self.copyWith(originalFieldConfiguration: value));
   });
 }
 }

@@ -12,17 +12,15 @@ class BooleanConfigurationBody extends StatelessWidget {
   final BooleanFieldConfiguration configuration;
 
   @override
-  Widget build(BuildContext context) {
-    return BaseConfigurationBody(
-      configuration: configuration,
-      additionalFields: [
-        PlatformSwitch(
-          label: 'Default Value',
-          value: configuration.defaultValue,
-          onChanged: (_) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleDefaultValue()),
-          hint: 'Set the default value for the field.',
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => BaseConfigurationBody(
+    configuration: configuration,
+    additionalFields: [
+      PlatformSwitch(
+        label: 'Default Value',
+        value: configuration.defaultValue,
+        onChanged: (_) => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.toggleDefaultValue()),
+        hint: 'Set the default value for the field.',
+      ),
+    ],
+  );
 }

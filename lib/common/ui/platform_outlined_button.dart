@@ -18,7 +18,7 @@ class PlatformOutlinedButton extends StatelessWidget {
         side: BorderSide(color: isEnabled ? AppColorLight.pxAction : AppColorLight.pxDisabled, width: 1),
       ),
       clipBehavior: Clip.antiAlias,
-      color: AppColorLight.foregroundWhite,
+      color: isEnabled ? AppColorLight.foregroundWhite : Colors.transparent,
       child: InkWell(
         onTap: onPressed,
         child: Padding(

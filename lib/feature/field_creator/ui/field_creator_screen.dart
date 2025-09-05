@@ -1,34 +1,65 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
+import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
 import 'package:platform_admin/common/ui/platform_filled_button.dart';
 import 'package:platform_admin/common/ui/platform_outlined_button.dart';
+import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_state.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_step.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/boolean_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/date_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/date_time_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/decimal_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/email_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/integer_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/multi_select_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/phone_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/plain_text_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/reference_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/rich_text_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/single_select_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/text_area_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/time_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/url_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/permission_set_item.dart';
+import 'package:platform_admin/feature/field_creator/ui/permission_sets_header.dart';
 import 'package:platform_admin/feature/field_creator/ui/steps/configure_selected_field_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/steps/select_field_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/steps/set_field_level_security_body.dart';
 
 class FieldCreatorScreen extends StatelessWidget {
-  const FieldCreatorScreen({super.key});
+  const FieldCreatorScreen({super.key, required this.onFieldCreated, required this.onFieldUpdated});
+
+  final ValueChanged<FieldConfiguration> onFieldCreated;
+  final ValueChanged<FieldConfiguration> onFieldUpdated;
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
+  Widget build(BuildContext context) => Scaffold(
+    body: BlocBuilder<FieldCreatorBloc, FieldCreatorState>(
+      buildWhen: (previous, current) =>
+          previous.step != current.step ||
+          !const DeepCollectionEquality().equals(
+            previous.step.fieldConfiguration?.permissions.values.toList(),
+            current.step.fieldConfiguration?.permissions.values.toList(),
+          ) ||
+          previous.step.valid != current.step.valid,
+      builder: (context, state) {
+        final fieldConfiguration = state.step.fieldConfiguration;
+
+        return Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 24, right: 24, top: 24),
+              child: Row(
                 children: [
                   Expanded(
                     child: Text(
-                      'Create a field',
+                      state.step.maybeMap(orElse: () => 'Create a field', editSelectedField: (step) => 'Edit field'),
                       style: GoogleFonts.ibmPlexSans(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
@@ -36,33 +67,161 @@ class FieldCreatorScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  PlatformOutlinedButton(
-                    label: 'Cancel',
-                    onPressed: () {
-                      // Handle cancel button press
-                    },
-                  ),
+                  PlatformOutlinedButton(label: 'Cancel', onPressed: () => Navigator.of(context).pop()),
                   const SizedBox(width: 8),
-                  BlocBuilder<FieldCreatorBloc, FieldCreatorState>(
-                    buildWhen: (previous, current) => previous.step != current.step,
-                    builder: (context, state) => PlatformFilledButton(
-                      label: 'Create',
-                      onPressed: state.step is SetFieldLevelSecurity && state.step.valid ? () {} : null,
-                    ),
+                  PlatformFilledButton(
+                    label: state.step.maybeMap(orElse: () => 'Create', editSelectedField: (step) => 'Save'),
+                    onPressed:
+                        (state.step is SetFieldLevelSecurity || state.step is EditSelectedField) &&
+                            state.step.valid &&
+                            fieldConfiguration != null
+                        ? () {
+                            final callback = state.step.maybeMap(
+                              editSelectedField: (step) => onFieldUpdated,
+                              orElse: () => onFieldCreated,
+                            );
+                            callback(fieldConfiguration);
+                            Navigator.of(context).pop();
+                          }
+                        : null,
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
-              SelectFieldBody(),
-              PlatformDivider(),
-              ConfigureSelectedFieldBody(),
-              PlatformDivider(),
-              SetFieldLevelSecurityBody(),
-              const SizedBox(height: 100),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.zero,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 24, right: 24, top: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      state.step.maybeMap(
+                        editSelectedField: (value) => Column(
+                          spacing: 16,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Row(
+                              spacing: 16,
+                              children: [
+                                Expanded(child: Text('Field type', style: AppTypography.pxH2)),
+                                Expanded(
+                                  child: Row(
+                                    children: [
+                                      if (state.step.fieldConfiguration?.icon case final icon?)
+                                        Padding(
+                                          padding: const EdgeInsets.only(right: 4),
+                                          child: icon.svg(width: 18, height: 18),
+                                        ),
+                                      Expanded(
+                                        child: Text(
+                                          state.step.fieldConfiguration?.name ?? '',
+                                          style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const PlatformDivider(),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Text('Configuration', style: AppTypography.pxH2),
+                                const SizedBox(height: 16),
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 16),
+                                  child: switch (fieldConfiguration) {
+                                    PlainTextFieldConfiguration() => PlainTextConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    EmailFieldConfiguration() => EmailConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    PhoneFieldConfiguration() => PhoneConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    UrlFieldConfiguration() => UrlConfigurationBody(configuration: fieldConfiguration),
+                                    TextAreaFieldConfiguration() => TextAreaConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    RichTextFieldConfiguration() => RichTextConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    IntegerFieldConfiguration() => IntegerConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    DecimalFieldConfiguration() => DecimalConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    BooleanFieldConfiguration() => BooleanConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    DateFieldConfiguration() => DateConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    DateTimeFieldConfiguration() => DateTimeConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    TimeFieldConfiguration() => TimeConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    ReferenceFieldConfiguration() => ReferenceConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    SingleSelectFieldConfiguration() => SingleSelectConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    MultiSelectFieldConfiguration() => MultiSelectConfigurationBody(
+                                      configuration: fieldConfiguration,
+                                    ),
+                                    null => const SizedBox.shrink(),
+                                  },
+                                ),
+                              ],
+                            ),
+                            const PlatformDivider(),
+                            Text('Field-level security', style: AppTypography.pxH2, textAlign: TextAlign.start),
+                            Column(
+                              children: [
+                                const PermissionSetsHeader(),
+                                const SizedBox(height: 4),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  mainAxisSize: MainAxisSize.min,
+                                  spacing: 4,
+                                  children: state.permissions
+                                      .map(
+                                        (permission) => PermissionSetItem(
+                                          permissionSet: permission,
+                                          fieldPermission: fieldConfiguration?.permissions[permission.id],
+                                        ),
+                                      )
+                                      .toList(),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        orElse: () => const Column(
+                          children: [
+                            SelectFieldBody(),
+                            PlatformDivider(),
+                            ConfigureSelectedFieldBody(),
+                            PlatformDivider(),
+                            SetFieldLevelSecurityBody(),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
 }

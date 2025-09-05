@@ -15,6 +15,7 @@ final class AppColorLight {
   static const Color pxAction = Color(0xFF006DFF);
   static const Color pxDisabled = Color(0xFFBBC6D0);
   static const Color pxAccent = Color(0xFF33CFA9);
+  static const Color pxSemiAccent = Color(0x1A33CFA9);
 
   static const Color foregroundWhite = Color(0xFFFFFFFF);
   static const Color white25 = Color(0x40FFFFFF);

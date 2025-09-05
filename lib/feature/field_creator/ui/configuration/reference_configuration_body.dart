@@ -31,43 +31,41 @@ class _ReferenceConfigurationBodyState extends State<ReferenceConfigurationBody>
   }
 
   @override
-  Widget build(BuildContext context) {
-    return BaseConfigurationBody(
-      configuration: widget.configuration,
-      additionalFields: [
-        PlatformDropdownField<ObjectMetadata>(
-          items: widget.configuration.targetObjects,
-          hintText: 'Select an option',
-          label: 'Target object',
-          required: true,
-          onChanged: _updateTargetObject,
-          itemBuilder: (item) => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-            child: Text(item.label, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
-          ),
-          labelBuilder: (item) => item?.label,
-          // headerBuilder: (context) => Padding(
-          //   padding: const EdgeInsets.all(4),
-          //   child: PlatformSearchTextField(
-          //     onChanged: (value) => setState(() {
-          //       items = _items.where((item) => item.toLowerCase().contains(value.toLowerCase())).toList();
-          //     }),
-          //   ),
-          // ),
+  Widget build(BuildContext context) => BaseConfigurationBody(
+    configuration: widget.configuration,
+    additionalFields: [
+      PlatformDropdownField<ObjectMetadata>(
+        items: widget.configuration.targetObjects,
+        hintText: 'Select an option',
+        label: 'Target object',
+        required: true,
+        onChanged: _updateTargetObject,
+        itemBuilder: (item) => Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          child: Text(item.label, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
         ),
-        PlatformDropdownField<OnDeleteAction>(
-          items: OnDeleteAction.values,
-          hintText: 'Select an option',
-          label: 'On Delete Action',
-          required: true,
-          onChanged: _updateOnDeleteAction,
-          itemBuilder: (item) => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-            child: Text(item.name, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
-          ),
-          labelBuilder: (item) => item?.name,
+        labelBuilder: (item) => item?.label,
+        // headerBuilder: (context) => Padding(
+        //   padding: const EdgeInsets.all(4),
+        //   child: PlatformSearchTextField(
+        //     onChanged: (value) => setState(() {
+        //       items = _items.where((item) => item.toLowerCase().contains(value.toLowerCase())).toList();
+        //     }),
+        //   ),
+        // ),
+      ),
+      PlatformDropdownField<OnDeleteAction>(
+        items: OnDeleteAction.values,
+        hintText: 'Select an option',
+        label: 'On Delete Action',
+        required: true,
+        onChanged: _updateOnDeleteAction,
+        itemBuilder: (item) => Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          child: Text(item.name, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
         ),
-      ],
-    );
-  }
+        labelBuilder: (item) => item?.name,
+      ),
+    ],
+  );
 }

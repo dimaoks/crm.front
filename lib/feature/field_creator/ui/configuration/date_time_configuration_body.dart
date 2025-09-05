@@ -8,7 +8,5 @@ class DateTimeConfigurationBody extends StatelessWidget {
   final DateTimeFieldConfiguration configuration;
 
   @override
-  Widget build(BuildContext context) {
-    return BaseConfigurationBody(configuration: configuration);
-  }
+  Widget build(BuildContext context) => BaseConfigurationBody(configuration: configuration);
 }

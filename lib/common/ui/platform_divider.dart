@@ -8,7 +8,6 @@ class PlatformDivider extends StatelessWidget {
   final double thickness;
 
   @override
-  Widget build(BuildContext context) {
-    return Divider(height: height, thickness: thickness, color: AppColorLight.pxBackground);
-  }
+  Widget build(BuildContext context) =>
+      Divider(height: height, thickness: thickness, color: AppColorLight.pxBackground);
 }

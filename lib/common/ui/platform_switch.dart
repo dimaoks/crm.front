@@ -18,50 +18,48 @@ class PlatformSwitch extends StatelessWidget {
   final String hint;
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 6,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 8),
-          child: Text(label, style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray2)),
-        ),
-        Row(
-          spacing: 16,
-          children: [
-            SizedBox(
-              height: 32,
-              child: FittedBox(
-                child: Switch(
-                  value: value,
-                  onChanged: onChanged,
-                  thumbColor: WidgetStateProperty.resolveWith((states) {
-                    if (states.contains(WidgetState.selected)) return AppColorLight.pxAction;
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: 6,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(left: 8),
+        child: Text(label, style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray2)),
+      ),
+      Row(
+        spacing: 16,
+        children: [
+          SizedBox(
+            height: 32,
+            child: FittedBox(
+              child: Switch(
+                value: value,
+                onChanged: onChanged,
+                thumbColor: WidgetStateProperty.resolveWith((states) {
+                  if (states.contains(WidgetState.selected)) return AppColorLight.pxAction;
 
-                    return AppColorLight.gray2;
-                  }),
-                  trackColor: WidgetStateColor.resolveWith((states) {
-                    if (states.contains(WidgetState.selected)) return Color(0x33006DFF);
+                  return AppColorLight.gray2;
+                }),
+                trackColor: WidgetStateColor.resolveWith((states) {
+                  if (states.contains(WidgetState.selected)) return const Color(0x33006DFF);
 
-                    return AppColorLight.pxShadedBackground;
-                  }),
-                  trackOutlineWidth: WidgetStateProperty.all(1),
-                  trackOutlineColor: WidgetStateProperty.resolveWith((states) {
-                    if (states.contains(WidgetState.selected)) return Color(0x66006DFF);
+                  return AppColorLight.pxShadedBackground;
+                }),
+                trackOutlineWidth: WidgetStateProperty.all(1),
+                trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+                  if (states.contains(WidgetState.selected)) return const Color(0x66006DFF);
 
-                    return Color(0x66828282);
-                  }),
-                ),
+                  return const Color(0x66828282);
+                }),
               ),
             ),
-            Text(
-              hint,
-              style: GoogleFonts.ibmPlexSans(color: AppColorLight.gray3, fontSize: 12, fontWeight: FontWeight.w400),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
+          ),
+          Text(
+            hint,
+            style: GoogleFonts.ibmPlexSans(color: AppColorLight.gray3, fontSize: 12, fontWeight: FontWeight.w400),
+          ),
+        ],
+      ),
+    ],
+  );
 }

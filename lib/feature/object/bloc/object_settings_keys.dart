@@ -1,0 +1,1 @@
+enum ObjectSettingsKeys { label }
