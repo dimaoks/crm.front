@@ -1,7 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:platform_admin/domain/model/currency_code.dart';
 import 'package:platform_admin/domain/model/display_format.dart';
-import 'package:platform_admin/domain/model/field_type.dart';
+import 'package:platform_admin/domain/model/field_metadata.dart';
+import 'package:platform_admin/domain/model/field_subtype.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/model/on_delete_action.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
@@ -13,7 +14,9 @@ part 'field_creator_event.freezed.dart';
 sealed class FieldCreatorEvent with _$FieldCreatorEvent {
   const factory FieldCreatorEvent.fetch() = FetchFieldCreatorEvent;
 
-  const factory FieldCreatorEvent.selectFieldType({required FieldType fieldType}) = SelectFieldTypeEvent;
+  const factory FieldCreatorEvent.edit({required FieldMetadata field}) = EditFieldCreatorEvent;
+
+  const factory FieldCreatorEvent.selectFieldType({required FieldSubtype fieldType}) = SelectFieldTypeEvent;
 
   const factory FieldCreatorEvent.editFieldConfiguration() = EditFieldConfigurationEvent;
 

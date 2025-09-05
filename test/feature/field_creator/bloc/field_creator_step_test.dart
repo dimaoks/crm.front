@@ -282,7 +282,6 @@ void main() {
             fieldConfiguration: ReferenceFieldConfiguration(
               label: 'Reference Field',
               targetObject: ObjectMetadata(
-                id: '1',
                 label: 'Account',
                 apiName: 'Account',
                 type: ObjectType.custom,
@@ -298,7 +297,6 @@ void main() {
             fieldConfiguration: ReferenceFieldConfiguration(
               label: '',
               targetObject: ObjectMetadata(
-                id: '1',
                 label: 'Account',
                 apiName: 'Account',
                 type: ObjectType.custom,

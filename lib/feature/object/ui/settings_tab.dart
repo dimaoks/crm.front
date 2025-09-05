@@ -1,0 +1,139 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/theme/app_color_light.dart';
+import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/common/ui/platform_filled_button.dart';
+import 'package:platform_admin/common/ui/platform_outlined_button.dart';
+import 'package:platform_admin/common/ui/platform_text_field.dart';
+import 'package:platform_admin/domain/model/modification_decorator.dart';
+import 'package:platform_admin/domain/model/object_metadata.dart';
+import 'package:platform_admin/feature/object/bloc/object_bloc.dart';
+import 'package:platform_admin/feature/object/bloc/object_event.dart';
+import 'package:platform_admin/feature/object/bloc/object_settings_keys.dart';
+import 'package:platform_admin/feature/object/bloc/object_state.dart';
+import 'package:platform_admin/feature/object_list/bloc/object_list_bloc.dart';
+import 'package:platform_admin/feature/object_list/bloc/object_list_event.dart';
+
+class SettingsTab extends StatefulWidget {
+  const SettingsTab({super.key, required this.object});
+
+  final ModificationDecorator<ObjectMetadata, ObjectSettingsKeys, bool> object;
+
+  @override
+  State<SettingsTab> createState() => _SettingsTabState();
+}
+
+class _SettingsTabState extends State<SettingsTab> {
+  late final TextEditingController _labelController = TextEditingController(text: widget.object.value.label);
+  late final TextEditingController _apiNameController = TextEditingController(text: widget.object.value.apiName);
+  late final TextEditingController _descriptionController = TextEditingController(
+    text: widget.object.value.description,
+  );
+
+  @override
+  void dispose() {
+    _apiNameController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => BlocConsumer<ObjectBloc, ObjectState>(
+    listenWhen: (previous, current) => previous.maybeMap(
+      orElse: () => false,
+      loaded: (previous) => current.maybeMap(
+        orElse: () => false,
+        loaded: (current) =>
+            previous.object is ModificationDecoratorEdited && current.object is ModificationDecoratorNotEdited,
+      ),
+    ),
+    listener: (context, state) {
+      if (state is LoadedObjectState) {
+        _labelController.text = state.object.value.label;
+        _apiNameController.text = state.object.value.apiName;
+        _descriptionController.text = state.object.value.description;
+
+        context.read<ObjectListBloc>().add(const ObjectListEvent.fetch());
+      }
+    },
+    builder: (context, state) => Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      spacing: 8,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: SizedBox(
+            width: 665,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: Text(
+                      '${widget.object.value.label}  Settings',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                PlatformOutlinedButton(
+                  label: 'Cancel',
+                  onPressed: () => context.read<ObjectBloc>().add(const ObjectEvent.cancelSettingsChanges()),
+                ),
+                const SizedBox(width: 10),
+                PlatformFilledButton(
+                  label: 'Save',
+                  onPressed: state.mapOrNull(
+                    loaded: (state) => state.object.valid
+                        ? () => context.read<ObjectBloc>().add(const ObjectEvent.saveSettings())
+                        : null,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Container(
+          width: 665,
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppColorLight.foregroundWhite,
+            border: Border.all(color: AppColorLight.pxSubtleShadeBorders),
+            borderRadius: BorderRadius.circular(7),
+            boxShadow: const [BoxShadow(color: Color(0x1A020242), blurRadius: 48, offset: Offset(0, 4))],
+          ),
+          child: Column(
+            spacing: 16,
+            children: [
+              PlatformTextField(
+                label: 'Label',
+                required: true,
+                controller: _labelController,
+                hasError: state.maybeMap(
+                  loaded: (state) => state.object.getError(key: ObjectSettingsKeys.label) ?? false,
+                  orElse: () => false,
+                ),
+                onChanged: (value) => context.read<ObjectBloc>().add(ObjectEvent.updateLabel(label: value)),
+              ),
+              PlatformTextField(
+                label: 'API name',
+                required: false,
+                canCopy: true,
+                readOnly: true,
+                controller: _apiNameController,
+              ),
+              PlatformTextField(
+                label: 'Description',
+                minLines: 3,
+                maxLines: 3,
+                controller: _descriptionController,
+                onChanged: (value) => context.read<ObjectBloc>().add(ObjectEvent.updateDescription(description: value)),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FieldCreatorState {
 
- List<FieldType> get fieldTypes; FieldCreatorStep get step; List<PermissionSet> get permissions;
+ List<FieldSubtype> get fieldTypes; FieldCreatorStep get step; List<PermissionSet> get permissions;
 /// Create a copy of FieldCreatorState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -45,7 +45,7 @@ abstract mixin class $FieldCreatorStateCopyWith<$Res>  {
   factory $FieldCreatorStateCopyWith(FieldCreatorState value, $Res Function(FieldCreatorState) _then) = _$FieldCreatorStateCopyWithImpl;
 @useResult
 $Res call({
- List<FieldType> fieldTypes, FieldCreatorStep step, List<PermissionSet> permissions
+ List<FieldSubtype> fieldTypes, FieldCreatorStep step, List<PermissionSet> permissions
 });
 
 
@@ -65,7 +65,7 @@ class _$FieldCreatorStateCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? fieldTypes = null,Object? step = null,Object? permissions = null,}) {
   return _then(_self.copyWith(
 fieldTypes: null == fieldTypes ? _self.fieldTypes : fieldTypes // ignore: cast_nullable_to_non_nullable
-as List<FieldType>,step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
+as List<FieldSubtype>,step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
 as FieldCreatorStep,permissions: null == permissions ? _self.permissions : permissions // ignore: cast_nullable_to_non_nullable
 as List<PermissionSet>,
   ));
@@ -161,7 +161,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<FieldType> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FieldCreatorState() when $default != null:
 return $default(_that.fieldTypes,_that.step,_that.permissions);case _:
@@ -182,7 +182,7 @@ return $default(_that.fieldTypes,_that.step,_that.permissions);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<FieldType> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions)  $default,) {final _that = this;
 switch (_that) {
 case _FieldCreatorState():
 return $default(_that.fieldTypes,_that.step,_that.permissions);case _:
@@ -202,7 +202,7 @@ return $default(_that.fieldTypes,_that.step,_that.permissions);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<FieldType> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions)?  $default,) {final _that = this;
 switch (_that) {
 case _FieldCreatorState() when $default != null:
 return $default(_that.fieldTypes,_that.step,_that.permissions);case _:
@@ -217,11 +217,11 @@ return $default(_that.fieldTypes,_that.step,_that.permissions);case _:
 
 
 class _FieldCreatorState implements FieldCreatorState {
-  const _FieldCreatorState({final  List<FieldType> fieldTypes = FieldType.values, this.step = const FieldCreatorStep.selectField(), final  List<PermissionSet> permissions = const <PermissionSet>[]}): _fieldTypes = fieldTypes,_permissions = permissions;
+  const _FieldCreatorState({final  List<FieldSubtype> fieldTypes = FieldSubtype.values, this.step = const FieldCreatorStep.selectField(), final  List<PermissionSet> permissions = const <PermissionSet>[]}): _fieldTypes = fieldTypes,_permissions = permissions;
   
 
- final  List<FieldType> _fieldTypes;
-@override@JsonKey() List<FieldType> get fieldTypes {
+ final  List<FieldSubtype> _fieldTypes;
+@override@JsonKey() List<FieldSubtype> get fieldTypes {
   if (_fieldTypes is EqualUnmodifiableListView) return _fieldTypes;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_fieldTypes);
@@ -266,7 +266,7 @@ abstract mixin class _$FieldCreatorStateCopyWith<$Res> implements $FieldCreatorS
   factory _$FieldCreatorStateCopyWith(_FieldCreatorState value, $Res Function(_FieldCreatorState) _then) = __$FieldCreatorStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<FieldType> fieldTypes, FieldCreatorStep step, List<PermissionSet> permissions
+ List<FieldSubtype> fieldTypes, FieldCreatorStep step, List<PermissionSet> permissions
 });
 
 
@@ -286,7 +286,7 @@ class __$FieldCreatorStateCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? fieldTypes = null,Object? step = null,Object? permissions = null,}) {
   return _then(_FieldCreatorState(
 fieldTypes: null == fieldTypes ? _self._fieldTypes : fieldTypes // ignore: cast_nullable_to_non_nullable
-as List<FieldType>,step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
+as List<FieldSubtype>,step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
 as FieldCreatorStep,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
 as List<PermissionSet>,
   ));

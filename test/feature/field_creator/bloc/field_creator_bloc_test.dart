@@ -5,7 +5,7 @@ import 'package:platform_admin/domain/model/currency_code.dart';
 import 'package:platform_admin/domain/model/display_format.dart';
 import 'package:platform_admin/domain/model/field.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
-import 'package:platform_admin/domain/model/field_type.dart';
+import 'package:platform_admin/domain/model/field_subtype.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/model/object_type.dart';
 import 'package:platform_admin/domain/model/on_delete_action.dart';
@@ -13,29 +13,22 @@ import 'package:platform_admin/domain/model/permission_set.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
 import 'package:platform_admin/domain/model/picklist_option.dart';
 import 'package:platform_admin/domain/repository/metadata_repository.dart';
-import 'package:platform_admin/domain/repository/permission_repository.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_state.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_step.dart';
-
-class MockPermissionRepository extends Mock implements PermissionRepository {}
 
 class MockMetadataRepository extends Mock implements MetadataRepository {}
 
 void main() {
   group('FieldCreatorBloc', () {
     late FieldCreatorBloc bloc;
-    late MockPermissionRepository mockPermissionRepository;
+
     late MockMetadataRepository mockMetadataRepository;
 
     setUp(() {
-      mockPermissionRepository = MockPermissionRepository();
       mockMetadataRepository = MockMetadataRepository();
-      bloc = FieldCreatorBloc(
-        permissionRepository: mockPermissionRepository,
-        metadataRepository: mockMetadataRepository,
-      );
+      bloc = FieldCreatorBloc(metadataRepository: mockMetadataRepository);
     });
 
     tearDown(() {
@@ -50,7 +43,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldEmitCorrectState_whenFetchFieldCreatorEventIsAdded',
         build: () {
-          when(() => mockPermissionRepository.getPermissionSets()).thenAnswer(
+          when(() => mockMetadataRepository.getPermissionSets()).thenAnswer(
             (_) async => [const PermissionSet(id: '1', label: 'Admin'), const PermissionSet(id: '2', label: 'User')],
           );
           return bloc;
@@ -62,7 +55,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldHandleError_whenFetchFieldCreatorFails',
         build: () {
-          when(() => mockPermissionRepository.getPermissionSets()).thenThrow(Exception('Failed to fetch permissions'));
+          when(() => mockMetadataRepository.getPermissionSets()).thenThrow(Exception('Failed to fetch permissions'));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.fetch()),
@@ -72,7 +65,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldEmitCorrectState_whenEditFieldConfigurationEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.editFieldConfiguration()),
@@ -84,18 +77,18 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldUpdateStepToConfigureSelectedField_whenSelectFieldTypeEventIsAdded',
         build: () => bloc,
-        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText)),
+        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText)),
         expect: () => [isA<FieldCreatorState>().having((state) => state.step, 'step', isA<ConfigureSelectedField>())],
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldPreserveExistingConfiguration_whenSelectFieldTypeEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           bloc.add(const FieldCreatorEvent.updateLabel(label: 'Test Field'));
           return bloc;
         },
-        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.email)),
+        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.email)),
         expect: () => [
           isA<FieldCreatorState>().having((state) => state.step.fieldConfiguration?.label, 'label', 'Test Field'),
         ],
@@ -108,14 +101,12 @@ void main() {
           when(() => mockMetadataRepository.getObjects()).thenAnswer(
             (_) async => [
               const ObjectMetadata(
-                id: '1',
                 label: 'Account',
                 apiName: 'Account',
                 type: ObjectType.custom,
                 description: 'Account object',
               ),
               const ObjectMetadata(
-                id: '1',
                 label: 'Contact',
                 apiName: 'Contact',
                 type: ObjectType.custom,
@@ -125,7 +116,7 @@ void main() {
           );
           return bloc;
         },
-        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.reference)),
+        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.reference)),
         expect: () => [
           isA<FieldCreatorState>().having((state) => state.step, 'step', isA<ConfigureSelectedField>()),
           isA<FieldCreatorState>().having(
@@ -139,7 +130,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldTriggerFetchPicklists_whenSingleSelectFieldTypeIsSelected',
         build: () => bloc,
-        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.singleSelect)),
+        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.singleSelect)),
         expect: () => [isA<FieldCreatorState>().having((state) => state.step, 'step', isA<ConfigureSelectedField>())],
         skip: 1,
       );
@@ -147,7 +138,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldTriggerFetchPicklists_whenMultiSelectFieldTypeIsSelected',
         build: () => bloc,
-        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.multiSelect)),
+        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.multiSelect)),
         expect: () => [isA<FieldCreatorState>().having((state) => state.step, 'step', isA<ConfigureSelectedField>())],
         skip: 1,
       );
@@ -157,7 +148,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldUpdateLabel_whenUpdateLabelEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateLabel(label: 'New Label')),
@@ -170,7 +161,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldSetLabelError_whenUpdateLabelEventWithEmptyLabel',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateLabel(label: '')),
@@ -187,7 +178,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldUpdateDescription_whenUpdateDescriptionEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateDescription(description: 'New Description')),
@@ -204,7 +195,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldToggleRequired_whenToggleFieldRequiredEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.toggleFieldRequired()),
@@ -217,7 +208,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldToggleDefaultValue_whenToggleDefaultValueEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.boolean));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.boolean));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.toggleDefaultValue()),
@@ -234,7 +225,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldNotToggleDefaultValue_whenToggleDefaultValueEventForNonBooleanField',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.toggleDefaultValue()),
@@ -245,7 +236,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldToggleUnique_whenToggleUniqueEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.email));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.email));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.toggleUnique()),
@@ -262,7 +253,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldNotToggleUnique_whenToggleUniqueEventForNonEmailField',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.toggleUnique()),
@@ -275,7 +266,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldUpdateMaxLength_whenUpdateMaxLengthEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateMaxLength(maxLength: '200')),
@@ -292,7 +283,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldSetMaxLengthError_whenUpdateMaxLengthEventWithInvalidValue',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateMaxLength(maxLength: '0')),
@@ -309,7 +300,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldNotUpdateMaxLength_whenUpdateMaxLengthEventForNonTextFields',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.integer));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.integer));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateMaxLength(maxLength: '200')),
@@ -320,7 +311,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldUpdateMinValue_whenUpdateMinValueEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.integer));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.integer));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateMinValue(minValue: '10')),
@@ -337,7 +328,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldNotUpdateMinValue_whenUpdateMinValueEventForNonIntegerField',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateMinValue(minValue: '10')),
@@ -348,7 +339,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldHandleInvalidMinValue_whenUpdateMinValueEventWithInvalidValue',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.integer));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.integer));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateMinValue(minValue: 'invalid')),
@@ -367,9 +358,9 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldGoToSecurityStep_whenGoToSecurityEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           when(
-            () => mockPermissionRepository.getPermissionSets(),
+            () => mockMetadataRepository.getPermissionSets(),
           ).thenAnswer((_) async => [const PermissionSet(id: '1', label: 'Admin')]);
           bloc.add(const FieldCreatorEvent.fetch());
           return bloc;
@@ -382,9 +373,9 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldInitializePermissions_whenGoToSecurityEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           when(
-            () => mockPermissionRepository.getPermissionSets(),
+            () => mockMetadataRepository.getPermissionSets(),
           ).thenAnswer((_) async => [const PermissionSet(id: '1', label: 'Admin')]);
           bloc.add(const FieldCreatorEvent.fetch());
           return bloc;
@@ -403,7 +394,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldGoBackToSelectFieldStep_whenEditSelectedFieldEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.editSelectedField()),
@@ -416,9 +407,9 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldToggleReadPermission_whenToggleReadPermissionEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           when(
-            () => mockPermissionRepository.getPermissionSets(),
+            () => mockMetadataRepository.getPermissionSets(),
           ).thenAnswer((_) async => [const PermissionSet(id: '1', label: 'Admin')]);
           bloc.add(const FieldCreatorEvent.fetch());
           bloc.add(const FieldCreatorEvent.goToSecurity());
@@ -438,9 +429,9 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldDisableWritePermission_whenReadPermissionIsDisabled',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           when(
-            () => mockPermissionRepository.getPermissionSets(),
+            () => mockMetadataRepository.getPermissionSets(),
           ).thenAnswer((_) async => [const PermissionSet(id: '1', label: 'Admin')]);
           bloc.add(const FieldCreatorEvent.fetch());
           bloc.add(const FieldCreatorEvent.goToSecurity());
@@ -462,9 +453,9 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldToggleWritePermission_whenToggleWritePermissionEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           when(
-            () => mockPermissionRepository.getPermissionSets(),
+            () => mockMetadataRepository.getPermissionSets(),
           ).thenAnswer((_) async => [const PermissionSet(id: '1', label: 'Admin')]);
           bloc.add(const FieldCreatorEvent.fetch());
           bloc.add(const FieldCreatorEvent.goToSecurity());
@@ -485,9 +476,9 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldEnableReadPermission_whenWritePermissionIsEnabled',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           when(
-            () => mockPermissionRepository.getPermissionSets(),
+            () => mockMetadataRepository.getPermissionSets(),
           ).thenAnswer((_) async => [const PermissionSet(id: '1', label: 'Admin')]);
           bloc.add(const FieldCreatorEvent.fetch());
           bloc.add(const FieldCreatorEvent.goToSecurity());
@@ -509,18 +500,16 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldFetchTargetObjects_whenFetchTargetObjectsEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.reference));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.reference));
           when(() => mockMetadataRepository.getObjects()).thenAnswer(
             (_) async => [
               const ObjectMetadata(
-                id: '1',
                 label: 'Account',
                 apiName: 'Account',
                 type: ObjectType.custom,
                 description: 'Account object',
               ),
               const ObjectMetadata(
-                id: '2',
                 label: 'Contact',
                 apiName: 'Contact',
                 type: ObjectType.custom,
@@ -544,7 +533,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldNotFetchTargetObjects_whenNotReferenceField',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.fetchTargetObjects()),
@@ -555,13 +544,12 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldUpdateTargetObject_whenUpdateTargetObjectEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.reference));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.reference));
           return bloc;
         },
         act: (bloc) => bloc.add(
           const FieldCreatorEvent.updateTargetObject(
             targetObject: ObjectMetadata(
-              id: '1',
               label: 'Account',
               apiName: 'Account',
               type: ObjectType.custom,
@@ -582,7 +570,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldUpdateOnDeleteAction_whenUpdateOnDeleteActionEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.reference));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.reference));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateOnDeleteAction(onDeleteAction: OnDeleteAction.cascade)),
@@ -601,7 +589,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldFetchPicklists_whenFetchPicklistsEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.singleSelect));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.singleSelect));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.fetchPicklists()),
@@ -618,7 +606,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldNotFetchPicklists_whenNotSingleOrMultiSelectField',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.fetchPicklists()),
@@ -629,7 +617,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldUpdatePicklist_whenUpdatePicklistEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.singleSelect));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.singleSelect));
           return bloc;
         },
         act: (bloc) => bloc.add(
@@ -654,7 +642,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldSetRestrictToList_whenUpdatePicklistEventWithEmptyPicklist',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.singleSelect));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.singleSelect));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updatePicklist(picklist: null)),
@@ -671,7 +659,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldAddPicklistOption_whenAddPicklistOptionEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.singleSelect));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.singleSelect));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.addPicklistOption(option: 'New Option')),
@@ -688,7 +676,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldRemovePicklistOption_whenRemovePicklistOptionEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.singleSelect));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.singleSelect));
           bloc.add(const FieldCreatorEvent.addPicklistOption(option: 'Option 1'));
           bloc.add(const FieldCreatorEvent.addPicklistOption(option: 'Option 2'));
           return bloc;
@@ -713,7 +701,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldUpdateDisplayFormat_whenUpdateDisplayFormatEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.decimal));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.decimal));
           return bloc;
         },
         act: (bloc) => bloc.add(
@@ -732,7 +720,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldNotUpdateDisplayFormat_whenUpdateDisplayFormatEventForNonDecimalField',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(
@@ -745,7 +733,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldUpdateCurrencyCode_whenUpdateCurrencyCodeEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.decimal));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.decimal));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateCurrencyCode(currencyCode: CurrencyCode.eur)),
@@ -762,7 +750,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldUpdatePrecision_whenUpdatePrecisionEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.decimal));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.decimal));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updatePrecision(precision: '15')),
@@ -779,7 +767,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldSetPrecisionError_whenUpdatePrecisionEventWithInvalidValue',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.decimal));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.decimal));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updatePrecision(precision: 'invalid')),
@@ -796,7 +784,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldUpdateScale_whenUpdateScaleEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.decimal));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.decimal));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateScale(scale: '3')),
@@ -813,7 +801,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldSetPrecisionError_whenUpdatePrecisionEventWithInvalidValue',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.decimal));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.decimal));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updatePrecision(precision: 'invalid')),
@@ -846,7 +834,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldPreserveOtherErrors_whenUpdatingSpecificError',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           bloc.add(const FieldCreatorEvent.updateLabel(label: ''));
           return bloc;
         },
@@ -864,7 +852,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldHandleInvalidNumericInputs_gracefully',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldType.plainText));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.plainText));
           return bloc;
         },
         act: (bloc) => bloc.add(const FieldCreatorEvent.updateMaxLength(maxLength: 'invalid')),

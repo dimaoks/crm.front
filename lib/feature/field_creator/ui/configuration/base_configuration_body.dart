@@ -60,14 +60,24 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
       PlatformSwitch(
         label: 'Required',
         value: widget.configuration.required,
-        onChanged: (_) => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.toggleFieldRequired()),
+        onChanged: (_) {
+          if (widget.configuration.alreadyCreated) return;
+          context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.toggleFieldRequired());
+        },
         hint: 'Always require a value in this field in order to save a record',
       ),
-      if (widget.additionalFields.isNotEmpty) ...[
-        const PlatformDivider(),
-        Text('Field specific values', style: AppTypography.pxH2.copyWith(color: AppColorLight.gray2)),
-        ...widget.additionalFields,
-      ],
+      const PlatformDivider(),
+      IgnorePointer(
+        ignoring: widget.configuration.alreadyCreated,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 16,
+          children: [
+            Text('Field specific values', style: AppTypography.pxH2.copyWith(color: AppColorLight.gray2)),
+            ...widget.additionalFields,
+          ],
+        ),
+      ),
     ],
   );
 }

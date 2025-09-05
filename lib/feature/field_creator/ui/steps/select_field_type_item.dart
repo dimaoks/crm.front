@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
-import 'package:platform_admin/domain/model/field_type.dart';
+import 'package:platform_admin/domain/model/field_subtype.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
 
 class SelectFieldTypeItem extends StatelessWidget {
   const SelectFieldTypeItem({super.key, required this.fieldType});
 
-  final FieldType fieldType;
+  final FieldSubtype fieldType;
 
   @override
   Widget build(BuildContext context) => InkWell(

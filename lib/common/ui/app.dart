@@ -7,6 +7,7 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp.router(
     routerConfig: AppRouter.router,
+    debugShowCheckedModeBanner: false,
     theme: ThemeData.light().copyWith(
       scaffoldBackgroundColor: Colors.white,
       applyElevationOverlayColor: false,

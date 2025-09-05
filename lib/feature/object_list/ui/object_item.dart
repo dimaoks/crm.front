@@ -3,10 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/common/ui/table_item.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/model/object_type.dart';
+import 'package:platform_admin/domain/model/table_item_config.dart';
+import 'package:platform_admin/feature/object_list/data/object_list_cell_type.dart';
 
-class ObjectItem extends StatefulWidget {
+class ObjectItem extends StatelessWidget {
   const ObjectItem({
     super.key,
     required this.item,
@@ -18,6 +21,7 @@ class ObjectItem extends StatefulWidget {
   });
 
   final ObjectMetadata item;
+
   final double nameWidth;
   final double apiNameWidth;
   final double typeWidth;
@@ -26,98 +30,47 @@ class ObjectItem extends StatefulWidget {
   final ValueNotifier<double> scrollPosition;
 
   @override
-  State<ObjectItem> createState() => _ObjectItemState();
-}
-
-class _ObjectItemState extends State<ObjectItem> {
-  late final _scrollController = ScrollController(initialScrollOffset: widget.scrollPosition.value);
-
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder<double>(
-    valueListenable: widget.scrollPosition,
-    builder: (context, position, child) {
-      if (_scrollController.hasClients) _scrollController.jumpTo(position);
-
-      return NotificationListener<ScrollNotification>(
-        onNotification: (ScrollNotification notification) {
-          if (notification is ScrollUpdateNotification) {
-            if (notification.depth == 0) widget.scrollPosition.value = notification.metrics.pixels;
-          }
-          return false;
-        },
-        child: child ?? const SizedBox.shrink(),
-      );
-    },
-    child: SingleChildScrollView(
-      controller: _scrollController,
-      scrollDirection: Axis.horizontal,
-      child: Material(
-        color: AppColorLight.foregroundWhite,
-        child: InkWell(
-          onTap: () => context.go('./${widget.item.id}'),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: widget.nameWidth,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-                  child: Text(
-                    widget.item.label,
-                    style: AppTypography.pxH2.copyWith(color: AppColorLight.pxAction),
-                    textAlign: TextAlign.start,
-                  ),
-                ),
-              ),
-              SizedBox(
-                width: widget.apiNameWidth,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  child: Text(widget.item.apiName, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
-                ),
-              ),
-              SizedBox(
-                width: widget.typeWidth,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  child: Row(
-                    spacing: 8,
-                    children: [
-                      switch (widget.item.type) {
-                        ObjectType.system => Assets.icons.cube.svg(width: 18, height: 18),
-                        ObjectType.custom => Assets.icons.shapes.svg(width: 18, height: 18),
-                        ObjectType.unknown => const SizedBox.shrink(),
-                      },
-                      Expanded(
-                        child: Text(
-                          widget.item.type.name,
-                          style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SizedBox(
-                width: widget.descriptionWidth,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  child: Text(
-                    widget.item.description * 20,
-                    style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
-                  ),
-                ),
-              ),
-            ],
-          ),
+  Widget build(BuildContext context) => TableItem<ObjectListCellType>(
+    onPressed: () => context.go('./${item.apiName}'),
+    config: [
+      TableItemConfig<ObjectListCellType>(width: nameWidth, type: ObjectListCellType.name),
+      TableItemConfig<ObjectListCellType>(width: apiNameWidth, type: ObjectListCellType.apiName),
+      TableItemConfig<ObjectListCellType>(width: typeWidth, type: ObjectListCellType.type),
+      TableItemConfig<ObjectListCellType>(width: descriptionWidth, type: ObjectListCellType.description),
+    ],
+    itemBuilder: (ObjectListCellType type) => switch (type) {
+      ObjectListCellType.name => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+        child: Text(
+          item.label,
+          style: AppTypography.pxH2.copyWith(color: AppColorLight.pxAction),
+          textAlign: TextAlign.start,
         ),
       ),
-    ),
+      ObjectListCellType.apiName => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Text(item.apiName, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+      ),
+      ObjectListCellType.type => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Row(
+          spacing: 8,
+          children: [
+            switch (item.type) {
+              ObjectType.system => Assets.icons.cube.svg(width: 18, height: 18),
+              ObjectType.custom => Assets.icons.shapes.svg(width: 18, height: 18),
+            },
+            Expanded(
+              child: Text(item.type.name, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+            ),
+          ],
+        ),
+      ),
+      ObjectListCellType.description => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Text(item.description, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+      ),
+    },
+    scrollPosition: scrollPosition,
   );
 }

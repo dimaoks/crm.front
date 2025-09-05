@@ -1,24 +1,24 @@
+import 'package:collection/collection.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/bloc/base_bloc.dart';
 import 'package:platform_admin/domain/model/display_format.dart';
 import 'package:platform_admin/domain/model/field.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/domain/model/field_permission.dart';
-import 'package:platform_admin/domain/model/field_type.dart';
+import 'package:platform_admin/domain/model/field_subtype.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
 import 'package:platform_admin/domain/model/picklist_option.dart';
 import 'package:platform_admin/domain/repository/metadata_repository.dart';
-import 'package:platform_admin/domain/repository/permission_repository.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_state.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_step.dart';
 
 final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorState> {
-  FieldCreatorBloc({required PermissionRepository permissionRepository, required MetadataRepository metadataRepository})
-    : _permissionRepository = permissionRepository,
-      _metadataRepository = metadataRepository,
+  FieldCreatorBloc({required MetadataRepository metadataRepository})
+    : _metadataRepository = metadataRepository,
       super(const FieldCreatorState()) {
     on<FetchFieldCreatorEvent>(_onFetchFieldCreator);
+    on<EditFieldCreatorEvent>(_onEditFieldCreator);
     on<SelectFieldTypeEvent>(_onSelectFieldType);
     on<EditFieldConfigurationEvent>(_onEditFieldConfiguration);
     on<EditSelectedFieldEvent>(_onEditSelectedField);
@@ -45,13 +45,45 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     on<UpdateScaleEvent>(_onUpdateScale);
   }
 
-  final PermissionRepository _permissionRepository;
   final MetadataRepository _metadataRepository;
 
   Future<void> _onFetchFieldCreator(FetchFieldCreatorEvent event, Emitter<FieldCreatorState> emit) async {
-    executeLogic(() async {
-      final permissionSets = await _permissionRepository.getPermissionSets();
+    await executeLogic(() async {
+      final permissionSets = await _metadataRepository.getPermissionSets();
       emit(state.copyWith(permissions: permissionSets));
+    });
+  }
+
+  Future<void> _onEditFieldCreator(EditFieldCreatorEvent event, Emitter<FieldCreatorState> emit) async {
+    await executeLogic(() async {
+      final fieldConfiguration = FieldConfiguration.fromMetadata(event.field);
+      if (fieldConfiguration == null) return;
+
+      emit(
+        state.copyWith(
+          step: FieldCreatorStep.editSelectedField(
+            fieldConfiguration: fieldConfiguration,
+            originalFieldConfiguration: fieldConfiguration,
+          ),
+        ),
+      );
+
+      final permissionSets = await _metadataRepository.getPermissionSets();
+      final permissions = <String, FieldPermission>{};
+      for (final permission in permissionSets) {
+        permissions[permission.id] =
+            event.field.permissions.firstWhereOrNull((e) => e.id == permission.id) ??
+            FieldPermission.fromPermissionSet(permission);
+      }
+      emit(
+        state.copyWith(
+          permissions: permissionSets,
+          step: FieldCreatorStep.editSelectedField(
+            fieldConfiguration: fieldConfiguration.copyWith(permissions: permissions),
+            originalFieldConfiguration: fieldConfiguration,
+          ),
+        ),
+      );
     });
   }
 
@@ -69,9 +101,9 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
 
     emit(state.copyWith(step: FieldCreatorStep.configureSelectedField(fieldConfiguration: updatedFieldConfiguration)));
 
-    if (event.fieldType == FieldType.reference) {
+    if (event.fieldType == FieldSubtype.reference) {
       add(const FieldCreatorEvent.fetchTargetObjects());
-    } else if (event.fieldType == FieldType.singleSelect || event.fieldType == FieldType.multiSelect) {
+    } else if (event.fieldType == FieldSubtype.singleSelect || event.fieldType == FieldSubtype.multiSelect) {
       add(const FieldCreatorEvent.fetchPicklists());
     }
   }
@@ -91,16 +123,21 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
 
   void _onUpdateLabel(UpdateLabelEvent event, Emitter<FieldCreatorState> emit) {
     final currentStep = state.step;
-    if (currentStep is! ConfigureSelectedField) return;
+    if (currentStep is! ConfigureSelectedField && currentStep is! EditSelectedField) return;
 
     final fieldConfiguration = currentStep.fieldConfiguration;
+    if (fieldConfiguration == null) return;
 
     final errors = <Field, bool>{...fieldConfiguration.errors, Field.label: event.label.isEmpty};
+
+    final apiName = currentStep is ConfigureSelectedField
+        ? '${event.label.replaceAll(' ', '_')}__c'
+        : fieldConfiguration.apiName;
 
     emit(
       state.copyWith(
         step: currentStep.copyWith(
-          fieldConfiguration: fieldConfiguration.copyWith(label: event.label, errors: errors),
+          fieldConfiguration: fieldConfiguration.copyWith(label: event.label, errors: errors, apiName: apiName),
         ),
       ),
     );
@@ -108,9 +145,10 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
 
   void _onUpdateDescription(UpdateDescriptionEvent event, Emitter<FieldCreatorState> emit) {
     final currentStep = state.step;
-    if (currentStep is! ConfigureSelectedField) return;
+    if (currentStep is! ConfigureSelectedField && currentStep is! EditSelectedField) return;
 
     final fieldConfiguration = currentStep.fieldConfiguration;
+    if (fieldConfiguration == null) return;
 
     emit(
       state.copyWith(
@@ -214,9 +252,11 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
 
   void _onToggleReadPermission(ToggleReadPermissionEvent event, Emitter<FieldCreatorState> emit) {
     final currentStep = state.step;
-    if (currentStep is! SetFieldLevelSecurity) return;
+    if (currentStep is! SetFieldLevelSecurity && currentStep is! EditSelectedField) return;
 
     final fieldConfiguration = currentStep.fieldConfiguration;
+    if (fieldConfiguration == null) return;
+
     final updatedPermissions = Map<String, FieldPermission>.from(fieldConfiguration.permissions);
 
     if (updatedPermissions.containsKey(event.permissionId)) {
@@ -237,9 +277,11 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
 
   void _onToggleWritePermission(ToggleWritePermissionEvent event, Emitter<FieldCreatorState> emit) {
     final currentStep = state.step;
-    if (currentStep is! SetFieldLevelSecurity) return;
+    if (currentStep is! SetFieldLevelSecurity && currentStep is! EditSelectedField) return;
 
     final fieldConfiguration = currentStep.fieldConfiguration;
+    if (fieldConfiguration == null) return;
+
     final updatedPermissions = Map<String, FieldPermission>.from(fieldConfiguration.permissions);
 
     if (updatedPermissions.containsKey(event.permissionId)) {
@@ -329,24 +371,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     executeLogic(() async {
       if (!isSingleOrMultiSelectConfiguration()) return;
 
-      final picklists = [
-        const Picklist(
-          id: '1',
-          name: 'Picklist 1',
-          options: [
-            PicklistOption(name: 'Option 1', apiValue: 'option_1'),
-            PicklistOption(name: 'Option 2', apiValue: 'option_2'),
-          ],
-        ),
-        const Picklist(
-          id: '2',
-          name: 'Picklist 2',
-          options: [
-            PicklistOption(name: 'Option 3', apiValue: 'option_3'),
-            PicklistOption(name: 'Option 4', apiValue: 'option_4'),
-          ],
-        ),
-      ];
+      final picklists = <Picklist>[];
 
       final currentStep = state.step;
       if (currentStep is! ConfigureSelectedField) return;

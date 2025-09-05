@@ -17,6 +17,9 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/arrowLeft.svg
+  SvgGenImage get arrowLeft => const SvgGenImage('assets/icons/arrowLeft.svg');
+
   /// File path: assets/icons/article.svg
   SvgGenImage get article => const SvgGenImage('assets/icons/article.svg');
 
@@ -92,8 +95,12 @@ class $AssetsIconsGen {
   /// File path: assets/icons/toggleRight.svg
   SvgGenImage get toggleRight => const SvgGenImage('assets/icons/toggleRight.svg');
 
+  /// File path: assets/icons/trash.svg
+  SvgGenImage get trash => const SvgGenImage('assets/icons/trash.svg');
+
   /// List of all assets
   List<SvgGenImage> get values => [
+    arrowLeft,
     article,
     at,
     bracketsRound,
@@ -119,6 +126,7 @@ class $AssetsIconsGen {
     textT,
     textbox,
     toggleRight,
+    trash,
   ];
 }
 

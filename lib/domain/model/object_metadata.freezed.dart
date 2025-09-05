@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ObjectMetadata {
 
- String get id; String get label; String get apiName; ObjectType get type; String get description;
+ String get label; String get apiName; ObjectType get type; String get description; List<FieldMetadata>? get fields;
 /// Create a copy of ObjectMetadata
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $ObjectMetadataCopyWith<ObjectMetadata> get copyWith => _$ObjectMetadataCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ObjectMetadata&&(identical(other.id, id) || other.id == id)&&(identical(other.label, label) || other.label == label)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ObjectMetadata&&(identical(other.label, label) || other.label == label)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.fields, fields));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,label,apiName,type,description);
+int get hashCode => Object.hash(runtimeType,label,apiName,type,description,const DeepCollectionEquality().hash(fields));
 
 @override
 String toString() {
-  return 'ObjectMetadata(id: $id, label: $label, apiName: $apiName, type: $type, description: $description)';
+  return 'ObjectMetadata(label: $label, apiName: $apiName, type: $type, description: $description, fields: $fields)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $ObjectMetadataCopyWith<$Res>  {
   factory $ObjectMetadataCopyWith(ObjectMetadata value, $Res Function(ObjectMetadata) _then) = _$ObjectMetadataCopyWithImpl;
 @useResult
 $Res call({
- String id, String label, String apiName, ObjectType type, String description
+ String label, String apiName, ObjectType type, String description, List<FieldMetadata>? fields
 });
 
 
@@ -62,14 +62,14 @@ class _$ObjectMetadataCopyWithImpl<$Res>
 
 /// Create a copy of ObjectMetadata
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? label = null,Object? apiName = null,Object? type = null,Object? description = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? label = null,Object? apiName = null,Object? type = null,Object? description = null,Object? fields = freezed,}) {
   return _then(_self.copyWith(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String,apiName: null == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as ObjectType,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,
+as String,fields: freezed == fields ? _self.fields : fields // ignore: cast_nullable_to_non_nullable
+as List<FieldMetadata>?,
   ));
 }
 
@@ -154,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String label,  String apiName,  ObjectType type,  String description)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String label,  String apiName,  ObjectType type,  String description,  List<FieldMetadata>? fields)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ObjectMetadata() when $default != null:
-return $default(_that.id,_that.label,_that.apiName,_that.type,_that.description);case _:
+return $default(_that.label,_that.apiName,_that.type,_that.description,_that.fields);case _:
   return orElse();
 
 }
@@ -175,10 +175,10 @@ return $default(_that.id,_that.label,_that.apiName,_that.type,_that.description)
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String label,  String apiName,  ObjectType type,  String description)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String label,  String apiName,  ObjectType type,  String description,  List<FieldMetadata>? fields)  $default,) {final _that = this;
 switch (_that) {
 case _ObjectMetadata():
-return $default(_that.id,_that.label,_that.apiName,_that.type,_that.description);case _:
+return $default(_that.label,_that.apiName,_that.type,_that.description,_that.fields);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +195,10 @@ return $default(_that.id,_that.label,_that.apiName,_that.type,_that.description)
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String label,  String apiName,  ObjectType type,  String description)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String label,  String apiName,  ObjectType type,  String description,  List<FieldMetadata>? fields)?  $default,) {final _that = this;
 switch (_that) {
 case _ObjectMetadata() when $default != null:
-return $default(_that.id,_that.label,_that.apiName,_that.type,_that.description);case _:
+return $default(_that.label,_that.apiName,_that.type,_that.description,_that.fields);case _:
   return null;
 
 }
@@ -210,14 +210,22 @@ return $default(_that.id,_that.label,_that.apiName,_that.type,_that.description)
 
 
 class _ObjectMetadata extends ObjectMetadata {
-  const _ObjectMetadata({required this.id, required this.label, required this.apiName, required this.type, required this.description}): super._();
+  const _ObjectMetadata({required this.label, required this.apiName, required this.type, required this.description, final  List<FieldMetadata>? fields}): _fields = fields,super._();
   
 
-@override final  String id;
 @override final  String label;
 @override final  String apiName;
 @override final  ObjectType type;
 @override final  String description;
+ final  List<FieldMetadata>? _fields;
+@override List<FieldMetadata>? get fields {
+  final value = _fields;
+  if (value == null) return null;
+  if (_fields is EqualUnmodifiableListView) return _fields;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
 
 /// Create a copy of ObjectMetadata
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +237,16 @@ _$ObjectMetadataCopyWith<_ObjectMetadata> get copyWith => __$ObjectMetadataCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ObjectMetadata&&(identical(other.id, id) || other.id == id)&&(identical(other.label, label) || other.label == label)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ObjectMetadata&&(identical(other.label, label) || other.label == label)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._fields, _fields));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,label,apiName,type,description);
+int get hashCode => Object.hash(runtimeType,label,apiName,type,description,const DeepCollectionEquality().hash(_fields));
 
 @override
 String toString() {
-  return 'ObjectMetadata(id: $id, label: $label, apiName: $apiName, type: $type, description: $description)';
+  return 'ObjectMetadata(label: $label, apiName: $apiName, type: $type, description: $description, fields: $fields)';
 }
 
 
@@ -249,7 +257,7 @@ abstract mixin class _$ObjectMetadataCopyWith<$Res> implements $ObjectMetadataCo
   factory _$ObjectMetadataCopyWith(_ObjectMetadata value, $Res Function(_ObjectMetadata) _then) = __$ObjectMetadataCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String label, String apiName, ObjectType type, String description
+ String label, String apiName, ObjectType type, String description, List<FieldMetadata>? fields
 });
 
 
@@ -266,14 +274,14 @@ class __$ObjectMetadataCopyWithImpl<$Res>
 
 /// Create a copy of ObjectMetadata
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? label = null,Object? apiName = null,Object? type = null,Object? description = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? apiName = null,Object? type = null,Object? description = null,Object? fields = freezed,}) {
   return _then(_ObjectMetadata(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String,apiName: null == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as ObjectType,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,
+as String,fields: freezed == fields ? _self._fields : fields // ignore: cast_nullable_to_non_nullable
+as List<FieldMetadata>?,
   ));
 }
 

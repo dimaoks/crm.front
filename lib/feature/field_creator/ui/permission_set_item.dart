@@ -18,6 +18,10 @@ class PermissionSetItem extends StatelessWidget {
     final write = fieldPermission?.write ?? false;
     final read = fieldPermission?.read ?? false;
 
+    print(
+      'permissionSet: ${permissionSet.label}, ${permissionSet.id}, ${fieldPermission?.write}, ${fieldPermission?.read}',
+    );
+
     return DecoratedBox(
       decoration: BoxDecoration(color: AppColorLight.pxBackground, borderRadius: BorderRadius.circular(4)),
       child: Padding(

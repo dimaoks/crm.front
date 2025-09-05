@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
-import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/domain/model/table_item_config.dart';
 
-class ObjectListHeader extends StatefulWidget {
-  const ObjectListHeader({super.key, required this.headers, required this.scrollPosition});
+class TableHeader<T> extends StatefulWidget {
+  const TableHeader({super.key, required this.headers, required this.cellBuilder, required this.scrollPosition});
 
-  final List<(String, double)> headers;
+  final List<TableItemConfig<T>> headers;
+  final Widget Function(T type) cellBuilder;
   final ValueNotifier<double> scrollPosition;
 
   @override
-  State<ObjectListHeader> createState() => _ObjectListHeaderState();
+  State<TableHeader<T>> createState() => _TableHeaderState<T>();
 }
 
-class _ObjectListHeaderState extends State<ObjectListHeader> {
+class _TableHeaderState<T> extends State<TableHeader<T>> {
   late final _scrollController = ScrollController(initialScrollOffset: widget.scrollPosition.value);
 
   @override
@@ -35,7 +36,7 @@ class _ObjectListHeaderState extends State<ObjectListHeader> {
         child: Row(
           children: [
             for (int i = 0; i < widget.headers.length; i++) ...[
-              _Header(width: widget.headers[i].$2, title: widget.headers[i].$1),
+              widget.cellBuilder(widget.headers[i].type),
               if (i < widget.headers.length - 1) const _VerticalDivider(),
             ],
           ],
@@ -55,22 +56,6 @@ class _ObjectListHeaderState extends State<ObjectListHeader> {
         child: child ?? const SizedBox.shrink(),
       );
     },
-  );
-}
-
-class _Header extends StatelessWidget {
-  const _Header({required this.width, required this.title});
-
-  final double width;
-  final String title;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    width: width,
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Text(title, style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1)),
-    ),
   );
 }
 

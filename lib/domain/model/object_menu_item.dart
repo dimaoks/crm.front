@@ -1,0 +1,1 @@
+enum ObjectMenuItem { field, settings }

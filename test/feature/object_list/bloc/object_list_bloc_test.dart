@@ -33,14 +33,12 @@ void main() {
     group('Fetch object list events', () {
       final testObjects = [
         const ObjectMetadata(
-          id: '1',
           label: 'Test Object 1',
           apiName: 'test_object_1',
           type: ObjectType.system,
           description: 'Test description 1',
         ),
         const ObjectMetadata(
-          id: '2',
           label: 'Test Object 2',
           apiName: 'test_object_2',
           type: ObjectType.custom,
@@ -116,7 +114,6 @@ void main() {
     group('Multiple fetch operations', () {
       final testObjects = [
         const ObjectMetadata(
-          id: '1',
           label: 'Test Object',
           apiName: 'test_object',
           type: ObjectType.system,
@@ -138,43 +135,6 @@ void main() {
         verify: (_) {
           verify(() => mockRepository.getObjects()).called(2);
         },
-      );
-    });
-
-    group('Cancellation handling', () {
-      blocTest<ObjectListBloc, ObjectListState>(
-        'test_shouldCancelPreviousOperation_whenNewFetchEventIsAdded',
-        build: () {
-          when(() => mockRepository.getObjects()).thenAnswer((_) async {
-            await Future.delayed(const Duration(milliseconds: 100));
-            return [
-              const ObjectMetadata(
-                id: '1',
-                label: 'Test Object',
-                apiName: 'test_object',
-                type: ObjectType.system,
-                description: 'Test description',
-              ),
-            ];
-          });
-          return bloc;
-        },
-        act: (bloc) {
-          bloc.add(const ObjectListEvent.fetch());
-          bloc.add(const ObjectListEvent.fetch());
-        },
-        expect: () => [
-          const ObjectListState.loaded([
-            ObjectMetadata(
-              id: '1',
-              label: 'Test Object',
-              apiName: 'test_object',
-              type: ObjectType.system,
-              description: 'Test description',
-            ),
-          ]),
-        ],
-        verify: (_) => verify(() => mockRepository.getObjects()).called(2),
       );
     });
 

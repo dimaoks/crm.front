@@ -2,8 +2,9 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/domain/model/display_format.dart';
 import 'package:platform_admin/domain/model/field.dart';
+import 'package:platform_admin/domain/model/field_metadata.dart';
 import 'package:platform_admin/domain/model/field_permission.dart';
-import 'package:platform_admin/domain/model/field_type.dart';
+import 'package:platform_admin/domain/model/field_subtype.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/model/on_delete_action.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
@@ -18,24 +19,26 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     required this.type,
     required this.subtype,
     required this.required,
+    required this.alreadyCreated,
+    required this.apiName,
   });
 
-  factory FieldConfiguration.fromFieldType(FieldType fieldType) => switch (fieldType) {
-    FieldType.plainText => const FieldConfiguration.plainText(),
-    FieldType.email => const FieldConfiguration.email(),
-    FieldType.phone => const FieldConfiguration.phone(),
-    FieldType.url => const FieldConfiguration.url(),
-    FieldType.textArea => const FieldConfiguration.textArea(),
-    FieldType.richText => const FieldConfiguration.richText(),
-    FieldType.integer => const FieldConfiguration.integer(),
-    FieldType.decimal => const FieldConfiguration.decimal(),
-    FieldType.boolean => const FieldConfiguration.boolean(),
-    FieldType.date => const FieldConfiguration.date(),
-    FieldType.dateTime => const FieldConfiguration.dateTime(),
-    FieldType.time => const FieldConfiguration.time(),
-    FieldType.reference => const FieldConfiguration.reference(),
-    FieldType.singleSelect => const FieldConfiguration.singleSelect(),
-    FieldType.multiSelect => const FieldConfiguration.multiSelect(),
+  factory FieldConfiguration.fromFieldType(FieldSubtype fieldType) => switch (fieldType) {
+    FieldSubtype.plainText => const FieldConfiguration.plainText(),
+    FieldSubtype.email => const FieldConfiguration.email(),
+    FieldSubtype.phone => const FieldConfiguration.phone(),
+    FieldSubtype.url => const FieldConfiguration.url(),
+    FieldSubtype.textArea => const FieldConfiguration.textArea(),
+    FieldSubtype.richText => const FieldConfiguration.richText(),
+    FieldSubtype.integer => const FieldConfiguration.integer(),
+    FieldSubtype.decimal => const FieldConfiguration.decimal(),
+    FieldSubtype.boolean => const FieldConfiguration.boolean(),
+    FieldSubtype.date => const FieldConfiguration.date(),
+    FieldSubtype.dateTime => const FieldConfiguration.dateTime(),
+    FieldSubtype.time => const FieldConfiguration.time(),
+    FieldSubtype.reference => const FieldConfiguration.reference(),
+    FieldSubtype.singleSelect => const FieldConfiguration.singleSelect(),
+    FieldSubtype.multiSelect => const FieldConfiguration.multiSelect(),
   };
 
   const factory FieldConfiguration.plainText({
@@ -43,10 +46,12 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String description,
     @Default(false) bool required,
     @Default('Text') String type,
-    @Default('PlainText') String subtype,
+    @Default(FieldSubtype.plainText) FieldSubtype subtype,
+    @Default('') String apiName,
     @Default(10) int maxLength,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
   }) = PlainTextFieldConfiguration;
 
   const factory FieldConfiguration.email({
@@ -54,10 +59,12 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String description,
     @Default(false) bool required,
     @Default('Text') String type,
-    @Default('Email') String subtype,
+    @Default(FieldSubtype.email) FieldSubtype subtype,
+    @Default('') String apiName,
     @Default(true) bool unique,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
   }) = EmailFieldConfiguration;
 
   const factory FieldConfiguration.phone({
@@ -65,9 +72,11 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String description,
     @Default(false) bool required,
     @Default('Text') String type,
-    @Default('Phone') String subtype,
+    @Default(FieldSubtype.phone) FieldSubtype subtype,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
+    @Default('') String apiName,
   }) = PhoneFieldConfiguration;
 
   const factory FieldConfiguration.url({
@@ -75,9 +84,11 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String description,
     @Default(false) bool required,
     @Default('Text') String type,
-    @Default('URL') String subtype,
+    @Default(FieldSubtype.url) FieldSubtype subtype,
+    @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
   }) = UrlFieldConfiguration;
 
   const factory FieldConfiguration.textArea({
@@ -85,10 +96,12 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String description,
     @Default(false) bool required,
     @Default('Text') String type,
-    @Default('TextArea') String subtype,
+    @Default(FieldSubtype.textArea) FieldSubtype subtype,
+    @Default('') String apiName,
     @Default(1000) int maxLength,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
   }) = TextAreaFieldConfiguration;
 
   const factory FieldConfiguration.richText({
@@ -96,9 +109,11 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String description,
     @Default(false) bool required,
     @Default('Text') String type,
-    @Default('RichText') String subtype,
+    @Default(FieldSubtype.richText) FieldSubtype subtype,
+    @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
   }) = RichTextFieldConfiguration;
 
   const factory FieldConfiguration.integer({
@@ -106,10 +121,12 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String description,
     @Default(false) bool required,
     @Default('Number') String type,
-    @Default('Integer') String subtype,
+    @Default(FieldSubtype.integer) FieldSubtype subtype,
     @Default(0) int minValue,
+    @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
   }) = IntegerFieldConfiguration;
 
   const factory FieldConfiguration.decimal({
@@ -117,10 +134,12 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String description,
     @Default(false) bool required,
     @Default('Number') String type,
-    @Default('Decimal') String subtype,
+    @Default(FieldSubtype.decimal) FieldSubtype subtype,
     @Default(DisplayFormat.decimal()) DisplayFormat displayFormat,
+    @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
   }) = DecimalFieldConfiguration;
 
   const factory FieldConfiguration.boolean({
@@ -128,10 +147,12 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String description,
     @Default(false) bool required,
     @Default('Boolean') String type,
-    @Default('Checkbox') String subtype,
+    @Default(FieldSubtype.boolean) FieldSubtype subtype,
     @Default(false) bool defaultValue,
+    @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
   }) = BooleanFieldConfiguration;
 
   const factory FieldConfiguration.date({
@@ -139,9 +160,11 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String description,
     @Default(false) bool required,
     @Default('DateTime') String type,
-    @Default('Date') String subtype,
+    @Default(FieldSubtype.date) FieldSubtype subtype,
+    @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
   }) = DateFieldConfiguration;
 
   const factory FieldConfiguration.dateTime({
@@ -149,9 +172,11 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String description,
     @Default(false) bool required,
     @Default('DateTime') String type,
-    @Default('DateTime') String subtype,
+    @Default(FieldSubtype.dateTime) FieldSubtype subtype,
+    @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
   }) = DateTimeFieldConfiguration;
 
   const factory FieldConfiguration.time({
@@ -159,9 +184,11 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String description,
     @Default(false) bool required,
     @Default('DateTime') String type,
-    @Default('Time') String subtype,
+    @Default(FieldSubtype.time) FieldSubtype subtype,
+    @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
   }) = TimeFieldConfiguration;
 
   const factory FieldConfiguration.reference({
@@ -169,12 +196,14 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('') String description,
     @Default(false) bool required,
     @Default('Reference') String type,
-    @Default('Lookup') String subtype,
+    @Default(FieldSubtype.reference) FieldSubtype subtype,
     @Default(<ObjectMetadata>[]) List<ObjectMetadata> targetObjects,
     ObjectMetadata? targetObject,
     @Default(OnDeleteAction.setNull) OnDeleteAction onDeleteAction,
+    @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
   }) = ReferenceFieldConfiguration;
 
   const factory FieldConfiguration.singleSelect({
@@ -183,11 +212,13 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default(false) bool required,
     @Default(true) bool restrictToList,
     @Default('Picklist') String type,
-    @Default('MultiSelect') String subtype,
+    @Default(FieldSubtype.singleSelect) FieldSubtype subtype,
     @Default(<Picklist>[]) List<Picklist> values,
+    @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
     @Default(Picklist(id: '', name: 'Create a custom set…', options: [])) Picklist picklist,
+    @Default(false) bool alreadyCreated,
   }) = SingleSelectFieldConfiguration;
 
   const factory FieldConfiguration.multiSelect({
@@ -196,11 +227,13 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default(false) bool required,
     @Default(true) bool restrictToList,
     @Default('Picklist') String type,
-    @Default('SingleSelect') String subtype,
+    @Default(FieldSubtype.multiSelect) FieldSubtype subtype,
     @Default(<Picklist>[]) List<Picklist> values,
+    @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
     @Default(Picklist(id: '', name: 'Create a custom set…', options: [])) Picklist picklist,
+    @Default(false) bool alreadyCreated,
   }) = MultiSelectFieldConfiguration;
 
   @override
@@ -210,29 +243,15 @@ sealed class FieldConfiguration with _$FieldConfiguration {
   @override
   final String type;
   @override
-  final String subtype;
+  final FieldSubtype subtype;
   @override
   final bool required;
+  @override
+  final bool alreadyCreated;
+  @override
+  final String apiName;
 
-  String get apiName => '${label}__c';
-
-  String get name => switch (this) {
-    PlainTextFieldConfiguration() => 'Plain Text',
-    EmailFieldConfiguration() => 'Email',
-    PhoneFieldConfiguration() => 'Phone',
-    UrlFieldConfiguration() => 'URL',
-    TextAreaFieldConfiguration() => 'Text Area',
-    RichTextFieldConfiguration() => 'Rich Text',
-    IntegerFieldConfiguration() => 'Integer',
-    BooleanFieldConfiguration() => 'Boolean',
-    DateFieldConfiguration() => 'Date',
-    DateTimeFieldConfiguration() => 'DateTime',
-    TimeFieldConfiguration() => 'Time',
-    ReferenceFieldConfiguration() => 'Lookup',
-    SingleSelectFieldConfiguration() => 'Single Select',
-    MultiSelectFieldConfiguration() => 'Multi Select',
-    DecimalFieldConfiguration() => 'Decimal',
-  };
+  String get name => subtype.label;
 
   SvgGenImage? get icon => switch (this) {
     PlainTextFieldConfiguration() => Assets.icons.textbox,
@@ -269,11 +288,6 @@ sealed class FieldConfiguration with _$FieldConfiguration {
       },
       DecimalDisplayFormat(:final precision, :final scale) => {'precision': precision, 'scale': scale},
     },
-
-    //       "precision": 18,
-    // "scale": 2,
-    // "displayFormat": "Currency",
-    // "currencyCode": "USD"
     DateFieldConfiguration() => {},
     DateTimeFieldConfiguration() => {},
     TimeFieldConfiguration() => {},
@@ -306,14 +320,144 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     },
   };
 
-  Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson({required String targetObjectApiName}) => {
+    'targetObjectApiName': targetObjectApiName,
     'label': label,
     'apiName': apiName,
+    'type': type,
     'description': description,
     'required': required,
-    'type': type,
-    'subtype': subtype,
+    'subtype': subtype.key,
     'config': config,
-    'permissions': permissions.entries.map((e) => e.value.toJson()).toList(),
+  };
+
+  static FieldConfiguration? fromMetadata(FieldMetadata field) => switch (field.subtype) {
+    FieldSubtype.plainText => PlainTextFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      maxLength: field.config['maxLength'] ?? 0,
+      required: field.required,
+      apiName: field.apiName,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.email => EmailFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      apiName: field.apiName,
+      unique: field.config['unique'] ?? false,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.phone => PhoneFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      apiName: field.apiName,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.url => UrlFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      apiName: field.apiName,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.textArea => TextAreaFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      apiName: field.apiName,
+      maxLength: field.config['maxLength'] ?? 0,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.richText => RichTextFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      apiName: field.apiName,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.integer => IntegerFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      minValue: field.config['minValue'] ?? 0,
+      apiName: field.apiName,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.decimal => DecimalFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      apiName: field.apiName,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.boolean => BooleanFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      defaultValue: field.config['defaultValue'] ?? false,
+      apiName: field.apiName,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.date => DateFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      apiName: field.apiName,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.dateTime => DateTimeFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      apiName: field.apiName,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.time => TimeFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.reference => ReferenceFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      targetObject: field.config['targetObject'],
+      onDeleteAction: field.config['onDeleteAction'],
+      apiName: field.apiName,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.singleSelect => SingleSelectFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      restrictToList: field.config['restrictToList'] ?? false,
+      // values:
+      //     (field.config['valueSet'] as List<dynamic>?)
+      //         ?.cast<Map<String, dynamic>>()
+      //         .map(
+      //           (e) => Picklist(
+      //             id: '',
+      //             name: e['label'],
+      //             options: [PicklistOption(id: '', name: e['label'])],
+      //           ),
+      //         )
+      //         .toList() ??
+      //     [],
+      apiName: field.apiName,
+      alreadyCreated: true,
+    ),
+    FieldSubtype.multiSelect => MultiSelectFieldConfiguration(
+      label: field.label,
+      description: field.description,
+      required: field.required,
+      restrictToList: field.config['restrictToList'] ?? false,
+      // values: field.config['valueSet'].map((e) => Picklist(id: e['apiValue'], name: e['label'], options: [])).toList(),
+      apiName: field.apiName,
+      alreadyCreated: true,
+    ),
+    null => null,
   };
 }
