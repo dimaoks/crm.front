@@ -17,7 +17,7 @@ final class NetworkClient {
     final Uri uri = Uri(
       scheme: kDebugMode ? 'https' : currentUri.scheme,
       host: kDebugMode ? 'dev-1750057548-tt.pharmahrm.com' : currentUri.host,
-      pathSegments: [if (kDebugMode) 'platform/api/v1', ...currentUri.pathSegments],
+      pathSegments: ['platform/api/v1'],
     );
 
     final dio = Dio(
