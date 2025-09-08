@@ -2,6 +2,7 @@ FROM ghcr.io/cirruslabs/flutter:latest AS builder
 COPY --from=hairyhenderson/gomplate:stable /gomplate /bin/gomplate
 WORKDIR /app
 COPY ./pubspec.* ./
+COPY ./assets ./assets
 COPY ./lib ./lib
 COPY ./web ./web
 COPY ./docker/flutter_bootstrap.js ./web/flutter_bootstrap.js
