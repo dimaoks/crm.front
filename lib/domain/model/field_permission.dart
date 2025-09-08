@@ -15,7 +15,7 @@ abstract class FieldPermission with _$FieldPermission {
       FieldPermission(id: permissionSet.id, read: false, write: false);
 
   factory FieldPermission.fromDto(FieldPermissionDto dto) =>
-      FieldPermission(id: dto.permissionSetId, read: dto.read ?? false, write: dto.write ?? false);
+      FieldPermission(id: dto.permissionSetApiName, read: dto.read ?? false, write: dto.write ?? false);
 
   Map<String, dynamic> toJson() => {'id': id, 'read': read, 'write': write};
 }

@@ -5,7 +5,7 @@ part 'field_permission_dto.g.dart';
 
 @freezed
 abstract class FieldPermissionDto with _$FieldPermissionDto {
-  const factory FieldPermissionDto({required String permissionSetId, required bool? read, required bool? write}) =
+  const factory FieldPermissionDto({required String permissionSetApiName, required bool? read, required bool? write}) =
       _FieldPermissionDto;
 
   factory FieldPermissionDto.fromJson(Map<String, dynamic> json) => _$FieldPermissionDtoFromJson(json);

@@ -8,14 +8,14 @@ part of 'field_permission_dto.dart';
 
 _FieldPermissionDto _$FieldPermissionDtoFromJson(Map<String, dynamic> json) =>
     _FieldPermissionDto(
-      permissionSetId: json['permissionSetId'] as String,
+      permissionSetApiName: json['permissionSetApiName'] as String,
       read: json['read'] as bool?,
       write: json['write'] as bool?,
     );
 
 Map<String, dynamic> _$FieldPermissionDtoToJson(_FieldPermissionDto instance) =>
     <String, dynamic>{
-      'permissionSetId': instance.permissionSetId,
+      'permissionSetApiName': instance.permissionSetApiName,
       'read': instance.read,
       'write': instance.write,
     };

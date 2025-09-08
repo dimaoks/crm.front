@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FieldPermissionDto {
 
- String get permissionSetId; bool? get read; bool? get write;
+ String get permissionSetApiName; bool? get read; bool? get write;
 /// Create a copy of FieldPermissionDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $FieldPermissionDtoCopyWith<FieldPermissionDto> get copyWith => _$FieldPermissio
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FieldPermissionDto&&(identical(other.permissionSetId, permissionSetId) || other.permissionSetId == permissionSetId)&&(identical(other.read, read) || other.read == read)&&(identical(other.write, write) || other.write == write));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FieldPermissionDto&&(identical(other.permissionSetApiName, permissionSetApiName) || other.permissionSetApiName == permissionSetApiName)&&(identical(other.read, read) || other.read == read)&&(identical(other.write, write) || other.write == write));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,permissionSetId,read,write);
+int get hashCode => Object.hash(runtimeType,permissionSetApiName,read,write);
 
 @override
 String toString() {
-  return 'FieldPermissionDto(permissionSetId: $permissionSetId, read: $read, write: $write)';
+  return 'FieldPermissionDto(permissionSetApiName: $permissionSetApiName, read: $read, write: $write)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $FieldPermissionDtoCopyWith<$Res>  {
   factory $FieldPermissionDtoCopyWith(FieldPermissionDto value, $Res Function(FieldPermissionDto) _then) = _$FieldPermissionDtoCopyWithImpl;
 @useResult
 $Res call({
- String permissionSetId, bool? read, bool? write
+ String permissionSetApiName, bool? read, bool? write
 });
 
 
@@ -65,9 +65,9 @@ class _$FieldPermissionDtoCopyWithImpl<$Res>
 
 /// Create a copy of FieldPermissionDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? permissionSetId = null,Object? read = freezed,Object? write = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? permissionSetApiName = null,Object? read = freezed,Object? write = freezed,}) {
   return _then(_self.copyWith(
-permissionSetId: null == permissionSetId ? _self.permissionSetId : permissionSetId // ignore: cast_nullable_to_non_nullable
+permissionSetApiName: null == permissionSetApiName ? _self.permissionSetApiName : permissionSetApiName // ignore: cast_nullable_to_non_nullable
 as String,read: freezed == read ? _self.read : read // ignore: cast_nullable_to_non_nullable
 as bool?,write: freezed == write ? _self.write : write // ignore: cast_nullable_to_non_nullable
 as bool?,
@@ -155,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String permissionSetId,  bool? read,  bool? write)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String permissionSetApiName,  bool? read,  bool? write)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FieldPermissionDto() when $default != null:
-return $default(_that.permissionSetId,_that.read,_that.write);case _:
+return $default(_that.permissionSetApiName,_that.read,_that.write);case _:
   return orElse();
 
 }
@@ -176,10 +176,10 @@ return $default(_that.permissionSetId,_that.read,_that.write);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String permissionSetId,  bool? read,  bool? write)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String permissionSetApiName,  bool? read,  bool? write)  $default,) {final _that = this;
 switch (_that) {
 case _FieldPermissionDto():
-return $default(_that.permissionSetId,_that.read,_that.write);case _:
+return $default(_that.permissionSetApiName,_that.read,_that.write);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +196,10 @@ return $default(_that.permissionSetId,_that.read,_that.write);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String permissionSetId,  bool? read,  bool? write)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String permissionSetApiName,  bool? read,  bool? write)?  $default,) {final _that = this;
 switch (_that) {
 case _FieldPermissionDto() when $default != null:
-return $default(_that.permissionSetId,_that.read,_that.write);case _:
+return $default(_that.permissionSetApiName,_that.read,_that.write);case _:
   return null;
 
 }
@@ -211,10 +211,10 @@ return $default(_that.permissionSetId,_that.read,_that.write);case _:
 @JsonSerializable()
 
 class _FieldPermissionDto implements FieldPermissionDto {
-  const _FieldPermissionDto({required this.permissionSetId, required this.read, required this.write});
+  const _FieldPermissionDto({required this.permissionSetApiName, required this.read, required this.write});
   factory _FieldPermissionDto.fromJson(Map<String, dynamic> json) => _$FieldPermissionDtoFromJson(json);
 
-@override final  String permissionSetId;
+@override final  String permissionSetApiName;
 @override final  bool? read;
 @override final  bool? write;
 
@@ -231,16 +231,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FieldPermissionDto&&(identical(other.permissionSetId, permissionSetId) || other.permissionSetId == permissionSetId)&&(identical(other.read, read) || other.read == read)&&(identical(other.write, write) || other.write == write));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FieldPermissionDto&&(identical(other.permissionSetApiName, permissionSetApiName) || other.permissionSetApiName == permissionSetApiName)&&(identical(other.read, read) || other.read == read)&&(identical(other.write, write) || other.write == write));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,permissionSetId,read,write);
+int get hashCode => Object.hash(runtimeType,permissionSetApiName,read,write);
 
 @override
 String toString() {
-  return 'FieldPermissionDto(permissionSetId: $permissionSetId, read: $read, write: $write)';
+  return 'FieldPermissionDto(permissionSetApiName: $permissionSetApiName, read: $read, write: $write)';
 }
 
 
@@ -251,7 +251,7 @@ abstract mixin class _$FieldPermissionDtoCopyWith<$Res> implements $FieldPermiss
   factory _$FieldPermissionDtoCopyWith(_FieldPermissionDto value, $Res Function(_FieldPermissionDto) _then) = __$FieldPermissionDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String permissionSetId, bool? read, bool? write
+ String permissionSetApiName, bool? read, bool? write
 });
 
 
@@ -268,9 +268,9 @@ class __$FieldPermissionDtoCopyWithImpl<$Res>
 
 /// Create a copy of FieldPermissionDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? permissionSetId = null,Object? read = freezed,Object? write = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? permissionSetApiName = null,Object? read = freezed,Object? write = freezed,}) {
   return _then(_FieldPermissionDto(
-permissionSetId: null == permissionSetId ? _self.permissionSetId : permissionSetId // ignore: cast_nullable_to_non_nullable
+permissionSetApiName: null == permissionSetApiName ? _self.permissionSetApiName : permissionSetApiName // ignore: cast_nullable_to_non_nullable
 as String,read: freezed == read ? _self.read : read // ignore: cast_nullable_to_non_nullable
 as bool?,write: freezed == write ? _self.write : write // ignore: cast_nullable_to_non_nullable
 as bool?,
