@@ -24,6 +24,7 @@ class LocalStorageServiceImpl implements LocalStorageService {
 
   /// Ініціалізація SharedPreferences
   Future<void> _init() async {
+    SharedPreferences.setPrefix('');
     _prefs ??= await SharedPreferences.getInstance();
   }
 

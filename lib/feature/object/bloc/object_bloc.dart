@@ -84,41 +84,34 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
   Future<void> _onCreateField(CreateFieldEvent event, Emitter<ObjectState> emit) async {
     final field = event.field;
 
-    await executeLogic(
-      () async {
-        final object = state.mapOrNull(loaded: (state) => state.object);
-        if (object == null) return;
+    await executeLogic(() async {
+      final object = state.mapOrNull(loaded: (state) => state.object);
+      if (object == null) return;
 
-        final success = await _metadataRepository.deployMetadataComponents(
-          label: 'Create ${field.label}',
-          components: [
-            {'definition': field.toJson(targetObjectApiName: object.value.apiName), 'type': 'CustomField'},
-            ...field.permissions.entries.map(
-              (e) => {
-                'definition': {
-                  'permissionSetApiName': e.value.id,
-                  'permissions': [
-                    {
-                      'component': '${object.value.apiName}.${field.apiName}',
-                      'access': {'read': e.value.read, 'write': e.value.write},
-                    },
-                  ],
-                },
-                'type': 'Permissions',
+      final success = await _metadataRepository.deployMetadataComponents(
+        label: 'Create ${field.label}',
+        components: [
+          {'definition': field.toJson(targetObjectApiName: object.value.apiName), 'type': 'CustomField'},
+          ...field.permissions.entries.map(
+            (e) => {
+              'definition': {
+                'permissionSetApiName': e.value.id,
+                'permissions': [
+                  {
+                    'component': '${object.value.apiName}.${field.apiName}',
+                    'access': {'read': e.value.read, 'write': e.value.write},
+                  },
+                ],
               },
-            ),
-          ],
-        );
-        if (success) {
-          add(ObjectEvent.fetch(objectApiName: object.value.apiName));
-        }
-      },
-      onError: (error, exception, stackTrace) {
-        print(error);
-        print(exception);
-        print(stackTrace);
-      },
-    );
+              'type': 'Permissions',
+            },
+          ),
+        ],
+      );
+      if (success) {
+        add(ObjectEvent.fetch(objectApiName: object.value.apiName));
+      }
+    });
   }
 
   Future<void> _onUpdateLabel(UpdateLabelEvent event, Emitter<ObjectState> emit) async {
