@@ -8,7 +8,7 @@ COPY ./web ./web
 COPY ./docker/flutter_bootstrap.js ./web/flutter_bootstrap.js
 RUN flutter config --enable-web
 RUN flutter pub get
-RUN flutter build web --release
+RUN flutter build web --release --base-href "/platform/admin-tool/"
 RUN MODE=embedded gomplate -f ./build/web/flutter_bootstrap.js -o ./build/web/flutter_bootstrap_embedded.js
 RUN MODE='' gomplate -f ./build/web/flutter_bootstrap.js -o ./build/web/flutter_bootstrap.js
 
