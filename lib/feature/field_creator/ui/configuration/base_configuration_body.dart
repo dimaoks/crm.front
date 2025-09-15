@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
-import 'package:platform_admin/common/ui/platform_switch.dart';
 import 'package:platform_admin/common/ui/platform_text_field.dart';
 import 'package:platform_admin/domain/model/field.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
@@ -57,15 +56,15 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
         onChanged: (value) =>
             context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateDescription(description: value)),
       ),
-      PlatformSwitch(
-        label: 'Required',
-        value: widget.configuration.required,
-        onChanged: (_) {
-          if (widget.configuration.alreadyCreated) return;
-          context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.toggleFieldRequired());
-        },
-        hint: 'Always require a value in this field in order to save a record',
-      ),
+      // PlatformSwitch(
+      //   label: 'Required',
+      //   value: widget.configuration.required,
+      //   onChanged: (_) {
+      //     if (widget.configuration.alreadyCreated) return;
+      //     context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.toggleFieldRequired());
+      //   },
+      //   hint: 'Always require a value in this field in order to save a record',
+      // ),
       const PlatformDivider(),
       IgnorePointer(
         ignoring: widget.configuration.alreadyCreated,
