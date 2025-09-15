@@ -34,11 +34,10 @@ class SelectFieldTypeGroup extends StatelessWidget {
           ],
         ),
 
-        SelectFieldTypeGroupItem(
-          title: 'Reference',
-          children: [SelectFieldTypeItem(fieldType: FieldSubtype.reference)],
-        ),
-
+        // SelectFieldTypeGroupItem(
+        //   title: 'Reference',
+        //   children: [SelectFieldTypeItem(fieldType: FieldSubtype.reference)],
+        // ),
         SelectFieldTypeGroupItem(
           title: 'Lists',
           children: [
