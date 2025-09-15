@@ -11,6 +11,7 @@ class PlatformTextField extends StatelessWidget {
     required this.label,
     this.minLines = 1,
     this.maxLines = 1,
+    this.maxLength,
     this.required = false,
     this.readOnly = false,
     this.canCopy = false,
@@ -27,6 +28,7 @@ class PlatformTextField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final int maxLines;
   final int minLines;
+  final int? maxLength;
   final bool readOnly;
   final bool canCopy;
 
@@ -74,21 +76,28 @@ class PlatformTextField extends StatelessWidget {
                 initialValue: initialValue,
                 minLines: minLines,
                 maxLines: maxLines,
+
                 onChanged: onChanged,
                 readOnly: readOnly,
+                maxLength: maxLength,
                 canRequestFocus: !readOnly,
                 controller: controller,
                 keyboardType: keyboardType,
                 inputFormatters: inputFormatters,
+                buildCounter: (_, {required currentLength, required isFocused, required maxLength}) =>
+                    const SizedBox.shrink(),
                 decoration: InputDecoration(
                   focusColor: AppColorLight.gray4,
-                  filled: canCopy,
+                  filled: canCopy || readOnly,
                   fillColor: AppColorLight.pxShadedBackground,
                   border: border,
                   enabledBorder: border,
                   focusedBorder: border,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
-                  constraints: BoxConstraints(maxHeight: (32 * minLines).toDouble()),
+                  constraints: BoxConstraints(
+                    maxHeight: (32 * maxLines).toDouble(),
+                    minHeight: (32 * minLines).toDouble(),
+                  ),
                 ),
                 cursorHeight: 14,
                 cursorWidth: 1,

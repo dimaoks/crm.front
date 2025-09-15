@@ -18,6 +18,7 @@ class IntegerConfigurationBody extends StatelessWidget {
       TextFormField(
         maxLines: 1,
         initialValue: configuration.minValue.toString(),
+        readOnly: configuration.alreadyCreated,
         onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateMinValue(minValue: value)),
         keyboardType: TextInputType.number,
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],

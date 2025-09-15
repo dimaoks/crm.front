@@ -18,7 +18,9 @@ class EmailConfigurationBody extends StatelessWidget {
       PlatformSwitch(
         label: 'Unique',
         value: configuration.unique,
-        onChanged: (_) => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.toggleUnique()),
+        onChanged: configuration.alreadyCreated
+            ? null
+            : (_) => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.toggleUnique()),
         hint: 'Do not allow duplicate values.',
       ),
     ],

@@ -1,3 +1,6 @@
 {
-  "flutter": "3.35.3"
+  "flutter": "3.35.3",
+  "updateVscodeSettings": true,
+  "updateGitIgnore": true,
+  "runPubGetOnSdkChanges": true
 }

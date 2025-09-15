@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/common/ui/label_input_formatter.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
 import 'package:platform_admin/common/ui/platform_text_field.dart';
 import 'package:platform_admin/domain/model/field.dart';
@@ -44,6 +45,8 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
       PlatformTextField(
         label: 'Label',
         required: true,
+        inputFormatters: [LabelInputFormatter()],
+        maxLength: 60,
         initialValue: widget.configuration.label,
         hasError: widget.configuration.errors[Field.label] ?? false,
         onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateLabel(label: value)),
@@ -52,7 +55,9 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
       PlatformTextField(
         label: 'Description',
         minLines: 4,
-        maxLines: 4,
+        maxLines: 16,
+        maxLength: 4096,
+        initialValue: widget.configuration.description,
         onChanged: (value) =>
             context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateDescription(description: value)),
       ),
@@ -66,16 +71,13 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
       //   hint: 'Always require a value in this field in order to save a record',
       // ),
       const PlatformDivider(),
-      IgnorePointer(
-        ignoring: widget.configuration.alreadyCreated,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 16,
-          children: [
-            Text('Field specific values', style: AppTypography.pxH2.copyWith(color: AppColorLight.gray2)),
-            ...widget.additionalFields,
-          ],
-        ),
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 16,
+        children: [
+          Text('Field specific values', style: AppTypography.pxH2.copyWith(color: AppColorLight.gray2)),
+          ...widget.additionalFields,
+        ],
       ),
     ],
   );

@@ -18,7 +18,9 @@ class BooleanConfigurationBody extends StatelessWidget {
       PlatformSwitch(
         label: 'Default Value',
         value: configuration.defaultValue,
-        onChanged: (_) => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.toggleDefaultValue()),
+        onChanged: configuration.alreadyCreated
+            ? null
+            : (_) => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.toggleDefaultValue()),
         hint: 'Set the default value for the field.',
       ),
     ],

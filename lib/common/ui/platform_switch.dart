@@ -14,7 +14,7 @@ class PlatformSwitch extends StatelessWidget {
 
   final String label;
   final bool value;
-  final ValueChanged<bool?> onChanged;
+  final ValueChanged<bool?>? onChanged;
   final String hint;
 
   @override
@@ -36,17 +36,20 @@ class PlatformSwitch extends StatelessWidget {
                 value: value,
                 onChanged: onChanged,
                 thumbColor: WidgetStateProperty.resolveWith((states) {
+                  if (states.contains(WidgetState.disabled)) return AppColorLight.pxDisabled;
                   if (states.contains(WidgetState.selected)) return AppColorLight.pxAction;
 
                   return AppColorLight.gray2;
                 }),
                 trackColor: WidgetStateColor.resolveWith((states) {
+                  if (states.contains(WidgetState.disabled)) return Colors.white;
                   if (states.contains(WidgetState.selected)) return const Color(0x33006DFF);
 
                   return AppColorLight.pxShadedBackground;
                 }),
                 trackOutlineWidth: WidgetStateProperty.all(1),
                 trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+                  if (states.contains(WidgetState.disabled)) return AppColorLight.pxDisabled;
                   if (states.contains(WidgetState.selected)) return const Color(0x66006DFF);
 
                   return const Color(0x66828282);

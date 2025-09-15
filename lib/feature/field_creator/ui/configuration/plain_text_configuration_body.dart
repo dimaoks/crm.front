@@ -20,6 +20,7 @@ class PlainTextConfigurationBody extends StatelessWidget {
       PlatformTextField(
         label: 'Max length',
         required: true,
+        readOnly: configuration.alreadyCreated,
         initialValue: configuration.maxLength.toString(),
         hasError: configuration.errors[Field.maxLength] ?? false,
         keyboardType: TextInputType.number,
