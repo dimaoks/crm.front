@@ -12,6 +12,7 @@ import 'package:platform_admin/domain/repository/metadata_repository.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_state.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_step.dart';
+import 'package:translit/translit.dart';
 
 final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorState> {
   FieldCreatorBloc({required MetadataRepository metadataRepository})
@@ -131,7 +132,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     final errors = <Field, bool>{...fieldConfiguration.errors, Field.label: event.label.isEmpty};
 
     final apiName = currentStep is ConfigureSelectedField
-        ? '${event.label.replaceAll(' ', '_')}__c'
+        ? '${Translit().toTranslit(source: event.label).replaceAll(' ', '_')}__c'.toLowerCase()
         : fieldConfiguration.apiName;
 
     emit(

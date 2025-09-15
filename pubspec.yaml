@@ -48,6 +48,7 @@ dependencies:
   web: ^1.1.1
   collection: ^1.19.1
   shared_preferences: ^2.3.2
+  translit: ^2.0.2
 
 dev_dependencies:
   flutter_test:
