@@ -18,20 +18,26 @@ class PlatformLabel extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: 4,
       children: [
-        Padding(
-          padding: EdgeInsets.only(left: 12, right: onRemove == null ? 9 : 0),
-          child: Text.rich(
-            TextSpan(
+        Flexible(
+          child: Padding(
+            padding: EdgeInsets.only(left: 12, right: onRemove == null ? 9 : 0),
+            child: Wrap(
               children: [
-                TextSpan(
-                  text: text,
-                  style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
-                ),
-                if (isDefault)
+                Text.rich(
                   TextSpan(
-                    text: ' (default)',
-                    style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray3),
+                    children: [
+                      TextSpan(
+                        text: text,
+                        style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
+                      ),
+                      if (isDefault)
+                        TextSpan(
+                          text: ' (default)',
+                          style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray3),
+                        ),
+                    ],
                   ),
+                ),
               ],
             ),
           ),

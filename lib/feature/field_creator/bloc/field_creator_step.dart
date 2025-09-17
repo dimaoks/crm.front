@@ -24,7 +24,8 @@ sealed class FieldCreatorStep with _$FieldCreatorStep {
   bool get valid => switch (this) {
     SelectField() => true,
     ConfigureSelectedField() => switch (fieldConfiguration) {
-      PlainTextFieldConfiguration(:final maxLength, :final label) => label.isNotEmpty && maxLength > 0,
+      PlainTextFieldConfiguration(:final maxLength, :final label) =>
+        label.isNotEmpty && (maxLength == null || maxLength > 0),
       EmailFieldConfiguration(:final label) => label.isNotEmpty,
       PhoneFieldConfiguration(:final label) => label.isNotEmpty,
       UrlFieldConfiguration(:final label) => label.isNotEmpty,

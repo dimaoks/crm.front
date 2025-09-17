@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:cyrtranslit/cyrtranslit.dart' as cyrtranslit;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/bloc/base_bloc.dart';
 import 'package:platform_admin/domain/model/display_format.dart';
@@ -12,7 +13,6 @@ import 'package:platform_admin/domain/repository/metadata_repository.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_state.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_step.dart';
-import 'package:translit/translit.dart';
 
 final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorState> {
   FieldCreatorBloc({required MetadataRepository metadataRepository})
@@ -132,7 +132,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     final errors = <Field, bool>{...fieldConfiguration.errors, Field.label: event.label.isEmpty};
 
     final apiName = currentStep is ConfigureSelectedField
-        ? '${Translit().toTranslit(source: event.label).replaceAll(' ', '_')}__c'.toLowerCase()
+        ? '${cyrtranslit.cyr2Lat(event.label).replaceAll(' ', '_')}__c'.toLowerCase()
         : fieldConfiguration.apiName;
 
     emit(
@@ -194,12 +194,15 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     if (currentStep is! ConfigureSelectedField) return;
 
     final fieldConfiguration = currentStep.fieldConfiguration;
-    final maxLength = int.tryParse(event.maxLength) ?? 0;
-    final errors = <Field, bool>{...fieldConfiguration.errors, Field.maxLength: maxLength <= 0};
+    final maxLength = int.tryParse(event.maxLength);
+    final errors = <Field, bool>{
+      ...fieldConfiguration.errors,
+      if (fieldConfiguration.subtype == FieldSubtype.textArea) Field.maxLength: (maxLength ?? 0) <= 0,
+    };
 
     final updatedFieldConfiguration = switch (fieldConfiguration) {
       PlainTextFieldConfiguration() => fieldConfiguration.copyWith(maxLength: maxLength, errors: errors),
-      TextAreaFieldConfiguration() => fieldConfiguration.copyWith(maxLength: maxLength, errors: errors),
+      TextAreaFieldConfiguration() => fieldConfiguration.copyWith(maxLength: maxLength ?? 0, errors: errors),
       _ => fieldConfiguration,
     };
 

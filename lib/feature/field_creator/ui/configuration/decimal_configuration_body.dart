@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/ui/max_value_input_formatter.dart';
 import 'package:platform_admin/common/ui/platform_dropdown_field.dart';
 import 'package:platform_admin/common/ui/platform_text_field.dart';
 import 'package:platform_admin/domain/model/currency_code.dart';
@@ -30,7 +30,7 @@ class DecimalConfigurationBody extends StatelessWidget {
               onChanged: (value) =>
                   context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updatePrecision(precision: value)),
               keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              inputFormatters: [MaxValueInputFormatter(131072)],
               required: true,
               hasError: configuration.errors[Field.precision] ?? false,
               label: 'Precision',
@@ -44,7 +44,7 @@ class DecimalConfigurationBody extends StatelessWidget {
               onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateScale(scale: value)),
               keyboardType: TextInputType.number,
               hasError: configuration.errors[Field.scale] ?? false,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              inputFormatters: [MaxValueInputFormatter(16383)],
               label: 'Scale',
             ),
           ),

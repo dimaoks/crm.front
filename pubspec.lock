@@ -217,6 +217,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.8"
+  cyrtranslit:
+    dependency: "direct main"
+    description:
+      name: cyrtranslit
+      sha256: "8580dd5c8e0f9f96f6a7b272ad68d01e8aee22e2352c437c4f38e3585ade538a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.1"
   dart_style:
     dependency: transitive
     description:
@@ -233,6 +241,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.2.0"
+  deepcopy:
+    dependency: transitive
+    description:
+      name: deepcopy
+      sha256: a9ef127c1dda20c9ebf280551a9653afc71ba76a408f3ed5ca58062f367af5ac
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.2"
   diff_match_patch:
     dependency: transitive
     description:
@@ -957,14 +973,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.2"
-  translit:
-    dependency: "direct main"
-    description:
-      name: translit
-      sha256: a976051cc93752cb259077d20d2a0e921075fdcd58b07ea55d8c5bbc3496c349
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.0.2"
   typed_data:
     dependency: transitive
     description:
