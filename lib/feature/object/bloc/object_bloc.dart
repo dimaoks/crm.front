@@ -14,7 +14,7 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
     on<SelectMenuItemEvent>(_onSelectMenuItem);
     on<SelectFieldEvent>(_onSelectField);
     on<DeleteFieldEvent>(_onDeleteField);
-    on<CreateFieldEvent>(_onCreateField);
+    on<DeployFieldEvent>(_onDeployField);
     on<UpdateLabelEvent>(_onUpdateLabel);
     on<UpdateDescriptionEvent>(_onUpdateDescription);
     on<CancelSettingsChangesEvent>(_onCancelSettingsChanges);
@@ -81,7 +81,7 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
     });
   }
 
-  Future<void> _onCreateField(CreateFieldEvent event, Emitter<ObjectState> emit) async {
+  Future<void> _onDeployField(DeployFieldEvent event, Emitter<ObjectState> emit) async {
     final field = event.field;
 
     await executeLogic(() async {
@@ -91,7 +91,11 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
       final success = await _metadataRepository.deployMetadataComponents(
         label: 'Create ${field.label}',
         components: [
-          {'definition': field.toJson(targetObjectApiName: object.value.apiName), 'type': 'CustomField'},
+          {
+            'definition': field.toJson(targetObjectApiName: object.value.apiName),
+            'type': 'CustomField',
+            'action': event.action.key,
+          },
           ...field.permissions.entries.map(
             (e) => {
               'definition': {

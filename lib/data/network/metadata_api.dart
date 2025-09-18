@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:platform_admin/data/model/object_metadata_dto.dart';
 import 'package:platform_admin/data/model/permission_set_dto.dart';
+import 'package:platform_admin/domain/model/deploy_action.dart';
 
 final class MetadataApi {
   const MetadataApi({required Dio dio}) : _dio = dio;
@@ -30,8 +31,22 @@ final class MetadataApi {
   }
 
   Future<bool> deleteField({required String objectApiName, required String fieldApiName}) async {
-    final response = await _dio.delete<Map<String, dynamic>>('/schema/$objectApiName/fields/$fieldApiName');
-    return response.data?['message'] == 'success';
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/schema/deployments',
+      data: {
+        'label': 'Delete field $fieldApiName from $objectApiName',
+        'async': false,
+        'components': [
+          {
+            'definition': {'targetObjectApiName': objectApiName, 'apiName': fieldApiName},
+            'type': 'CustomField',
+            'action': DeployAction.delete.key,
+          },
+        ],
+      },
+    );
+
+    return response.data?['message'] == 'Completed';
   }
 
   Future<bool> deployMetadataComponents({required String label, required List<Map<String, dynamic>> components}) async {

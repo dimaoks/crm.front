@@ -7,6 +7,7 @@ import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
 import 'package:platform_admin/common/ui/table_header.dart';
+import 'package:platform_admin/domain/model/deploy_action.dart';
 import 'package:platform_admin/domain/model/field_metadata.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/model/table_item_config.dart';
@@ -57,9 +58,11 @@ class _FieldsTabState extends State<FieldsTab> {
             child: FieldCreatorScope(
               field: field,
               child: FieldCreatorScreen(
-                onFieldCreated: (fieldConfiguration) =>
-                    context.read<ObjectBloc>().add(ObjectEvent.createField(field: fieldConfiguration)),
-                onFieldUpdated: (value) => context.read<ObjectBloc>().add(ObjectEvent.createField(field: value)),
+                onFieldCreated: (fieldConfiguration) => context.read<ObjectBloc>().add(
+                  ObjectEvent.deployField(field: fieldConfiguration, action: DeployAction.create),
+                ),
+                onFieldUpdated: (value) =>
+                    context.read<ObjectBloc>().add(ObjectEvent.deployField(field: value, action: DeployAction.update)),
               ),
             ),
           ),

@@ -272,7 +272,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
   };
 
   Map<String, dynamic> get config => switch (this) {
-    PlainTextFieldConfiguration(:final maxLength) => {'maxLength': maxLength ?? ''},
+    PlainTextFieldConfiguration(:final maxLength) => {if (maxLength != null) 'maxLength': maxLength},
     EmailFieldConfiguration(:final unique) => {'unique': unique},
     PhoneFieldConfiguration() => {},
     UrlFieldConfiguration() => {},
