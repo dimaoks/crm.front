@@ -46,7 +46,7 @@ final class MetadataApi {
       },
     );
 
-    return response.data?['message'] == 'Completed';
+    return response.data?['status'] == 'Completed';
   }
 
   Future<bool> deployMetadataComponents({required String label, required List<Map<String, dynamic>> components}) async {
