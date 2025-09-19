@@ -299,21 +299,19 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     SingleSelectFieldConfiguration(:final restrictToList, :final picklist) => {
       if (restrictToList) 'restrictToList': restrictToList,
       if (restrictToList)
-        'valueSet': [
-          {'label': 'Cardiology', 'apiValue': 'Cardiology', 'isDefault': false},
-          {'label': 'Oncology', 'apiValue': 'Oncology', 'isDefault': false},
-          {'label': 'Neurology', 'apiValue': 'Neurology', 'isDefault': false},
+        'values': [
+          for (int i = 0; i < picklist.options.length; i++)
+            {'label': picklist.options[i].name, 'api_name': picklist.options[i].apiValue, 'is_default': i == 0},
         ]
       else if (picklist.id.isNotEmpty)
         'valueSetId': picklist.id,
     },
     MultiSelectFieldConfiguration(:final restrictToList, :final picklist) => {
       if (restrictToList) 'restrictToList': restrictToList,
-      if (!restrictToList)
-        'valueSet': [
-          {'label': 'Cardiology', 'apiValue': 'Cardiology', 'isDefault': false},
-          {'label': 'Oncology', 'apiValue': 'Oncology', 'isDefault': false},
-          {'label': 'Neurology', 'apiValue': 'Neurology', 'isDefault': false},
+      if (restrictToList)
+        'values': [
+          for (int i = 0; i < picklist.options.length; i++)
+            {'label': picklist.options[i].name, 'api_name': picklist.options[i].apiValue, 'is_default': false},
         ]
       else if (picklist.id.isNotEmpty)
         'valueSetId': picklist.id,

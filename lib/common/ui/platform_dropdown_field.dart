@@ -172,7 +172,7 @@ class _PlatformDropdownFieldState<T> extends State<PlatformDropdownField<T>> {
     _outsideOverlayEntry?.remove();
     _overlayEntry = null;
     _outsideOverlayEntry = null;
-    if (mounted) setState(() => _isOpen = false);
+    _isOpen = false;
   }
 
   void _selectItem(T item) {
