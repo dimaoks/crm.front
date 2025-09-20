@@ -381,8 +381,8 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
       if (currentStep is! ConfigureSelectedField) return;
 
       final fieldConfiguration = switch (currentStep.fieldConfiguration) {
-        final SingleSelectFieldConfiguration config => config.copyWith(values: picklists),
-        final MultiSelectFieldConfiguration config => config.copyWith(values: picklists),
+        final SingleSelectFieldConfiguration config => config.copyWith(picklists: picklists),
+        final MultiSelectFieldConfiguration config => config.copyWith(picklists: picklists),
         _ => currentStep.fieldConfiguration,
       };
 
@@ -410,15 +410,16 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
   }
 
   void _onAddPicklistOption(AddPicklistOptionEvent event, Emitter<FieldCreatorState> emit) {
-    final currentStep = state.step;
-    if (currentStep is! ConfigureSelectedField) return;
+    final currentStep = state.step.mapOrNull(configureSelectedField: (step) => step, editSelectedField: (step) => step);
+
+    if (currentStep == null) return;
 
     final fieldConfiguration = switch (currentStep.fieldConfiguration) {
       final SingleSelectFieldConfiguration config => config.copyWith(
         picklist: config.picklist.copyWith(
           options: [
             ...config.picklist.options,
-            PicklistOption(name: event.option, apiValue: event.option),
+            PicklistOption(name: event.option, apiValue: event.option, isDefault: config.picklist.options.isEmpty),
           ],
         ),
       ),
@@ -426,34 +427,40 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
         picklist: config.picklist.copyWith(
           options: [
             ...config.picklist.options,
-            PicklistOption(name: event.option, apiValue: event.option),
+            PicklistOption(name: event.option, apiValue: event.option, isDefault: false),
           ],
         ),
       ),
       _ => currentStep.fieldConfiguration,
     };
 
+    if (fieldConfiguration == null) return;
     emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
   }
 
   void _onRemovePicklistOption(RemovePicklistOptionEvent event, Emitter<FieldCreatorState> emit) {
-    final currentStep = state.step;
-    if (currentStep is! ConfigureSelectedField) return;
+    final currentStep = state.step.mapOrNull(
+      configureSelectedField: (value) => value,
+      editSelectedField: (value) => value,
+    );
+
+    if (currentStep == null) return;
 
     final fieldConfiguration = switch (currentStep.fieldConfiguration) {
       final SingleSelectFieldConfiguration config => config.copyWith(
         picklist: config.picklist.copyWith(
-          options: [...config.picklist.options.where((option) => option != event.option)],
+          options: [...config.picklist.options.where((option) => option.apiValue != event.option.apiValue)],
         ),
       ),
       final MultiSelectFieldConfiguration config => config.copyWith(
         picklist: config.picklist.copyWith(
-          options: [...config.picklist.options.where((option) => option != event.option)],
+          options: [...config.picklist.options.where((option) => option.apiValue != event.option.apiValue)],
         ),
       ),
       _ => currentStep.fieldConfiguration,
     };
 
+    if (fieldConfiguration == null) return;
     emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
   }
 
@@ -498,7 +505,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
         state.copyWith(
           step: currentStep.copyWith(
             fieldConfiguration: currentStep.fieldConfiguration.copyWith(
-              errors: {...currentStep.fieldConfiguration.errors, Field.precision: true},
+              errors: {...currentStep.fieldConfiguration.errors, Field.precision: true, Field.scale: true},
             ),
           ),
         ),
@@ -507,7 +514,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
       final fieldConfiguration = switch (currentStep.fieldConfiguration) {
         final DecimalFieldConfiguration config => config.copyWith(
           displayFormat: config.displayFormat.copyWith(precision: precision),
-          errors: {...config.errors, Field.precision: false},
+          errors: {...config.errors, Field.precision: false, Field.scale: precision < config.displayFormat.scale},
         ),
         _ => currentStep.fieldConfiguration,
       };

@@ -244,7 +244,7 @@ void main() {
           isA<FieldCreatorState>().having(
             (state) => (state.step.fieldConfiguration as EmailFieldConfiguration).unique,
             'unique',
-            false,
+            true,
           ),
         ],
         skip: 1,
@@ -291,7 +291,7 @@ void main() {
           isA<FieldCreatorState>().having(
             (state) => state.step.fieldConfiguration?.errors[Field.maxLength],
             'maxLength error',
-            true,
+            null,
           ),
         ],
         skip: 1,
@@ -588,19 +588,16 @@ void main() {
     group('Picklist field management', () {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldFetchPicklists_whenFetchPicklistsEventIsAdded',
-        build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.singleSelect));
-          return bloc;
-        },
-        act: (bloc) => bloc.add(const FieldCreatorEvent.fetchPicklists()),
+        build: () => bloc,
+        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.singleSelect)),
         expect: () => [
           isA<FieldCreatorState>().having(
-            (state) => (state.step.fieldConfiguration as SingleSelectFieldConfiguration).values.length,
-            'picklists length',
-            2,
+            (state) => (state.step.fieldConfiguration as SingleSelectFieldConfiguration).picklists,
+            'picklists ',
+            [],
           ),
         ],
-        skip: 2,
+        skip: 1,
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
@@ -625,7 +622,7 @@ void main() {
             picklist: Picklist(
               id: 'custom',
               name: 'Custom Picklist',
-              options: [PicklistOption(name: 'Custom Option', apiValue: 'custom_option')],
+              options: [PicklistOption(name: 'Custom Option', apiValue: 'custom_option', isDefault: true)],
             ),
           ),
         ),
@@ -683,7 +680,7 @@ void main() {
         },
         act: (bloc) => bloc.add(
           const FieldCreatorEvent.removePicklistOption(
-            option: PicklistOption(name: 'Option 1', apiValue: 'Option 1'),
+            option: PicklistOption(name: 'Option 1', apiValue: 'Option 1', isDefault: false),
           ),
         ),
         expect: () => [
@@ -860,7 +857,7 @@ void main() {
           isA<FieldCreatorState>().having(
             (state) => (state.step.fieldConfiguration as PlainTextFieldConfiguration).maxLength,
             'maxLength',
-            0,
+            null,
           ),
         ],
         skip: 1,

@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/data/model/picklist_option_dto.dart';
 import 'package:platform_admin/domain/model/display_format.dart';
 import 'package:platform_admin/domain/model/field.dart';
 import 'package:platform_admin/domain/model/field_metadata.dart';
@@ -8,6 +9,7 @@ import 'package:platform_admin/domain/model/field_subtype.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/model/on_delete_action.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
+import 'package:platform_admin/domain/model/picklist_option.dart';
 
 part 'field_configuration.freezed.dart';
 
@@ -61,7 +63,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('Text') String type,
     @Default(FieldSubtype.email) FieldSubtype subtype,
     @Default('') String apiName,
-    @Default(true) bool unique,
+    @Default(false) bool unique,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
     @Default(false) bool alreadyCreated,
@@ -98,10 +100,10 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('Text') String type,
     @Default(FieldSubtype.textArea) FieldSubtype subtype,
     @Default('') String apiName,
-    @Default(1000) int maxLength,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
     @Default(false) bool alreadyCreated,
+    int? maxLength,
   }) = TextAreaFieldConfiguration;
 
   const factory FieldConfiguration.richText({
@@ -213,10 +215,10 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default(true) bool restrictToList,
     @Default('Picklist') String type,
     @Default(FieldSubtype.singleSelect) FieldSubtype subtype,
-    @Default(<Picklist>[]) List<Picklist> values,
     @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(<Picklist>[]) List<Picklist> picklists,
     @Default(Picklist(id: '', name: 'Create a custom set…', options: [])) Picklist picklist,
     @Default(false) bool alreadyCreated,
   }) = SingleSelectFieldConfiguration;
@@ -228,10 +230,10 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default(true) bool restrictToList,
     @Default('Picklist') String type,
     @Default(FieldSubtype.multiSelect) FieldSubtype subtype,
-    @Default(<Picklist>[]) List<Picklist> values,
     @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(<Picklist>[]) List<Picklist> picklists,
     @Default(Picklist(id: '', name: 'Create a custom set…', options: [])) Picklist picklist,
     @Default(false) bool alreadyCreated,
   }) = MultiSelectFieldConfiguration;
@@ -276,7 +278,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     EmailFieldConfiguration(:final unique) => {'unique': unique},
     PhoneFieldConfiguration() => {},
     UrlFieldConfiguration() => {},
-    TextAreaFieldConfiguration(:final maxLength) => {'maxLength': maxLength},
+    TextAreaFieldConfiguration(:final maxLength) => {if (maxLength != null) 'maxLength': maxLength},
     RichTextFieldConfiguration() => {},
     IntegerFieldConfiguration(:final minValue) => {'minValue': minValue},
     DecimalFieldConfiguration(:final displayFormat) => switch (displayFormat) {
@@ -297,24 +299,32 @@ sealed class FieldConfiguration with _$FieldConfiguration {
       'onDeleteAction': onDeleteAction.name,
     },
     SingleSelectFieldConfiguration(:final restrictToList, :final picklist) => {
-      if (restrictToList) 'restrictToList': restrictToList,
-      if (restrictToList)
-        'values': [
-          for (int i = 0; i < picklist.options.length; i++)
-            {'label': picklist.options[i].name, 'api_name': picklist.options[i].apiValue, 'is_default': i == 0},
-        ]
-      else if (picklist.id.isNotEmpty)
-        'valueSetId': picklist.id,
+      'restrictToList': restrictToList,
+
+      'values': [
+        for (int i = 0; i < picklist.options.length; i++)
+          {
+            'label': picklist.options[i].name,
+            'api_name': picklist.options[i].apiValue,
+            'is_default': picklist.options[i].isDefault,
+          },
+      ],
+      // else if (picklist.id.isNotEmpty)
+      //   'valueSetId': picklist.id,
     },
     MultiSelectFieldConfiguration(:final restrictToList, :final picklist) => {
-      if (restrictToList) 'restrictToList': restrictToList,
-      if (restrictToList)
-        'values': [
-          for (int i = 0; i < picklist.options.length; i++)
-            {'label': picklist.options[i].name, 'api_name': picklist.options[i].apiValue, 'is_default': false},
-        ]
-      else if (picklist.id.isNotEmpty)
-        'valueSetId': picklist.id,
+      'restrictToList': restrictToList,
+
+      'values': [
+        for (int i = 0; i < picklist.options.length; i++)
+          {
+            'label': picklist.options[i].name,
+            'api_name': picklist.options[i].apiValue,
+            'is_default': picklist.options[i].isDefault,
+          },
+      ],
+      // else if (picklist.id.isNotEmpty)
+      //   'valueSetId': picklist.id,
     },
   };
 
@@ -432,18 +442,16 @@ sealed class FieldConfiguration with _$FieldConfiguration {
       description: field.description,
       required: field.required,
       restrictToList: field.config['restrictToList'] ?? false,
-      // values:
-      //     (field.config['valueSet'] as List<dynamic>?)
-      //         ?.cast<Map<String, dynamic>>()
-      //         .map(
-      //           (e) => Picklist(
-      //             id: '',
-      //             name: e['label'],
-      //             options: [PicklistOption(id: '', name: e['label'])],
-      //           ),
-      //         )
-      //         .toList() ??
-      //     [],
+      picklist: Picklist.custom(
+        options:
+            (field.config['values'] as List<dynamic>?)
+                ?.cast<Map<String, dynamic>>()
+                .map(PicklistOptionDto.fromJson)
+                .map(PicklistOption.fromDto)
+                .toList() ??
+            [],
+      ),
+
       apiName: field.apiName,
       alreadyCreated: true,
     ),
@@ -452,7 +460,15 @@ sealed class FieldConfiguration with _$FieldConfiguration {
       description: field.description,
       required: field.required,
       restrictToList: field.config['restrictToList'] ?? false,
-      // values: field.config['valueSet'].map((e) => Picklist(id: e['apiValue'], name: e['label'], options: [])).toList(),
+      picklist: Picklist.custom(
+        options:
+            (field.config['values'] as List<dynamic>?)
+                ?.cast<Map<String, dynamic>>()
+                .map(PicklistOptionDto.fromJson)
+                .map(PicklistOption.fromDto)
+                .toList() ??
+            [],
+      ),
       apiName: field.apiName,
       alreadyCreated: true,
     ),

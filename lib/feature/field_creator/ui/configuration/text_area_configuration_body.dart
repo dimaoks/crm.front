@@ -19,9 +19,9 @@ class TextAreaConfigurationBody extends StatelessWidget {
     additionalFields: [
       PlatformTextField(
         label: 'Max length',
-        required: true,
+        required: false,
         readOnly: configuration.alreadyCreated,
-        initialValue: configuration.maxLength.toString(),
+        initialValue: configuration.maxLength?.toString() ?? '',
         hasError: configuration.errors[Field.maxLength] ?? false,
         keyboardType: TextInputType.number,
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],

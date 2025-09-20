@@ -197,14 +197,14 @@ return multiSelect(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  int? maxLength,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  plainText,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  bool unique,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  email,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated,  String apiName)?  phone,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  url,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  int maxLength,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  textArea,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  richText,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  int minValue,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  integer,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  DisplayFormat displayFormat,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  decimal,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  bool defaultValue,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  boolean,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  date,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  dateTime,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  time,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  List<ObjectMetadata> targetObjects,  ObjectMetadata? targetObject,  OnDeleteAction onDeleteAction,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  reference,TResult Function( String label,  String description,  bool required,  bool restrictToList,  String type,  FieldSubtype subtype,  List<Picklist> values,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  Picklist picklist,  bool alreadyCreated)?  singleSelect,TResult Function( String label,  String description,  bool required,  bool restrictToList,  String type,  FieldSubtype subtype,  List<Picklist> values,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  Picklist picklist,  bool alreadyCreated)?  multiSelect,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  int? maxLength,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  plainText,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  bool unique,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  email,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated,  String apiName)?  phone,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  url,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated,  int? maxLength)?  textArea,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  richText,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  int minValue,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  integer,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  DisplayFormat displayFormat,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  decimal,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  bool defaultValue,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  boolean,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  date,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  dateTime,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  time,TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  List<ObjectMetadata> targetObjects,  ObjectMetadata? targetObject,  OnDeleteAction onDeleteAction,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  reference,TResult Function( String label,  String description,  bool required,  bool restrictToList,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  List<Picklist> picklists,  Picklist picklist,  bool alreadyCreated)?  singleSelect,TResult Function( String label,  String description,  bool required,  bool restrictToList,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  List<Picklist> picklists,  Picklist picklist,  bool alreadyCreated)?  multiSelect,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case PlainTextFieldConfiguration() when plainText != null:
 return plainText(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.maxLength,_that.errors,_that.permissions,_that.alreadyCreated);case EmailFieldConfiguration() when email != null:
 return email(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.unique,_that.errors,_that.permissions,_that.alreadyCreated);case PhoneFieldConfiguration() when phone != null:
 return phone(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.errors,_that.permissions,_that.alreadyCreated,_that.apiName);case UrlFieldConfiguration() when url != null:
 return url(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case TextAreaFieldConfiguration() when textArea != null:
-return textArea(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.maxLength,_that.errors,_that.permissions,_that.alreadyCreated);case RichTextFieldConfiguration() when richText != null:
+return textArea(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated,_that.maxLength);case RichTextFieldConfiguration() when richText != null:
 return richText(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case IntegerFieldConfiguration() when integer != null:
 return integer(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.minValue,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case DecimalFieldConfiguration() when decimal != null:
 return decimal(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.displayFormat,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case BooleanFieldConfiguration() when boolean != null:
@@ -213,8 +213,8 @@ return date(_that.label,_that.description,_that.required,_that.type,_that.subtyp
 return dateTime(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case TimeFieldConfiguration() when time != null:
 return time(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case ReferenceFieldConfiguration() when reference != null:
 return reference(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.targetObjects,_that.targetObject,_that.onDeleteAction,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case SingleSelectFieldConfiguration() when singleSelect != null:
-return singleSelect(_that.label,_that.description,_that.required,_that.restrictToList,_that.type,_that.subtype,_that.values,_that.apiName,_that.errors,_that.permissions,_that.picklist,_that.alreadyCreated);case MultiSelectFieldConfiguration() when multiSelect != null:
-return multiSelect(_that.label,_that.description,_that.required,_that.restrictToList,_that.type,_that.subtype,_that.values,_that.apiName,_that.errors,_that.permissions,_that.picklist,_that.alreadyCreated);case _:
+return singleSelect(_that.label,_that.description,_that.required,_that.restrictToList,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.picklists,_that.picklist,_that.alreadyCreated);case MultiSelectFieldConfiguration() when multiSelect != null:
+return multiSelect(_that.label,_that.description,_that.required,_that.restrictToList,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.picklists,_that.picklist,_that.alreadyCreated);case _:
   return orElse();
 
 }
@@ -232,14 +232,14 @@ return multiSelect(_that.label,_that.description,_that.required,_that.restrictTo
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  int? maxLength,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  plainText,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  bool unique,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  email,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated,  String apiName)  phone,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  url,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  int maxLength,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  textArea,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  richText,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  int minValue,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  integer,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  DisplayFormat displayFormat,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  decimal,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  bool defaultValue,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  boolean,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  date,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  dateTime,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  time,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  List<ObjectMetadata> targetObjects,  ObjectMetadata? targetObject,  OnDeleteAction onDeleteAction,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  reference,required TResult Function( String label,  String description,  bool required,  bool restrictToList,  String type,  FieldSubtype subtype,  List<Picklist> values,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  Picklist picklist,  bool alreadyCreated)  singleSelect,required TResult Function( String label,  String description,  bool required,  bool restrictToList,  String type,  FieldSubtype subtype,  List<Picklist> values,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  Picklist picklist,  bool alreadyCreated)  multiSelect,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  int? maxLength,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  plainText,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  bool unique,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  email,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated,  String apiName)  phone,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  url,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated,  int? maxLength)  textArea,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  richText,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  int minValue,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  integer,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  DisplayFormat displayFormat,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  decimal,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  bool defaultValue,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  boolean,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  date,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  dateTime,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  time,required TResult Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  List<ObjectMetadata> targetObjects,  ObjectMetadata? targetObject,  OnDeleteAction onDeleteAction,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)  reference,required TResult Function( String label,  String description,  bool required,  bool restrictToList,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  List<Picklist> picklists,  Picklist picklist,  bool alreadyCreated)  singleSelect,required TResult Function( String label,  String description,  bool required,  bool restrictToList,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  List<Picklist> picklists,  Picklist picklist,  bool alreadyCreated)  multiSelect,}) {final _that = this;
 switch (_that) {
 case PlainTextFieldConfiguration():
 return plainText(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.maxLength,_that.errors,_that.permissions,_that.alreadyCreated);case EmailFieldConfiguration():
 return email(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.unique,_that.errors,_that.permissions,_that.alreadyCreated);case PhoneFieldConfiguration():
 return phone(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.errors,_that.permissions,_that.alreadyCreated,_that.apiName);case UrlFieldConfiguration():
 return url(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case TextAreaFieldConfiguration():
-return textArea(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.maxLength,_that.errors,_that.permissions,_that.alreadyCreated);case RichTextFieldConfiguration():
+return textArea(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated,_that.maxLength);case RichTextFieldConfiguration():
 return richText(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case IntegerFieldConfiguration():
 return integer(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.minValue,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case DecimalFieldConfiguration():
 return decimal(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.displayFormat,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case BooleanFieldConfiguration():
@@ -248,8 +248,8 @@ return date(_that.label,_that.description,_that.required,_that.type,_that.subtyp
 return dateTime(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case TimeFieldConfiguration():
 return time(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case ReferenceFieldConfiguration():
 return reference(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.targetObjects,_that.targetObject,_that.onDeleteAction,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case SingleSelectFieldConfiguration():
-return singleSelect(_that.label,_that.description,_that.required,_that.restrictToList,_that.type,_that.subtype,_that.values,_that.apiName,_that.errors,_that.permissions,_that.picklist,_that.alreadyCreated);case MultiSelectFieldConfiguration():
-return multiSelect(_that.label,_that.description,_that.required,_that.restrictToList,_that.type,_that.subtype,_that.values,_that.apiName,_that.errors,_that.permissions,_that.picklist,_that.alreadyCreated);}
+return singleSelect(_that.label,_that.description,_that.required,_that.restrictToList,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.picklists,_that.picklist,_that.alreadyCreated);case MultiSelectFieldConfiguration():
+return multiSelect(_that.label,_that.description,_that.required,_that.restrictToList,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.picklists,_that.picklist,_that.alreadyCreated);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -263,14 +263,14 @@ return multiSelect(_that.label,_that.description,_that.required,_that.restrictTo
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  int? maxLength,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  plainText,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  bool unique,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  email,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated,  String apiName)?  phone,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  url,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  int maxLength,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  textArea,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  richText,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  int minValue,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  integer,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  DisplayFormat displayFormat,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  decimal,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  bool defaultValue,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  boolean,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  date,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  dateTime,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  time,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  List<ObjectMetadata> targetObjects,  ObjectMetadata? targetObject,  OnDeleteAction onDeleteAction,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  reference,TResult? Function( String label,  String description,  bool required,  bool restrictToList,  String type,  FieldSubtype subtype,  List<Picklist> values,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  Picklist picklist,  bool alreadyCreated)?  singleSelect,TResult? Function( String label,  String description,  bool required,  bool restrictToList,  String type,  FieldSubtype subtype,  List<Picklist> values,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  Picklist picklist,  bool alreadyCreated)?  multiSelect,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  int? maxLength,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  plainText,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  bool unique,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  email,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated,  String apiName)?  phone,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  url,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated,  int? maxLength)?  textArea,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  richText,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  int minValue,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  integer,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  DisplayFormat displayFormat,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  decimal,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  bool defaultValue,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  boolean,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  date,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  dateTime,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  time,TResult? Function( String label,  String description,  bool required,  String type,  FieldSubtype subtype,  List<ObjectMetadata> targetObjects,  ObjectMetadata? targetObject,  OnDeleteAction onDeleteAction,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  bool alreadyCreated)?  reference,TResult? Function( String label,  String description,  bool required,  bool restrictToList,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  List<Picklist> picklists,  Picklist picklist,  bool alreadyCreated)?  singleSelect,TResult? Function( String label,  String description,  bool required,  bool restrictToList,  String type,  FieldSubtype subtype,  String apiName,  Map<Field, bool> errors,  Map<String, FieldPermission> permissions,  List<Picklist> picklists,  Picklist picklist,  bool alreadyCreated)?  multiSelect,}) {final _that = this;
 switch (_that) {
 case PlainTextFieldConfiguration() when plainText != null:
 return plainText(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.maxLength,_that.errors,_that.permissions,_that.alreadyCreated);case EmailFieldConfiguration() when email != null:
 return email(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.unique,_that.errors,_that.permissions,_that.alreadyCreated);case PhoneFieldConfiguration() when phone != null:
 return phone(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.errors,_that.permissions,_that.alreadyCreated,_that.apiName);case UrlFieldConfiguration() when url != null:
 return url(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case TextAreaFieldConfiguration() when textArea != null:
-return textArea(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.maxLength,_that.errors,_that.permissions,_that.alreadyCreated);case RichTextFieldConfiguration() when richText != null:
+return textArea(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated,_that.maxLength);case RichTextFieldConfiguration() when richText != null:
 return richText(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case IntegerFieldConfiguration() when integer != null:
 return integer(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.minValue,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case DecimalFieldConfiguration() when decimal != null:
 return decimal(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.displayFormat,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case BooleanFieldConfiguration() when boolean != null:
@@ -279,8 +279,8 @@ return date(_that.label,_that.description,_that.required,_that.type,_that.subtyp
 return dateTime(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case TimeFieldConfiguration() when time != null:
 return time(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case ReferenceFieldConfiguration() when reference != null:
 return reference(_that.label,_that.description,_that.required,_that.type,_that.subtype,_that.targetObjects,_that.targetObject,_that.onDeleteAction,_that.apiName,_that.errors,_that.permissions,_that.alreadyCreated);case SingleSelectFieldConfiguration() when singleSelect != null:
-return singleSelect(_that.label,_that.description,_that.required,_that.restrictToList,_that.type,_that.subtype,_that.values,_that.apiName,_that.errors,_that.permissions,_that.picklist,_that.alreadyCreated);case MultiSelectFieldConfiguration() when multiSelect != null:
-return multiSelect(_that.label,_that.description,_that.required,_that.restrictToList,_that.type,_that.subtype,_that.values,_that.apiName,_that.errors,_that.permissions,_that.picklist,_that.alreadyCreated);case _:
+return singleSelect(_that.label,_that.description,_that.required,_that.restrictToList,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.picklists,_that.picklist,_that.alreadyCreated);case MultiSelectFieldConfiguration() when multiSelect != null:
+return multiSelect(_that.label,_that.description,_that.required,_that.restrictToList,_that.type,_that.subtype,_that.apiName,_that.errors,_that.permissions,_that.picklists,_that.picklist,_that.alreadyCreated);case _:
   return null;
 
 }
@@ -381,7 +381,7 @@ as bool,
 
 
 class EmailFieldConfiguration extends FieldConfiguration {
-  const EmailFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Text', final  FieldSubtype subtype = FieldSubtype.email, final  String apiName = '', this.unique = true, final  Map<Field, bool> errors = const <Field, bool>{}, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}, final  bool alreadyCreated = false}): _errors = errors,_permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required, alreadyCreated: alreadyCreated, apiName: apiName);
+  const EmailFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Text', final  FieldSubtype subtype = FieldSubtype.email, final  String apiName = '', this.unique = false, final  Map<Field, bool> errors = const <Field, bool>{}, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}, final  bool alreadyCreated = false}): _errors = errors,_permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required, alreadyCreated: alreadyCreated, apiName: apiName);
   
 
 @JsonKey() final  bool unique;
@@ -644,10 +644,9 @@ as bool,
 
 
 class TextAreaFieldConfiguration extends FieldConfiguration {
-  const TextAreaFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Text', final  FieldSubtype subtype = FieldSubtype.textArea, final  String apiName = '', this.maxLength = 1000, final  Map<Field, bool> errors = const <Field, bool>{}, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}, final  bool alreadyCreated = false}): _errors = errors,_permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required, alreadyCreated: alreadyCreated, apiName: apiName);
+  const TextAreaFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Text', final  FieldSubtype subtype = FieldSubtype.textArea, final  String apiName = '', final  Map<Field, bool> errors = const <Field, bool>{}, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}, final  bool alreadyCreated = false, this.maxLength}): _errors = errors,_permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required, alreadyCreated: alreadyCreated, apiName: apiName);
   
 
-@JsonKey() final  int maxLength;
  final  Map<Field, bool> _errors;
 @override@JsonKey() Map<Field, bool> get errors {
   if (_errors is EqualUnmodifiableMapView) return _errors;
@@ -662,6 +661,7 @@ class TextAreaFieldConfiguration extends FieldConfiguration {
   return EqualUnmodifiableMapView(_permissions);
 }
 
+ final  int? maxLength;
 
 /// Create a copy of FieldConfiguration
 /// with the given fields replaced by the non-null parameter values.
@@ -673,16 +673,16 @@ $TextAreaFieldConfigurationCopyWith<TextAreaFieldConfiguration> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TextAreaFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.maxLength, maxLength) || other.maxLength == maxLength)&&const DeepCollectionEquality().equals(other._errors, _errors)&&const DeepCollectionEquality().equals(other._permissions, _permissions)&&(identical(other.alreadyCreated, alreadyCreated) || other.alreadyCreated == alreadyCreated));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TextAreaFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&const DeepCollectionEquality().equals(other._errors, _errors)&&const DeepCollectionEquality().equals(other._permissions, _permissions)&&(identical(other.alreadyCreated, alreadyCreated) || other.alreadyCreated == alreadyCreated)&&(identical(other.maxLength, maxLength) || other.maxLength == maxLength));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,label,description,required,type,subtype,apiName,maxLength,const DeepCollectionEquality().hash(_errors),const DeepCollectionEquality().hash(_permissions),alreadyCreated);
+int get hashCode => Object.hash(runtimeType,label,description,required,type,subtype,apiName,const DeepCollectionEquality().hash(_errors),const DeepCollectionEquality().hash(_permissions),alreadyCreated,maxLength);
 
 @override
 String toString() {
-  return 'FieldConfiguration.textArea(label: $label, description: $description, required: $required, type: $type, subtype: $subtype, apiName: $apiName, maxLength: $maxLength, errors: $errors, permissions: $permissions, alreadyCreated: $alreadyCreated)';
+  return 'FieldConfiguration.textArea(label: $label, description: $description, required: $required, type: $type, subtype: $subtype, apiName: $apiName, errors: $errors, permissions: $permissions, alreadyCreated: $alreadyCreated, maxLength: $maxLength)';
 }
 
 
@@ -693,7 +693,7 @@ abstract mixin class $TextAreaFieldConfigurationCopyWith<$Res> implements $Field
   factory $TextAreaFieldConfigurationCopyWith(TextAreaFieldConfiguration value, $Res Function(TextAreaFieldConfiguration) _then) = _$TextAreaFieldConfigurationCopyWithImpl;
 @override @useResult
 $Res call({
- String label, String description, bool required, String type, FieldSubtype subtype, String apiName, int maxLength, Map<Field, bool> errors, Map<String, FieldPermission> permissions, bool alreadyCreated
+ String label, String description, bool required, String type, FieldSubtype subtype, String apiName, Map<Field, bool> errors, Map<String, FieldPermission> permissions, bool alreadyCreated, int? maxLength
 });
 
 
@@ -710,7 +710,7 @@ class _$TextAreaFieldConfigurationCopyWithImpl<$Res>
 
 /// Create a copy of FieldConfiguration
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? type = null,Object? subtype = null,Object? apiName = null,Object? maxLength = null,Object? errors = null,Object? permissions = null,Object? alreadyCreated = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? type = null,Object? subtype = null,Object? apiName = null,Object? errors = null,Object? permissions = null,Object? alreadyCreated = null,Object? maxLength = freezed,}) {
   return _then(TextAreaFieldConfiguration(
 label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -718,11 +718,11 @@ as String,required: null == required ? _self.required : required // ignore: cast
 as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
 as FieldSubtype,apiName: null == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
-as String,maxLength: null == maxLength ? _self.maxLength : maxLength // ignore: cast_nullable_to_non_nullable
-as int,errors: null == errors ? _self._errors : errors // ignore: cast_nullable_to_non_nullable
+as String,errors: null == errors ? _self._errors : errors // ignore: cast_nullable_to_non_nullable
 as Map<Field, bool>,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
 as Map<String, FieldPermission>,alreadyCreated: null == alreadyCreated ? _self.alreadyCreated : alreadyCreated // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,maxLength: freezed == maxLength ? _self.maxLength : maxLength // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -1468,17 +1468,10 @@ $ObjectMetadataCopyWith<$Res>? get targetObject {
 
 
 class SingleSelectFieldConfiguration extends FieldConfiguration {
-  const SingleSelectFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, this.restrictToList = true, final  String type = 'Picklist', final  FieldSubtype subtype = FieldSubtype.singleSelect, final  List<Picklist> values = const <Picklist>[], final  String apiName = '', final  Map<Field, bool> errors = const <Field, bool>{}, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}, this.picklist = const Picklist(id: '', name: 'Create a custom set…', options: []), final  bool alreadyCreated = false}): _values = values,_errors = errors,_permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required, alreadyCreated: alreadyCreated, apiName: apiName);
+  const SingleSelectFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, this.restrictToList = true, final  String type = 'Picklist', final  FieldSubtype subtype = FieldSubtype.singleSelect, final  String apiName = '', final  Map<Field, bool> errors = const <Field, bool>{}, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}, final  List<Picklist> picklists = const <Picklist>[], this.picklist = const Picklist(id: '', name: 'Create a custom set…', options: []), final  bool alreadyCreated = false}): _errors = errors,_permissions = permissions,_picklists = picklists,super._(label: label, description: description, type: type, subtype: subtype, required: required, alreadyCreated: alreadyCreated, apiName: apiName);
   
 
 @JsonKey() final  bool restrictToList;
- final  List<Picklist> _values;
-@JsonKey() List<Picklist> get values {
-  if (_values is EqualUnmodifiableListView) return _values;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_values);
-}
-
  final  Map<Field, bool> _errors;
 @override@JsonKey() Map<Field, bool> get errors {
   if (_errors is EqualUnmodifiableMapView) return _errors;
@@ -1493,6 +1486,13 @@ class SingleSelectFieldConfiguration extends FieldConfiguration {
   return EqualUnmodifiableMapView(_permissions);
 }
 
+ final  List<Picklist> _picklists;
+@JsonKey() List<Picklist> get picklists {
+  if (_picklists is EqualUnmodifiableListView) return _picklists;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_picklists);
+}
+
 @JsonKey() final  Picklist picklist;
 
 /// Create a copy of FieldConfiguration
@@ -1505,16 +1505,16 @@ $SingleSelectFieldConfigurationCopyWith<SingleSelectFieldConfiguration> get copy
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SingleSelectFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.restrictToList, restrictToList) || other.restrictToList == restrictToList)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&const DeepCollectionEquality().equals(other._values, _values)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&const DeepCollectionEquality().equals(other._errors, _errors)&&const DeepCollectionEquality().equals(other._permissions, _permissions)&&(identical(other.picklist, picklist) || other.picklist == picklist)&&(identical(other.alreadyCreated, alreadyCreated) || other.alreadyCreated == alreadyCreated));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SingleSelectFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.restrictToList, restrictToList) || other.restrictToList == restrictToList)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&const DeepCollectionEquality().equals(other._errors, _errors)&&const DeepCollectionEquality().equals(other._permissions, _permissions)&&const DeepCollectionEquality().equals(other._picklists, _picklists)&&(identical(other.picklist, picklist) || other.picklist == picklist)&&(identical(other.alreadyCreated, alreadyCreated) || other.alreadyCreated == alreadyCreated));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,label,description,required,restrictToList,type,subtype,const DeepCollectionEquality().hash(_values),apiName,const DeepCollectionEquality().hash(_errors),const DeepCollectionEquality().hash(_permissions),picklist,alreadyCreated);
+int get hashCode => Object.hash(runtimeType,label,description,required,restrictToList,type,subtype,apiName,const DeepCollectionEquality().hash(_errors),const DeepCollectionEquality().hash(_permissions),const DeepCollectionEquality().hash(_picklists),picklist,alreadyCreated);
 
 @override
 String toString() {
-  return 'FieldConfiguration.singleSelect(label: $label, description: $description, required: $required, restrictToList: $restrictToList, type: $type, subtype: $subtype, values: $values, apiName: $apiName, errors: $errors, permissions: $permissions, picklist: $picklist, alreadyCreated: $alreadyCreated)';
+  return 'FieldConfiguration.singleSelect(label: $label, description: $description, required: $required, restrictToList: $restrictToList, type: $type, subtype: $subtype, apiName: $apiName, errors: $errors, permissions: $permissions, picklists: $picklists, picklist: $picklist, alreadyCreated: $alreadyCreated)';
 }
 
 
@@ -1525,7 +1525,7 @@ abstract mixin class $SingleSelectFieldConfigurationCopyWith<$Res> implements $F
   factory $SingleSelectFieldConfigurationCopyWith(SingleSelectFieldConfiguration value, $Res Function(SingleSelectFieldConfiguration) _then) = _$SingleSelectFieldConfigurationCopyWithImpl;
 @override @useResult
 $Res call({
- String label, String description, bool required, bool restrictToList, String type, FieldSubtype subtype, List<Picklist> values, String apiName, Map<Field, bool> errors, Map<String, FieldPermission> permissions, Picklist picklist, bool alreadyCreated
+ String label, String description, bool required, bool restrictToList, String type, FieldSubtype subtype, String apiName, Map<Field, bool> errors, Map<String, FieldPermission> permissions, List<Picklist> picklists, Picklist picklist, bool alreadyCreated
 });
 
 
@@ -1542,7 +1542,7 @@ class _$SingleSelectFieldConfigurationCopyWithImpl<$Res>
 
 /// Create a copy of FieldConfiguration
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? restrictToList = null,Object? type = null,Object? subtype = null,Object? values = null,Object? apiName = null,Object? errors = null,Object? permissions = null,Object? picklist = null,Object? alreadyCreated = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? restrictToList = null,Object? type = null,Object? subtype = null,Object? apiName = null,Object? errors = null,Object? permissions = null,Object? picklists = null,Object? picklist = null,Object? alreadyCreated = null,}) {
   return _then(SingleSelectFieldConfiguration(
 label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -1550,11 +1550,11 @@ as String,required: null == required ? _self.required : required // ignore: cast
 as bool,restrictToList: null == restrictToList ? _self.restrictToList : restrictToList // ignore: cast_nullable_to_non_nullable
 as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
-as FieldSubtype,values: null == values ? _self._values : values // ignore: cast_nullable_to_non_nullable
-as List<Picklist>,apiName: null == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
+as FieldSubtype,apiName: null == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
 as String,errors: null == errors ? _self._errors : errors // ignore: cast_nullable_to_non_nullable
 as Map<Field, bool>,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
-as Map<String, FieldPermission>,picklist: null == picklist ? _self.picklist : picklist // ignore: cast_nullable_to_non_nullable
+as Map<String, FieldPermission>,picklists: null == picklists ? _self._picklists : picklists // ignore: cast_nullable_to_non_nullable
+as List<Picklist>,picklist: null == picklist ? _self.picklist : picklist // ignore: cast_nullable_to_non_nullable
 as Picklist,alreadyCreated: null == alreadyCreated ? _self.alreadyCreated : alreadyCreated // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -1576,17 +1576,10 @@ $PicklistCopyWith<$Res> get picklist {
 
 
 class MultiSelectFieldConfiguration extends FieldConfiguration {
-  const MultiSelectFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, this.restrictToList = true, final  String type = 'Picklist', final  FieldSubtype subtype = FieldSubtype.multiSelect, final  List<Picklist> values = const <Picklist>[], final  String apiName = '', final  Map<Field, bool> errors = const <Field, bool>{}, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}, this.picklist = const Picklist(id: '', name: 'Create a custom set…', options: []), final  bool alreadyCreated = false}): _values = values,_errors = errors,_permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required, alreadyCreated: alreadyCreated, apiName: apiName);
+  const MultiSelectFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, this.restrictToList = true, final  String type = 'Picklist', final  FieldSubtype subtype = FieldSubtype.multiSelect, final  String apiName = '', final  Map<Field, bool> errors = const <Field, bool>{}, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}, final  List<Picklist> picklists = const <Picklist>[], this.picklist = const Picklist(id: '', name: 'Create a custom set…', options: []), final  bool alreadyCreated = false}): _errors = errors,_permissions = permissions,_picklists = picklists,super._(label: label, description: description, type: type, subtype: subtype, required: required, alreadyCreated: alreadyCreated, apiName: apiName);
   
 
 @JsonKey() final  bool restrictToList;
- final  List<Picklist> _values;
-@JsonKey() List<Picklist> get values {
-  if (_values is EqualUnmodifiableListView) return _values;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_values);
-}
-
  final  Map<Field, bool> _errors;
 @override@JsonKey() Map<Field, bool> get errors {
   if (_errors is EqualUnmodifiableMapView) return _errors;
@@ -1601,6 +1594,13 @@ class MultiSelectFieldConfiguration extends FieldConfiguration {
   return EqualUnmodifiableMapView(_permissions);
 }
 
+ final  List<Picklist> _picklists;
+@JsonKey() List<Picklist> get picklists {
+  if (_picklists is EqualUnmodifiableListView) return _picklists;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_picklists);
+}
+
 @JsonKey() final  Picklist picklist;
 
 /// Create a copy of FieldConfiguration
@@ -1613,16 +1613,16 @@ $MultiSelectFieldConfigurationCopyWith<MultiSelectFieldConfiguration> get copyWi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MultiSelectFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.restrictToList, restrictToList) || other.restrictToList == restrictToList)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&const DeepCollectionEquality().equals(other._values, _values)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&const DeepCollectionEquality().equals(other._errors, _errors)&&const DeepCollectionEquality().equals(other._permissions, _permissions)&&(identical(other.picklist, picklist) || other.picklist == picklist)&&(identical(other.alreadyCreated, alreadyCreated) || other.alreadyCreated == alreadyCreated));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MultiSelectFieldConfiguration&&(identical(other.label, label) || other.label == label)&&(identical(other.description, description) || other.description == description)&&(identical(other.required, required) || other.required == required)&&(identical(other.restrictToList, restrictToList) || other.restrictToList == restrictToList)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&const DeepCollectionEquality().equals(other._errors, _errors)&&const DeepCollectionEquality().equals(other._permissions, _permissions)&&const DeepCollectionEquality().equals(other._picklists, _picklists)&&(identical(other.picklist, picklist) || other.picklist == picklist)&&(identical(other.alreadyCreated, alreadyCreated) || other.alreadyCreated == alreadyCreated));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,label,description,required,restrictToList,type,subtype,const DeepCollectionEquality().hash(_values),apiName,const DeepCollectionEquality().hash(_errors),const DeepCollectionEquality().hash(_permissions),picklist,alreadyCreated);
+int get hashCode => Object.hash(runtimeType,label,description,required,restrictToList,type,subtype,apiName,const DeepCollectionEquality().hash(_errors),const DeepCollectionEquality().hash(_permissions),const DeepCollectionEquality().hash(_picklists),picklist,alreadyCreated);
 
 @override
 String toString() {
-  return 'FieldConfiguration.multiSelect(label: $label, description: $description, required: $required, restrictToList: $restrictToList, type: $type, subtype: $subtype, values: $values, apiName: $apiName, errors: $errors, permissions: $permissions, picklist: $picklist, alreadyCreated: $alreadyCreated)';
+  return 'FieldConfiguration.multiSelect(label: $label, description: $description, required: $required, restrictToList: $restrictToList, type: $type, subtype: $subtype, apiName: $apiName, errors: $errors, permissions: $permissions, picklists: $picklists, picklist: $picklist, alreadyCreated: $alreadyCreated)';
 }
 
 
@@ -1633,7 +1633,7 @@ abstract mixin class $MultiSelectFieldConfigurationCopyWith<$Res> implements $Fi
   factory $MultiSelectFieldConfigurationCopyWith(MultiSelectFieldConfiguration value, $Res Function(MultiSelectFieldConfiguration) _then) = _$MultiSelectFieldConfigurationCopyWithImpl;
 @override @useResult
 $Res call({
- String label, String description, bool required, bool restrictToList, String type, FieldSubtype subtype, List<Picklist> values, String apiName, Map<Field, bool> errors, Map<String, FieldPermission> permissions, Picklist picklist, bool alreadyCreated
+ String label, String description, bool required, bool restrictToList, String type, FieldSubtype subtype, String apiName, Map<Field, bool> errors, Map<String, FieldPermission> permissions, List<Picklist> picklists, Picklist picklist, bool alreadyCreated
 });
 
 
@@ -1650,7 +1650,7 @@ class _$MultiSelectFieldConfigurationCopyWithImpl<$Res>
 
 /// Create a copy of FieldConfiguration
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? restrictToList = null,Object? type = null,Object? subtype = null,Object? values = null,Object? apiName = null,Object? errors = null,Object? permissions = null,Object? picklist = null,Object? alreadyCreated = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? description = null,Object? required = null,Object? restrictToList = null,Object? type = null,Object? subtype = null,Object? apiName = null,Object? errors = null,Object? permissions = null,Object? picklists = null,Object? picklist = null,Object? alreadyCreated = null,}) {
   return _then(MultiSelectFieldConfiguration(
 label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -1658,11 +1658,11 @@ as String,required: null == required ? _self.required : required // ignore: cast
 as bool,restrictToList: null == restrictToList ? _self.restrictToList : restrictToList // ignore: cast_nullable_to_non_nullable
 as bool,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String,subtype: null == subtype ? _self.subtype : subtype // ignore: cast_nullable_to_non_nullable
-as FieldSubtype,values: null == values ? _self._values : values // ignore: cast_nullable_to_non_nullable
-as List<Picklist>,apiName: null == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
+as FieldSubtype,apiName: null == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
 as String,errors: null == errors ? _self._errors : errors // ignore: cast_nullable_to_non_nullable
 as Map<Field, bool>,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
-as Map<String, FieldPermission>,picklist: null == picklist ? _self.picklist : picklist // ignore: cast_nullable_to_non_nullable
+as Map<String, FieldPermission>,picklists: null == picklists ? _self._picklists : picklists // ignore: cast_nullable_to_non_nullable
+as List<Picklist>,picklist: null == picklist ? _self.picklist : picklist // ignore: cast_nullable_to_non_nullable
 as Picklist,alreadyCreated: null == alreadyCreated ? _self.alreadyCreated : alreadyCreated // ignore: cast_nullable_to_non_nullable
 as bool,
   ));

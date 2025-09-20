@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
-import 'package:platform_admin/common/ui/platform_filled_button.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
@@ -86,15 +85,15 @@ class ConfigureSelectedFieldBody extends StatelessWidget {
                     MultiSelectFieldConfiguration() => MultiSelectConfigurationBody(configuration: configuration),
                     null => const SizedBox.shrink(),
                   },
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: PlatformFilledButton(
-                      label: 'Next',
-                      onPressed: step.valid
-                          ? () => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.goToSecurity())
-                          : null,
-                    ),
-                  ),
+                  // Align(
+                  //   alignment: Alignment.centerLeft,
+                  //   child: PlatformFilledButton(
+                  //     label: 'Next',
+                  //     onPressed: step.valid
+                  //         ? () => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.goToSecurity())
+                  //         : null,
+                  //   ),
+                  // ),
                 ],
               ),
             ),

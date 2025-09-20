@@ -324,8 +324,8 @@ void main() {
                 id: 'picklist1',
                 name: 'Test Picklist',
                 options: [
-                  PicklistOption(name: 'Option 1', apiValue: 'option1'),
-                  PicklistOption(name: 'Option 2', apiValue: 'option2'),
+                  PicklistOption(name: 'Option 1', apiValue: 'option1', isDefault: true),
+                  PicklistOption(name: 'Option 2', apiValue: 'option2', isDefault: false),
                 ],
               ),
             ),
@@ -340,7 +340,7 @@ void main() {
               picklist: Picklist(
                 id: 'picklist2',
                 name: 'Test Picklist 2',
-                options: [PicklistOption(name: 'Option 1', apiValue: 'option1')],
+                options: [PicklistOption(name: 'Option 1', apiValue: 'option1', isDefault: true)],
               ),
             ),
           );
@@ -367,8 +367,8 @@ void main() {
                 id: 'picklist4',
                 name: 'Test Picklist 4',
                 options: [
-                  PicklistOption(name: 'Option 1', apiValue: 'option1'),
-                  PicklistOption(name: 'Option 2', apiValue: 'option2'),
+                  PicklistOption(name: 'Option 1', apiValue: 'option1', isDefault: false),
+                  PicklistOption(name: 'Option 2', apiValue: 'option2', isDefault: false),
                 ],
               ),
             ),
@@ -383,7 +383,7 @@ void main() {
               picklist: Picklist(
                 id: 'picklist5',
                 name: 'Test Picklist 5',
-                options: [PicklistOption(name: 'Option 1', apiValue: 'option1')],
+                options: [PicklistOption(name: 'Option 1', apiValue: 'option1', isDefault: false)],
               ),
             ),
           );

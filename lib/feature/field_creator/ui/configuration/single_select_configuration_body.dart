@@ -37,22 +37,20 @@ class _SingleSelectConfigurationBodyState extends State<SingleSelectConfiguratio
   Widget build(BuildContext context) => BaseConfigurationBody(
     configuration: widget.configuration,
     additionalFields: [
-      IgnorePointer(
-        ignoring: widget.configuration.alreadyCreated,
-        child: PlatformPicklistField(
-          label: 'Values',
-          items: widget.configuration.values,
-          required: true,
-          hasDefault: true,
-          value: widget.configuration.picklist,
-          onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updatePicklist(picklist: value)),
-          onAddPicklistOption: (value) =>
-              context.read<FieldCreatorBloc>().add(FieldCreatorEvent.addPicklistOption(option: value)),
-          onRemovePicklistOption: (value) =>
-              context.read<FieldCreatorBloc>().add(FieldCreatorEvent.removePicklistOption(option: value)),
-          emptyListPlaceholder:
-              'The list is empty. Start by adding a new value. The first value added will be selected by default.',
-        ),
+      PlatformPicklistField(
+        label: 'Values',
+        items: widget.configuration.picklists,
+        alreadyCreated: widget.configuration.alreadyCreated,
+        required: true,
+        hasDefault: true,
+        value: widget.configuration.picklist,
+        onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updatePicklist(picklist: value)),
+        onAddPicklistOption: (value) =>
+            context.read<FieldCreatorBloc>().add(FieldCreatorEvent.addPicklistOption(option: value)),
+        onRemovePicklistOption: (value) =>
+            context.read<FieldCreatorBloc>().add(FieldCreatorEvent.removePicklistOption(option: value)),
+        emptyListPlaceholder:
+            'The list is empty. Start by adding a new value. The first value added will be selected by default.',
       ),
     ],
   );

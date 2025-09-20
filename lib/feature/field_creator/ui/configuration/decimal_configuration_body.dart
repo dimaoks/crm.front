@@ -30,7 +30,7 @@ class DecimalConfigurationBody extends StatelessWidget {
               onChanged: (value) =>
                   context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updatePrecision(precision: value)),
               keyboardType: TextInputType.number,
-              inputFormatters: [MaxValueInputFormatter(131072)],
+              inputFormatters: [MaxValueInputFormatter(1000)],
               required: true,
               hasError: configuration.errors[Field.precision] ?? false,
               label: 'Precision',
@@ -44,7 +44,7 @@ class DecimalConfigurationBody extends StatelessWidget {
               onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateScale(scale: value)),
               keyboardType: TextInputType.number,
               hasError: configuration.errors[Field.scale] ?? false,
-              inputFormatters: [MaxValueInputFormatter(16383)],
+              inputFormatters: [MaxValueInputFormatter(1000)],
               label: 'Scale',
             ),
           ),

@@ -29,7 +29,8 @@ sealed class FieldCreatorStep with _$FieldCreatorStep {
       EmailFieldConfiguration(:final label) => label.isNotEmpty,
       PhoneFieldConfiguration(:final label) => label.isNotEmpty,
       UrlFieldConfiguration(:final label) => label.isNotEmpty,
-      TextAreaFieldConfiguration(:final label, :final maxLength) => label.isNotEmpty && maxLength > 0,
+      TextAreaFieldConfiguration(:final label, :final maxLength) =>
+        label.isNotEmpty && (maxLength == null || maxLength > 0),
       RichTextFieldConfiguration(:final label) => label.isNotEmpty,
       IntegerFieldConfiguration(:final label) => label.isNotEmpty,
       DecimalFieldConfiguration(:final label, :final displayFormat) =>

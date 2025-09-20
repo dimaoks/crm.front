@@ -26,11 +26,8 @@ import 'package:platform_admin/feature/field_creator/ui/configuration/single_sel
 import 'package:platform_admin/feature/field_creator/ui/configuration/text_area_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/time_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/url_configuration_body.dart';
-import 'package:platform_admin/feature/field_creator/ui/permission_set_item.dart';
-import 'package:platform_admin/feature/field_creator/ui/permission_sets_header.dart';
 import 'package:platform_admin/feature/field_creator/ui/steps/configure_selected_field_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/steps/select_field_body.dart';
-import 'package:platform_admin/feature/field_creator/ui/steps/set_field_level_security_body.dart';
 
 class FieldCreatorScreen extends StatelessWidget {
   const FieldCreatorScreen({super.key, required this.onFieldCreated, required this.onFieldUpdated});
@@ -72,7 +69,7 @@ class FieldCreatorScreen extends StatelessWidget {
                   PlatformFilledButton(
                     label: state.step.maybeMap(orElse: () => 'Create', editSelectedField: (step) => 'Save'),
                     onPressed:
-                        (state.step is SetFieldLevelSecurity || state.step is EditSelectedField) &&
+                        (state.step is ConfigureSelectedField || state.step is EditSelectedField) &&
                             state.step.valid &&
                             fieldConfiguration != null
                         ? () {
@@ -181,27 +178,27 @@ class FieldCreatorScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            const PlatformDivider(),
-                            Text('Field-level security', style: AppTypography.pxH2, textAlign: TextAlign.start),
-                            Column(
-                              children: [
-                                const PermissionSetsHeader(),
-                                const SizedBox(height: 4),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                                  mainAxisSize: MainAxisSize.min,
-                                  spacing: 4,
-                                  children: state.permissions
-                                      .map(
-                                        (permission) => PermissionSetItem(
-                                          permissionSet: permission,
-                                          fieldPermission: fieldConfiguration?.permissions[permission.id],
-                                        ),
-                                      )
-                                      .toList(),
-                                ),
-                              ],
-                            ),
+                            // const PlatformDivider(),
+                            // Text('Field-level security', style: AppTypography.pxH2, textAlign: TextAlign.start),
+                            // Column(
+                            //   children: [
+                            //     const PermissionSetsHeader(),
+                            //     const SizedBox(height: 4),
+                            //     Column(
+                            //       crossAxisAlignment: CrossAxisAlignment.stretch,
+                            //       mainAxisSize: MainAxisSize.min,
+                            //       spacing: 4,
+                            //       children: state.permissions
+                            //           .map(
+                            //             (permission) => PermissionSetItem(
+                            //               permissionSet: permission,
+                            //               fieldPermission: fieldConfiguration?.permissions[permission.id],
+                            //             ),
+                            //           )
+                            //           .toList(),
+                            //     ),
+                            //   ],
+                            // ),
                           ],
                         ),
                         orElse: () => const Column(
@@ -209,8 +206,8 @@ class FieldCreatorScreen extends StatelessWidget {
                             SelectFieldBody(),
                             PlatformDivider(),
                             ConfigureSelectedFieldBody(),
-                            PlatformDivider(),
-                            SetFieldLevelSecurityBody(),
+                            // PlatformDivider(),
+                            // SetFieldLevelSecurityBody(),
                           ],
                         ),
                       ),

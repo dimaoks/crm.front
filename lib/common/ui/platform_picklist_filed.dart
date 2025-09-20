@@ -18,6 +18,7 @@ class PlatformPicklistField extends StatefulWidget {
     required this.onChanged,
     required this.onAddPicklistOption,
     required this.onRemovePicklistOption,
+    required this.alreadyCreated,
     this.required = false,
     this.hasDefault = false,
   });
@@ -31,6 +32,7 @@ class PlatformPicklistField extends StatefulWidget {
   final bool hasDefault;
   final bool required;
   final String emptyListPlaceholder;
+  final bool alreadyCreated;
 
   @override
   State<PlatformPicklistField> createState() => _PlatformPicklistFieldState();
@@ -96,7 +98,7 @@ class _PlatformPicklistFieldState extends State<PlatformPicklistField> {
                   PlatformLabel(
                     text: widget.value.options[i].name,
                     isDefault: i == 0 && widget.hasDefault,
-                    onRemove: widget.value.id.isEmpty
+                    onRemove: widget.alreadyCreated && widget.value.options.length > 1
                         ? () => widget.onRemovePicklistOption(widget.value.options[i])
                         : null,
                   ),

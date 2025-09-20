@@ -50,7 +50,7 @@ class SelectFieldTypeGroup extends StatelessWidget {
           title: 'Date and time',
           children: [
             SelectFieldTypeItem(fieldType: FieldSubtype.date),
-            SelectFieldTypeItem(fieldType: FieldSubtype.time),
+            // SelectFieldTypeItem(fieldType: FieldSubtype.time),
             SelectFieldTypeItem(fieldType: FieldSubtype.dateTime),
           ],
         ),

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PicklistOption {
 
- String get name; String get apiValue;
+ String get name; String get apiValue; bool get isDefault;
 /// Create a copy of PicklistOption
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $PicklistOptionCopyWith<PicklistOption> get copyWith => _$PicklistOptionCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PicklistOption&&(identical(other.name, name) || other.name == name)&&(identical(other.apiValue, apiValue) || other.apiValue == apiValue));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PicklistOption&&(identical(other.name, name) || other.name == name)&&(identical(other.apiValue, apiValue) || other.apiValue == apiValue)&&(identical(other.isDefault, isDefault) || other.isDefault == isDefault));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,apiValue);
+int get hashCode => Object.hash(runtimeType,name,apiValue,isDefault);
 
 @override
 String toString() {
-  return 'PicklistOption(name: $name, apiValue: $apiValue)';
+  return 'PicklistOption(name: $name, apiValue: $apiValue, isDefault: $isDefault)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $PicklistOptionCopyWith<$Res>  {
   factory $PicklistOptionCopyWith(PicklistOption value, $Res Function(PicklistOption) _then) = _$PicklistOptionCopyWithImpl;
 @useResult
 $Res call({
- String name, String apiValue
+ String name, String apiValue, bool isDefault
 });
 
 
@@ -62,11 +62,12 @@ class _$PicklistOptionCopyWithImpl<$Res>
 
 /// Create a copy of PicklistOption
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? apiValue = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? apiValue = null,Object? isDefault = null,}) {
   return _then(_self.copyWith(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,apiValue: null == apiValue ? _self.apiValue : apiValue // ignore: cast_nullable_to_non_nullable
-as String,
+as String,isDefault: null == isDefault ? _self.isDefault : isDefault // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -151,10 +152,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String apiValue)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String apiValue,  bool isDefault)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PicklistOption() when $default != null:
-return $default(_that.name,_that.apiValue);case _:
+return $default(_that.name,_that.apiValue,_that.isDefault);case _:
   return orElse();
 
 }
@@ -172,10 +173,10 @@ return $default(_that.name,_that.apiValue);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String apiValue)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String apiValue,  bool isDefault)  $default,) {final _that = this;
 switch (_that) {
 case _PicklistOption():
-return $default(_that.name,_that.apiValue);case _:
+return $default(_that.name,_that.apiValue,_that.isDefault);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -192,10 +193,10 @@ return $default(_that.name,_that.apiValue);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String apiValue)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String apiValue,  bool isDefault)?  $default,) {final _that = this;
 switch (_that) {
 case _PicklistOption() when $default != null:
-return $default(_that.name,_that.apiValue);case _:
+return $default(_that.name,_that.apiValue,_that.isDefault);case _:
   return null;
 
 }
@@ -207,11 +208,12 @@ return $default(_that.name,_that.apiValue);case _:
 
 
 class _PicklistOption implements PicklistOption {
-  const _PicklistOption({required this.name, required this.apiValue});
+  const _PicklistOption({required this.name, required this.apiValue, required this.isDefault});
   
 
 @override final  String name;
 @override final  String apiValue;
+@override final  bool isDefault;
 
 /// Create a copy of PicklistOption
 /// with the given fields replaced by the non-null parameter values.
@@ -223,16 +225,16 @@ _$PicklistOptionCopyWith<_PicklistOption> get copyWith => __$PicklistOptionCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PicklistOption&&(identical(other.name, name) || other.name == name)&&(identical(other.apiValue, apiValue) || other.apiValue == apiValue));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PicklistOption&&(identical(other.name, name) || other.name == name)&&(identical(other.apiValue, apiValue) || other.apiValue == apiValue)&&(identical(other.isDefault, isDefault) || other.isDefault == isDefault));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,apiValue);
+int get hashCode => Object.hash(runtimeType,name,apiValue,isDefault);
 
 @override
 String toString() {
-  return 'PicklistOption(name: $name, apiValue: $apiValue)';
+  return 'PicklistOption(name: $name, apiValue: $apiValue, isDefault: $isDefault)';
 }
 
 
@@ -243,7 +245,7 @@ abstract mixin class _$PicklistOptionCopyWith<$Res> implements $PicklistOptionCo
   factory _$PicklistOptionCopyWith(_PicklistOption value, $Res Function(_PicklistOption) _then) = __$PicklistOptionCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String apiValue
+ String name, String apiValue, bool isDefault
 });
 
 
@@ -260,11 +262,12 @@ class __$PicklistOptionCopyWithImpl<$Res>
 
 /// Create a copy of PicklistOption
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? apiValue = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? apiValue = null,Object? isDefault = null,}) {
   return _then(_PicklistOption(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,apiValue: null == apiValue ? _self.apiValue : apiValue // ignore: cast_nullable_to_non_nullable
-as String,
+as String,isDefault: null == isDefault ? _self.isDefault : isDefault // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
