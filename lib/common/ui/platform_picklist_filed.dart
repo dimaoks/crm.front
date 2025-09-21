@@ -98,7 +98,7 @@ class _PlatformPicklistFieldState extends State<PlatformPicklistField> {
                   PlatformLabel(
                     text: widget.value.options[i].name,
                     isDefault: i == 0 && widget.hasDefault,
-                    onRemove: widget.alreadyCreated && widget.value.options.length > 1
+                    onRemove: (widget.alreadyCreated && widget.value.options.length > 1 || !widget.alreadyCreated)
                         ? () => widget.onRemovePicklistOption(widget.value.options[i])
                         : null,
                   ),
