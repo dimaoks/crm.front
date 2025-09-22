@@ -18,11 +18,11 @@ class SelectFieldTypeGroup extends StatelessWidget {
           title: 'Text inputs',
           children: [
             SelectFieldTypeItem(fieldType: FieldSubtype.plainText),
-            SelectFieldTypeItem(fieldType: FieldSubtype.email),
-            SelectFieldTypeItem(fieldType: FieldSubtype.phone),
-            SelectFieldTypeItem(fieldType: FieldSubtype.url),
-            SelectFieldTypeItem(fieldType: FieldSubtype.textArea),
-            SelectFieldTypeItem(fieldType: FieldSubtype.richText),
+            // SelectFieldTypeItem(fieldType: FieldSubtype.email),
+            // SelectFieldTypeItem(fieldType: FieldSubtype.phone),
+            // SelectFieldTypeItem(fieldType: FieldSubtype.url),
+            // SelectFieldTypeItem(fieldType: FieldSubtype.textArea),
+            // SelectFieldTypeItem(fieldType: FieldSubtype.richText),
           ],
         ),
 
