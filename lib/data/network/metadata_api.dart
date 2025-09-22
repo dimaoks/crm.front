@@ -17,7 +17,7 @@ final class MetadataApi {
   }
 
   Future<ObjectMetadataDto> getObjectByApiName(String objectApiName) async {
-    final response = await _dio.get<Map<String, dynamic>>('/schema/objects/$objectApiName?withoutSystemFields=true');
+    final response = await _dio.get<Map<String, dynamic>>('/schema/objects/$objectApiName?skipSystemFields=true');
 
     return ObjectMetadataDto.fromJson(response.data as Map<String, dynamic>);
   }

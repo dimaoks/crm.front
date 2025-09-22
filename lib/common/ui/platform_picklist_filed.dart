@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/add_button.dart';
-import 'package:platform_admin/common/ui/platform_divider.dart';
-import 'package:platform_admin/common/ui/platform_dropdown_field.dart';
 import 'package:platform_admin/common/ui/platform_label.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
 import 'package:platform_admin/domain/model/picklist_option.dart';
@@ -54,39 +53,56 @@ class _PlatformPicklistFieldState extends State<PlatformPicklistField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PlatformDropdownField(
-          label: widget.label,
-          items: widget.items,
-          required: widget.required,
-          hintText: 'Create a custom set…',
-          value: widget.value,
-          itemBuilder: (item) => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-            child: Text(item.name, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
-          ),
-          labelBuilder: (item) => item?.name,
-          onChanged: widget.onChanged,
-          headerBuilder: (_, close) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              GestureDetector(
-                onTap: () {
-                  widget.onChanged(Picklist.empty());
-                  close();
-                },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                  child: Text(
-                    'Create a custom set…',
-                    style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
+        // PlatformDropdownField(
+        //   label: widget.label,
+        //   items: widget.items,
+        //   required: widget.required,
+        //   hintText: 'Create a custom set…',
+        //   value: widget.value,
+        //   itemBuilder: (item) => Padding(
+        //     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        //     child: Text(item.name, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+        //   ),
+        //   labelBuilder: (item) => item?.name,
+        //   onChanged: widget.onChanged,
+        //   headerBuilder: (_, close) => Column(
+        //     crossAxisAlignment: CrossAxisAlignment.stretch,
+        //     children: [
+        //       GestureDetector(
+        //         onTap: () {
+        //           widget.onChanged(Picklist.empty());
+        //           close();
+        //         },
+        //         child: Padding(
+        //           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        //           child: Text(
+        //             'Create a custom set…',
+        //             style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
+        //           ),
+        //         ),
+        //       ),
+        //       const PlatformDivider(height: 4, thickness: 4),
+        //     ],
+        //   ),
+        // ),
+        Padding(
+          padding: const EdgeInsets.only(left: 8),
+          child: Text.rich(
+            TextSpan(
+              text: 'Values',
+              style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray2),
+              children: [
+                WidgetSpan(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 2),
+                    child: Assets.icons.required.svg(width: 12, height: 12),
                   ),
+                  alignment: PlaceholderAlignment.top,
                 ),
-              ),
-              const PlatformDivider(height: 4, thickness: 4),
-            ],
+              ],
+            ),
           ),
         ),
-
         AnimatedCrossFade(
           firstChild: Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
