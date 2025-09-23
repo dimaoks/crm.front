@@ -168,7 +168,7 @@ class _FieldsTabState extends State<FieldsTab> {
                         title: 'Field label',
                         hasCheckbox: true,
                       ),
-                      ObjectCellType.apiName => _Header(width: calculatedColumnWidth, title: 'Field name'),
+                      ObjectCellType.apiName => _Header(width: calculatedColumnWidth, title: 'API name'),
                       ObjectCellType.type => _Header(width: calculatedColumnWidth, title: 'Type'),
                     },
                     scrollPosition: _scrollPosition,
