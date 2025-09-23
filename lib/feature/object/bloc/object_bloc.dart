@@ -142,7 +142,7 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
         validationErrors: validationErrors,
       ),
       edited: (state) => state.copyWith(
-        modifiedValue: object.value.copyWith(label: event.label),
+        modifiedValue: state.modifiedValue.copyWith(label: event.label),
         validationErrors: validationErrors,
       ),
     );
@@ -168,7 +168,7 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
         validationErrors: validationErrors,
       ),
       edited: (state) => state.copyWith(
-        modifiedValue: object.value.copyWith(description: event.description),
+        modifiedValue: state.modifiedValue.copyWith(description: event.description),
         validationErrors: validationErrors,
       ),
     );
