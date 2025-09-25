@@ -1,7 +1,7 @@
 import 'package:collection/collection.dart';
-import 'package:cyrtranslit/cyrtranslit.dart' as cyrtranslit;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/bloc/base_bloc.dart';
+import 'package:platform_admin/common/utils/api_name_converter.dart';
 import 'package:platform_admin/domain/model/display_format.dart';
 import 'package:platform_admin/domain/model/field.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
@@ -132,7 +132,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     final errors = <Field, bool>{...fieldConfiguration.errors, Field.label: event.label.isEmpty};
 
     final apiName = currentStep is ConfigureSelectedField
-        ? '${cyrtranslit.cyr2Lat(event.label).replaceAll(' ', '_')}__c'.toLowerCase()
+        ? ApiNameConverter.labelToApiName(event.label)
         : fieldConfiguration.apiName;
 
     emit(
@@ -419,7 +419,11 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
         picklist: config.picklist.copyWith(
           options: [
             ...config.picklist.options,
-            PicklistOption(name: event.option, apiValue: event.option, isDefault: config.picklist.options.isEmpty),
+            PicklistOption(
+              name: event.option,
+              apiValue: ApiNameConverter.labelToApiName(event.option),
+              isDefault: config.picklist.options.isEmpty,
+            ),
           ],
         ),
       ),
@@ -427,7 +431,11 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
         picklist: config.picklist.copyWith(
           options: [
             ...config.picklist.options,
-            PicklistOption(name: event.option, apiValue: event.option, isDefault: false),
+            PicklistOption(
+              name: event.option,
+              apiValue: ApiNameConverter.labelToApiName(event.option),
+              isDefault: false,
+            ),
           ],
         ),
       ),

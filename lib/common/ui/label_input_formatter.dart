@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 
 final class LabelInputFormatter extends TextInputFormatter {
-  static final RegExp _pattern = RegExp(r'^[a-zA-Z][a-zA-Z0-9_ ]{0,60}$');
+  static final RegExp _pattern = RegExp(r"""^[a-zA-Zа-яА-ЯіІїЇєЄґҐ][a-zA-Zа-яА-ЯіІїЇєЄґҐ0-9_\- ()"!?*:;\']{0,60}$""");
 
   @override
   TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {

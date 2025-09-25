@@ -89,7 +89,7 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
       if (object == null) return;
 
       final success = await _metadataRepository.deployMetadataComponents(
-        label: 'Create ${field.label}',
+        label: 'Create Field',
         components: [
           {
             'definition': field.toJson(targetObjectApiName: object.value.apiName),
@@ -194,7 +194,7 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
 
     await executeLogic(() async {
       final success = await _metadataRepository.deployMetadataComponents(
-        label: 'Update ${object.value.label} Settings',
+        label: 'Update Settings',
         components: [
           {
             'type': 'CustomObject',
