@@ -495,6 +495,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
           precision: config.displayFormat.precision,
           scale: config.displayFormat.scale,
         ),
+        errors: config.errors,
       ),
       _ => currentStep.fieldConfiguration,
     };
@@ -506,57 +507,33 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     final currentStep = state.step;
     if (currentStep is! ConfigureSelectedField) return;
 
-    final precision = int.tryParse(event.precision);
+    final precision = int.tryParse(event.precision) ?? -2;
 
-    if (precision == null) {
-      emit(
-        state.copyWith(
-          step: currentStep.copyWith(
-            fieldConfiguration: currentStep.fieldConfiguration.copyWith(
-              errors: {...currentStep.fieldConfiguration.errors, Field.precision: true, Field.scale: true},
-            ),
-          ),
-        ),
-      );
-    } else {
-      final fieldConfiguration = switch (currentStep.fieldConfiguration) {
-        final DecimalFieldConfiguration config => config.copyWith(
-          displayFormat: config.displayFormat.copyWith(precision: precision),
-          errors: {...config.errors, Field.precision: false, Field.scale: precision < config.displayFormat.scale},
-        ),
-        _ => currentStep.fieldConfiguration,
-      };
+    final fieldConfiguration = switch (currentStep.fieldConfiguration) {
+      final DecimalFieldConfiguration config => config.copyWith(
+        displayFormat: config.displayFormat.copyWith(precision: precision),
+        errors: {...config.errors, Field.precision: false, Field.scale: precision < config.displayFormat.scale},
+      ),
+      _ => currentStep.fieldConfiguration,
+    };
 
-      emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
-    }
+    emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
   }
 
   void _onUpdateScale(UpdateScaleEvent event, Emitter<FieldCreatorState> emit) {
     final currentStep = state.step;
     if (currentStep is! ConfigureSelectedField) return;
 
-    final scale = int.tryParse(event.scale);
+    final scale = int.tryParse(event.scale) ?? -1;
 
-    if (scale == null) {
-      emit(
-        state.copyWith(
-          step: currentStep.copyWith(
-            fieldConfiguration: currentStep.fieldConfiguration.copyWith(
-              errors: {...currentStep.fieldConfiguration.errors, Field.scale: true},
-            ),
-          ),
-        ),
-      );
-    } else {
-      final fieldConfiguration = switch (currentStep.fieldConfiguration) {
-        final DecimalFieldConfiguration config => config.copyWith(
-          displayFormat: config.displayFormat.copyWith(scale: scale),
-          errors: {...config.errors, Field.scale: false},
-        ),
-        _ => currentStep.fieldConfiguration,
-      };
+    final fieldConfiguration = switch (currentStep.fieldConfiguration) {
+      final DecimalFieldConfiguration config => config.copyWith(
+        displayFormat: config.displayFormat.copyWith(scale: scale),
+        errors: {...config.errors, Field.scale: scale >= 0},
+      ),
+      _ => currentStep.fieldConfiguration,
+    };
 
-      emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
-    }
+    emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
   }
 }

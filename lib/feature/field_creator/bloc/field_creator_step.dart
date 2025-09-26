@@ -1,5 +1,4 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:platform_admin/domain/model/display_format.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 
 part 'field_creator_step.freezed.dart';
@@ -33,12 +32,12 @@ sealed class FieldCreatorStep with _$FieldCreatorStep {
         label.isNotEmpty && (maxLength == null || maxLength > 0),
       RichTextFieldConfiguration(:final label) => label.isNotEmpty,
       IntegerFieldConfiguration(:final label) => label.isNotEmpty,
-      DecimalFieldConfiguration(:final label, :final displayFormat) =>
-        label.isNotEmpty &&
-            switch (displayFormat) {
-              CurrencyDisplayFormat(:final precision, :final scale) => precision > 0 && scale >= 0,
-              DecimalDisplayFormat(:final precision, :final scale) => precision > 0 && scale >= 0,
-            },
+      DecimalFieldConfiguration(:final label) => label.isNotEmpty,
+      // &&
+      //     switch (displayFormat) {
+      //       CurrencyDisplayFormat(:final precision, :final scale) => precision > 0 && scale >= 0,
+      //       DecimalDisplayFormat(:final precision, :final scale) => precision > 0 && scale >= 0,
+      //     }
       BooleanFieldConfiguration(:final label) => label.isNotEmpty,
       DateFieldConfiguration(:final label) => label.isNotEmpty,
       DateTimeFieldConfiguration(:final label) => label.isNotEmpty,

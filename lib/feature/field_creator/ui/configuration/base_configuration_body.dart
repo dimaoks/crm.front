@@ -71,14 +71,15 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
       //   hint: 'Always require a value in this field in order to save a record',
       // ),
       const PlatformDivider(),
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 16,
-        children: [
-          Text('Field specific values', style: AppTypography.pxH2.copyWith(color: AppColorLight.gray2)),
-          ...widget.additionalFields,
-        ],
-      ),
+      if (widget.additionalFields.isNotEmpty)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 16,
+          children: [
+            Text('Field specific values', style: AppTypography.pxH2.copyWith(color: AppColorLight.gray2)),
+            ...widget.additionalFields,
+          ],
+        ),
     ],
   );
 }

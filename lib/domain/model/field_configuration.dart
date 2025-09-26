@@ -343,7 +343,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     FieldSubtype.plainText => PlainTextFieldConfiguration(
       label: field.label,
       description: field.description,
-      maxLength: field.config['maxLength'] ?? 0,
+      maxLength: field.config['maxLength'],
       required: field.required,
       apiName: field.apiName,
       alreadyCreated: true,
@@ -375,7 +375,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
       description: field.description,
       required: field.required,
       apiName: field.apiName,
-      maxLength: field.config['maxLength'] ?? 0,
+      maxLength: field.config['maxLength'],
       alreadyCreated: true,
     ),
     FieldSubtype.richText => RichTextFieldConfiguration(
