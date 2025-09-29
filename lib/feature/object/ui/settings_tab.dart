@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
-import 'package:platform_admin/common/ui/label_input_formatter.dart';
 import 'package:platform_admin/common/ui/platform_filled_button.dart';
 import 'package:platform_admin/common/ui/platform_outlined_button.dart';
 import 'package:platform_admin/common/ui/platform_text_field.dart';
@@ -111,7 +110,7 @@ class _SettingsTabState extends State<SettingsTab> {
                 label: 'Label',
                 required: true,
                 maxLength: 60,
-                inputFormatters: [LabelInputFormatter()],
+
                 controller: _labelController,
                 hasError: state.maybeMap(
                   loaded: (state) => state.object.getError(key: ObjectSettingsKeys.label) ?? false,

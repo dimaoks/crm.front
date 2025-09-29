@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
-import 'package:platform_admin/common/ui/label_input_formatter.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
 import 'package:platform_admin/common/ui/platform_text_field.dart';
 import 'package:platform_admin/domain/model/field.dart';
@@ -45,7 +44,7 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
       PlatformTextField(
         label: 'Label',
         required: true,
-        inputFormatters: [LabelInputFormatter()],
+
         maxLength: 60,
         initialValue: widget.configuration.label,
         hasError: widget.configuration.errors[Field.label] ?? false,
@@ -70,7 +69,7 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
       //   },
       //   hint: 'Always require a value in this field in order to save a record',
       // ),
-      const PlatformDivider(),
+      if (widget.additionalFields.isNotEmpty) const PlatformDivider(),
       if (widget.additionalFields.isNotEmpty)
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
