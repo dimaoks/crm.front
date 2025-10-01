@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
@@ -22,7 +23,7 @@ class SelectFieldBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         StepTitle(
-          title: 'Field type',
+          title: L10n.of('ADMIN_TOOL.PLATFORM.FIELD_TYPE'),
           stepNumber: '1',
           disabled: false,
           filled: state.step is! SelectField,

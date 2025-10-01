@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_filled_button.dart';
@@ -69,7 +70,7 @@ class _SettingsTabState extends State<SettingsTab> {
                   child: Padding(
                     padding: const EdgeInsets.only(left: 8),
                     child: Text(
-                      '${widget.object.value.label}  Settings',
+                      L10n.of('ADMIN_TOOL.PLATFORM.OBJECT_SETTINGS', {'label': widget.object.value.label}),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
@@ -78,12 +79,12 @@ class _SettingsTabState extends State<SettingsTab> {
                 ),
                 const SizedBox(width: 10),
                 PlatformOutlinedButton(
-                  label: 'Cancel',
+                  label: L10n.of('ADMIN_TOOL.PLATFORM.CANCEL'),
                   onPressed: () => context.read<ObjectBloc>().add(const ObjectEvent.cancelSettingsChanges()),
                 ),
                 const SizedBox(width: 10),
                 PlatformFilledButton(
-                  label: 'Save',
+                  label: L10n.of('ADMIN_TOOL.PLATFORM.SAVE'),
                   onPressed: state.mapOrNull(
                     loaded: (state) => state.object.valid
                         ? () => context.read<ObjectBloc>().add(const ObjectEvent.saveSettings())
@@ -107,7 +108,7 @@ class _SettingsTabState extends State<SettingsTab> {
             spacing: 16,
             children: [
               PlatformTextField(
-                label: 'Label',
+                label: L10n.of('ADMIN_TOOL.PLATFORM.LABEL'),
                 required: true,
                 maxLength: 60,
 
@@ -119,14 +120,14 @@ class _SettingsTabState extends State<SettingsTab> {
                 onChanged: (value) => context.read<ObjectBloc>().add(ObjectEvent.updateLabel(label: value)),
               ),
               PlatformTextField(
-                label: 'API name',
+                label: L10n.of('ADMIN_TOOL.PLATFORM.API_NAME'),
                 required: false,
                 canCopy: true,
                 readOnly: true,
                 controller: _apiNameController,
               ),
               PlatformTextField(
-                label: 'Description',
+                label: L10n.of('ADMIN_TOOL.PLATFORM.DESCRIPTION'),
                 minLines: 4,
                 maxLines: 16,
                 controller: _descriptionController,

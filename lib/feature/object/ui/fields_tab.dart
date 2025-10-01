@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
@@ -134,7 +135,10 @@ class _FieldsTabState extends State<FieldsTab> {
                             spacing: 4,
                             children: [
                               Assets.icons.plus.svg(width: 24, height: 24),
-                              Text('Add', style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.pxAction)),
+                              Text(
+                                L10n.of('ADMIN_TOOL.PLATFORM.ADD'),
+                                style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.pxAction),
+                              ),
                             ],
                           ),
                         ),
@@ -165,11 +169,17 @@ class _FieldsTabState extends State<FieldsTab> {
                     cellBuilder: (type) => switch (type) {
                       ObjectCellType.label => _Header(
                         width: calculatedColumnWidth,
-                        title: 'Field label',
+                        title: L10n.of('ADMIN_TOOL.PLATFORM.FIELD_LABEL'),
                         hasCheckbox: true,
                       ),
-                      ObjectCellType.apiName => _Header(width: calculatedColumnWidth, title: 'API name'),
-                      ObjectCellType.type => _Header(width: calculatedColumnWidth, title: 'Type'),
+                      ObjectCellType.apiName => _Header(
+                        width: calculatedColumnWidth,
+                        title: L10n.of('ADMIN_TOOL.PLATFORM.API_NAME'),
+                      ),
+                      ObjectCellType.type => _Header(
+                        width: calculatedColumnWidth,
+                        title: L10n.of('ADMIN_TOOL.PLATFORM.TYPE'),
+                      ),
                     },
                     scrollPosition: _scrollPosition,
                   ),

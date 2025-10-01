@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/ui/max_value_input_formatter.dart';
 import 'package:platform_admin/common/ui/platform_text_field.dart';
 import 'package:platform_admin/domain/model/field.dart';
@@ -18,7 +19,7 @@ class PlainTextConfigurationBody extends StatelessWidget {
     configuration: configuration,
     additionalFields: [
       PlatformTextField(
-        label: 'Max length',
+        label: L10n.of('ADMIN_TOOL.PLATFORM.MAX_LENGTH'),
         required: false,
         readOnly: configuration.alreadyCreated,
         initialValue: configuration.maxLength?.toString() ?? '',

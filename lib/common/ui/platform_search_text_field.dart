@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 
@@ -46,7 +47,7 @@ class PlatformSearchTextField extends StatelessWidget {
         fillColor: AppColorLight.pxShadedBackground,
         border: border,
         enabledBorder: border,
-        hintText: 'Search…',
+        hintText: L10n.of('ADMIN_TOOL.PLATFORM.SEARCH'),
         focusedBorder: border,
         contentPadding: const EdgeInsets.symmetric(horizontal: 8).copyWith(bottom: 4),
         constraints: BoxConstraints(maxHeight: (32 * minLines).toDouble()),

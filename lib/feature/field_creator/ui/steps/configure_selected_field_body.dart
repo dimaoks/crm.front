@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
@@ -48,7 +49,7 @@ class ConfigureSelectedFieldBody extends StatelessWidget {
         children: [
           const SizedBox(height: 8),
           StepTitle(
-            title: 'Configuration',
+            title: L10n.of('ADMIN_TOOL.PLATFORM.CONFIGURATION'),
             stepNumber: '2',
             disabled: step is! ConfigureSelectedField,
             filled: step is SetFieldLevelSecurity,
@@ -63,7 +64,7 @@ class ConfigureSelectedFieldBody extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Custom field details',
+                    L10n.of('ADMIN_TOOL.PLATFORM.CUSTOM_FIELD_DETAILS'),
                     style: AppTypography.pxH2.copyWith(color: AppColorLight.gray2),
                     textAlign: TextAlign.start,
                   ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/domain/model/permission_set.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_state.dart';
@@ -32,7 +33,7 @@ class SetFieldLevelSecurityBody extends StatelessWidget {
         children: [
           const SizedBox(height: 8),
           StepTitle(
-            title: 'Field-level security',
+            title: L10n.of('ADMIN_TOOL.PLATFORM.FIELD_LEVEL_SECURITY'),
             stepNumber: '3',
             disabled: step is! SetFieldLevelSecurity,
             filled: false,

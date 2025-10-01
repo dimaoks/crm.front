@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/domain/model/field_permission.dart';
@@ -57,7 +58,10 @@ class PermissionSetItem extends StatelessWidget {
                       side: const BorderSide(color: AppColorLight.gray3),
                       checkColor: AppColorLight.foregroundWhite,
                     ),
-                    Text('Read', style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+                    Text(
+                      L10n.of('ADMIN_TOOL.PLATFORM.'),
+                      style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
+                    ),
                   ],
                 ),
               ),
@@ -91,7 +95,10 @@ class PermissionSetItem extends StatelessWidget {
                       side: const BorderSide(color: AppColorLight.gray3),
                       checkColor: AppColorLight.foregroundWhite,
                     ),
-                    Text('Write', style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+                    Text(
+                      L10n.of('ADMIN_TOOL.PLATFORM.WRITE'),
+                      style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
+                    ),
                   ],
                 ),
               ),

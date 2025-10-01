@@ -1,9 +1,11 @@
+import 'dart:async';
+
 abstract class DiModule {
   const DiModule();
 
   T get<T extends Object>();
 
-  void registerScope();
+  FutureOr<void> registerScope();
 
-  void unregisterScope();
+  FutureOr<void> unregisterScope();
 }

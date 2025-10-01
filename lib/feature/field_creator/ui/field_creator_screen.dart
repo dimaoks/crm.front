@@ -2,6 +2,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
@@ -56,7 +57,10 @@ class FieldCreatorScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      state.step.maybeMap(orElse: () => 'Create a field', editSelectedField: (step) => 'Edit field'),
+                      state.step.maybeMap(
+                        orElse: () => L10n.of('ADMIN_TOOL.PLATFORM.CREATE_FIELD'),
+                        editSelectedField: (step) => L10n.of('ADMIN_TOOL.PLATFORM.EDIT_FIELD'),
+                      ),
                       style: GoogleFonts.ibmPlexSans(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
@@ -64,10 +68,16 @@ class FieldCreatorScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  PlatformOutlinedButton(label: 'Cancel', onPressed: () => Navigator.of(context).pop()),
+                  PlatformOutlinedButton(
+                    label: L10n.of('ADMIN_TOOL.PLATFORM.CANCEL'),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
                   const SizedBox(width: 8),
                   PlatformFilledButton(
-                    label: state.step.maybeMap(orElse: () => 'Create', editSelectedField: (step) => 'Save'),
+                    label: state.step.maybeMap(
+                      orElse: () => L10n.of('ADMIN_TOOL.PLATFORM.CREATE'),
+                      editSelectedField: (step) => L10n.of('ADMIN_TOOL.PLATFORM.SAVE'),
+                    ),
                     onPressed:
                         (state.step is ConfigureSelectedField || state.step is EditSelectedField) &&
                             state.step.valid &&
@@ -101,7 +111,9 @@ class FieldCreatorScreen extends StatelessWidget {
                             Row(
                               spacing: 16,
                               children: [
-                                Expanded(child: Text('Field type', style: AppTypography.pxH2)),
+                                Expanded(
+                                  child: Text(L10n.of('ADMIN_TOOL.PLATFORM.FIELD_TYPE'), style: AppTypography.pxH2),
+                                ),
                                 Expanded(
                                   child: Row(
                                     children: [
@@ -125,7 +137,7 @@ class FieldCreatorScreen extends StatelessWidget {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                Text('Configuration', style: AppTypography.pxH2),
+                                Text(L10n.of('ADMIN_TOOL.PLATFORM.CONFIGURATION'), style: AppTypography.pxH2),
                                 const SizedBox(height: 16),
                                 Padding(
                                   padding: const EdgeInsets.only(bottom: 16),

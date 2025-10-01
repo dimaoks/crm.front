@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/add_button.dart';
@@ -89,7 +90,7 @@ class _PlatformPicklistFieldState extends State<PlatformPicklistField> {
           padding: const EdgeInsets.only(left: 8),
           child: Text.rich(
             TextSpan(
-              text: 'Values',
+              text: L10n.of('ADMIN_TOOL.PLATFORM.VALUES'),
               style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray2),
               children: [
                 WidgetSpan(
@@ -170,7 +171,7 @@ class _PlatformPicklistFieldState extends State<PlatformPicklistField> {
               Padding(
                 padding: const EdgeInsets.only(top: 2, left: 8),
                 child: Text(
-                  'You may enter multiple values separated by line breaks',
+                  L10n.of('ADMIN_TOOL.PLATFORM.MULTIPLE_VALUES_HINT'),
                   style: AppTypography.pxFinePrint.copyWith(color: AppColorLight.gray3),
                 ),
               ),

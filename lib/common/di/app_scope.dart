@@ -14,17 +14,20 @@ class _AppScopeState extends State<AppScope> {
   final _appDiModule = const AppModule();
 
   @override
-  void initState() {
-    _appDiModule.registerScope();
-    super.initState();
-  }
-
-  @override
   void dispose() {
     _appDiModule.unregisterScope();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => widget.child;
+  Widget build(BuildContext context) => FutureBuilder(
+    future: _appDiModule.registerScope(),
+    builder: (context, asyncSnapshot) {
+      if (asyncSnapshot.connectionState != ConnectionState.done) {
+        return const Center(child: CircularProgressIndicator());
+      }
+
+      return widget.child;
+    },
+  );
 }

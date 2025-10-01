@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 
@@ -14,7 +15,10 @@ class PermissionSetsHeader extends StatelessWidget {
         spacing: 4,
         children: [
           Expanded(
-            child: Text('Role', style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1)),
+            child: Text(
+              L10n.of('ADMIN_TOOL.PLATFORM.ROLE'),
+              style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
+            ),
           ),
           SizedBox(
             width: 150,
@@ -28,7 +32,10 @@ class PermissionSetsHeader extends StatelessWidget {
                   visualDensity: VisualDensity.compact,
                   fillColor: WidgetStateProperty.all(AppColorLight.gray3),
                 ),
-                Text('Read', style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1)),
+                Text(
+                  L10n.of('ADMIN_TOOL.PLATFORM.'),
+                  style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
+                ),
               ],
             ),
           ),
@@ -44,7 +51,10 @@ class PermissionSetsHeader extends StatelessWidget {
                   visualDensity: VisualDensity.compact,
                   fillColor: WidgetStateProperty.all(AppColorLight.gray3),
                 ),
-                Text('Write', style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1)),
+                Text(
+                  L10n.of('ADMIN_TOOL.PLATFORM.WRITE'),
+                  style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
+                ),
               ],
             ),
           ),

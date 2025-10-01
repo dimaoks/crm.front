@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/domain/model/object_menu_item.dart';
@@ -30,7 +31,10 @@ class LeftColumn extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Assets.icons.arrowLeft.svg(width: 24, height: 24),
-                Text('Full objects list', style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.pxAction)),
+                Text(
+                  L10n.of('ADMIN_TOOL.PLATFORM.FULL_OBJECTS_LIST'),
+                  style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.pxAction),
+                ),
               ],
             ),
           ),
@@ -46,13 +50,13 @@ class LeftColumn extends StatelessWidget {
         children: [
           _LeftColumnItem(
             selected: selectedMenuItem == ObjectMenuItem.field,
-            label: 'Fields',
+            label: L10n.of('ADMIN_TOOL.PLATFORM.FIELDS'),
             onPressed: () =>
                 context.read<ObjectBloc>().add(const ObjectEvent.selectMenuItem(menuItem: ObjectMenuItem.field)),
           ),
           _LeftColumnItem(
             selected: selectedMenuItem == ObjectMenuItem.settings,
-            label: 'Settings',
+            label: L10n.of('ADMIN_TOOL.PLATFORM.SETTINGS'),
             onPressed: () =>
                 context.read<ObjectBloc>().add(const ObjectEvent.selectMenuItem(menuItem: ObjectMenuItem.settings)),
           ),

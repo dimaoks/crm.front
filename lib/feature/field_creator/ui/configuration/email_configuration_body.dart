@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/ui/platform_switch.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
@@ -16,12 +17,12 @@ class EmailConfigurationBody extends StatelessWidget {
     configuration: configuration,
     additionalFields: [
       PlatformSwitch(
-        label: 'Unique',
+        label: L10n.of('ADMIN_TOOL.PLATFORM.UNIQUE'),
         value: configuration.unique,
         onChanged: configuration.alreadyCreated
             ? null
             : (_) => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.toggleUnique()),
-        hint: 'Do not allow duplicate values.',
+        hint: L10n.of('ADMIN_TOOL.PLATFORM.UNIQUE_HINT'),
       ),
     ],
   );

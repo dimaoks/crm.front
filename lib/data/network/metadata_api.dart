@@ -9,7 +9,7 @@ final class MetadataApi {
   final Dio _dio;
 
   Future<List<ObjectMetadataDto>> getObjects() async {
-    final response = await _dio.get<Map<String, dynamic>>('/schema/objects');
+    final response = await _dio.get<Map<String, dynamic>>('/platform/api/v1/schema/objects');
 
     final dtos = response.data?['data'] as List<dynamic>;
 
@@ -17,13 +17,15 @@ final class MetadataApi {
   }
 
   Future<ObjectMetadataDto> getObjectByApiName(String objectApiName) async {
-    final response = await _dio.get<Map<String, dynamic>>('/schema/objects/$objectApiName?skipSystemFields=true');
+    final response = await _dio.get<Map<String, dynamic>>(
+      '/platform/api/v1/schema/objects/$objectApiName?skipSystemFields=true',
+    );
 
     return ObjectMetadataDto.fromJson(response.data as Map<String, dynamic>);
   }
 
   Future<List<PermissionSetDto>> getPermissionSets() async {
-    final response = await _dio.get<Map<String, dynamic>>('/schema/permissionsets');
+    final response = await _dio.get<Map<String, dynamic>>('/platform/api/v1/schema/permissionsets');
 
     final dtos = response.data?['data'] as List<dynamic>;
 
@@ -32,7 +34,7 @@ final class MetadataApi {
 
   Future<bool> deleteField({required String objectApiName, required String fieldApiName}) async {
     final response = await _dio.post<Map<String, dynamic>>(
-      '/schema/deployments',
+      '/platform/api/v1/schema/deployments',
       data: {
         'label': 'Delete field $fieldApiName from $objectApiName',
         'async': false,
@@ -52,7 +54,7 @@ final class MetadataApi {
   Future<bool> deployMetadataComponents({required String label, required List<Map<String, dynamic>> components}) async {
     final data = {'label': label, 'async': false, 'components': components};
 
-    final response = await _dio.post<Map<String, dynamic>>('/schema/deployments', data: data);
+    final response = await _dio.post<Map<String, dynamic>>('/platform/api/v1/schema/deployments', data: data);
 
     return response.data?['status'] == 'Completed';
   }

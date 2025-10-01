@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
@@ -42,7 +43,7 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       PlatformTextField(
-        label: 'Label',
+        label: L10n.of('ADMIN_TOOL.PLATFORM.LABEL'),
         required: true,
 
         maxLength: 60,
@@ -50,9 +51,14 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
         hasError: widget.configuration.errors[Field.label] ?? false,
         onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateLabel(label: value)),
       ),
-      PlatformTextField(label: 'API name', readOnly: true, canCopy: true, controller: _apiNameController),
       PlatformTextField(
-        label: 'Description',
+        label: L10n.of('ADMIN_TOOL.PLATFORM.API_NAME'),
+        readOnly: true,
+        canCopy: true,
+        controller: _apiNameController,
+      ),
+      PlatformTextField(
+        label: L10n.of('ADMIN_TOOL.PLATFORM.DESCRIPTION'),
         minLines: 4,
         maxLines: 16,
         maxLength: 4096,
@@ -75,7 +81,10 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 16,
           children: [
-            Text('Field specific values', style: AppTypography.pxH2.copyWith(color: AppColorLight.gray2)),
+            Text(
+              L10n.of('ADMIN_TOOL.PLATFORM.FIELD_SPECIFIC_VALUES'),
+              style: AppTypography.pxH2.copyWith(color: AppColorLight.gray2),
+            ),
             ...widget.additionalFields,
           ],
         ),

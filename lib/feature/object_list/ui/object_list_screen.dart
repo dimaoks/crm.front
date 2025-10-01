@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
@@ -47,7 +48,10 @@ class _ObjectListScreenState extends State<ObjectListScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.only(left: 8),
-              child: Text('Objects', style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
+              child: Text(
+                L10n.of('ADMIN_TOOL.PLATFORM.OBJECTS'),
+                style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
+              ),
             ),
             Expanded(
               child: Container(
@@ -77,10 +81,22 @@ class _ObjectListScreenState extends State<ObjectListScreen> {
                         ),
                       ],
                       cellBuilder: (type) => switch (type) {
-                        ObjectListCellType.name => _Header(width: calculatedColumnWidth, title: 'Name'),
-                        ObjectListCellType.apiName => _Header(width: calculatedColumnWidth, title: 'API name'),
-                        ObjectListCellType.type => const _Header(width: typeWidth, title: 'Type'),
-                        ObjectListCellType.description => _Header(width: calculatedColumnWidth, title: 'Description'),
+                        ObjectListCellType.name => _Header(
+                          width: calculatedColumnWidth,
+                          title: L10n.of('ADMIN_TOOL.PLATFORM.NAME'),
+                        ),
+                        ObjectListCellType.apiName => _Header(
+                          width: calculatedColumnWidth,
+                          title: L10n.of('ADMIN_TOOL.PLATFORM.API_NAME'),
+                        ),
+                        ObjectListCellType.type => _Header(
+                          width: typeWidth,
+                          title: L10n.of('ADMIN_TOOL.PLATFORM.TYPE'),
+                        ),
+                        ObjectListCellType.description => _Header(
+                          width: calculatedColumnWidth,
+                          title: L10n.of('ADMIN_TOOL.PLATFORM.DESCRIPTION'),
+                        ),
                       },
                       scrollPosition: _scrollPosition,
                     ),

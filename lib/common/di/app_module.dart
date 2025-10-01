@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:platform_admin/common/di/di_module.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/data/network/metadata_api.dart';
 import 'package:platform_admin/data/network/network_client.dart';
 import 'package:platform_admin/data/repository/metadata_repository_impl.dart';
@@ -17,7 +18,7 @@ final class AppModule extends DiModule {
   T get<T extends Object>() => GetIt.instance.get<T>();
 
   @override
-  void registerScope() {
+  Future<void> registerScope() async {
     final getIt = GetIt.instance;
     final hasScope = getIt.hasScope(_scopeName);
     if (hasScope) return;
@@ -33,6 +34,8 @@ final class AppModule extends DiModule {
     getIt.registerSingleton<MetadataRepository>(
       MetadataRepositoryImpl(remoteDataSource: getIt<MetadataRemoteDataSource>()),
     );
+
+    await L10n.load(localizationApi: getIt<NetworkClient>().localizationApi, userApi: getIt<NetworkClient>().userApi);
   }
 
   @override

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/ui/platform_picklist_filed.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
@@ -38,7 +39,7 @@ class _SingleSelectConfigurationBodyState extends State<SingleSelectConfiguratio
     configuration: widget.configuration,
     additionalFields: [
       PlatformPicklistField(
-        label: 'Values',
+        label: L10n.of('ADMIN_TOOL.PLATFORM.VALUES'),
         items: widget.configuration.picklists,
         alreadyCreated: widget.configuration.alreadyCreated,
         required: true,
@@ -49,8 +50,7 @@ class _SingleSelectConfigurationBodyState extends State<SingleSelectConfiguratio
             context.read<FieldCreatorBloc>().add(FieldCreatorEvent.addPicklistOption(option: value)),
         onRemovePicklistOption: (value) =>
             context.read<FieldCreatorBloc>().add(FieldCreatorEvent.removePicklistOption(option: value)),
-        emptyListPlaceholder:
-            'The list is empty. Start by adding a new value. The first value added will be selected by default.',
+        emptyListPlaceholder: L10n.of('ADMIN_TOOL.PLATFORM.SINGLE_VALUE_HINT'),
       ),
     ],
   );
