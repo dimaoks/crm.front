@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserDto {
 
- String get id;@JsonKey(name: 'idp_id') String get idpId; String get name; String get email; String get language; String get locale;@JsonKey(name: 'role_id') String get roleId;@JsonKey(name: 'role_name') String get roleName; List<String> get roles;@JsonKey(name: 'default_service') String? get defaultService;@JsonKey(name: 'auth_login_as') bool get authLoginAs;
+ String get id;@JsonKey(name: 'idp_id') String get idpId; String get name; String get email; String get language; String? get locale;@JsonKey(name: 'role_id') String get roleId;@JsonKey(name: 'role_name') String get roleName; List<String> get roles;@JsonKey(name: 'default_service') String? get defaultService;@JsonKey(name: 'auth_login_as') bool get authLoginAs;
 /// Create a copy of UserDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $UserDtoCopyWith<$Res>  {
   factory $UserDtoCopyWith(UserDto value, $Res Function(UserDto) _then) = _$UserDtoCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'idp_id') String idpId, String name, String email, String language, String locale,@JsonKey(name: 'role_id') String roleId,@JsonKey(name: 'role_name') String roleName, List<String> roles,@JsonKey(name: 'default_service') String? defaultService,@JsonKey(name: 'auth_login_as') bool authLoginAs
+ String id,@JsonKey(name: 'idp_id') String idpId, String name, String email, String language, String? locale,@JsonKey(name: 'role_id') String roleId,@JsonKey(name: 'role_name') String roleName, List<String> roles,@JsonKey(name: 'default_service') String? defaultService,@JsonKey(name: 'auth_login_as') bool authLoginAs
 });
 
 
@@ -65,15 +65,15 @@ class _$UserDtoCopyWithImpl<$Res>
 
 /// Create a copy of UserDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? idpId = null,Object? name = null,Object? email = null,Object? language = null,Object? locale = null,Object? roleId = null,Object? roleName = null,Object? roles = null,Object? defaultService = freezed,Object? authLoginAs = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? idpId = null,Object? name = null,Object? email = null,Object? language = null,Object? locale = freezed,Object? roleId = null,Object? roleName = null,Object? roles = null,Object? defaultService = freezed,Object? authLoginAs = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,idpId: null == idpId ? _self.idpId : idpId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
-as String,locale: null == locale ? _self.locale : locale // ignore: cast_nullable_to_non_nullable
-as String,roleId: null == roleId ? _self.roleId : roleId // ignore: cast_nullable_to_non_nullable
+as String,locale: freezed == locale ? _self.locale : locale // ignore: cast_nullable_to_non_nullable
+as String?,roleId: null == roleId ? _self.roleId : roleId // ignore: cast_nullable_to_non_nullable
 as String,roleName: null == roleName ? _self.roleName : roleName // ignore: cast_nullable_to_non_nullable
 as String,roles: null == roles ? _self.roles : roles // ignore: cast_nullable_to_non_nullable
 as List<String>,defaultService: freezed == defaultService ? _self.defaultService : defaultService // ignore: cast_nullable_to_non_nullable
@@ -163,7 +163,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'idp_id')  String idpId,  String name,  String email,  String language,  String locale, @JsonKey(name: 'role_id')  String roleId, @JsonKey(name: 'role_name')  String roleName,  List<String> roles, @JsonKey(name: 'default_service')  String? defaultService, @JsonKey(name: 'auth_login_as')  bool authLoginAs)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'idp_id')  String idpId,  String name,  String email,  String language,  String? locale, @JsonKey(name: 'role_id')  String roleId, @JsonKey(name: 'role_name')  String roleName,  List<String> roles, @JsonKey(name: 'default_service')  String? defaultService, @JsonKey(name: 'auth_login_as')  bool authLoginAs)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserDto() when $default != null:
 return $default(_that.id,_that.idpId,_that.name,_that.email,_that.language,_that.locale,_that.roleId,_that.roleName,_that.roles,_that.defaultService,_that.authLoginAs);case _:
@@ -184,7 +184,7 @@ return $default(_that.id,_that.idpId,_that.name,_that.email,_that.language,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'idp_id')  String idpId,  String name,  String email,  String language,  String locale, @JsonKey(name: 'role_id')  String roleId, @JsonKey(name: 'role_name')  String roleName,  List<String> roles, @JsonKey(name: 'default_service')  String? defaultService, @JsonKey(name: 'auth_login_as')  bool authLoginAs)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'idp_id')  String idpId,  String name,  String email,  String language,  String? locale, @JsonKey(name: 'role_id')  String roleId, @JsonKey(name: 'role_name')  String roleName,  List<String> roles, @JsonKey(name: 'default_service')  String? defaultService, @JsonKey(name: 'auth_login_as')  bool authLoginAs)  $default,) {final _that = this;
 switch (_that) {
 case _UserDto():
 return $default(_that.id,_that.idpId,_that.name,_that.email,_that.language,_that.locale,_that.roleId,_that.roleName,_that.roles,_that.defaultService,_that.authLoginAs);case _:
@@ -204,7 +204,7 @@ return $default(_that.id,_that.idpId,_that.name,_that.email,_that.language,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'idp_id')  String idpId,  String name,  String email,  String language,  String locale, @JsonKey(name: 'role_id')  String roleId, @JsonKey(name: 'role_name')  String roleName,  List<String> roles, @JsonKey(name: 'default_service')  String? defaultService, @JsonKey(name: 'auth_login_as')  bool authLoginAs)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'idp_id')  String idpId,  String name,  String email,  String language,  String? locale, @JsonKey(name: 'role_id')  String roleId, @JsonKey(name: 'role_name')  String roleName,  List<String> roles, @JsonKey(name: 'default_service')  String? defaultService, @JsonKey(name: 'auth_login_as')  bool authLoginAs)?  $default,) {final _that = this;
 switch (_that) {
 case _UserDto() when $default != null:
 return $default(_that.id,_that.idpId,_that.name,_that.email,_that.language,_that.locale,_that.roleId,_that.roleName,_that.roles,_that.defaultService,_that.authLoginAs);case _:
@@ -227,7 +227,7 @@ class _UserDto implements UserDto {
 @override final  String name;
 @override final  String email;
 @override final  String language;
-@override final  String locale;
+@override final  String? locale;
 @override@JsonKey(name: 'role_id') final  String roleId;
 @override@JsonKey(name: 'role_name') final  String roleName;
  final  List<String> _roles;
@@ -273,7 +273,7 @@ abstract mixin class _$UserDtoCopyWith<$Res> implements $UserDtoCopyWith<$Res> {
   factory _$UserDtoCopyWith(_UserDto value, $Res Function(_UserDto) _then) = __$UserDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'idp_id') String idpId, String name, String email, String language, String locale,@JsonKey(name: 'role_id') String roleId,@JsonKey(name: 'role_name') String roleName, List<String> roles,@JsonKey(name: 'default_service') String? defaultService,@JsonKey(name: 'auth_login_as') bool authLoginAs
+ String id,@JsonKey(name: 'idp_id') String idpId, String name, String email, String language, String? locale,@JsonKey(name: 'role_id') String roleId,@JsonKey(name: 'role_name') String roleName, List<String> roles,@JsonKey(name: 'default_service') String? defaultService,@JsonKey(name: 'auth_login_as') bool authLoginAs
 });
 
 
@@ -290,15 +290,15 @@ class __$UserDtoCopyWithImpl<$Res>
 
 /// Create a copy of UserDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? idpId = null,Object? name = null,Object? email = null,Object? language = null,Object? locale = null,Object? roleId = null,Object? roleName = null,Object? roles = null,Object? defaultService = freezed,Object? authLoginAs = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? idpId = null,Object? name = null,Object? email = null,Object? language = null,Object? locale = freezed,Object? roleId = null,Object? roleName = null,Object? roles = null,Object? defaultService = freezed,Object? authLoginAs = null,}) {
   return _then(_UserDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,idpId: null == idpId ? _self.idpId : idpId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
-as String,locale: null == locale ? _self.locale : locale // ignore: cast_nullable_to_non_nullable
-as String,roleId: null == roleId ? _self.roleId : roleId // ignore: cast_nullable_to_non_nullable
+as String,locale: freezed == locale ? _self.locale : locale // ignore: cast_nullable_to_non_nullable
+as String?,roleId: null == roleId ? _self.roleId : roleId // ignore: cast_nullable_to_non_nullable
 as String,roleName: null == roleName ? _self.roleName : roleName // ignore: cast_nullable_to_non_nullable
 as String,roles: null == roles ? _self._roles : roles // ignore: cast_nullable_to_non_nullable
 as List<String>,defaultService: freezed == defaultService ? _self.defaultService : defaultService // ignore: cast_nullable_to_non_nullable

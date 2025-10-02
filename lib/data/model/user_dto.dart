@@ -11,7 +11,7 @@ abstract class UserDto with _$UserDto {
     required String name,
     required String email,
     required String language,
-    required String locale,
+    required String? locale,
     @JsonKey(name: 'role_id') required String roleId,
     @JsonKey(name: 'role_name') required String roleName,
     required List<String> roles,

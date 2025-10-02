@@ -48,5 +48,5 @@ final class L10n {
   final Map<Language, Map<String, String>> _localization;
   final Language _language;
 
-  String _get(String key) => _localization[_language]?[key] ?? defLocalization[_language]?[key] ?? key;
+  String _get(String key) => _localization[_language]?[key] ?? defLocalization[Language.en]?[key] ?? key;
 }

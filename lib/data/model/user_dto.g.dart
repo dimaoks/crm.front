@@ -12,7 +12,7 @@ _UserDto _$UserDtoFromJson(Map<String, dynamic> json) => _UserDto(
   name: json['name'] as String,
   email: json['email'] as String,
   language: json['language'] as String,
-  locale: json['locale'] as String,
+  locale: json['locale'] as String?,
   roleId: json['role_id'] as String,
   roleName: json['role_name'] as String,
   roles: (json['roles'] as List<dynamic>).map((e) => e as String).toList(),

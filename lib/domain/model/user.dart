@@ -12,11 +12,11 @@ abstract class User with _$User {
     required String name,
     required String email,
     required Language language,
-    required String locale,
     required String roleId,
     required String roleName,
     required List<String> roles,
     required bool authLoginAs,
+    String? locale,
     String? defaultService,
   }) = _User;
 
