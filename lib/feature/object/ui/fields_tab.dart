@@ -6,6 +6,7 @@ import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/common/ui/delete_dialog.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
 import 'package:platform_admin/common/ui/table_header.dart';
 import 'package:platform_admin/domain/model/deploy_action.dart';
@@ -88,7 +89,7 @@ class _FieldsTabState extends State<FieldsTab> {
               children: [
                 Expanded(
                   child: Text(
-                    '${widget.object.label} Fields',
+                    L10n.of('ADMIN_TOOL.PLATFORM.OBJECT_FIELDS', {'label': widget.object.label}),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
@@ -110,9 +111,18 @@ class _FieldsTabState extends State<FieldsTab> {
                         ),
                         InkWell(
                           onTap: () {
-                            final selectedField = widget.selectedField;
-                            if (selectedField == null) return;
-                            context.read<ObjectBloc>().add(ObjectEvent.deleteField(field: selectedField));
+                            showDialog(
+                              context: context,
+                              builder: (_) => DeleteDialog(
+                                onDelete: () {
+                                  final selectedField = widget.selectedField;
+                                  if (!mounted || selectedField == null) return;
+
+                                  context.read<ObjectBloc>().add(ObjectEvent.deleteField(field: selectedField));
+                                },
+                              ),
+                              barrierColor: AppColorLight.pxShadedBackground.withAlpha(0x59),
+                            );
                           },
                           child: Padding(
                             padding: const EdgeInsets.only(right: 8),

@@ -11,6 +11,9 @@ final class AppColorLight {
   static const Color gray3 = Color(0xFF828282);
   static const Color gray4 = Color(0xFFBDBDBD);
   static const Color gray5 = Color(0xFFE0E0E0);
+  static const Color gray6 = Color(0xFFF2F2F2);
+
+  static const Color pXGray1Translucent = Color(0xD9333333);
 
   static const Color pxAction = Color(0xFF006DFF);
   static const Color pxDisabled = Color(0xFFBBC6D0);

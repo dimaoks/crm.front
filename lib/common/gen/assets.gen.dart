@@ -98,6 +98,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/trash.svg
   SvgGenImage get trash => const SvgGenImage('assets/icons/trash.svg');
 
+  /// File path: assets/icons/warning.svg
+  SvgGenImage get warning => const SvgGenImage('assets/icons/warning.svg');
+
   /// List of all assets
   List<SvgGenImage> get values => [
     arrowLeft,
@@ -127,6 +130,7 @@ class $AssetsIconsGen {
     textbox,
     toggleRight,
     trash,
+    warning,
   ];
 }
 

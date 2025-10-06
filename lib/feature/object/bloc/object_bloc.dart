@@ -1,14 +1,21 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/bloc/base_bloc.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
+import 'package:platform_admin/domain/model/deploy_action.dart';
 import 'package:platform_admin/domain/model/modification_decorator.dart';
 import 'package:platform_admin/domain/repository/metadata_repository.dart';
+import 'package:platform_admin/feature/notification/bloc/app_notification.dart';
+import 'package:platform_admin/feature/notification/bloc/app_notification_bloc.dart';
+import 'package:platform_admin/feature/notification/bloc/app_notification_event.dart';
 import 'package:platform_admin/feature/object/bloc/object_event.dart';
 import 'package:platform_admin/feature/object/bloc/object_settings_keys.dart';
 import 'package:platform_admin/feature/object/bloc/object_state.dart';
+import 'package:uuid/uuid.dart';
 
 final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
-  ObjectBloc({required MetadataRepository metadataRepository})
+  ObjectBloc({required MetadataRepository metadataRepository, required AppNotificationBloc notificationBloc})
     : _metadataRepository = metadataRepository,
+      _notificationBloc = notificationBloc,
       super(const ObjectState.loading()) {
     on<FetchObjectEvent>(_onFetchObject);
     on<SelectMenuItemEvent>(_onSelectMenuItem);
@@ -22,6 +29,7 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
   }
 
   final MetadataRepository _metadataRepository;
+  final AppNotificationBloc _notificationBloc;
 
   Future<void> _onFetchObject(FetchObjectEvent event, Emitter<ObjectState> emit) async {
     await executeLogic(() async {
@@ -56,66 +64,138 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
   Future<void> _onDeleteField(DeleteFieldEvent event, Emitter<ObjectState> emit) async {
     final field = event.field;
 
-    await executeLogic(() async {
-      final object = state.mapOrNull(loaded: (state) => state.object);
-      if (object == null) return;
+    final loadingNotification = AppNotification.loading(
+      uuid: const Uuid().v4(),
+      title: L10n.of('ADMIN_TOOL.PLATFORM.DELETING_FIELD'),
+    );
+    _notificationBloc.add(AppNotificationEvent.showNotification(notification: loadingNotification));
 
-      final success = await _metadataRepository.deleteField(
-        objectApiName: object.value.apiName,
-        fieldApiName: field.apiName,
-      );
+    await executeLogic(
+      () async {
+        final object = state.mapOrNull(loaded: (state) => state.object);
+        if (object == null) return;
 
-      if (success) {
-        final updatedState = state.mapOrNull(
-          loaded: (state) => state.copyWith(
-            selectedField: field.apiName == state.selectedField?.apiName ? null : field,
-            object: ModificationDecorator.notEdited(
-              value: object.value.copyWith(
-                fields: object.value.fields?.where((item) => item.apiName != field.apiName).toList(),
+        final success = await _metadataRepository.deleteField(
+          objectApiName: object.value.apiName,
+          fieldApiName: field.apiName,
+        );
+
+        if (success) {
+          final updatedState = state.mapOrNull(
+            loaded: (state) => state.copyWith(
+              selectedField: field.apiName == state.selectedField?.apiName ? null : field,
+              object: ModificationDecorator.notEdited(
+                value: object.value.copyWith(
+                  fields: object.value.fields?.where((item) => item.apiName != field.apiName).toList(),
+                ),
               ),
             ),
+          );
+          if (updatedState != null) emit(updatedState);
+
+          _notificationBloc.add(
+            AppNotificationEvent.showNotification(
+              notification: AppNotification.success(
+                uuid: const Uuid().v4(),
+                title: L10n.of('ADMIN_TOOL.PLATFORM.FIELD_DELETED'),
+              ),
+            ),
+          );
+        }
+      },
+      onError: (error, exception, stackTrace) => _notificationBloc.add(
+        AppNotificationEvent.showNotification(
+          notification: AppNotification.error(
+            uuid: const Uuid().v4(),
+            title: L10n.of('ADMIN_TOOL.PLATFORM.FIELD_NOT_DELETED'),
           ),
-        );
-        if (updatedState != null) emit(updatedState);
-      }
-    });
+        ),
+      ),
+    );
+
+    _notificationBloc.add(AppNotificationEvent.hideNotification(uuid: loadingNotification.uuid));
   }
 
   Future<void> _onDeployField(DeployFieldEvent event, Emitter<ObjectState> emit) async {
     final field = event.field;
+    final loadingNotification = AppNotification.loading(
+      uuid: const Uuid().v4(),
+      title: event.action == DeployAction.create
+          ? L10n.of('ADMIN_TOOL.PLATFORM.CREATING_FIELD')
+          : L10n.of('ADMIN_TOOL.PLATFORM.UPDATING_FIELD'),
+    );
+    _notificationBloc.add(AppNotificationEvent.showNotification(notification: loadingNotification));
 
-    await executeLogic(() async {
-      final object = state.mapOrNull(loaded: (state) => state.object);
-      if (object == null) return;
+    await executeLogic(
+      () async {
+        final object = state.mapOrNull(loaded: (state) => state.object);
+        if (object == null) return;
 
-      final success = await _metadataRepository.deployMetadataComponents(
-        label: 'Create Field',
-        components: [
-          {
-            'definition': field.toJson(targetObjectApiName: object.value.apiName),
-            'type': 'CustomField',
-            'action': event.action.key,
-          },
-          ...field.permissions.entries.map(
-            (e) => {
-              'definition': {
-                'permissionSetApiName': e.value.id,
-                'permissions': [
-                  {
-                    'component': '${object.value.apiName}.${field.apiName}',
-                    'access': {'read': e.value.read, 'write': e.value.write},
-                  },
-                ],
-              },
-              'type': 'Permissions',
+        final success = await _metadataRepository.deployMetadataComponents(
+          label: 'Create Field',
+          components: [
+            {
+              'definition': field.toJson(targetObjectApiName: object.value.apiName),
+              'type': 'CustomField',
+              'action': event.action.key,
             },
+            ...field.permissions.entries.map(
+              (e) => {
+                'definition': {
+                  'permissionSetApiName': e.value.id,
+                  'permissions': [
+                    {
+                      'component': '${object.value.apiName}.${field.apiName}',
+                      'access': {'read': e.value.read, 'write': e.value.write},
+                    },
+                  ],
+                },
+                'type': 'Permissions',
+              },
+            ),
+          ],
+        );
+
+        if (success) {
+          add(ObjectEvent.fetch(objectApiName: object.value.apiName));
+          _notificationBloc.add(
+            AppNotificationEvent.showNotification(
+              notification: AppNotification.success(
+                uuid: const Uuid().v4(),
+                title: event.action == DeployAction.create
+                    ? L10n.of('ADMIN_TOOL.PLATFORM.FIELD_CREATED')
+                    : L10n.of('ADMIN_TOOL.PLATFORM.FIELD_UPDATED'),
+              ),
+            ),
+          );
+        } else {
+          _notificationBloc.add(
+            AppNotificationEvent.showNotification(
+              notification: AppNotification.error(
+                uuid: const Uuid().v4(),
+                title: event.action == DeployAction.create
+                    ? L10n.of('ADMIN_TOOL.PLATFORM.FIELD_NOT_CREATED')
+                    : L10n.of('ADMIN_TOOL.PLATFORM.FIELD_NOT_UPDATED'),
+              ),
+            ),
+          );
+        }
+      },
+      onError: (error, exception, stackTrace) {
+        _notificationBloc.add(
+          AppNotificationEvent.showNotification(
+            notification: AppNotification.error(
+              uuid: const Uuid().v4(),
+              title: event.action == DeployAction.create
+                  ? L10n.of('ADMIN_TOOL.PLATFORM.FIELD_NOT_CREATED')
+                  : L10n.of('ADMIN_TOOL.PLATFORM.FIELD_NOT_UPDATED'),
+            ),
           ),
-        ],
-      );
-      if (success) {
-        add(ObjectEvent.fetch(objectApiName: object.value.apiName));
-      }
-    });
+        );
+      },
+    );
+
+    _notificationBloc.add(AppNotificationEvent.hideNotification(uuid: loadingNotification.uuid));
   }
 
   Future<void> _onUpdateLabel(UpdateLabelEvent event, Emitter<ObjectState> emit) async {
@@ -192,30 +272,60 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
     final object = state.mapOrNull(loaded: (state) => state.object.mapOrNull(edited: (state) => state));
     if (object == null) return;
 
-    await executeLogic(() async {
-      final success = await _metadataRepository.deployMetadataComponents(
-        label: 'Update Settings',
-        components: [
-          {
-            'type': 'CustomObject',
-            'definition': {
-              'label': object.modifiedValue.label,
-              'apiName': object.modifiedValue.apiName,
-              'description': object.modifiedValue.description,
-              'pluralLabel': '${object.modifiedValue.label}s',
-            },
-          },
-        ],
-      );
+    final loadingNotification = AppNotification.loading(
+      uuid: const Uuid().v4(),
+      title: L10n.of('ADMIN_TOOL.PLATFORM.SAVING_CHANGES'),
+    );
 
-      if (success) {
-        emit(
-          state.maybeMap(
-            orElse: () => state,
-            loaded: (state) => state.copyWith(object: ModificationDecorator.notEdited(value: object.modifiedValue)),
+    _notificationBloc.add(AppNotificationEvent.showNotification(notification: loadingNotification));
+
+    await executeLogic(
+      () async {
+        final success = await _metadataRepository.deployMetadataComponents(
+          label: 'Update Settings',
+          components: [
+            {
+              'type': 'CustomObject',
+              'definition': {
+                'label': object.modifiedValue.label,
+                'apiName': object.modifiedValue.apiName,
+                'description': object.modifiedValue.description,
+                'pluralLabel': '${object.modifiedValue.label}s',
+              },
+            },
+          ],
+        );
+
+        if (success) {
+          emit(
+            state.maybeMap(
+              orElse: () => state,
+              loaded: (state) => state.copyWith(object: ModificationDecorator.notEdited(value: object.modifiedValue)),
+            ),
+          );
+
+          _notificationBloc.add(
+            AppNotificationEvent.showNotification(
+              notification: AppNotification.success(
+                uuid: const Uuid().v4(),
+                title: L10n.of('ADMIN_TOOL.PLATFORM.CHANGES_SAVED'),
+              ),
+            ),
+          );
+        }
+      },
+      onError: (error, exception, stackTrace) {
+        _notificationBloc.add(
+          AppNotificationEvent.showNotification(
+            notification: AppNotification.error(
+              uuid: const Uuid().v4(),
+              title: L10n.of('ADMIN_TOOL.PLATFORM.CHANGES_NOT_SAVED'),
+            ),
           ),
         );
-      }
-    });
+      },
+    );
+
+    _notificationBloc.add(AppNotificationEvent.hideNotification(uuid: loadingNotification.uuid));
   }
 }

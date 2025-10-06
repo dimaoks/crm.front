@@ -1,4 +1,5 @@
 import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 
 enum FieldSubtype {
   plainText,
@@ -20,21 +21,21 @@ enum FieldSubtype {
   // file,
 
   String get label => switch (this) {
-    FieldSubtype.plainText => 'Plain Text',
-    FieldSubtype.email => 'Email',
-    FieldSubtype.phone => 'Phone',
-    FieldSubtype.url => 'URL',
-    FieldSubtype.textArea => 'Text Area',
-    FieldSubtype.richText => 'Rich Text',
-    FieldSubtype.integer => 'Integer',
-    FieldSubtype.decimal => 'Decimal',
-    FieldSubtype.reference => 'Lookup',
-    FieldSubtype.singleSelect => 'Single Select',
-    FieldSubtype.multiSelect => 'Multi Select',
-    FieldSubtype.boolean => 'Boolean',
-    FieldSubtype.date => 'Date',
-    FieldSubtype.time => 'Time',
-    FieldSubtype.dateTime => 'Date and time',
+    FieldSubtype.plainText => L10n.of('ADMIN_TOOL.PLATFORM.PLAIN_TEXT_LABEL'),
+    FieldSubtype.email => L10n.of('ADMIN_TOOL.PLATFORM.EMAIL_LABEL'),
+    FieldSubtype.phone => L10n.of('ADMIN_TOOL.PLATFORM.PHONE_LABEL'),
+    FieldSubtype.url => L10n.of('ADMIN_TOOL.PLATFORM.URL_LABEL'),
+    FieldSubtype.textArea => L10n.of('ADMIN_TOOL.PLATFORM.TEXT_AREA_LABEL'),
+    FieldSubtype.richText => L10n.of('ADMIN_TOOL.PLATFORM.RICH_TEXT_LABEL'),
+    FieldSubtype.integer => L10n.of('ADMIN_TOOL.PLATFORM.INTEGER_LABEL'),
+    FieldSubtype.decimal => L10n.of('ADMIN_TOOL.PLATFORM.DECIMAL_LABEL'),
+    FieldSubtype.reference => L10n.of('ADMIN_TOOL.PLATFORM.REFERENCE_LABEL'),
+    FieldSubtype.singleSelect => L10n.of('ADMIN_TOOL.PLATFORM.SINGLE_SELECT_LABEL'),
+    FieldSubtype.multiSelect => L10n.of('ADMIN_TOOL.PLATFORM.MULTI_SELECT_LABEL'),
+    FieldSubtype.boolean => L10n.of('ADMIN_TOOL.PLATFORM.BOOLEAN_LABEL'),
+    FieldSubtype.date => L10n.of('ADMIN_TOOL.PLATFORM.DATE_LABEL'),
+    FieldSubtype.time => L10n.of('ADMIN_TOOL.PLATFORM.TIME_LABEL'),
+    FieldSubtype.dateTime => L10n.of('ADMIN_TOOL.PLATFORM.DATE_TIME_LABEL'),
   };
 
   SvgGenImage get icon => switch (this) {
