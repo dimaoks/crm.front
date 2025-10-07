@@ -74,5 +74,6 @@ const defLocalization = {
     'ADMIN_TOOL.PLATFORM.FIELD_NOT_CREATED': 'The field was not created',
     'ADMIN_TOOL.PLATFORM.CHANGES_NOT_SAVED': 'The changes have not been saved',
     'ADMIN_TOOL.PLATFORM.HIDE': 'Hide',
+    'ADMIN_TOOL.PLATFORM.API_NAME_COPIED': 'API name copied',
   },
 };

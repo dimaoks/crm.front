@@ -55,6 +55,7 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
         label: L10n.of('ADMIN_TOOL.PLATFORM.API_NAME'),
         readOnly: true,
         canCopy: true,
+        notificationMessage: L10n.of('ADMIN_TOOL.PLATFORM.API_NAME_COPIED'),
         controller: _apiNameController,
       ),
       PlatformTextField(

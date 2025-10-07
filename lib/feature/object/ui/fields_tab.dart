@@ -15,6 +15,7 @@ import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/model/table_item_config.dart';
 import 'package:platform_admin/feature/field_creator/di/field_creator_scope.dart';
 import 'package:platform_admin/feature/field_creator/ui/field_creator_screen.dart';
+import 'package:platform_admin/feature/notification/bloc/app_notification_bloc.dart';
 import 'package:platform_admin/feature/object/bloc/object_bloc.dart';
 import 'package:platform_admin/feature/object/bloc/object_event.dart';
 import 'package:platform_admin/feature/object/data/object_cell_type.dart';
@@ -43,28 +44,33 @@ class _FieldsTabState extends State<FieldsTab> {
     context: context,
     barrierDismissible: false,
     barrierColor: Colors.transparent,
-    builder: (_) => Dialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.zero,
-      child: Align(
-        alignment: Alignment.centerRight,
-        child: Container(
-          width: MediaQuery.of(context).size.width * 0.4,
-          height: MediaQuery.of(context).size.height,
-          padding: const EdgeInsets.only(right: 16, top: 16, bottom: 16),
-          decoration: const BoxDecoration(
-            boxShadow: [BoxShadow(color: Color(0x1A020242), blurRadius: 48, offset: Offset(0, 4))],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: FieldCreatorScope(
-              field: field,
-              child: FieldCreatorScreen(
-                onFieldCreated: (fieldConfiguration) => context.read<ObjectBloc>().add(
-                  ObjectEvent.deployField(field: fieldConfiguration, action: DeployAction.create),
+    useRootNavigator: false,
+    builder: (_) => BlocProvider.value(
+      value: context.read<AppNotificationBloc>(),
+      child: Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: EdgeInsets.zero,
+        child: Align(
+          alignment: Alignment.centerRight,
+          child: Container(
+            width: MediaQuery.of(context).size.width * 0.4,
+            height: MediaQuery.of(context).size.height,
+            padding: const EdgeInsets.only(right: 16, top: 16, bottom: 16),
+            decoration: const BoxDecoration(
+              boxShadow: [BoxShadow(color: Color(0x1A020242), blurRadius: 48, offset: Offset(0, 4))],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: FieldCreatorScope(
+                field: field,
+                child: FieldCreatorScreen(
+                  onFieldCreated: (fieldConfiguration) => context.read<ObjectBloc>().add(
+                    ObjectEvent.deployField(field: fieldConfiguration, action: DeployAction.create),
+                  ),
+                  onFieldUpdated: (value) => context.read<ObjectBloc>().add(
+                    ObjectEvent.deployField(field: value, action: DeployAction.update),
+                  ),
                 ),
-                onFieldUpdated: (value) =>
-                    context.read<ObjectBloc>().add(ObjectEvent.deployField(field: value, action: DeployAction.update)),
               ),
             ),
           ),

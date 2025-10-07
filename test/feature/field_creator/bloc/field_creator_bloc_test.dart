@@ -1,6 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:platform_admin/common/utils/api_name_converter.dart';
 import 'package:platform_admin/domain/model/currency_code.dart';
 import 'package:platform_admin/domain/model/display_format.dart';
 import 'package:platform_admin/domain/model/field.dart';
@@ -679,8 +680,12 @@ void main() {
           return bloc;
         },
         act: (bloc) => bloc.add(
-          const FieldCreatorEvent.removePicklistOption(
-            option: PicklistOption(name: 'Option 1', apiValue: 'Option 1', isDefault: false),
+          FieldCreatorEvent.removePicklistOption(
+            option: PicklistOption(
+              name: 'Option 1',
+              apiValue: ApiNameConverter.labelToApiName('Option 1'),
+              isDefault: false,
+            ),
           ),
         ),
         expect: () => [

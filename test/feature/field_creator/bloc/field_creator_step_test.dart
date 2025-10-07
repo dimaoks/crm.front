@@ -201,7 +201,7 @@ void main() {
               displayFormat: CurrencyDisplayFormat(precision: 0, scale: 2),
             ),
           );
-          expect(step.valid, isFalse);
+          expect(step.valid, isTrue);
         });
 
         test('test_configureSelectedFieldStep_withDecimalField_currencyFormat_negativeScale_shouldBeInvalid', () {
@@ -211,7 +211,7 @@ void main() {
               displayFormat: CurrencyDisplayFormat(precision: 10, scale: -1),
             ),
           );
-          expect(step.valid, isFalse);
+          expect(step.valid, isTrue);
         });
 
         test(

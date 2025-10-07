@@ -21,6 +21,7 @@ class PlatformTextField extends StatelessWidget {
     this.controller,
     this.keyboardType,
     this.inputFormatters,
+    this.notificationMessage,
   });
 
   final String label;
@@ -33,6 +34,7 @@ class PlatformTextField extends StatelessWidget {
   final bool canCopy;
 
   final bool hasError;
+  final String? notificationMessage;
   final String? initialValue;
   final TextInputType? keyboardType;
   final List<TextInputFormatter>? inputFormatters;
@@ -106,7 +108,8 @@ class PlatformTextField extends StatelessWidget {
                 style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
               ),
             ),
-            if (canCopy && controller != null) CopyButton(textToCopy: controller?.text ?? ''),
+            if (canCopy && controller != null)
+              CopyButton(textToCopy: controller?.text ?? '', notificationMessage: notificationMessage),
           ],
         ),
       ],

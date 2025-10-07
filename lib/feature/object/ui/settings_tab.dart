@@ -121,6 +121,7 @@ class _SettingsTabState extends State<SettingsTab> {
               ),
               PlatformTextField(
                 label: L10n.of('ADMIN_TOOL.PLATFORM.API_NAME'),
+                notificationMessage: L10n.of('ADMIN_TOOL.PLATFORM.API_NAME_COPIED'),
                 required: false,
                 canCopy: true,
                 readOnly: true,

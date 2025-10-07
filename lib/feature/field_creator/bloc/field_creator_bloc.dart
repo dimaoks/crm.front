@@ -512,7 +512,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     final fieldConfiguration = switch (currentStep.fieldConfiguration) {
       final DecimalFieldConfiguration config => config.copyWith(
         displayFormat: config.displayFormat.copyWith(precision: precision),
-        errors: {...config.errors, Field.precision: false, Field.scale: precision < config.displayFormat.scale},
+        errors: {...config.errors, Field.precision: precision < 0, Field.scale: precision < config.displayFormat.scale},
       ),
       _ => currentStep.fieldConfiguration,
     };
