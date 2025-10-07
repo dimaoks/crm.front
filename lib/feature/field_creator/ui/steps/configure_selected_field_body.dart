@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
-import 'package:platform_admin/common/theme/app_color_light.dart';
-import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
@@ -63,11 +61,6 @@ class ConfigureSelectedFieldBody extends StatelessWidget {
                 spacing: 16,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    L10n.of('ADMIN_TOOL.PLATFORM.CUSTOM_FIELD_DETAILS'),
-                    style: AppTypography.pxH2.copyWith(color: AppColorLight.gray2),
-                    textAlign: TextAlign.start,
-                  ),
                   switch (configuration) {
                     PlainTextFieldConfiguration() => PlainTextConfigurationBody(configuration: configuration),
                     EmailFieldConfiguration() => EmailConfigurationBody(configuration: configuration),

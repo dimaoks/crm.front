@@ -148,6 +148,9 @@ class _PlatformPicklistFieldState extends State<PlatformPicklistField> {
                         contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 7),
                         constraints: BoxConstraints(maxHeight: 32),
                       ),
+                      maxLength: 254,
+                      buildCounter: (context, {required currentLength, required isFocused, required maxLength}) =>
+                          const SizedBox.shrink(),
                       cursorHeight: 14,
                       cursorWidth: 1,
                       cursorColor: AppColorLight.gray2,
