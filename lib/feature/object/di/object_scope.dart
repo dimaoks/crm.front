@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/domain/model/modification_decorator.dart';
 import 'package:platform_admin/domain/repository/metadata_repository.dart';
 import 'package:platform_admin/feature/notification/bloc/app_notification_bloc.dart';
-import 'package:platform_admin/feature/notification/di/app_notification_scope.dart';
 import 'package:platform_admin/feature/object/bloc/object_bloc.dart';
 import 'package:platform_admin/feature/object/bloc/object_event.dart';
 import 'package:platform_admin/feature/object/bloc/object_state.dart';
@@ -36,30 +35,28 @@ class _ObjectScopeState extends State<ObjectScope> {
   }
 
   @override
-  Widget build(BuildContext context) => AppNotificationScope(
-    child: BlocProvider(
-      create: (ctx) => ObjectBloc(
-        metadataRepository: _objectDiModule.get<MetadataRepository>(),
-        notificationBloc: ctx.read<AppNotificationBloc>(),
-      )..add(ObjectEvent.fetch(objectApiName: widget.objectApiName)),
-      child: BlocListener<ObjectBloc, ObjectState>(
-        listenWhen: (previous, current) => previous.maybeMap(
+  Widget build(BuildContext context) => BlocProvider(
+    create: (ctx) => ObjectBloc(
+      metadataRepository: _objectDiModule.get<MetadataRepository>(),
+      notificationBloc: ctx.read<AppNotificationBloc>(),
+    )..add(ObjectEvent.fetch(objectApiName: widget.objectApiName)),
+    child: BlocListener<ObjectBloc, ObjectState>(
+      listenWhen: (previous, current) => previous.maybeMap(
+        orElse: () => false,
+        loaded: (previous) => current.maybeMap(
           orElse: () => false,
-          loaded: (previous) => current.maybeMap(
-            orElse: () => false,
-            loaded: (current) =>
-                previous.object is ModificationDecoratorEdited &&
-                current.object is ModificationDecoratorNotEdited &&
-                previous.object.value != current.object.value,
-          ),
+          loaded: (current) =>
+              previous.object is ModificationDecoratorEdited &&
+              current.object is ModificationDecoratorNotEdited &&
+              previous.object.value != current.object.value,
         ),
-        listener: (context, state) {
-          if (state is LoadedObjectState) {
-            widget.valueChanged();
-          }
-        },
-        child: widget.child,
       ),
+      listener: (context, state) {
+        if (state is LoadedObjectState) {
+          widget.valueChanged();
+        }
+      },
+      child: widget.child,
     ),
   );
 }
