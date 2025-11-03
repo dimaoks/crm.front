@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FieldCreatorState {
 
- List<FieldSubtype> get fieldTypes; FieldCreatorStep get step; List<PermissionSet> get permissions;
+ List<FieldSubtype> get fieldTypes; FieldCreatorStep get step; List<PermissionSet> get permissions; List<PermissionSet> get filteredPermissions;
 /// Create a copy of FieldCreatorState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $FieldCreatorStateCopyWith<FieldCreatorState> get copyWith => _$FieldCreatorStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FieldCreatorState&&const DeepCollectionEquality().equals(other.fieldTypes, fieldTypes)&&(identical(other.step, step) || other.step == step)&&const DeepCollectionEquality().equals(other.permissions, permissions));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FieldCreatorState&&const DeepCollectionEquality().equals(other.fieldTypes, fieldTypes)&&(identical(other.step, step) || other.step == step)&&const DeepCollectionEquality().equals(other.permissions, permissions)&&const DeepCollectionEquality().equals(other.filteredPermissions, filteredPermissions));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(fieldTypes),step,const DeepCollectionEquality().hash(permissions));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(fieldTypes),step,const DeepCollectionEquality().hash(permissions),const DeepCollectionEquality().hash(filteredPermissions));
 
 @override
 String toString() {
-  return 'FieldCreatorState(fieldTypes: $fieldTypes, step: $step, permissions: $permissions)';
+  return 'FieldCreatorState(fieldTypes: $fieldTypes, step: $step, permissions: $permissions, filteredPermissions: $filteredPermissions)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $FieldCreatorStateCopyWith<$Res>  {
   factory $FieldCreatorStateCopyWith(FieldCreatorState value, $Res Function(FieldCreatorState) _then) = _$FieldCreatorStateCopyWithImpl;
 @useResult
 $Res call({
- List<FieldSubtype> fieldTypes, FieldCreatorStep step, List<PermissionSet> permissions
+ List<FieldSubtype> fieldTypes, FieldCreatorStep step, List<PermissionSet> permissions, List<PermissionSet> filteredPermissions
 });
 
 
@@ -62,11 +62,12 @@ class _$FieldCreatorStateCopyWithImpl<$Res>
 
 /// Create a copy of FieldCreatorState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? fieldTypes = null,Object? step = null,Object? permissions = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? fieldTypes = null,Object? step = null,Object? permissions = null,Object? filteredPermissions = null,}) {
   return _then(_self.copyWith(
 fieldTypes: null == fieldTypes ? _self.fieldTypes : fieldTypes // ignore: cast_nullable_to_non_nullable
 as List<FieldSubtype>,step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
 as FieldCreatorStep,permissions: null == permissions ? _self.permissions : permissions // ignore: cast_nullable_to_non_nullable
+as List<PermissionSet>,filteredPermissions: null == filteredPermissions ? _self.filteredPermissions : filteredPermissions // ignore: cast_nullable_to_non_nullable
 as List<PermissionSet>,
   ));
 }
@@ -161,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions,  List<PermissionSet> filteredPermissions)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FieldCreatorState() when $default != null:
-return $default(_that.fieldTypes,_that.step,_that.permissions);case _:
+return $default(_that.fieldTypes,_that.step,_that.permissions,_that.filteredPermissions);case _:
   return orElse();
 
 }
@@ -182,10 +183,10 @@ return $default(_that.fieldTypes,_that.step,_that.permissions);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions,  List<PermissionSet> filteredPermissions)  $default,) {final _that = this;
 switch (_that) {
 case _FieldCreatorState():
-return $default(_that.fieldTypes,_that.step,_that.permissions);case _:
+return $default(_that.fieldTypes,_that.step,_that.permissions,_that.filteredPermissions);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +203,10 @@ return $default(_that.fieldTypes,_that.step,_that.permissions);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions,  List<PermissionSet> filteredPermissions)?  $default,) {final _that = this;
 switch (_that) {
 case _FieldCreatorState() when $default != null:
-return $default(_that.fieldTypes,_that.step,_that.permissions);case _:
+return $default(_that.fieldTypes,_that.step,_that.permissions,_that.filteredPermissions);case _:
   return null;
 
 }
@@ -217,7 +218,7 @@ return $default(_that.fieldTypes,_that.step,_that.permissions);case _:
 
 
 class _FieldCreatorState implements FieldCreatorState {
-  const _FieldCreatorState({final  List<FieldSubtype> fieldTypes = FieldSubtype.values, this.step = const FieldCreatorStep.selectField(), final  List<PermissionSet> permissions = const <PermissionSet>[]}): _fieldTypes = fieldTypes,_permissions = permissions;
+  const _FieldCreatorState({final  List<FieldSubtype> fieldTypes = FieldSubtype.values, this.step = const FieldCreatorStep.selectField(), final  List<PermissionSet> permissions = const <PermissionSet>[], final  List<PermissionSet> filteredPermissions = const <PermissionSet>[]}): _fieldTypes = fieldTypes,_permissions = permissions,_filteredPermissions = filteredPermissions;
   
 
  final  List<FieldSubtype> _fieldTypes;
@@ -235,6 +236,13 @@ class _FieldCreatorState implements FieldCreatorState {
   return EqualUnmodifiableListView(_permissions);
 }
 
+ final  List<PermissionSet> _filteredPermissions;
+@override@JsonKey() List<PermissionSet> get filteredPermissions {
+  if (_filteredPermissions is EqualUnmodifiableListView) return _filteredPermissions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_filteredPermissions);
+}
+
 
 /// Create a copy of FieldCreatorState
 /// with the given fields replaced by the non-null parameter values.
@@ -246,16 +254,16 @@ _$FieldCreatorStateCopyWith<_FieldCreatorState> get copyWith => __$FieldCreatorS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FieldCreatorState&&const DeepCollectionEquality().equals(other._fieldTypes, _fieldTypes)&&(identical(other.step, step) || other.step == step)&&const DeepCollectionEquality().equals(other._permissions, _permissions));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FieldCreatorState&&const DeepCollectionEquality().equals(other._fieldTypes, _fieldTypes)&&(identical(other.step, step) || other.step == step)&&const DeepCollectionEquality().equals(other._permissions, _permissions)&&const DeepCollectionEquality().equals(other._filteredPermissions, _filteredPermissions));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_fieldTypes),step,const DeepCollectionEquality().hash(_permissions));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_fieldTypes),step,const DeepCollectionEquality().hash(_permissions),const DeepCollectionEquality().hash(_filteredPermissions));
 
 @override
 String toString() {
-  return 'FieldCreatorState(fieldTypes: $fieldTypes, step: $step, permissions: $permissions)';
+  return 'FieldCreatorState(fieldTypes: $fieldTypes, step: $step, permissions: $permissions, filteredPermissions: $filteredPermissions)';
 }
 
 
@@ -266,7 +274,7 @@ abstract mixin class _$FieldCreatorStateCopyWith<$Res> implements $FieldCreatorS
   factory _$FieldCreatorStateCopyWith(_FieldCreatorState value, $Res Function(_FieldCreatorState) _then) = __$FieldCreatorStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<FieldSubtype> fieldTypes, FieldCreatorStep step, List<PermissionSet> permissions
+ List<FieldSubtype> fieldTypes, FieldCreatorStep step, List<PermissionSet> permissions, List<PermissionSet> filteredPermissions
 });
 
 
@@ -283,11 +291,12 @@ class __$FieldCreatorStateCopyWithImpl<$Res>
 
 /// Create a copy of FieldCreatorState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? fieldTypes = null,Object? step = null,Object? permissions = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? fieldTypes = null,Object? step = null,Object? permissions = null,Object? filteredPermissions = null,}) {
   return _then(_FieldCreatorState(
 fieldTypes: null == fieldTypes ? _self._fieldTypes : fieldTypes // ignore: cast_nullable_to_non_nullable
 as List<FieldSubtype>,step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
 as FieldCreatorStep,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
+as List<PermissionSet>,filteredPermissions: null == filteredPermissions ? _self._filteredPermissions : filteredPermissions // ignore: cast_nullable_to_non_nullable
 as List<PermissionSet>,
   ));
 }

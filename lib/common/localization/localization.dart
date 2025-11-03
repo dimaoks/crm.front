@@ -41,7 +41,6 @@ const defLocalization = {
     'ADMIN_TOOL.PLATFORM.OBJECT_SETTINGS': '{label} Settings',
     'ADMIN_TOOL.PLATFORM.OBJECTS': 'Objects',
     'ADMIN_TOOL.PLATFORM.NAME': 'Name',
-    // new
     'ADMIN_TOOL.PLATFORM.DELETE_RECORD': 'Delete record',
     'ADMIN_TOOL.PLATFORM.DELETE_CONFIRMATION': 'Are you sure you want to delete the selected item?',
     'ADMIN_TOOL.PLATFORM.OK': 'OK',
@@ -75,5 +74,7 @@ const defLocalization = {
     'ADMIN_TOOL.PLATFORM.CHANGES_NOT_SAVED': 'The changes have not been saved',
     'ADMIN_TOOL.PLATFORM.HIDE': 'Hide',
     'ADMIN_TOOL.PLATFORM.API_NAME_COPIED': 'API name copied',
+    // NEW
+    'ADMIN_TOOL.PLATFORM.NEXT': 'Next',
   },
 };

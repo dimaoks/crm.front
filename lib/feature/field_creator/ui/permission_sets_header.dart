@@ -32,9 +32,13 @@ class PermissionSetsHeader extends StatelessWidget {
                   visualDensity: VisualDensity.compact,
                   fillColor: WidgetStateProperty.all(AppColorLight.gray3),
                 ),
-                Text(
-                  L10n.of('ADMIN_TOOL.PLATFORM.'),
-                  style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
+                Expanded(
+                  child: Text(
+                    L10n.of('ADMIN_TOOL.PLATFORM.READ'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
+                  ),
                 ),
               ],
             ),
@@ -51,9 +55,13 @@ class PermissionSetsHeader extends StatelessWidget {
                   visualDensity: VisualDensity.compact,
                   fillColor: WidgetStateProperty.all(AppColorLight.gray3),
                 ),
-                Text(
-                  L10n.of('ADMIN_TOOL.PLATFORM.WRITE'),
-                  style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
+                Expanded(
+                  child: Text(
+                    L10n.of('ADMIN_TOOL.PLATFORM.WRITE'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
+                  ),
                 ),
               ],
             ),

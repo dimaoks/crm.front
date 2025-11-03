@@ -8,6 +8,7 @@ import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.da
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_state.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_step.dart';
 import 'package:platform_admin/feature/field_creator/ui/steps/select_field_type_group.dart';
+import 'package:platform_admin/feature/field_creator/ui/steps/step_edit_button.dart';
 import 'package:platform_admin/feature/field_creator/ui/steps/step_title.dart';
 
 class SelectFieldBody extends StatelessWidget {
@@ -27,11 +28,12 @@ class SelectFieldBody extends StatelessWidget {
           stepNumber: '1',
           disabled: false,
           filled: state.step is! SelectField,
-          onEdit: () => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.editSelectedField()),
-          child: Row(
+          showAction: state.step is! SelectField,
+          action: Row(
             children: [
-              if (state.step.fieldConfiguration?.icon case final icon?)
-                Padding(padding: const EdgeInsets.only(right: 4), child: icon.svg(width: 18, height: 18)),
+              StepEditButton(
+                onEdit: () => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.editSelectedField()),
+              ),
               Expanded(
                 child: Text(
                   state.step.fieldConfiguration?.name ?? '',

@@ -65,4 +65,6 @@ sealed class FieldCreatorEvent with _$FieldCreatorEvent {
   const factory FieldCreatorEvent.updatePrecision({required String precision}) = UpdatePrecisionEvent;
 
   const factory FieldCreatorEvent.updateScale({required String scale}) = UpdateScaleEvent;
+
+  const factory FieldCreatorEvent.searchPermissionSets(String query) = SearchPermissionSetsEvent;
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 
@@ -10,8 +9,9 @@ class StepTitle extends StatelessWidget {
     required this.stepNumber,
     required this.disabled,
     required this.filled,
-    this.onEdit,
-    this.child = const SizedBox.shrink(),
+    this.showAction = false,
+    this.action,
+    // this.child = const SizedBox.shrink(),
   });
 
   final String title;
@@ -20,9 +20,8 @@ class StepTitle extends StatelessWidget {
   final bool disabled;
   final bool filled;
 
-  final VoidCallback? onEdit;
-
-  final Widget child;
+  final bool showAction;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -63,20 +62,7 @@ class StepTitle extends StatelessWidget {
         Expanded(
           child: AnimatedSwitcher(
             duration: Durations.short4,
-            child: filled && onEdit != null
-                ? Row(
-                    children: [
-                      Expanded(child: child),
-                      GestureDetector(
-                        onTap: onEdit,
-                        child: Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: Assets.icons.pencil.svg(width: 18, height: 18),
-                        ),
-                      ),
-                    ],
-                  )
-                : const SizedBox.shrink(),
+            child: showAction && action != null ? action : const SizedBox.shrink(),
           ),
         ),
       ],

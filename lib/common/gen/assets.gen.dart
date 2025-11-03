@@ -41,6 +41,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/clock.svg
   SvgGenImage get clock => const SvgGenImage('assets/icons/clock.svg');
 
+  /// File path: assets/icons/close.svg
+  SvgGenImage get close => const SvgGenImage('assets/icons/close.svg');
+
   /// File path: assets/icons/copy.svg
   SvgGenImage get copy => const SvgGenImage('assets/icons/copy.svg');
 
@@ -111,6 +114,7 @@ class $AssetsIconsGen {
     calendarDots,
     caretUpDown,
     clock,
+    close,
     copy,
     cube,
     link,

@@ -5,7 +5,7 @@ import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 
-class PlatformSearchTextField extends StatelessWidget {
+class PlatformSearchTextField extends StatefulWidget {
   const PlatformSearchTextField({
     super.key,
     this.onChanged,
@@ -29,41 +29,82 @@ class PlatformSearchTextField extends StatelessWidget {
   final TextEditingController? controller;
 
   @override
-  Widget build(BuildContext context) {
-    final border = OutlineInputBorder(
-      borderSide: BorderSide(color: hasError ? AppColorLight.pxAlert : AppColorLight.gray5, width: 1),
-    );
+  State<PlatformSearchTextField> createState() => _PlatformSearchTextFieldState();
+}
 
-    return TextFormField(
-      initialValue: initialValue,
-      minLines: minLines,
-      maxLines: maxLines,
-      onChanged: onChanged,
-      controller: controller,
-      keyboardType: keyboardType,
-      inputFormatters: inputFormatters,
-      decoration: InputDecoration(
-        focusColor: AppColorLight.gray4,
-        fillColor: AppColorLight.pxShadedBackground,
-        border: border,
-        enabledBorder: border,
-        hintText: L10n.of('ADMIN_TOOL.PLATFORM.SEARCH'),
-        focusedBorder: border,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 8).copyWith(bottom: 4),
-        constraints: BoxConstraints(maxHeight: (32 * minLines).toDouble()),
-        floatingLabelBehavior: FloatingLabelBehavior.always,
-        suffixIcon: Padding(
-          padding: const EdgeInsets.only(right: 8),
-          child: Assets.icons.search.svg(width: 18, height: 18),
-        ),
-        suffixIconConstraints: const BoxConstraints(maxHeight: 18, maxWidth: 26),
-      ),
+class _PlatformSearchTextFieldState extends State<PlatformSearchTextField> {
+  late bool canCleanContent = widget.initialValue?.isNotEmpty ?? false;
 
-      cursorHeight: 14,
-      cursorWidth: 1,
-      cursorColor: AppColorLight.gray2,
-      expands: false,
-      style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
-    );
+  void _changeCanCleanContent(bool canClean) {
+    if (canCleanContent != canClean) {
+      setState(() {
+        canCleanContent = canClean;
+      });
+    }
   }
+
+  late final border = OutlineInputBorder(
+    borderSide: BorderSide(color: widget.hasError ? AppColorLight.pxAlert : AppColorLight.gray5, width: 1),
+  );
+
+  late final _controller = widget.controller ?? TextEditingController();
+
+  @override
+  void dispose() {
+    if (widget.controller == null) {
+      _controller.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => TextFormField(
+    initialValue: widget.initialValue,
+    minLines: widget.minLines,
+    maxLines: widget.maxLines,
+    onChanged: (value) {
+      widget.onChanged?.call(value);
+      _changeCanCleanContent(value.isNotEmpty);
+    },
+    controller: _controller,
+    keyboardType: widget.keyboardType,
+    inputFormatters: widget.inputFormatters,
+    decoration: InputDecoration(
+      focusColor: AppColorLight.gray4,
+      fillColor: AppColorLight.pxShadedBackground,
+      border: border,
+      enabledBorder: border,
+      hintText: L10n.of('ADMIN_TOOL.PLATFORM.SEARCH'),
+      focusedBorder: border,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 8).copyWith(bottom: 4),
+      constraints: BoxConstraints(maxHeight: (32 * widget.minLines).toDouble()),
+      floatingLabelBehavior: FloatingLabelBehavior.always,
+      suffixIcon: GestureDetector(
+        onTap: () {
+          if (canCleanContent) {
+            _controller.clear();
+            _changeCanCleanContent(false);
+            widget.onChanged?.call('');
+          }
+        },
+        child: Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: canCleanContent
+              ? Assets.icons.close.svg(width: 18, height: 18)
+              : Assets.icons.search.svg(width: 18, height: 18),
+        ),
+      ),
+      suffixIconConstraints: const BoxConstraints(maxHeight: 18, maxWidth: 26),
+    ),
+    cursorHeight: 14,
+    cursorWidth: 1,
+    cursorColor: AppColorLight.gray2,
+    expands: false,
+    onTap: () => _changeCanCleanContent(_controller.text.isNotEmpty),
+    onTapOutside: (_) {
+      _changeCanCleanContent(false);
+      FocusManager.instance.primaryFocus?.unfocus();
+    },
+    style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
+  );
 }

@@ -58,9 +58,13 @@ class PermissionSetItem extends StatelessWidget {
                       side: const BorderSide(color: AppColorLight.gray3),
                       checkColor: AppColorLight.foregroundWhite,
                     ),
-                    Text(
-                      L10n.of('ADMIN_TOOL.PLATFORM.'),
-                      style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
+                    Expanded(
+                      child: Text(
+                        L10n.of('ADMIN_TOOL.PLATFORM.READ'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
+                      ),
                     ),
                   ],
                 ),
@@ -95,9 +99,13 @@ class PermissionSetItem extends StatelessWidget {
                       side: const BorderSide(color: AppColorLight.gray3),
                       checkColor: AppColorLight.foregroundWhite,
                     ),
-                    Text(
-                      L10n.of('ADMIN_TOOL.PLATFORM.WRITE'),
-                      style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
+                    Expanded(
+                      child: Text(
+                        L10n.of('ADMIN_TOOL.PLATFORM.WRITE'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
+                      ),
                     ),
                   ],
                 ),

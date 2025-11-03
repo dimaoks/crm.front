@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
+import 'package:platform_admin/common/ui/platform_filled_button.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
@@ -22,6 +23,7 @@ import 'package:platform_admin/feature/field_creator/ui/configuration/single_sel
 import 'package:platform_admin/feature/field_creator/ui/configuration/text_area_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/time_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/url_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/steps/step_edit_button.dart';
 import 'package:platform_admin/feature/field_creator/ui/steps/step_title.dart';
 
 class ConfigureSelectedFieldBody extends StatelessWidget {
@@ -51,7 +53,15 @@ class ConfigureSelectedFieldBody extends StatelessWidget {
             stepNumber: '2',
             disabled: step is! ConfigureSelectedField,
             filled: step is SetFieldLevelSecurity,
-            onEdit: () => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.editFieldConfiguration()),
+            showAction: step is SetFieldLevelSecurity,
+            action: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                StepEditButton(
+                  onEdit: () => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.editFieldConfiguration()),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 16),
           AnimatedCrossFade(
@@ -79,15 +89,16 @@ class ConfigureSelectedFieldBody extends StatelessWidget {
                     MultiSelectFieldConfiguration() => MultiSelectConfigurationBody(configuration: configuration),
                     null => const SizedBox.shrink(),
                   },
-                  // Align(
-                  //   alignment: Alignment.centerLeft,
-                  //   child: PlatformFilledButton(
-                  //     label: 'Next',
-                  //     onPressed: step.valid
-                  //         ? () => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.goToSecurity())
-                  //         : null,
-                  //   ),
-                  // ),
+                  Row(
+                    children: [
+                      PlatformFilledButton(
+                        label: L10n.of('ADMIN_TOOL.PLATFORM.NEXT'),
+                        onPressed: step.valid
+                            ? () => context.read<FieldCreatorBloc>().add(const FieldCreatorEvent.goToSecurity())
+                            : null,
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),

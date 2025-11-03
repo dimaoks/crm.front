@@ -8,8 +8,10 @@ import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
 import 'package:platform_admin/common/ui/platform_filled_button.dart';
 import 'package:platform_admin/common/ui/platform_outlined_button.dart';
+import 'package:platform_admin/common/ui/platform_search_text_field.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
+import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_state.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_step.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/boolean_configuration_body.dart';
@@ -27,8 +29,11 @@ import 'package:platform_admin/feature/field_creator/ui/configuration/single_sel
 import 'package:platform_admin/feature/field_creator/ui/configuration/text_area_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/time_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/url_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/permission_set_item.dart';
+import 'package:platform_admin/feature/field_creator/ui/permission_sets_header.dart';
 import 'package:platform_admin/feature/field_creator/ui/steps/configure_selected_field_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/steps/select_field_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/steps/set_field_level_security_body.dart';
 
 class FieldCreatorScreen extends StatelessWidget {
   const FieldCreatorScreen({super.key, required this.onFieldCreated, required this.onFieldUpdated});
@@ -45,6 +50,7 @@ class FieldCreatorScreen extends StatelessWidget {
             previous.step.fieldConfiguration?.permissions.values.toList(),
             current.step.fieldConfiguration?.permissions.values.toList(),
           ) ||
+          !const DeepCollectionEquality().equals(previous.filteredPermissions, current.filteredPermissions) ||
           previous.step.valid != current.step.valid,
       builder: (context, state) {
         final fieldConfiguration = state.step.fieldConfiguration;
@@ -79,7 +85,7 @@ class FieldCreatorScreen extends StatelessWidget {
                       editSelectedField: (step) => L10n.of('ADMIN_TOOL.PLATFORM.SAVE'),
                     ),
                     onPressed:
-                        (state.step is ConfigureSelectedField || state.step is EditSelectedField) &&
+                        (state.step is SetFieldLevelSecurity || state.step is EditSelectedField) &&
                             state.step.valid &&
                             fieldConfiguration != null
                         ? () {
@@ -190,27 +196,44 @@ class FieldCreatorScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            // const PlatformDivider(),
-                            // Text('Field-level security', style: AppTypography.pxH2, textAlign: TextAlign.start),
-                            // Column(
-                            //   children: [
-                            //     const PermissionSetsHeader(),
-                            //     const SizedBox(height: 4),
-                            //     Column(
-                            //       crossAxisAlignment: CrossAxisAlignment.stretch,
-                            //       mainAxisSize: MainAxisSize.min,
-                            //       spacing: 4,
-                            //       children: state.permissions
-                            //           .map(
-                            //             (permission) => PermissionSetItem(
-                            //               permissionSet: permission,
-                            //               fieldPermission: fieldConfiguration?.permissions[permission.id],
-                            //             ),
-                            //           )
-                            //           .toList(),
-                            //     ),
-                            //   ],
-                            // ),
+                            const PlatformDivider(),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    L10n.of('ADMIN_TOOL.PLATFORM.FIELD_LEVEL_SECURITY'),
+                                    style: AppTypography.pxH2,
+                                    textAlign: TextAlign.start,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: PlatformSearchTextField(
+                                    onChanged: (value) => context.read<FieldCreatorBloc>().add(
+                                      FieldCreatorEvent.searchPermissionSets(value),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Column(
+                              children: [
+                                const PermissionSetsHeader(),
+                                const SizedBox(height: 4),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  mainAxisSize: MainAxisSize.min,
+                                  spacing: 4,
+                                  children: state.filteredPermissions
+                                      .map(
+                                        (permission) => PermissionSetItem(
+                                          permissionSet: permission,
+                                          fieldPermission: fieldConfiguration?.permissions[permission.id],
+                                        ),
+                                      )
+                                      .toList(),
+                                ),
+                              ],
+                            ),
                           ],
                         ),
                         orElse: () => const Column(
@@ -218,8 +241,8 @@ class FieldCreatorScreen extends StatelessWidget {
                             SelectFieldBody(),
                             PlatformDivider(),
                             ConfigureSelectedFieldBody(),
-                            // PlatformDivider(),
-                            // SetFieldLevelSecurityBody(),
+                            PlatformDivider(),
+                            SetFieldLevelSecurityBody(),
                           ],
                         ),
                       ),

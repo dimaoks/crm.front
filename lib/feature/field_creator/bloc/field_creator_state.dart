@@ -11,5 +11,6 @@ abstract class FieldCreatorState with _$FieldCreatorState {
     @Default(FieldSubtype.values) List<FieldSubtype> fieldTypes,
     @Default(FieldCreatorStep.selectField()) FieldCreatorStep step,
     @Default(<PermissionSet>[]) List<PermissionSet> permissions,
+    @Default(<PermissionSet>[]) List<PermissionSet> filteredPermissions,
   }) = _FieldCreatorState;
 }

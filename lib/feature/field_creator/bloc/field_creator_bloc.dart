@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/bloc/base_bloc.dart';
+import 'package:platform_admin/common/bloc/bloc_concurrency/debounce.dart';
 import 'package:platform_admin/common/utils/api_name_converter.dart';
 import 'package:platform_admin/domain/model/display_format.dart';
 import 'package:platform_admin/domain/model/field.dart';
@@ -44,6 +45,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     on<UpdateCurrencyCodeEvent>(_onUpdateCurrencyCode);
     on<UpdatePrecisionEvent>(_onUpdatePrecision);
     on<UpdateScaleEvent>(_onUpdateScale);
+    on<SearchPermissionSetsEvent>(_onSearchPermissionSets, transformer: debounce(const Duration(milliseconds: 300)));
   }
 
   final MetadataRepository _metadataRepository;
@@ -51,7 +53,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
   Future<void> _onFetchFieldCreator(FetchFieldCreatorEvent event, Emitter<FieldCreatorState> emit) async {
     await executeLogic(() async {
       final permissionSets = await _metadataRepository.getPermissionSets();
-      emit(state.copyWith(permissions: permissionSets));
+      emit(state.copyWith(permissions: permissionSets, filteredPermissions: permissionSets));
     });
   }
 
@@ -79,6 +81,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
       emit(
         state.copyWith(
           permissions: permissionSets,
+          filteredPermissions: permissionSets,
           step: FieldCreatorStep.editSelectedField(
             fieldConfiguration: fieldConfiguration.copyWith(permissions: permissions),
             originalFieldConfiguration: fieldConfiguration,
@@ -535,5 +538,15 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     };
 
     emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
+  }
+
+  void _onSearchPermissionSets(SearchPermissionSetsEvent event, Emitter<FieldCreatorState> emit) {
+    final query = event.query.toLowerCase();
+
+    final filteredPermissions = state.permissions
+        .where((permission) => permission.label.toLowerCase().contains(query))
+        .toList();
+
+    emit(state.copyWith(filteredPermissions: filteredPermissions));
   }
 }

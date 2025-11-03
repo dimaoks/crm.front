@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
+import 'package:platform_admin/common/ui/platform_search_text_field.dart';
 import 'package:platform_admin/domain/model/permission_set.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
+import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_state.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_step.dart';
 import 'package:platform_admin/feature/field_creator/ui/permission_set_item.dart';
@@ -37,6 +39,10 @@ class SetFieldLevelSecurityBody extends StatelessWidget {
             stepNumber: '3',
             disabled: step is! SetFieldLevelSecurity,
             filled: false,
+            showAction: step is SetFieldLevelSecurity,
+            action: PlatformSearchTextField(
+              onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.searchPermissionSets(value)),
+            ),
           ),
           const SizedBox(height: 16),
           AnimatedCrossFade(
@@ -45,7 +51,7 @@ class SetFieldLevelSecurityBody extends StatelessWidget {
                 const PermissionSetsHeader(),
                 const SizedBox(height: 4),
                 BlocSelector<FieldCreatorBloc, FieldCreatorState, List<PermissionSet>>(
-                  selector: (state) => state.permissions,
+                  selector: (state) => state.filteredPermissions,
                   builder: (context, permissions) => Column(
                     mainAxisSize: MainAxisSize.min,
                     spacing: 4,
