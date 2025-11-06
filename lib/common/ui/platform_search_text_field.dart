@@ -12,6 +12,8 @@ class PlatformSearchTextField extends StatefulWidget {
     this.maxLines = 1,
     this.minLines = 1,
     this.hasError = false,
+    this.fillColor = AppColorLight.pxShadedBackground,
+    this.filled = false,
     this.initialValue,
     this.keyboardType,
     this.inputFormatters,
@@ -21,6 +23,9 @@ class PlatformSearchTextField extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final int maxLines;
   final int minLines;
+
+  final Color fillColor;
+  final bool filled;
 
   final bool hasError;
   final String? initialValue;
@@ -71,7 +76,8 @@ class _PlatformSearchTextFieldState extends State<PlatformSearchTextField> {
     inputFormatters: widget.inputFormatters,
     decoration: InputDecoration(
       focusColor: AppColorLight.gray4,
-      fillColor: AppColorLight.pxShadedBackground,
+      fillColor: widget.fillColor,
+      filled: widget.filled,
       border: border,
       enabledBorder: border,
       hintText: L10n.of('ADMIN_TOOL.PLATFORM.SEARCH'),

@@ -2,7 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:platform_admin/domain/model/deploy_action.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/domain/model/field_metadata.dart';
-import 'package:platform_admin/domain/model/object_menu_item.dart';
+import 'package:platform_admin/feature/object/data/object_menu_item.dart';
 
 part 'object_event.freezed.dart';
 

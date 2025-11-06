@@ -3,11 +3,12 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/ui/platform_scaffold.dart';
-import 'package:platform_admin/domain/model/object_menu_item.dart';
 import 'package:platform_admin/feature/object/bloc/object_bloc.dart';
 import 'package:platform_admin/feature/object/bloc/object_state.dart';
+import 'package:platform_admin/feature/object/data/object_menu_item.dart';
 import 'package:platform_admin/feature/object/ui/fields_tab.dart';
 import 'package:platform_admin/feature/object/ui/left_column.dart';
+import 'package:platform_admin/feature/object/ui/ols_tab.dart';
 import 'package:platform_admin/feature/object/ui/settings_tab.dart';
 
 class ObjectScreen extends StatelessWidget {
@@ -44,6 +45,7 @@ class ObjectScreen extends StatelessWidget {
                             child: switch (selectedMenuItem) {
                               ObjectMenuItem.field => FieldsTab(object: object.value, selectedField: selectedField),
                               ObjectMenuItem.settings => SettingsTab(object: object),
+                              ObjectMenuItem.ols => const OlsTab(),
                             },
                           ),
                         ],

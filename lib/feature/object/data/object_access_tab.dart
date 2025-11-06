@@ -1,0 +1,1 @@
+enum ObjectAccessTab { users, roles }

@@ -50,6 +50,12 @@ class $AssetsIconsGen {
   /// File path: assets/icons/cube.svg
   SvgGenImage get cube => const SvgGenImage('assets/icons/cube.svg');
 
+  /// File path: assets/icons/fields.svg
+  SvgGenImage get fields => const SvgGenImage('assets/icons/fields.svg');
+
+  /// File path: assets/icons/gear.svg
+  SvgGenImage get gear => const SvgGenImage('assets/icons/gear.svg');
+
   /// File path: assets/icons/link.svg
   SvgGenImage get link => const SvgGenImage('assets/icons/link.svg');
 
@@ -89,6 +95,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/shapes.svg
   SvgGenImage get shapes => const SvgGenImage('assets/icons/shapes.svg');
 
+  /// File path: assets/icons/shieldStar.svg
+  SvgGenImage get shieldStar => const SvgGenImage('assets/icons/shieldStar.svg');
+
   /// File path: assets/icons/textT.svg
   SvgGenImage get textT => const SvgGenImage('assets/icons/textT.svg');
 
@@ -117,6 +126,8 @@ class $AssetsIconsGen {
     close,
     copy,
     cube,
+    fields,
+    gear,
     link,
     listCheck,
     listChecks,
@@ -130,6 +141,7 @@ class $AssetsIconsGen {
     required,
     search,
     shapes,
+    shieldStar,
     textT,
     textbox,
     toggleRight,

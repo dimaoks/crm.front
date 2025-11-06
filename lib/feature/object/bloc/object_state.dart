@@ -1,9 +1,9 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:platform_admin/domain/model/field_metadata.dart';
 import 'package:platform_admin/domain/model/modification_decorator.dart';
-import 'package:platform_admin/domain/model/object_menu_item.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/feature/object/bloc/object_settings_keys.dart';
+import 'package:platform_admin/feature/object/data/object_menu_item.dart';
 
 part 'object_state.freezed.dart';
 
