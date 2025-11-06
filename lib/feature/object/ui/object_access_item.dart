@@ -15,6 +15,7 @@ class ObjectAccessItem extends StatelessWidget {
     required this.checkboxWidth,
     required this.onChanged,
     required this.scrollPosition,
+    this.disabled = false,
   });
 
   final OlsMock item;
@@ -22,6 +23,7 @@ class ObjectAccessItem extends StatelessWidget {
   final double checkboxWidth;
   final ValueNotifier<double> scrollPosition;
   final ValueChanged<(OlsCellType, bool)> onChanged;
+  final bool disabled;
 
   @override
   Widget build(BuildContext context) => TableItem<OlsCellType>(
@@ -43,37 +45,37 @@ class ObjectAccessItem extends StatelessWidget {
       ),
       OlsCellType.create => _Checkbox(
         label: L10n.of('ADMIN_TOOL.PLATFORM.CREATE'),
-        disabled: item.modifyAll || item.viewAll,
+        disabled: disabled || item.modifyAll || item.viewAll,
         isSelected: item.create,
         onChanged: (value) => onChanged((OlsCellType.create, value)),
       ),
       OlsCellType.read => _Checkbox(
         label: L10n.of('ADMIN_TOOL.PLATFORM.READ'),
-        disabled: item.modifyAll || item.viewAll,
+        disabled: disabled || item.modifyAll || item.viewAll,
         isSelected: item.read,
         onChanged: (value) => onChanged((OlsCellType.read, value)),
       ),
       OlsCellType.update => _Checkbox(
         label: L10n.of('ADMIN_TOOL.PLATFORM.UPDATE'),
-        disabled: item.modifyAll || item.viewAll,
+        disabled: disabled || item.modifyAll || item.viewAll,
         isSelected: item.update,
         onChanged: (value) => onChanged((OlsCellType.update, value)),
       ),
       OlsCellType.delete => _Checkbox(
         label: L10n.of('ADMIN_TOOL.PLATFORM.DELETE'),
-        disabled: item.modifyAll || item.viewAll,
+        disabled: disabled || item.modifyAll || item.viewAll,
         isSelected: item.delete,
         onChanged: (value) => onChanged((OlsCellType.delete, value)),
       ),
       OlsCellType.viewAll => _Checkbox(
         label: L10n.of('ADMIN_TOOL.PLATFORM.VIEW_ALL'),
         isSelected: item.viewAll,
-        disabled: false,
+        disabled: disabled,
         onChanged: (value) => onChanged((OlsCellType.viewAll, value)),
       ),
       OlsCellType.modifyAll => _Checkbox(
         label: L10n.of('ADMIN_TOOL.PLATFORM.MODIFY_ALL'),
-        disabled: false,
+        disabled: disabled,
         isSelected: item.modifyAll,
         onChanged: (value) => onChanged((OlsCellType.modifyAll, value)),
       ),

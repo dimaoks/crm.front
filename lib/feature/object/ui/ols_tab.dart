@@ -514,6 +514,7 @@ class _OlsTabState extends State<OlsTab> {
                         nameWidth: calculatedColumnWidth,
                         checkboxWidth: 140,
                         scrollPosition: _scrollPosition,
+                        disabled: _selectedAccessTab == ObjectAccessTab.users,
                         onChanged: (value) {
                           setState(() {
                             final item = searchedResult[index];
