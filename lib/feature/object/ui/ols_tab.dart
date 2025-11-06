@@ -350,9 +350,13 @@ class _OlsTabState extends State<OlsTab> {
     ),
   ];
 
-  late List<OlsMock> searchedResult = _selectedAccessTab == ObjectAccessTab.roles
-      ? _rolesMock.where((mock) => mock.name.toLowerCase().contains(_search.toLowerCase())).toList()
-      : _usersMock.where((mock) => mock.name.toLowerCase().contains(_search.toLowerCase())).toList();
+  late List<OlsMock> searchedResult = (_selectedAccessTab == ObjectAccessTab.roles ? _rolesMock : _usersMock)
+      .where(
+        (mock) =>
+            (mock.name.split(' ')).any((part) => part.toLowerCase().contains(_search.toLowerCase())) ||
+            mock.name.toLowerCase().contains(_search.toLowerCase()),
+      )
+      .toList();
 
   String _search = '';
   final ValueNotifier<double> _scrollPosition = ValueNotifier(0);
@@ -436,7 +440,13 @@ class _OlsTabState extends State<OlsTab> {
                           _selectedAccessTab = ObjectAccessTab.roles;
 
                           searchedResult = _rolesMock
-                              .where((mock) => mock.name.toLowerCase().contains(_search.toLowerCase()))
+                              .where(
+                                (mock) =>
+                                    (mock.name.split(
+                                      ' ',
+                                    )).any((part) => part.toLowerCase().contains(_search.toLowerCase())) ||
+                                    mock.name.toLowerCase().contains(_search.toLowerCase()),
+                              )
                               .toList();
                         }),
                       ),
@@ -448,7 +458,13 @@ class _OlsTabState extends State<OlsTab> {
                           _selectedAccessTab = ObjectAccessTab.users;
 
                           searchedResult = _usersMock
-                              .where((mock) => mock.name.toLowerCase().contains(_search.toLowerCase()))
+                              .where(
+                                (mock) =>
+                                    (mock.name.split(
+                                      ' ',
+                                    )).any((part) => part.toLowerCase().contains(_search.toLowerCase())) ||
+                                    mock.name.toLowerCase().contains(_search.toLowerCase()),
+                              )
                               .toList();
                         }),
                       ),
@@ -460,11 +476,15 @@ class _OlsTabState extends State<OlsTab> {
                     onChanged: (value) => setState(() {
                       _search = value;
 
-                      searchedResult = _selectedAccessTab == ObjectAccessTab.roles
-                          ? _rolesMock.where((mock) => mock.name.toLowerCase().contains(_search.toLowerCase())).toList()
-                          : _usersMock
-                                .where((mock) => mock.name.toLowerCase().contains(_search.toLowerCase()))
-                                .toList();
+                      searchedResult = (_selectedAccessTab == ObjectAccessTab.roles ? _rolesMock : _usersMock)
+                          .where(
+                            (mock) =>
+                                (mock.name.split(
+                                  ' ',
+                                )).any((part) => part.toLowerCase().contains(_search.toLowerCase())) ||
+                                mock.name.toLowerCase().contains(_search.toLowerCase()),
+                          )
+                          .toList();
                     }),
                     fillColor: AppColorLight.foregroundWhite,
                     filled: true,
@@ -490,7 +510,7 @@ class _OlsTabState extends State<OlsTab> {
                   Expanded(
                     child: ListView.separated(
                       itemBuilder: (context, index) => ObjectAccessItem(
-                        item: _selectedAccessTab == ObjectAccessTab.roles ? _rolesMock[index] : _usersMock[index],
+                        item: searchedResult[index],
                         nameWidth: calculatedColumnWidth,
                         checkboxWidth: 140,
                         scrollPosition: _scrollPosition,
