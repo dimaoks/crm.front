@@ -565,6 +565,16 @@ class _OlsTabState extends State<OlsTab> {
                             } else {
                               _usersMock = updatedItems;
                             }
+
+                            searchedResult = updatedItems
+                                .where(
+                                  (mock) =>
+                                      (mock.name.split(
+                                        ' ',
+                                      )).any((part) => part.toLowerCase().contains(_search.toLowerCase())) ||
+                                      mock.name.toLowerCase().contains(_search.toLowerCase()),
+                                )
+                                .toList();
                           });
                         },
                       ),
