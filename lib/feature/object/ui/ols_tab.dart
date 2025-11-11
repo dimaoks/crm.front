@@ -525,7 +525,7 @@ class _OlsTabState extends State<OlsTab> {
                                     return switch (value.$1) {
                                       OlsCellType.create => mock.copyWith(
                                         create: value.$2,
-                                        read: mock.read || (value.$2 && mock.update && mock.delete),
+                                        read: mock.read || value.$2,
                                       ),
                                       OlsCellType.read =>
                                         value.$2
@@ -533,11 +533,11 @@ class _OlsTabState extends State<OlsTab> {
                                             : mock.copyWith(create: false, update: false, delete: false, read: false),
                                       OlsCellType.update => mock.copyWith(
                                         update: value.$2,
-                                        read: mock.read || (value.$2 && mock.create && mock.delete),
+                                        read: mock.read || value.$2,
                                       ),
                                       OlsCellType.delete => mock.copyWith(
                                         delete: value.$2,
-                                        read: mock.read || (value.$2 && mock.create && mock.update),
+                                        read: mock.read || value.$2,
                                       ),
                                       OlsCellType.viewAll =>
                                         value.$2
@@ -672,7 +672,7 @@ class _OWDItemState extends State<OWDItem> {
     onTap: widget.onPressed,
     onHover: (value) => setState(() => _isHovering = value),
     child: Container(
-      width: 265.75,
+      width: 264.75,
       height: 78,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
@@ -694,6 +694,8 @@ class _OWDItemState extends State<OWDItem> {
                 Text(widget.title, style: AppTypography.pxH2.copyWith(color: AppColorLight.gray1)),
                 Text(
                   widget.description,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: AppTypography.pxBody.copyWith(color: AppColorLight.gray3, letterSpacing: 0, height: 1),
                 ),
               ],
