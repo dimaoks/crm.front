@@ -523,13 +523,22 @@ class _OlsTabState extends State<OlsTab> {
                                 .map((mock) {
                                   if (item.id == mock.id) {
                                     return switch (value.$1) {
-                                      OlsCellType.create => mock.copyWith(create: value.$2),
+                                      OlsCellType.create => mock.copyWith(
+                                        create: value.$2,
+                                        read: mock.read || (value.$2 && mock.update && mock.delete),
+                                      ),
                                       OlsCellType.read =>
                                         value.$2
                                             ? mock.copyWith(read: value.$2)
                                             : mock.copyWith(create: false, update: false, delete: false, read: false),
-                                      OlsCellType.update => mock.copyWith(update: value.$2),
-                                      OlsCellType.delete => mock.copyWith(delete: value.$2),
+                                      OlsCellType.update => mock.copyWith(
+                                        update: value.$2,
+                                        read: mock.read || (value.$2 && mock.create && mock.delete),
+                                      ),
+                                      OlsCellType.delete => mock.copyWith(
+                                        delete: value.$2,
+                                        read: mock.read || (value.$2 && mock.create && mock.update),
+                                      ),
                                       OlsCellType.viewAll =>
                                         value.$2
                                             ? mock.copyWith(
@@ -663,8 +672,8 @@ class _OWDItemState extends State<OWDItem> {
     onTap: widget.onPressed,
     onHover: (value) => setState(() => _isHovering = value),
     child: Container(
-      width: 275,
-      height: 85,
+      width: 265.75,
+      height: 78,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         border: Border.all(color: AppColorLight.pxSubtleShadeBorders),
@@ -683,7 +692,10 @@ class _OWDItemState extends State<OWDItem> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(widget.title, style: AppTypography.pxH2.copyWith(color: AppColorLight.gray1)),
-                Text(widget.description, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray3)),
+                Text(
+                  widget.description,
+                  style: AppTypography.pxBody.copyWith(color: AppColorLight.gray3, letterSpacing: 0, height: 1),
+                ),
               ],
             ),
           ),
