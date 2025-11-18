@@ -99,9 +99,13 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     final required = fieldConfiguration?.required ?? false;
     final permissions = fieldConfiguration?.permissions ?? <String, FieldPermission>{};
 
-    final updatedFieldConfiguration = FieldConfiguration.fromFieldType(
-      event.fieldType,
-    ).copyWith(description: description, label: label, required: required, permissions: permissions);
+    final updatedFieldConfiguration = FieldConfiguration.fromFieldType(event.fieldType).copyWith(
+      description: description,
+      label: label,
+      required: required,
+      permissions: permissions,
+      apiName: fieldConfiguration?.apiName ?? '',
+    );
 
     emit(state.copyWith(step: FieldCreatorStep.configureSelectedField(fieldConfiguration: updatedFieldConfiguration)));
 

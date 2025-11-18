@@ -501,7 +501,7 @@ class _OlsTabState extends State<OlsTab> {
               clipBehavior: Clip.hardEdge,
               decoration: BoxDecoration(
                 color: AppColorLight.foregroundWhite,
-                boxShadow: const [BoxShadow(color: Color(0x1A020242), blurRadius: 48, offset: Offset(0, 4))],
+                // boxShadow: const [BoxShadow(color: Color(0x1A020242), blurRadius: 48, offset: Offset(0, 4))],
                 borderRadius: BorderRadius.circular(4),
                 border: Border.all(color: AppColorLight.foregroundWhite),
               ),
@@ -631,9 +631,9 @@ class _ObjectAccessTabState extends State<_ObjectAccessTab> {
             : _isHovering
             ? AppColorLight.pxHoverAccent
             : AppColorLight.pxBackground,
-        boxShadow: [
-          if (widget.selected) const BoxShadow(color: Color(0x1A536BFF), blurRadius: 1, offset: Offset(0, 1)),
-        ],
+        // boxShadow: [
+        //   if (widget.selected) const BoxShadow(color: Color(0x1A536BFF), blurRadius: 1, offset: Offset(0, 1)),
+        // ],
       ),
       child: Row(
         spacing: 4,
@@ -679,7 +679,7 @@ class _OWDItemState extends State<OWDItem> {
         border: Border.all(color: AppColorLight.pxSubtleShadeBorders),
         borderRadius: BorderRadius.circular(4),
         color: _isHovering ? AppColorLight.pxHoverAccent : AppColorLight.foregroundWhite,
-        boxShadow: const [BoxShadow(color: Color(0x1A536BFF), blurRadius: 1, offset: Offset(0, 1))],
+        // boxShadow: const [BoxShadow(color: Color(0x1A536BFF), blurRadius: 1, offset: Offset(0, 1))],
       ),
       child: Row(
         spacing: 8,

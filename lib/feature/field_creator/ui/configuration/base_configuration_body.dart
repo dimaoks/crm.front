@@ -31,7 +31,7 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
 
   @override
   void didUpdateWidget(covariant BaseConfigurationBody oldWidget) {
-    if (oldWidget.configuration.apiName != widget.configuration.apiName) {
+    if (_apiNameController.text != widget.configuration.apiName) {
       _apiNameController.text = widget.configuration.apiName;
     }
     super.didUpdateWidget(oldWidget);
@@ -45,7 +45,6 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
       PlatformTextField(
         label: L10n.of('ADMIN_TOOL.PLATFORM.LABEL'),
         required: true,
-
         maxLength: 60,
         initialValue: widget.configuration.label,
         hasError: widget.configuration.errors[Field.label] ?? false,
