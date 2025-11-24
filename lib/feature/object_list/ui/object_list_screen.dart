@@ -2,9 +2,12 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:platform_admin/common/constants/app_constants.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/common/ui/add_button.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
 import 'package:platform_admin/common/ui/platform_scaffold.dart';
 import 'package:platform_admin/common/ui/table_header.dart';
@@ -48,11 +51,19 @@ class _ObjectListScreenState extends State<ObjectListScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.only(left: 8),
-              child: Text(
-                L10n.of('ADMIN_TOOL.PLATFORM.OBJECTS'),
-                style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      L10n.of('ADMIN_TOOL.PLATFORM.OBJECTS'),
+                      style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
+                    ),
+                  ),
+                  AddButton(onPressed: () => context.go('./object/${AppConstants.createObjectApiName}')),
+                ],
               ),
             ),
+
             Expanded(
               child: Container(
                 clipBehavior: Clip.hardEdge,

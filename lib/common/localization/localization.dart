@@ -74,7 +74,6 @@ const defLocalization = {
     'ADMIN_TOOL.PLATFORM.CHANGES_NOT_SAVED': 'The changes have not been saved',
     'ADMIN_TOOL.PLATFORM.HIDE': 'Hide',
     'ADMIN_TOOL.PLATFORM.API_NAME_COPIED': 'API name copied',
-    // NEW
     'ADMIN_TOOL.PLATFORM.NEXT': 'Next',
     'ADMIN_TOOL.PLATFORM.SECURITY': 'Security',
     'ADMIN_TOOL.PLATFORM.OLS': 'Object Level Security',
@@ -95,5 +94,9 @@ const defLocalization = {
     'ADMIN_TOOL.PLATFORM.OWD_CONTROLLED_BY_PARENT': 'Controlled by parent',
     'ADMIN_TOOL.PLATFORM.OWD_CONTROLLED_BY_PARENT_DESC':
         'Access level is determined by the parent organization’s settings.',
+    // NEW
+    'ADMIN_TOOL.PLATFORM.CREATING_OBJECT': 'Creating the object',
+    'ADMIN_TOOL.PLATFORM.OBJECT_CREATED': 'The object has been created',
+    'ADMIN_TOOL.PLATFORM.OBJECT_NOT_CREATED': 'The object was not created',
   },
 };

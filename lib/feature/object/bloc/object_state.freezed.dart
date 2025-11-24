@@ -122,11 +122,11 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( ModificationDecorator<ObjectMetadata, ObjectSettingsKeys, bool> object,  ObjectMenuItem selectedMenuItem,  FieldMetadata? selectedField)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( ModificationDecorator<ObjectMetadata, ObjectSettingsKeys, bool> object,  ObjectMenuItem selectedMenuItem,  Set<ObjectMenuItem> allowedMenuItems,  FieldMetadata? selectedField)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case LoadingObjectState() when loading != null:
 return loading();case LoadedObjectState() when loaded != null:
-return loaded(_that.object,_that.selectedMenuItem,_that.selectedField);case ErrorObjectState() when error != null:
+return loaded(_that.object,_that.selectedMenuItem,_that.allowedMenuItems,_that.selectedField);case ErrorObjectState() when error != null:
 return error(_that.message);case _:
   return orElse();
 
@@ -145,11 +145,11 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( ModificationDecorator<ObjectMetadata, ObjectSettingsKeys, bool> object,  ObjectMenuItem selectedMenuItem,  FieldMetadata? selectedField)  loaded,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( ModificationDecorator<ObjectMetadata, ObjectSettingsKeys, bool> object,  ObjectMenuItem selectedMenuItem,  Set<ObjectMenuItem> allowedMenuItems,  FieldMetadata? selectedField)  loaded,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
 case LoadingObjectState():
 return loading();case LoadedObjectState():
-return loaded(_that.object,_that.selectedMenuItem,_that.selectedField);case ErrorObjectState():
+return loaded(_that.object,_that.selectedMenuItem,_that.allowedMenuItems,_that.selectedField);case ErrorObjectState():
 return error(_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -164,11 +164,11 @@ return error(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( ModificationDecorator<ObjectMetadata, ObjectSettingsKeys, bool> object,  ObjectMenuItem selectedMenuItem,  FieldMetadata? selectedField)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( ModificationDecorator<ObjectMetadata, ObjectSettingsKeys, bool> object,  ObjectMenuItem selectedMenuItem,  Set<ObjectMenuItem> allowedMenuItems,  FieldMetadata? selectedField)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
 case LoadingObjectState() when loading != null:
 return loading();case LoadedObjectState() when loaded != null:
-return loaded(_that.object,_that.selectedMenuItem,_that.selectedField);case ErrorObjectState() when error != null:
+return loaded(_that.object,_that.selectedMenuItem,_that.allowedMenuItems,_that.selectedField);case ErrorObjectState() when error != null:
 return error(_that.message);case _:
   return null;
 
@@ -213,11 +213,18 @@ String toString() {
 
 
 class LoadedObjectState implements ObjectState {
-  const LoadedObjectState({required this.object, this.selectedMenuItem = ObjectMenuItem.field, this.selectedField});
+  const LoadedObjectState({required this.object, this.selectedMenuItem = ObjectMenuItem.field, final  Set<ObjectMenuItem> allowedMenuItems = const {...ObjectMenuItem.values}, this.selectedField}): _allowedMenuItems = allowedMenuItems;
   
 
  final  ModificationDecorator<ObjectMetadata, ObjectSettingsKeys, bool> object;
 @JsonKey() final  ObjectMenuItem selectedMenuItem;
+ final  Set<ObjectMenuItem> _allowedMenuItems;
+@JsonKey() Set<ObjectMenuItem> get allowedMenuItems {
+  if (_allowedMenuItems is EqualUnmodifiableSetView) return _allowedMenuItems;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_allowedMenuItems);
+}
+
  final  FieldMetadata? selectedField;
 
 /// Create a copy of ObjectState
@@ -230,16 +237,16 @@ $LoadedObjectStateCopyWith<LoadedObjectState> get copyWith => _$LoadedObjectStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadedObjectState&&(identical(other.object, object) || other.object == object)&&(identical(other.selectedMenuItem, selectedMenuItem) || other.selectedMenuItem == selectedMenuItem)&&(identical(other.selectedField, selectedField) || other.selectedField == selectedField));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadedObjectState&&(identical(other.object, object) || other.object == object)&&(identical(other.selectedMenuItem, selectedMenuItem) || other.selectedMenuItem == selectedMenuItem)&&const DeepCollectionEquality().equals(other._allowedMenuItems, _allowedMenuItems)&&(identical(other.selectedField, selectedField) || other.selectedField == selectedField));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,object,selectedMenuItem,selectedField);
+int get hashCode => Object.hash(runtimeType,object,selectedMenuItem,const DeepCollectionEquality().hash(_allowedMenuItems),selectedField);
 
 @override
 String toString() {
-  return 'ObjectState.loaded(object: $object, selectedMenuItem: $selectedMenuItem, selectedField: $selectedField)';
+  return 'ObjectState.loaded(object: $object, selectedMenuItem: $selectedMenuItem, allowedMenuItems: $allowedMenuItems, selectedField: $selectedField)';
 }
 
 
@@ -250,7 +257,7 @@ abstract mixin class $LoadedObjectStateCopyWith<$Res> implements $ObjectStateCop
   factory $LoadedObjectStateCopyWith(LoadedObjectState value, $Res Function(LoadedObjectState) _then) = _$LoadedObjectStateCopyWithImpl;
 @useResult
 $Res call({
- ModificationDecorator<ObjectMetadata, ObjectSettingsKeys, bool> object, ObjectMenuItem selectedMenuItem, FieldMetadata? selectedField
+ ModificationDecorator<ObjectMetadata, ObjectSettingsKeys, bool> object, ObjectMenuItem selectedMenuItem, Set<ObjectMenuItem> allowedMenuItems, FieldMetadata? selectedField
 });
 
 
@@ -267,11 +274,12 @@ class _$LoadedObjectStateCopyWithImpl<$Res>
 
 /// Create a copy of ObjectState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? object = null,Object? selectedMenuItem = null,Object? selectedField = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? object = null,Object? selectedMenuItem = null,Object? allowedMenuItems = null,Object? selectedField = freezed,}) {
   return _then(LoadedObjectState(
 object: null == object ? _self.object : object // ignore: cast_nullable_to_non_nullable
 as ModificationDecorator<ObjectMetadata, ObjectSettingsKeys, bool>,selectedMenuItem: null == selectedMenuItem ? _self.selectedMenuItem : selectedMenuItem // ignore: cast_nullable_to_non_nullable
-as ObjectMenuItem,selectedField: freezed == selectedField ? _self.selectedField : selectedField // ignore: cast_nullable_to_non_nullable
+as ObjectMenuItem,allowedMenuItems: null == allowedMenuItems ? _self._allowedMenuItems : allowedMenuItems // ignore: cast_nullable_to_non_nullable
+as Set<ObjectMenuItem>,selectedField: freezed == selectedField ? _self.selectedField : selectedField // ignore: cast_nullable_to_non_nullable
 as FieldMetadata?,
   ));
 }

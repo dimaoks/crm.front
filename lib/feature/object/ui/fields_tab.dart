@@ -6,6 +6,7 @@ import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/common/ui/add_button.dart';
 import 'package:platform_admin/common/ui/delete_dialog.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
 import 'package:platform_admin/common/ui/table_header.dart';
@@ -142,24 +143,7 @@ class _FieldsTabState extends State<FieldsTab> {
                 Expanded(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      InkWell(
-                        onTap: _showFieldCreatorOverlay,
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: Row(
-                            spacing: 4,
-                            children: [
-                              Assets.icons.plus.svg(width: 24, height: 24),
-                              Text(
-                                L10n.of('ADMIN_TOOL.PLATFORM.ADD'),
-                                style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.pxAction),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
+                    children: [AddButton(onPressed: _showFieldCreatorOverlay)],
                   ),
                 ),
               ],

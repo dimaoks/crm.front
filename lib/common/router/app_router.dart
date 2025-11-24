@@ -21,7 +21,7 @@ final class AppRouter {
             builder: (_, _) => const ObjectListScreen(),
             routes: [
               GoRoute(
-                path: ':objectApiName',
+                path: 'object/:objectApiName',
                 builder: (ctx, state) => ObjectScope(
                   objectApiName: state.pathParameters['objectApiName'],
                   child: const ObjectScreen(),

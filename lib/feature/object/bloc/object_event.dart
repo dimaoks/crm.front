@@ -26,4 +26,6 @@ sealed class ObjectEvent with _$ObjectEvent {
   const factory ObjectEvent.cancelSettingsChanges() = CancelSettingsChangesEvent;
 
   const factory ObjectEvent.saveSettings() = SaveSettingsEvent;
+
+  const factory ObjectEvent.createObject() = CreateObjectEvent;
 }

@@ -55,7 +55,7 @@ extension ObjectEventPatterns on ObjectEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchObjectEvent value)?  fetch,TResult Function( SelectMenuItemEvent value)?  selectMenuItem,TResult Function( SelectFieldEvent value)?  selectField,TResult Function( DeleteFieldEvent value)?  deleteField,TResult Function( DeployFieldEvent value)?  deployField,TResult Function( UpdateLabelEvent value)?  updateLabel,TResult Function( UpdateDescriptionEvent value)?  updateDescription,TResult Function( CancelSettingsChangesEvent value)?  cancelSettingsChanges,TResult Function( SaveSettingsEvent value)?  saveSettings,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchObjectEvent value)?  fetch,TResult Function( SelectMenuItemEvent value)?  selectMenuItem,TResult Function( SelectFieldEvent value)?  selectField,TResult Function( DeleteFieldEvent value)?  deleteField,TResult Function( DeployFieldEvent value)?  deployField,TResult Function( UpdateLabelEvent value)?  updateLabel,TResult Function( UpdateDescriptionEvent value)?  updateDescription,TResult Function( CancelSettingsChangesEvent value)?  cancelSettingsChanges,TResult Function( SaveSettingsEvent value)?  saveSettings,TResult Function( CreateObjectEvent value)?  createObject,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case FetchObjectEvent() when fetch != null:
@@ -67,7 +67,8 @@ return deployField(_that);case UpdateLabelEvent() when updateLabel != null:
 return updateLabel(_that);case UpdateDescriptionEvent() when updateDescription != null:
 return updateDescription(_that);case CancelSettingsChangesEvent() when cancelSettingsChanges != null:
 return cancelSettingsChanges(_that);case SaveSettingsEvent() when saveSettings != null:
-return saveSettings(_that);case _:
+return saveSettings(_that);case CreateObjectEvent() when createObject != null:
+return createObject(_that);case _:
   return orElse();
 
 }
@@ -85,7 +86,7 @@ return saveSettings(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchObjectEvent value)  fetch,required TResult Function( SelectMenuItemEvent value)  selectMenuItem,required TResult Function( SelectFieldEvent value)  selectField,required TResult Function( DeleteFieldEvent value)  deleteField,required TResult Function( DeployFieldEvent value)  deployField,required TResult Function( UpdateLabelEvent value)  updateLabel,required TResult Function( UpdateDescriptionEvent value)  updateDescription,required TResult Function( CancelSettingsChangesEvent value)  cancelSettingsChanges,required TResult Function( SaveSettingsEvent value)  saveSettings,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchObjectEvent value)  fetch,required TResult Function( SelectMenuItemEvent value)  selectMenuItem,required TResult Function( SelectFieldEvent value)  selectField,required TResult Function( DeleteFieldEvent value)  deleteField,required TResult Function( DeployFieldEvent value)  deployField,required TResult Function( UpdateLabelEvent value)  updateLabel,required TResult Function( UpdateDescriptionEvent value)  updateDescription,required TResult Function( CancelSettingsChangesEvent value)  cancelSettingsChanges,required TResult Function( SaveSettingsEvent value)  saveSettings,required TResult Function( CreateObjectEvent value)  createObject,}){
 final _that = this;
 switch (_that) {
 case FetchObjectEvent():
@@ -97,7 +98,8 @@ return deployField(_that);case UpdateLabelEvent():
 return updateLabel(_that);case UpdateDescriptionEvent():
 return updateDescription(_that);case CancelSettingsChangesEvent():
 return cancelSettingsChanges(_that);case SaveSettingsEvent():
-return saveSettings(_that);}
+return saveSettings(_that);case CreateObjectEvent():
+return createObject(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -111,7 +113,7 @@ return saveSettings(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchObjectEvent value)?  fetch,TResult? Function( SelectMenuItemEvent value)?  selectMenuItem,TResult? Function( SelectFieldEvent value)?  selectField,TResult? Function( DeleteFieldEvent value)?  deleteField,TResult? Function( DeployFieldEvent value)?  deployField,TResult? Function( UpdateLabelEvent value)?  updateLabel,TResult? Function( UpdateDescriptionEvent value)?  updateDescription,TResult? Function( CancelSettingsChangesEvent value)?  cancelSettingsChanges,TResult? Function( SaveSettingsEvent value)?  saveSettings,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchObjectEvent value)?  fetch,TResult? Function( SelectMenuItemEvent value)?  selectMenuItem,TResult? Function( SelectFieldEvent value)?  selectField,TResult? Function( DeleteFieldEvent value)?  deleteField,TResult? Function( DeployFieldEvent value)?  deployField,TResult? Function( UpdateLabelEvent value)?  updateLabel,TResult? Function( UpdateDescriptionEvent value)?  updateDescription,TResult? Function( CancelSettingsChangesEvent value)?  cancelSettingsChanges,TResult? Function( SaveSettingsEvent value)?  saveSettings,TResult? Function( CreateObjectEvent value)?  createObject,}){
 final _that = this;
 switch (_that) {
 case FetchObjectEvent() when fetch != null:
@@ -123,7 +125,8 @@ return deployField(_that);case UpdateLabelEvent() when updateLabel != null:
 return updateLabel(_that);case UpdateDescriptionEvent() when updateDescription != null:
 return updateDescription(_that);case CancelSettingsChangesEvent() when cancelSettingsChanges != null:
 return cancelSettingsChanges(_that);case SaveSettingsEvent() when saveSettings != null:
-return saveSettings(_that);case _:
+return saveSettings(_that);case CreateObjectEvent() when createObject != null:
+return createObject(_that);case _:
   return null;
 
 }
@@ -140,7 +143,7 @@ return saveSettings(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String? objectApiName)?  fetch,TResult Function( ObjectMenuItem menuItem)?  selectMenuItem,TResult Function( FieldMetadata field)?  selectField,TResult Function( FieldMetadata field)?  deleteField,TResult Function( FieldConfiguration field,  DeployAction action)?  deployField,TResult Function( String label)?  updateLabel,TResult Function( String description)?  updateDescription,TResult Function()?  cancelSettingsChanges,TResult Function()?  saveSettings,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String? objectApiName)?  fetch,TResult Function( ObjectMenuItem menuItem)?  selectMenuItem,TResult Function( FieldMetadata field)?  selectField,TResult Function( FieldMetadata field)?  deleteField,TResult Function( FieldConfiguration field,  DeployAction action)?  deployField,TResult Function( String label)?  updateLabel,TResult Function( String description)?  updateDescription,TResult Function()?  cancelSettingsChanges,TResult Function()?  saveSettings,TResult Function()?  createObject,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case FetchObjectEvent() when fetch != null:
 return fetch(_that.objectApiName);case SelectMenuItemEvent() when selectMenuItem != null:
@@ -151,7 +154,8 @@ return deployField(_that.field,_that.action);case UpdateLabelEvent() when update
 return updateLabel(_that.label);case UpdateDescriptionEvent() when updateDescription != null:
 return updateDescription(_that.description);case CancelSettingsChangesEvent() when cancelSettingsChanges != null:
 return cancelSettingsChanges();case SaveSettingsEvent() when saveSettings != null:
-return saveSettings();case _:
+return saveSettings();case CreateObjectEvent() when createObject != null:
+return createObject();case _:
   return orElse();
 
 }
@@ -169,7 +173,7 @@ return saveSettings();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String? objectApiName)  fetch,required TResult Function( ObjectMenuItem menuItem)  selectMenuItem,required TResult Function( FieldMetadata field)  selectField,required TResult Function( FieldMetadata field)  deleteField,required TResult Function( FieldConfiguration field,  DeployAction action)  deployField,required TResult Function( String label)  updateLabel,required TResult Function( String description)  updateDescription,required TResult Function()  cancelSettingsChanges,required TResult Function()  saveSettings,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String? objectApiName)  fetch,required TResult Function( ObjectMenuItem menuItem)  selectMenuItem,required TResult Function( FieldMetadata field)  selectField,required TResult Function( FieldMetadata field)  deleteField,required TResult Function( FieldConfiguration field,  DeployAction action)  deployField,required TResult Function( String label)  updateLabel,required TResult Function( String description)  updateDescription,required TResult Function()  cancelSettingsChanges,required TResult Function()  saveSettings,required TResult Function()  createObject,}) {final _that = this;
 switch (_that) {
 case FetchObjectEvent():
 return fetch(_that.objectApiName);case SelectMenuItemEvent():
@@ -180,7 +184,8 @@ return deployField(_that.field,_that.action);case UpdateLabelEvent():
 return updateLabel(_that.label);case UpdateDescriptionEvent():
 return updateDescription(_that.description);case CancelSettingsChangesEvent():
 return cancelSettingsChanges();case SaveSettingsEvent():
-return saveSettings();}
+return saveSettings();case CreateObjectEvent():
+return createObject();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -194,7 +199,7 @@ return saveSettings();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String? objectApiName)?  fetch,TResult? Function( ObjectMenuItem menuItem)?  selectMenuItem,TResult? Function( FieldMetadata field)?  selectField,TResult? Function( FieldMetadata field)?  deleteField,TResult? Function( FieldConfiguration field,  DeployAction action)?  deployField,TResult? Function( String label)?  updateLabel,TResult? Function( String description)?  updateDescription,TResult? Function()?  cancelSettingsChanges,TResult? Function()?  saveSettings,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String? objectApiName)?  fetch,TResult? Function( ObjectMenuItem menuItem)?  selectMenuItem,TResult? Function( FieldMetadata field)?  selectField,TResult? Function( FieldMetadata field)?  deleteField,TResult? Function( FieldConfiguration field,  DeployAction action)?  deployField,TResult? Function( String label)?  updateLabel,TResult? Function( String description)?  updateDescription,TResult? Function()?  cancelSettingsChanges,TResult? Function()?  saveSettings,TResult? Function()?  createObject,}) {final _that = this;
 switch (_that) {
 case FetchObjectEvent() when fetch != null:
 return fetch(_that.objectApiName);case SelectMenuItemEvent() when selectMenuItem != null:
@@ -205,7 +210,8 @@ return deployField(_that.field,_that.action);case UpdateLabelEvent() when update
 return updateLabel(_that.label);case UpdateDescriptionEvent() when updateDescription != null:
 return updateDescription(_that.description);case CancelSettingsChangesEvent() when cancelSettingsChanges != null:
 return cancelSettingsChanges();case SaveSettingsEvent() when saveSettings != null:
-return saveSettings();case _:
+return saveSettings();case CreateObjectEvent() when createObject != null:
+return createObject();case _:
   return null;
 
 }
@@ -760,6 +766,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
   return 'ObjectEvent.saveSettings()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class CreateObjectEvent implements ObjectEvent {
+  const CreateObjectEvent();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateObjectEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'ObjectEvent.createObject()';
 }
 
 

@@ -1,18 +1,24 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/bloc/base_bloc.dart';
+import 'package:platform_admin/common/bloc/effect_mixin.dart';
+import 'package:platform_admin/common/constants/app_constants.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
+import 'package:platform_admin/common/utils/api_name_converter.dart';
 import 'package:platform_admin/domain/model/deploy_action.dart';
 import 'package:platform_admin/domain/model/modification_decorator.dart';
+import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/repository/metadata_repository.dart';
 import 'package:platform_admin/feature/notification/bloc/app_notification.dart';
 import 'package:platform_admin/feature/notification/bloc/app_notification_bloc.dart';
 import 'package:platform_admin/feature/notification/bloc/app_notification_event.dart';
+import 'package:platform_admin/feature/object/bloc/object_effect.dart';
 import 'package:platform_admin/feature/object/bloc/object_event.dart';
 import 'package:platform_admin/feature/object/bloc/object_settings_keys.dart';
 import 'package:platform_admin/feature/object/bloc/object_state.dart';
+import 'package:platform_admin/feature/object/data/object_menu_item.dart';
 import 'package:uuid/uuid.dart';
 
-final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
+final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> with EffectsMixin<ObjectEffect, ObjectState> {
   ObjectBloc({required MetadataRepository metadataRepository, required AppNotificationBloc notificationBloc})
     : _metadataRepository = metadataRepository,
       _notificationBloc = notificationBloc,
@@ -26,6 +32,7 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
     on<UpdateDescriptionEvent>(_onUpdateDescription);
     on<CancelSettingsChangesEvent>(_onCancelSettingsChanges);
     on<SaveSettingsEvent>(_onSaveSettings);
+    on<CreateObjectEvent>(_onCreateObject);
   }
 
   final MetadataRepository _metadataRepository;
@@ -35,6 +42,17 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
     await executeLogic(() async {
       final objectApiName = event.objectApiName;
       const notFoundState = ObjectState.error('Object not found');
+
+      if (objectApiName == AppConstants.createObjectApiName) {
+        emit(
+          ObjectState.loaded(
+            object: ModificationDecorator.creating(value: ObjectMetadata.empty()),
+            selectedMenuItem: ObjectMenuItem.settings,
+            allowedMenuItems: {ObjectMenuItem.settings},
+          ),
+        );
+        return;
+      }
 
       if (objectApiName == null || objectApiName.isEmpty) {
         emit(notFoundState);
@@ -225,6 +243,10 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
         modifiedValue: state.modifiedValue.copyWith(label: event.label),
         validationErrors: validationErrors,
       ),
+      creating: (state) => state.copyWith(
+        value: state.value.copyWith(label: event.label, apiName: ApiNameConverter.labelToApiName(event.label)),
+        validationErrors: validationErrors,
+      ),
     );
 
     emit(currentState.copyWith(object: updatedObject));
@@ -249,6 +271,10 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
       ),
       edited: (state) => state.copyWith(
         modifiedValue: state.modifiedValue.copyWith(description: event.description),
+        validationErrors: validationErrors,
+      ),
+      creating: (state) => state.copyWith(
+        value: state.value.copyWith(description: event.description),
         validationErrors: validationErrors,
       ),
     );
@@ -320,6 +346,73 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> {
             notification: AppNotification.error(
               uuid: const Uuid().v4(),
               title: L10n.of('ADMIN_TOOL.PLATFORM.CHANGES_NOT_SAVED'),
+            ),
+          ),
+        );
+      },
+    );
+
+    _notificationBloc.add(AppNotificationEvent.hideNotification(uuid: loadingNotification.uuid));
+  }
+
+  Future<void> _onCreateObject(CreateObjectEvent event, Emitter<ObjectState> emit) async {
+    final object = state.mapOrNull(loaded: (state) => state.object.mapOrNull(creating: (state) => state));
+    if (object == null) return;
+
+    final loadingNotification = AppNotification.loading(
+      uuid: const Uuid().v4(),
+      title: L10n.of('ADMIN_TOOL.PLATFORM.CREATING_OBJECT'),
+    );
+
+    _notificationBloc.add(AppNotificationEvent.showNotification(notification: loadingNotification));
+
+    await executeLogic(
+      () async {
+        final success = await _metadataRepository.deployMetadataComponents(
+          label: 'Create Object',
+          components: [
+            {
+              'type': 'CustomObject',
+              'definition': {
+                'label': object.value.label,
+                'apiName': object.value.apiName,
+                'description': object.value.description,
+                'pluralLabel': '${object.value.label}s',
+              },
+            },
+          ],
+        );
+
+        if (success) {
+          emit(
+            state.maybeMap(
+              orElse: () => state,
+              loaded: (state) => state.copyWith(
+                object: ModificationDecorator.notEdited(value: object.value),
+                selectedMenuItem: ObjectMenuItem.settings,
+                allowedMenuItems: {ObjectMenuItem.settings, ObjectMenuItem.field, ObjectMenuItem.ols},
+              ),
+            ),
+          );
+
+          _notificationBloc.add(
+            AppNotificationEvent.showNotification(
+              notification: AppNotification.success(
+                uuid: const Uuid().v4(),
+                title: L10n.of('ADMIN_TOOL.PLATFORM.OBJECT_CREATED'),
+              ),
+            ),
+          );
+
+          addEffect(ObjectCreatedEffect(apiName: object.value.apiName));
+        }
+      },
+      onError: (error, exception, stackTrace) {
+        _notificationBloc.add(
+          AppNotificationEvent.showNotification(
+            notification: AppNotification.error(
+              uuid: const Uuid().v4(),
+              title: L10n.of('ADMIN_TOOL.PLATFORM.OBJECT_NOT_CREATED'),
             ),
           ),
         );

@@ -11,10 +11,17 @@ import 'package:platform_admin/feature/object/bloc/object_event.dart';
 import 'package:platform_admin/feature/object/data/object_menu_item.dart';
 
 class LeftColumn extends StatelessWidget {
-  const LeftColumn({super.key, required this.object, required this.selectedMenuItem});
+  const LeftColumn({super.key, required this.object, required this.selectedMenuItem, required this.allowedMenuItems});
 
+  final Set<ObjectMenuItem> allowedMenuItems;
   final ObjectMetadata object;
   final ObjectMenuItem selectedMenuItem;
+
+  VoidCallback? _onMenuItemPressed(ObjectMenuItem menuItem, BuildContext context) {
+    if (!allowedMenuItems.contains(menuItem)) return null;
+
+    return () => context.read<ObjectBloc>().add(ObjectEvent.selectMenuItem(menuItem: menuItem));
+  }
 
   @override
   Widget build(BuildContext context) => Column(
@@ -52,15 +59,13 @@ class LeftColumn extends StatelessWidget {
             selected: selectedMenuItem == ObjectMenuItem.field,
             icon: Assets.icons.fields,
             label: L10n.of('ADMIN_TOOL.PLATFORM.FIELDS'),
-            onPressed: () =>
-                context.read<ObjectBloc>().add(const ObjectEvent.selectMenuItem(menuItem: ObjectMenuItem.field)),
+            onPressed: _onMenuItemPressed(ObjectMenuItem.field, context),
           ),
           _MenuGroupItem(
             selected: selectedMenuItem == ObjectMenuItem.settings,
             icon: Assets.icons.gear,
             label: L10n.of('ADMIN_TOOL.PLATFORM.SETTINGS'),
-            onPressed: () =>
-                context.read<ObjectBloc>().add(const ObjectEvent.selectMenuItem(menuItem: ObjectMenuItem.settings)),
+            onPressed: _onMenuItemPressed(ObjectMenuItem.settings, context),
           ),
           _MenuGroupItem(
             selected: false,
@@ -70,8 +75,7 @@ class LeftColumn extends StatelessWidget {
               _MenuItem(
                 selected: selectedMenuItem == ObjectMenuItem.ols,
                 label: L10n.of('ADMIN_TOOL.PLATFORM.OLS'),
-                onPressed: () =>
-                    context.read<ObjectBloc>().add(const ObjectEvent.selectMenuItem(menuItem: ObjectMenuItem.ols)),
+                onPressed: _onMenuItemPressed(ObjectMenuItem.ols, context),
               ),
             ],
           ),
@@ -103,6 +107,13 @@ class _MenuGroupItem extends StatefulWidget {
 
 class _MenuGroupItemState extends State<_MenuGroupItem> {
   bool _isHovering = false;
+  late bool _isDisabled = widget.onPressed == null && widget.subItems.every((item) => item.onPressed == null);
+
+  @override
+  void didUpdateWidget(covariant _MenuGroupItem oldWidget) {
+    _isDisabled = widget.onPressed == null && widget.subItems.every((item) => item.onPressed == null);
+    super.didUpdateWidget(oldWidget);
+  }
 
   @override
   Widget build(BuildContext context) => Column(
@@ -136,9 +147,16 @@ class _MenuGroupItemState extends State<_MenuGroupItem> {
           child: Row(
             spacing: 8,
             children: [
-              widget.icon.svg(),
+              widget.icon.svg(
+                width: 24,
+                height: 24,
+                colorFilter: ColorFilter.mode(_isDisabled ? AppColorLight.gray3 : AppColorLight.gray1, BlendMode.srcIn),
+              ),
               Expanded(
-                child: Text(widget.label, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+                child: Text(
+                  widget.label,
+                  style: AppTypography.pxBody.copyWith(color: _isDisabled ? AppColorLight.gray3 : AppColorLight.gray1),
+                ),
               ),
             ],
           ),
@@ -158,7 +176,7 @@ class _MenuItem extends StatefulWidget {
 
   final bool selected;
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   @override
   State<_MenuItem> createState() => _MenuItemState();
@@ -166,6 +184,13 @@ class _MenuItem extends StatefulWidget {
 
 class _MenuItemState extends State<_MenuItem> {
   bool _isHovering = false;
+  late bool _isDisabled = widget.onPressed == null;
+
+  @override
+  void didUpdateWidget(covariant _MenuItem oldWidget) {
+    _isDisabled = widget.onPressed == null;
+    super.didUpdateWidget(oldWidget);
+  }
 
   @override
   Widget build(BuildContext context) => InkWell(
@@ -192,7 +217,10 @@ class _MenuItemState extends State<_MenuItem> {
             )
           : const BoxDecoration(color: Color(0xFFEFF3F6)),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Text(widget.label, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+      child: Text(
+        widget.label,
+        style: AppTypography.pxBody.copyWith(color: _isDisabled ? AppColorLight.gray3 : AppColorLight.gray1),
+      ),
     ),
   );
 }

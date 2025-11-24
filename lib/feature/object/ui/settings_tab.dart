@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
@@ -37,6 +38,23 @@ class _SettingsTabState extends State<SettingsTab> {
     super.dispose();
   }
 
+  VoidCallback? _onCancelPressed(ObjectState state) {
+    if (state is! LoadedObjectState) return null;
+
+    if (state.object.isCreating) return () => context.pop();
+
+    return () => context.read<ObjectBloc>().add(const ObjectEvent.cancelSettingsChanges());
+  }
+
+  VoidCallback? _onSavePressed(ObjectState state) {
+    if (state is! LoadedObjectState) return null;
+    if (!state.object.valid) return null;
+
+    if (state.object.isCreating) return () => context.read<ObjectBloc>().add(const ObjectEvent.createObject());
+
+    return () => context.read<ObjectBloc>().add(const ObjectEvent.saveSettings());
+  }
+
   @override
   Widget build(BuildContext context) => BlocConsumer<ObjectBloc, ObjectState>(
     listenWhen: (previous, current) => previous.maybeMap(
@@ -44,16 +62,21 @@ class _SettingsTabState extends State<SettingsTab> {
       loaded: (previous) => current.maybeMap(
         orElse: () => false,
         loaded: (current) =>
-            previous.object is ModificationDecoratorEdited && current.object is ModificationDecoratorNotEdited,
+            previous.object is ModificationDecoratorEdited && current.object is ModificationDecoratorNotEdited ||
+            current.object is ModificationDecoratorCreating,
       ),
     ),
     listener: (context, state) {
       if (state is LoadedObjectState) {
-        _labelController.text = state.object.value.label;
-        _apiNameController.text = state.object.value.apiName;
-        _descriptionController.text = state.object.value.description;
+        if (state.object.isCreating) {
+          _apiNameController.text = state.object.value.apiName;
+        } else {
+          _labelController.text = state.object.value.label;
+          _apiNameController.text = state.object.value.apiName;
+          _descriptionController.text = state.object.value.description;
 
-        context.read<ObjectListBloc>().add(const ObjectListEvent.fetch());
+          context.read<ObjectListBloc>().add(const ObjectListEvent.fetch());
+        }
       }
     },
     builder: (context, state) => Column(
@@ -80,17 +103,10 @@ class _SettingsTabState extends State<SettingsTab> {
                 const SizedBox(width: 10),
                 PlatformOutlinedButton(
                   label: L10n.of('ADMIN_TOOL.PLATFORM.CANCEL'),
-                  onPressed: () => context.read<ObjectBloc>().add(const ObjectEvent.cancelSettingsChanges()),
+                  onPressed: _onCancelPressed(state),
                 ),
                 const SizedBox(width: 10),
-                PlatformFilledButton(
-                  label: L10n.of('ADMIN_TOOL.PLATFORM.SAVE'),
-                  onPressed: state.mapOrNull(
-                    loaded: (state) => state.object.valid
-                        ? () => context.read<ObjectBloc>().add(const ObjectEvent.saveSettings())
-                        : null,
-                  ),
-                ),
+                PlatformFilledButton(label: L10n.of('ADMIN_TOOL.PLATFORM.SAVE'), onPressed: _onSavePressed(state)),
               ],
             ),
           ),

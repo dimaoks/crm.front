@@ -87,10 +87,11 @@ extension ModificationDecoratorPatterns<T,K,R> on ModificationDecorator<T, K, R>
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ModificationDecoratorNotEdited<T, K, R> value)?  notEdited,TResult Function( ModificationDecoratorEdited<T, K, R> value)?  edited,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ModificationDecoratorCreating<T, K, R> value)?  creating,TResult Function( ModificationDecoratorNotEdited<T, K, R> value)?  notEdited,TResult Function( ModificationDecoratorEdited<T, K, R> value)?  edited,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case ModificationDecoratorNotEdited() when notEdited != null:
+case ModificationDecoratorCreating() when creating != null:
+return creating(_that);case ModificationDecoratorNotEdited() when notEdited != null:
 return notEdited(_that);case ModificationDecoratorEdited() when edited != null:
 return edited(_that);case _:
   return orElse();
@@ -110,10 +111,11 @@ return edited(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ModificationDecoratorNotEdited<T, K, R> value)  notEdited,required TResult Function( ModificationDecoratorEdited<T, K, R> value)  edited,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ModificationDecoratorCreating<T, K, R> value)  creating,required TResult Function( ModificationDecoratorNotEdited<T, K, R> value)  notEdited,required TResult Function( ModificationDecoratorEdited<T, K, R> value)  edited,}){
 final _that = this;
 switch (_that) {
-case ModificationDecoratorNotEdited():
+case ModificationDecoratorCreating():
+return creating(_that);case ModificationDecoratorNotEdited():
 return notEdited(_that);case ModificationDecoratorEdited():
 return edited(_that);}
 }
@@ -129,10 +131,11 @@ return edited(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ModificationDecoratorNotEdited<T, K, R> value)?  notEdited,TResult? Function( ModificationDecoratorEdited<T, K, R> value)?  edited,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ModificationDecoratorCreating<T, K, R> value)?  creating,TResult? Function( ModificationDecoratorNotEdited<T, K, R> value)?  notEdited,TResult? Function( ModificationDecoratorEdited<T, K, R> value)?  edited,}){
 final _that = this;
 switch (_that) {
-case ModificationDecoratorNotEdited() when notEdited != null:
+case ModificationDecoratorCreating() when creating != null:
+return creating(_that);case ModificationDecoratorNotEdited() when notEdited != null:
 return notEdited(_that);case ModificationDecoratorEdited() when edited != null:
 return edited(_that);case _:
   return null;
@@ -151,9 +154,10 @@ return edited(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( T value,  Map<K, R>? validationErrors)?  notEdited,TResult Function( T value,  T modifiedValue,  Map<K, R>? validationErrors)?  edited,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( T value,  Map<K, R>? validationErrors)?  creating,TResult Function( T value,  Map<K, R>? validationErrors)?  notEdited,TResult Function( T value,  T modifiedValue,  Map<K, R>? validationErrors)?  edited,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case ModificationDecoratorNotEdited() when notEdited != null:
+case ModificationDecoratorCreating() when creating != null:
+return creating(_that.value,_that.validationErrors);case ModificationDecoratorNotEdited() when notEdited != null:
 return notEdited(_that.value,_that.validationErrors);case ModificationDecoratorEdited() when edited != null:
 return edited(_that.value,_that.modifiedValue,_that.validationErrors);case _:
   return orElse();
@@ -173,9 +177,10 @@ return edited(_that.value,_that.modifiedValue,_that.validationErrors);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( T value,  Map<K, R>? validationErrors)  notEdited,required TResult Function( T value,  T modifiedValue,  Map<K, R>? validationErrors)  edited,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( T value,  Map<K, R>? validationErrors)  creating,required TResult Function( T value,  Map<K, R>? validationErrors)  notEdited,required TResult Function( T value,  T modifiedValue,  Map<K, R>? validationErrors)  edited,}) {final _that = this;
 switch (_that) {
-case ModificationDecoratorNotEdited():
+case ModificationDecoratorCreating():
+return creating(_that.value,_that.validationErrors);case ModificationDecoratorNotEdited():
 return notEdited(_that.value,_that.validationErrors);case ModificationDecoratorEdited():
 return edited(_that.value,_that.modifiedValue,_that.validationErrors);}
 }
@@ -191,15 +196,92 @@ return edited(_that.value,_that.modifiedValue,_that.validationErrors);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( T value,  Map<K, R>? validationErrors)?  notEdited,TResult? Function( T value,  T modifiedValue,  Map<K, R>? validationErrors)?  edited,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( T value,  Map<K, R>? validationErrors)?  creating,TResult? Function( T value,  Map<K, R>? validationErrors)?  notEdited,TResult? Function( T value,  T modifiedValue,  Map<K, R>? validationErrors)?  edited,}) {final _that = this;
 switch (_that) {
-case ModificationDecoratorNotEdited() when notEdited != null:
+case ModificationDecoratorCreating() when creating != null:
+return creating(_that.value,_that.validationErrors);case ModificationDecoratorNotEdited() when notEdited != null:
 return notEdited(_that.value,_that.validationErrors);case ModificationDecoratorEdited() when edited != null:
 return edited(_that.value,_that.modifiedValue,_that.validationErrors);case _:
   return null;
 
 }
 }
+
+}
+
+/// @nodoc
+
+
+class ModificationDecoratorCreating<T,K,R> extends ModificationDecorator<T, K, R> {
+  const ModificationDecoratorCreating({required this.value, final  Map<K, R>? validationErrors}): _validationErrors = validationErrors,super._();
+  
+
+@override final  T value;
+ final  Map<K, R>? _validationErrors;
+@override Map<K, R>? get validationErrors {
+  final value = _validationErrors;
+  if (value == null) return null;
+  if (_validationErrors is EqualUnmodifiableMapView) return _validationErrors;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(value);
+}
+
+
+/// Create a copy of ModificationDecorator
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ModificationDecoratorCreatingCopyWith<T, K, R, ModificationDecoratorCreating<T, K, R>> get copyWith => _$ModificationDecoratorCreatingCopyWithImpl<T, K, R, ModificationDecoratorCreating<T, K, R>>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ModificationDecoratorCreating<T, K, R>&&const DeepCollectionEquality().equals(other.value, value)&&const DeepCollectionEquality().equals(other._validationErrors, _validationErrors));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(value),const DeepCollectionEquality().hash(_validationErrors));
+
+@override
+String toString() {
+  return 'ModificationDecorator<$T, $K, $R>.creating(value: $value, validationErrors: $validationErrors)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ModificationDecoratorCreatingCopyWith<T,K,R,$Res> implements $ModificationDecoratorCopyWith<T, K, R, $Res> {
+  factory $ModificationDecoratorCreatingCopyWith(ModificationDecoratorCreating<T, K, R> value, $Res Function(ModificationDecoratorCreating<T, K, R>) _then) = _$ModificationDecoratorCreatingCopyWithImpl;
+@override @useResult
+$Res call({
+ T value, Map<K, R>? validationErrors
+});
+
+
+
+
+}
+/// @nodoc
+class _$ModificationDecoratorCreatingCopyWithImpl<T,K,R,$Res>
+    implements $ModificationDecoratorCreatingCopyWith<T, K, R, $Res> {
+  _$ModificationDecoratorCreatingCopyWithImpl(this._self, this._then);
+
+  final ModificationDecoratorCreating<T, K, R> _self;
+  final $Res Function(ModificationDecoratorCreating<T, K, R>) _then;
+
+/// Create a copy of ModificationDecorator
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? value = freezed,Object? validationErrors = freezed,}) {
+  return _then(ModificationDecoratorCreating<T, K, R>(
+value: freezed == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as T,validationErrors: freezed == validationErrors ? _self._validationErrors : validationErrors // ignore: cast_nullable_to_non_nullable
+as Map<K, R>?,
+  ));
+}
+
 
 }
 

@@ -5,19 +5,17 @@ import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 
 class AddButton extends StatelessWidget {
-  const AddButton({super.key, required this.onPressed});
+  const AddButton({super.key, required this.onPressed, this.border = const Border()});
 
   final VoidCallback onPressed;
+  final Border border;
 
   @override
   Widget build(BuildContext context) => InkWell(
     borderRadius: BorderRadius.circular(7),
     onTap: onPressed,
     child: Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(7),
-        border: Border.all(color: AppColorLight.pxAction),
-      ),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(7), border: border),
       padding: const EdgeInsets.symmetric(horizontal: 8),
       height: 32,
       child: Row(

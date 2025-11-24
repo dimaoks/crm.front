@@ -163,6 +163,7 @@ class _PlatformPicklistFieldState extends State<PlatformPicklistField> {
                     ),
                   ),
                   AddButton(
+                    border: Border.all(color: AppColorLight.pxAction),
                     onPressed: () {
                       final value = _controller.text.trim();
                       if (value.isNotEmpty) widget.onAddPicklistOption(value);

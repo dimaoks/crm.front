@@ -17,6 +17,9 @@ abstract class ObjectMetadata with _$ObjectMetadata {
     List<FieldMetadata>? fields,
   }) = _ObjectMetadata;
 
+  factory ObjectMetadata.empty() =>
+      const ObjectMetadata(label: '', apiName: '', type: ObjectType.custom, description: '');
+
   factory ObjectMetadata.fromDto(ObjectMetadataDto dto) => ObjectMetadata(
     label: dto.label,
     apiName: dto.apiName,

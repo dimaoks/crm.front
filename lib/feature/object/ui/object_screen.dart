@@ -31,25 +31,35 @@ class ObjectScreen extends StatelessWidget {
                     duration: Durations.short3,
                     child: switch (state) {
                       LoadingObjectState() => const Center(child: CircularProgressIndicator()),
-                      LoadedObjectState(:final object, :final selectedMenuItem, :final selectedField) => Row(
-                        spacing: 16,
-                        children: [
-                          SizedBox(
-                            width: leftColumnWidth,
-                            height: constraints.maxHeight,
-                            child: LeftColumn(object: object.value, selectedMenuItem: selectedMenuItem),
-                          ),
-                          SizedBox(
-                            width: rightColumnWidth,
-                            height: constraints.maxHeight,
-                            child: switch (selectedMenuItem) {
-                              ObjectMenuItem.field => FieldsTab(object: object.value, selectedField: selectedField),
-                              ObjectMenuItem.settings => SettingsTab(object: object),
-                              ObjectMenuItem.ols => const OlsTab(),
-                            },
-                          ),
-                        ],
-                      ),
+                      LoadedObjectState(
+                        :final object,
+                        :final selectedMenuItem,
+                        :final selectedField,
+                        :final allowedMenuItems,
+                      ) =>
+                        Row(
+                          spacing: 16,
+                          children: [
+                            SizedBox(
+                              width: leftColumnWidth,
+                              height: constraints.maxHeight,
+                              child: LeftColumn(
+                                object: object.value,
+                                selectedMenuItem: selectedMenuItem,
+                                allowedMenuItems: allowedMenuItems,
+                              ),
+                            ),
+                            SizedBox(
+                              width: rightColumnWidth,
+                              height: constraints.maxHeight,
+                              child: switch (selectedMenuItem) {
+                                ObjectMenuItem.field => FieldsTab(object: object.value, selectedField: selectedField),
+                                ObjectMenuItem.settings => SettingsTab(object: object),
+                                ObjectMenuItem.ols => const OlsTab(),
+                              },
+                            ),
+                          ],
+                        ),
                       ErrorObjectState(:final message) => Center(child: Text(message)),
                     },
                   ),

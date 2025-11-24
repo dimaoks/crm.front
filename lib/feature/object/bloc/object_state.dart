@@ -14,6 +14,7 @@ sealed class ObjectState with _$ObjectState {
   const factory ObjectState.loaded({
     required ModificationDecorator<ObjectMetadata, ObjectSettingsKeys, bool> object,
     @Default(ObjectMenuItem.field) ObjectMenuItem selectedMenuItem,
+    @Default({...ObjectMenuItem.values}) Set<ObjectMenuItem> allowedMenuItems,
     FieldMetadata? selectedField,
   }) = LoadedObjectState;
 

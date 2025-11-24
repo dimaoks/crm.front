@@ -31,7 +31,7 @@ class ObjectItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TableItem<ObjectListCellType>(
-    onPressed: () => context.go('./${item.apiName}'),
+    onPressed: () => context.go('./object/${item.apiName}'),
     config: [
       TableItemConfig<ObjectListCellType>(width: nameWidth, type: ObjectListCellType.name),
       TableItemConfig<ObjectListCellType>(width: apiNameWidth, type: ObjectListCellType.apiName),

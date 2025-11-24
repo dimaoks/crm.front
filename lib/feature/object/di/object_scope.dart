@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:platform_admin/common/bloc/bloc_effect_listener.dart';
 import 'package:platform_admin/domain/model/modification_decorator.dart';
 import 'package:platform_admin/domain/repository/metadata_repository.dart';
 import 'package:platform_admin/feature/notification/bloc/app_notification_bloc.dart';
 import 'package:platform_admin/feature/object/bloc/object_bloc.dart';
+import 'package:platform_admin/feature/object/bloc/object_effect.dart';
 import 'package:platform_admin/feature/object/bloc/object_event.dart';
 import 'package:platform_admin/feature/object/bloc/object_state.dart';
 import 'package:platform_admin/feature/object/di/object_module.dart';
@@ -56,7 +59,14 @@ class _ObjectScopeState extends State<ObjectScope> {
           widget.valueChanged();
         }
       },
-      child: widget.child,
+      child: BlocEffectListener<ObjectBloc, ObjectEffect, ObjectState>(
+        listener: (context, effect) {
+          if (effect is ObjectCreatedEffect) {
+            context.go('/object/${effect.apiName}');
+          }
+        },
+        child: widget.child,
+      ),
     ),
   );
 }
