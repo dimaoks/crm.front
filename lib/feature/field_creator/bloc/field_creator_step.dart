@@ -50,7 +50,6 @@ sealed class FieldCreatorStep with _$FieldCreatorStep {
     SetFieldLevelSecurity() => true,
     EditSelectedField(:final fieldConfiguration, :final originalFieldConfiguration) =>
       fieldConfiguration.label.isNotEmpty &&
-          fieldConfiguration.permissions.isNotEmpty &&
           (fieldConfiguration.label != originalFieldConfiguration.label ||
               fieldConfiguration.description != originalFieldConfiguration.description ||
               !const DeepCollectionEquality().equals(

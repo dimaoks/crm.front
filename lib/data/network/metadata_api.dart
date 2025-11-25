@@ -27,9 +27,9 @@ final class MetadataApi {
   Future<List<PermissionSetDto>> getPermissionSets() async {
     final response = await _dio.get<Map<String, dynamic>>('/platform/api/v1/schema/permissionsets');
 
-    final dtos = response.data?['data'] as List<dynamic>;
+    final dtos = response.data?['data'] as List<dynamic>?;
 
-    return dtos.cast<Map<String, dynamic>>().map(PermissionSetDto.fromJson).toList();
+    return dtos?.cast<Map<String, dynamic>>().map(PermissionSetDto.fromJson).toList() ?? [];
   }
 
   Future<bool> deleteField({required String objectApiName, required String fieldApiName}) async {
