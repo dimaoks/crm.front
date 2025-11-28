@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
-import 'package:platform_admin/common/ui/platform_text_field.dart';
+import 'package:platform_admin/common/ui/platform_text_field_with_label.dart';
 import 'package:platform_admin/domain/model/field.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
@@ -18,7 +18,7 @@ class TextAreaConfigurationBody extends StatelessWidget {
   Widget build(BuildContext context) => BaseConfigurationBody(
     configuration: configuration,
     additionalFields: [
-      PlatformTextField(
+      PlatformTextFieldWithLabel(
         label: L10n.of('ADMIN_TOOL.PLATFORM.MAX_LENGTH'),
         required: false,
         readOnly: configuration.alreadyCreated,

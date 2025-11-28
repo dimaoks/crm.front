@@ -10,6 +10,7 @@ import 'package:platform_admin/domain/model/field_permission.dart';
 import 'package:platform_admin/domain/model/field_subtype.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
 import 'package:platform_admin/domain/model/picklist_option.dart';
+import 'package:platform_admin/domain/model/sort_order.dart';
 import 'package:platform_admin/domain/repository/metadata_repository.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_state.dart';
@@ -46,6 +47,14 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     on<UpdatePrecisionEvent>(_onUpdatePrecision);
     on<UpdateScaleEvent>(_onUpdateScale);
     on<SearchPermissionSetsEvent>(_onSearchPermissionSets, transformer: debounce(const Duration(milliseconds: 300)));
+    on<ChangedSortOrderPermissionSetsEvent>(
+      _onChangedSortOrderPermissionSets,
+      transformer: debounce(const Duration(milliseconds: 300)),
+    );
+    on<ToggleAllReadPermissionsEvent>(_onToggleAllReadPermissions);
+    on<ToggleAllWritePermissionsEvent>(_onToggleAllWritePermissions);
+    on<ShowOnlyPermissionWithReadAccessEvent>(_onShowOnlyPermissionWithReadAccess);
+    on<ShowOnlyPermissionWithWriteAccessEvent>(_onShowOnlyPermissionWithWriteAccess);
   }
 
   final MetadataRepository _metadataRepository;
@@ -549,8 +558,108 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
 
     final filteredPermissions = state.permissions
         .where((permission) => permission.label.toLowerCase().contains(query))
+        .where((permission) {
+          if (state.showOnlyPermissionWithWriteAccess == true) {
+            final fieldPermission = state.step.fieldConfiguration?.permissions[permission.id];
+            if (fieldPermission?.write != true) return false;
+          } else if (state.showOnlyPermissionWithReadAccess == true) {
+            final fieldPermission = state.step.fieldConfiguration?.permissions[permission.id];
+            if (fieldPermission?.read != true) return false;
+          }
+
+          return true;
+        })
+        .sorted((a, b) {
+          final comparison = a.label.compareTo(b.label);
+          return state.sortOrder == SortOrder.ascending ? comparison : -comparison;
+        })
         .toList();
 
     emit(state.copyWith(filteredPermissions: filteredPermissions));
+  }
+
+  void _onChangedSortOrderPermissionSets(ChangedSortOrderPermissionSetsEvent event, Emitter<FieldCreatorState> emit) {
+    final sortedPermissions = [...state.filteredPermissions];
+
+    sortedPermissions.sort((a, b) {
+      final comparison = a.label.compareTo(b.label);
+      return event.sortOrder == SortOrder.ascending ? comparison : -comparison;
+    });
+
+    emit(state.copyWith(filteredPermissions: sortedPermissions, sortOrder: event.sortOrder));
+  }
+
+  void _onToggleAllReadPermissions(ToggleAllReadPermissionsEvent event, Emitter<FieldCreatorState> emit) {
+    final currentStep = state.step;
+    if (currentStep is! SetFieldLevelSecurity && currentStep is! EditSelectedField) return;
+
+    final fieldConfiguration = currentStep.fieldConfiguration;
+    if (fieldConfiguration == null) return;
+
+    final updatedPermissions = Map<String, FieldPermission>.from(fieldConfiguration.permissions);
+    final permissionIds = state.filteredPermissions.map((e) => e.id).toSet();
+
+    for (final permissionId in permissionIds) {
+      final permission = updatedPermissions[permissionId];
+      if (permission == null) continue;
+
+      final read = event.value;
+      updatedPermissions[permissionId] = permission.copyWith(read: read, write: read ? permission.read : false);
+    }
+
+    emit(
+      state.copyWith(
+        step: currentStep.copyWith(fieldConfiguration: fieldConfiguration.copyWith(permissions: updatedPermissions)),
+      ),
+    );
+  }
+
+  void _onToggleAllWritePermissions(ToggleAllWritePermissionsEvent event, Emitter<FieldCreatorState> emit) {
+    final currentStep = state.step;
+    if (currentStep is! SetFieldLevelSecurity && currentStep is! EditSelectedField) return;
+
+    final fieldConfiguration = currentStep.fieldConfiguration;
+    if (fieldConfiguration == null) return;
+
+    final updatedPermissions = Map<String, FieldPermission>.from(fieldConfiguration.permissions);
+    final permissionIds = state.filteredPermissions.map((e) => e.id).toSet();
+
+    for (final permissionId in permissionIds) {
+      final permission = updatedPermissions[permissionId];
+      if (permission == null) continue;
+
+      final write = event.value;
+      updatedPermissions[permissionId] = permission.copyWith(read: write ? true : permission.read, write: write);
+    }
+
+    emit(
+      state.copyWith(
+        step: currentStep.copyWith(fieldConfiguration: fieldConfiguration.copyWith(permissions: updatedPermissions)),
+      ),
+    );
+  }
+
+  void _onShowOnlyPermissionWithReadAccess(
+    ShowOnlyPermissionWithReadAccessEvent event,
+    Emitter<FieldCreatorState> emit,
+  ) {
+    final filteredPermissions = state.filteredPermissions.where((permission) {
+      final fieldPermission = state.step.fieldConfiguration?.permissions[permission.id];
+      return fieldPermission?.read == true;
+    }).toList();
+
+    emit(state.copyWith(filteredPermissions: filteredPermissions, showOnlyPermissionWithReadAccess: event.value));
+  }
+
+  void _onShowOnlyPermissionWithWriteAccess(
+    ShowOnlyPermissionWithWriteAccessEvent event,
+    Emitter<FieldCreatorState> emit,
+  ) {
+    final filteredPermissions = state.filteredPermissions.where((permission) {
+      final fieldPermission = state.step.fieldConfiguration?.permissions[permission.id];
+      return fieldPermission?.write == true;
+    }).toList();
+
+    emit(state.copyWith(filteredPermissions: filteredPermissions, showOnlyPermissionWithWriteAccess: event.value));
   }
 }

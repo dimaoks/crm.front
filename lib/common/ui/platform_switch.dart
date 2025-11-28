@@ -4,28 +4,24 @@ import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 
 class PlatformSwitch extends StatelessWidget {
-  const PlatformSwitch({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.onChanged,
-    required this.hint,
-  });
+  const PlatformSwitch({super.key, this.label, required this.value, required this.onChanged, required this.hint});
 
-  final String label;
+  final String? label;
   final bool value;
   final ValueChanged<bool?>? onChanged;
   final String hint;
 
   @override
   Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
+    // crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
     spacing: 6,
     children: [
-      Padding(
-        padding: const EdgeInsets.only(left: 8),
-        child: Text(label, style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray2)),
-      ),
+      if (label != null)
+        Padding(
+          padding: const EdgeInsets.only(left: 8),
+          child: Text(label ?? '', style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray2)),
+        ),
       Row(
         spacing: 16,
         children: [

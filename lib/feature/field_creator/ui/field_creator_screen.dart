@@ -51,7 +51,8 @@ class FieldCreatorScreen extends StatelessWidget {
             current.step.fieldConfiguration?.permissions.values.toList(),
           ) ||
           !const DeepCollectionEquality().equals(previous.filteredPermissions, current.filteredPermissions) ||
-          previous.step.valid != current.step.valid,
+          previous.step.valid != current.step.valid ||
+          previous.sortOrder != current.sortOrder,
       builder: (context, state) {
         final fieldConfiguration = state.step.fieldConfiguration;
 
@@ -217,7 +218,17 @@ class FieldCreatorScreen extends StatelessWidget {
                             ),
                             Column(
                               children: [
-                                const PermissionSetsHeader(),
+                                PermissionSetsHeader(
+                                  sortOrder: state.sortOrder,
+                                  allReadSelected: state.filteredPermissions.every(
+                                    (permission) =>
+                                        state.step.fieldConfiguration?.permissions[permission.id]?.read == true,
+                                  ),
+                                  allWriteSelected: state.filteredPermissions.every(
+                                    (permission) =>
+                                        state.step.fieldConfiguration?.permissions[permission.id]?.write == true,
+                                  ),
+                                ),
                                 const SizedBox(height: 4),
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.stretch,

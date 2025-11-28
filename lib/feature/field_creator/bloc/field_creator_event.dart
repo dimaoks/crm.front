@@ -7,6 +7,7 @@ import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/model/on_delete_action.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
 import 'package:platform_admin/domain/model/picklist_option.dart';
+import 'package:platform_admin/domain/model/sort_order.dart';
 
 part 'field_creator_event.freezed.dart';
 
@@ -67,4 +68,16 @@ sealed class FieldCreatorEvent with _$FieldCreatorEvent {
   const factory FieldCreatorEvent.updateScale({required String scale}) = UpdateScaleEvent;
 
   const factory FieldCreatorEvent.searchPermissionSets(String query) = SearchPermissionSetsEvent;
+
+  const factory FieldCreatorEvent.changedSortOrderPermissionSets(SortOrder sortOrder) =
+      ChangedSortOrderPermissionSetsEvent;
+
+  const factory FieldCreatorEvent.toggleAllReadPermissions(bool value) = ToggleAllReadPermissionsEvent;
+
+  const factory FieldCreatorEvent.toggleAllWritePermissions(bool value) = ToggleAllWritePermissionsEvent;
+
+  const factory FieldCreatorEvent.showOnlyPermissionWithReadAccess(bool value) = ShowOnlyPermissionWithReadAccessEvent;
+
+  const factory FieldCreatorEvent.showOnlyPermissionWithWriteAccess(bool value) =
+      ShowOnlyPermissionWithWriteAccessEvent;
 }

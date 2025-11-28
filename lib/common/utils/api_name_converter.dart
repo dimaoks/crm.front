@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 final class ApiNameConverter {
-  static const int _maxApiNameLength = 63;
+  static const int _maxApiNameLength = 50;
 
   static String labelToApiName(String label, {String prefix = 'f_', String suffix = '__c'}) {
     String text = transliterate(label);
@@ -19,7 +19,7 @@ final class ApiNameConverter {
     }
 
     if (text.length > (_maxApiNameLength - suffix.length)) {
-      final base = text.substring(0, 50);
+      final base = text.substring(0, 37);
       final hash = shortHash(label);
 
       text = '${base}_$hash';

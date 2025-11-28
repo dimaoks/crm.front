@@ -1,11 +1,17 @@
 import 'dart:math';
 
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/common/ui/bool_table_header.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
-import 'package:platform_admin/common/ui/platform_search_text_field.dart';
+import 'package:platform_admin/common/ui/string_table_header.dart';
+import 'package:platform_admin/common/ui/table_header.dart';
+import 'package:platform_admin/domain/model/sort_order.dart';
+import 'package:platform_admin/domain/model/table_item_config.dart';
 import 'package:platform_admin/feature/object/data/object_access_tab.dart';
 import 'package:platform_admin/feature/object/data/ols_cell_type.dart';
 import 'package:platform_admin/feature/object/data/ols_mock.dart';
@@ -350,16 +356,52 @@ class _OlsTabState extends State<OlsTab> {
     ),
   ];
 
-  late List<OlsMock> searchedResult = (_selectedAccessTab == ObjectAccessTab.roles ? _rolesMock : _usersMock)
+  late List<OlsMock> searchedResult = getSearchedResult();
+
+  String _search = '';
+  SortOrder _sortOrder = SortOrder.ascending;
+  bool _hideInactive = false;
+  final Map<OlsCellType, bool?> _columnFilters = {};
+
+  final ValueNotifier<double> _scrollPosition = ValueNotifier(0);
+
+  List<OlsMock> getSearchedResult() => (_selectedAccessTab == ObjectAccessTab.roles ? _rolesMock : _usersMock)
       .where(
         (mock) =>
             (mock.name.split(' ')).any((part) => part.toLowerCase().contains(_search.toLowerCase())) ||
             mock.name.toLowerCase().contains(_search.toLowerCase()),
       )
-      .toList();
+      .where(
+        (mock) => _selectedAccessTab == ObjectAccessTab.users && _hideInactive
+            ? mock.create || mock.read || mock.update || mock.delete || mock.viewAll || mock.modifyAll
+            : true,
+      )
+      .where((mock) {
+        for (final filter in _columnFilters.entries) {
+          final cellType = filter.key;
+          final filterValue = filter.value;
 
-  String _search = '';
-  final ValueNotifier<double> _scrollPosition = ValueNotifier(0);
+          if (filterValue != null) {
+            final cellValue = switch (cellType) {
+              OlsCellType.create => mock.create,
+              OlsCellType.read => mock.read,
+              OlsCellType.update => mock.update,
+              OlsCellType.delete => mock.delete,
+              OlsCellType.viewAll => mock.viewAll,
+              OlsCellType.modifyAll => mock.modifyAll,
+              OlsCellType.name => null,
+            };
+
+            if (cellValue != filterValue) {
+              return false;
+            }
+          }
+        }
+
+        return true;
+      })
+      .sorted((a, b) => _sortOrder == SortOrder.ascending ? a.name.compareTo(b.name) : b.name.compareTo(a.name))
+      .toList();
 
   @override
   void dispose() {
@@ -438,16 +480,9 @@ class _OlsTabState extends State<OlsTab> {
                         selected: _selectedAccessTab == ObjectAccessTab.roles,
                         onPressed: () => setState(() {
                           _selectedAccessTab = ObjectAccessTab.roles;
+                          _search = '';
 
-                          searchedResult = _rolesMock
-                              .where(
-                                (mock) =>
-                                    (mock.name.split(
-                                      ' ',
-                                    )).any((part) => part.toLowerCase().contains(_search.toLowerCase())) ||
-                                    mock.name.toLowerCase().contains(_search.toLowerCase()),
-                              )
-                              .toList();
+                          searchedResult = getSearchedResult();
                         }),
                       ),
                       _ObjectAccessTab(
@@ -456,44 +491,295 @@ class _OlsTabState extends State<OlsTab> {
                         selected: _selectedAccessTab == ObjectAccessTab.users,
                         onPressed: () => setState(() {
                           _selectedAccessTab = ObjectAccessTab.users;
+                          _search = '';
 
-                          searchedResult = _usersMock
-                              .where(
-                                (mock) =>
-                                    (mock.name.split(
-                                      ' ',
-                                    )).any((part) => part.toLowerCase().contains(_search.toLowerCase())) ||
-                                    mock.name.toLowerCase().contains(_search.toLowerCase()),
-                              )
-                              .toList();
+                          searchedResult = getSearchedResult();
                         }),
                       ),
                     ],
                   ),
                 ),
-                Expanded(
-                  child: PlatformSearchTextField(
-                    onChanged: (value) => setState(() {
-                      _search = value;
+                if (_selectedAccessTab == ObjectAccessTab.users)
+                  Row(
+                    spacing: 4,
+                    children: [
+                      SizedBox(
+                        height: 32,
+                        child: FittedBox(
+                          child: Switch(
+                            value: _hideInactive,
+                            onChanged: (_) {
+                              setState(() {
+                                _hideInactive = !_hideInactive;
+                                searchedResult = getSearchedResult();
+                              });
+                            },
+                            thumbColor: WidgetStateProperty.resolveWith((states) {
+                              if (states.contains(WidgetState.disabled)) return AppColorLight.pxDisabled;
+                              if (states.contains(WidgetState.selected)) return AppColorLight.pxAction;
 
-                      searchedResult = (_selectedAccessTab == ObjectAccessTab.roles ? _rolesMock : _usersMock)
-                          .where(
-                            (mock) =>
-                                (mock.name.split(
-                                  ' ',
-                                )).any((part) => part.toLowerCase().contains(_search.toLowerCase())) ||
-                                mock.name.toLowerCase().contains(_search.toLowerCase()),
-                          )
-                          .toList();
-                    }),
-                    fillColor: AppColorLight.foregroundWhite,
-                    filled: true,
-                    // onChanged: (value) =>
-                    //     context.read<FieldCreatorBloc>().add(FieldCreatorEvent.searchPermissionSets(value)),
+                              return AppColorLight.gray2;
+                            }),
+                            trackColor: WidgetStateColor.resolveWith((states) {
+                              if (states.contains(WidgetState.disabled)) return Colors.white;
+                              if (states.contains(WidgetState.selected)) return const Color(0x33006DFF);
+
+                              return AppColorLight.pxShadedBackground;
+                            }),
+                            trackOutlineWidth: WidgetStateProperty.all(1),
+                            trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+                              if (states.contains(WidgetState.disabled)) return AppColorLight.pxDisabled;
+                              if (states.contains(WidgetState.selected)) return const Color(0x66006DFF);
+
+                              return const Color(0x66828282);
+                            }),
+                          ),
+                        ),
+                      ),
+                      Text(
+                        L10n.of('ADMIN_TOOL.PLATFORM.HIDE_INACTIVE'),
+                        style: GoogleFonts.ibmPlexSans(
+                          color: AppColorLight.gray1,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
               ],
             ),
+          ),
+          TableHeader<OlsCellType>(
+            withSeparators: false,
+            decoration: const BoxDecoration(
+              color: Color(0xFFF9FAFB),
+              borderRadius: BorderRadius.only(topLeft: Radius.circular(4), topRight: Radius.circular(4)),
+              border: Border(bottom: BorderSide(color: AppColorLight.gray5)),
+            ),
+            height: null,
+            headers: [
+              TableItemConfig<OlsCellType>(width: calculatedColumnWidth, type: OlsCellType.name),
+              const TableItemConfig<OlsCellType>(width: 140, type: OlsCellType.create),
+              const TableItemConfig<OlsCellType>(width: 140, type: OlsCellType.read),
+              const TableItemConfig<OlsCellType>(width: 140, type: OlsCellType.update),
+              const TableItemConfig<OlsCellType>(width: 140, type: OlsCellType.delete),
+              const TableItemConfig<OlsCellType>(width: 140, type: OlsCellType.viewAll),
+              const TableItemConfig<OlsCellType>(width: 140, type: OlsCellType.modifyAll),
+            ],
+            cellBuilder: (type) => switch (type) {
+              OlsCellType.name => StringTableHeader(
+                width: calculatedColumnWidth,
+                title: L10n.of('ADMIN_TOOL.PLATFORM.NAME'),
+                sortOrder: _sortOrder,
+                onSearchChanged: (value) => setState(() {
+                  _search = value;
+
+                  searchedResult = getSearchedResult();
+                }),
+                onSortChanged: (newOrder) => setState(() {
+                  _sortOrder = newOrder;
+                  searchedResult = getSearchedResult();
+                }),
+              ),
+              OlsCellType.create => BoolTableHeader(
+                width: 140,
+                title: L10n.of('ADMIN_TOOL.PLATFORM.CREATE'),
+                onFilterChanged: (value) {
+                  setState(() {
+                    if (value == null) {
+                      _columnFilters.remove(OlsCellType.create);
+                    } else {
+                      _columnFilters[OlsCellType.create] = value;
+                    }
+
+                    searchedResult = getSearchedResult();
+                  });
+                },
+                value: searchedResult.every((item) => item.create),
+                onChanged: _selectedAccessTab == ObjectAccessTab.roles
+                    ? (value) {
+                        setState(() {
+                          final updatedItems = _rolesMock
+                              .map((mock) => mock.copyWith(create: value, read: value == true ? mock.read : false))
+                              .toList();
+
+                          _rolesMock = updatedItems;
+                          searchedResult = getSearchedResult();
+                        });
+                      }
+                    : null,
+              ),
+              OlsCellType.read => BoolTableHeader(
+                width: 140,
+                title: L10n.of('ADMIN_TOOL.PLATFORM.READ'),
+                onFilterChanged: (value) {
+                  setState(() {
+                    if (value == null) {
+                      _columnFilters.remove(OlsCellType.read);
+                    } else {
+                      _columnFilters[OlsCellType.read] = value;
+                    }
+
+                    searchedResult = getSearchedResult();
+                  });
+                },
+                value: searchedResult.every((item) => item.read),
+                onChanged: _selectedAccessTab == ObjectAccessTab.roles
+                    ? (value) {
+                        setState(() {
+                          final updatedItems = _rolesMock
+                              .map(
+                                (mock) => mock.copyWith(
+                                  read: value,
+                                  create: value ? mock.create : false,
+                                  update: value ? mock.update : false,
+                                  delete: value ? mock.delete : false,
+                                ),
+                              )
+                              .toList();
+
+                          _rolesMock = updatedItems;
+                          searchedResult = getSearchedResult();
+                        });
+                      }
+                    : null,
+              ),
+              OlsCellType.update => BoolTableHeader(
+                width: 140,
+                title: L10n.of('ADMIN_TOOL.PLATFORM.UPDATE'),
+                onFilterChanged: (value) {
+                  setState(() {
+                    if (value == null) {
+                      _columnFilters.remove(OlsCellType.update);
+                    } else {
+                      _columnFilters[OlsCellType.update] = value;
+                    }
+
+                    searchedResult = getSearchedResult();
+                  });
+                },
+                value: searchedResult.every((item) => item.update),
+                onChanged: _selectedAccessTab == ObjectAccessTab.roles
+                    ? (value) {
+                        setState(() {
+                          final updatedItems = _rolesMock
+                              .map((mock) => mock.copyWith(update: value, read: mock.read || value == true))
+                              .toList();
+
+                          _rolesMock = updatedItems;
+                          searchedResult = getSearchedResult();
+                        });
+                      }
+                    : null,
+              ),
+              OlsCellType.delete => BoolTableHeader(
+                width: 140,
+                title: L10n.of('ADMIN_TOOL.PLATFORM.DELETE'),
+                onFilterChanged: (value) {
+                  setState(() {
+                    if (value == null) {
+                      _columnFilters.remove(OlsCellType.delete);
+                    } else {
+                      _columnFilters[OlsCellType.delete] = value;
+                    }
+
+                    searchedResult = getSearchedResult();
+                  });
+                },
+                value: searchedResult.every((item) => item.delete),
+                onChanged: _selectedAccessTab == ObjectAccessTab.roles
+                    ? (value) {
+                        setState(() {
+                          final updatedItems = _rolesMock
+                              .map((mock) => mock.copyWith(delete: value, read: mock.read || value))
+                              .toList();
+
+                          _rolesMock = updatedItems;
+                          searchedResult = getSearchedResult();
+                        });
+                      }
+                    : null,
+              ),
+              OlsCellType.viewAll => BoolTableHeader(
+                width: 140,
+                title: L10n.of('ADMIN_TOOL.PLATFORM.VIEW_ALL'),
+                onFilterChanged: (value) {
+                  setState(() {
+                    if (value == null) {
+                      _columnFilters.remove(OlsCellType.viewAll);
+                    } else {
+                      _columnFilters[OlsCellType.viewAll] = value;
+                    }
+
+                    searchedResult = getSearchedResult();
+                  });
+                },
+                value: searchedResult.every((item) => item.viewAll),
+                onChanged: _selectedAccessTab == ObjectAccessTab.roles
+                    ? (value) {
+                        setState(() {
+                          final updatedItems = _rolesMock
+                              .map(
+                                (mock) => value
+                                    ? mock.copyWith(
+                                        create: false,
+                                        update: false,
+                                        delete: false,
+                                        read: true,
+                                        viewAll: true,
+                                        modifyAll: false,
+                                      )
+                                    : mock.copyWith(viewAll: false),
+                              )
+                              .toList();
+
+                          _rolesMock = updatedItems;
+                          searchedResult = getSearchedResult();
+                        });
+                      }
+                    : null,
+              ),
+              OlsCellType.modifyAll => BoolTableHeader(
+                width: 140,
+                title: L10n.of('ADMIN_TOOL.PLATFORM.MODIFY_ALL'),
+                onFilterChanged: (value) {
+                  setState(() {
+                    if (value == null) {
+                      _columnFilters.remove(OlsCellType.modifyAll);
+                    } else {
+                      _columnFilters[OlsCellType.modifyAll] = value;
+                    }
+
+                    searchedResult = getSearchedResult();
+                  });
+                },
+                value: searchedResult.every((item) => item.modifyAll),
+                onChanged: _selectedAccessTab == ObjectAccessTab.roles
+                    ? (value) {
+                        setState(() {
+                          final updatedItems = _rolesMock
+                              .map(
+                                (mock) => value == true
+                                    ? mock.copyWith(
+                                        create: true,
+                                        update: true,
+                                        delete: true,
+                                        read: true,
+                                        modifyAll: true,
+                                        viewAll: false,
+                                      )
+                                    : mock.copyWith(modifyAll: false),
+                              )
+                              .toList();
+
+                          _rolesMock = updatedItems;
+                          searchedResult = getSearchedResult();
+                        });
+                      }
+                    : null,
+              ),
+            },
+            scrollPosition: _scrollPosition,
           ),
 
           Expanded(
@@ -501,7 +787,6 @@ class _OlsTabState extends State<OlsTab> {
               clipBehavior: Clip.hardEdge,
               decoration: BoxDecoration(
                 color: AppColorLight.foregroundWhite,
-                // boxShadow: const [BoxShadow(color: Color(0x1A020242), blurRadius: 48, offset: Offset(0, 4))],
                 borderRadius: BorderRadius.circular(4),
                 border: Border.all(color: AppColorLight.foregroundWhite),
               ),
@@ -575,15 +860,7 @@ class _OlsTabState extends State<OlsTab> {
                               _usersMock = updatedItems;
                             }
 
-                            searchedResult = updatedItems
-                                .where(
-                                  (mock) =>
-                                      (mock.name.split(
-                                        ' ',
-                                      )).any((part) => part.toLowerCase().contains(_search.toLowerCase())) ||
-                                      mock.name.toLowerCase().contains(_search.toLowerCase()),
-                                )
-                                .toList();
+                            searchedResult = getSearchedResult();
                           });
                         },
                       ),
@@ -598,6 +875,22 @@ class _OlsTabState extends State<OlsTab> {
         ],
       );
     },
+  );
+}
+
+class _Header extends StatelessWidget {
+  const _Header({required this.width, required this.title});
+
+  final double width;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: width,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Text(title, style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1)),
+    ),
   );
 }
 

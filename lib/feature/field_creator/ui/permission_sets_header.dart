@@ -1,73 +1,66 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
-import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/common/ui/bool_table_header.dart';
+import 'package:platform_admin/common/ui/string_table_header.dart';
+import 'package:platform_admin/domain/model/sort_order.dart';
+import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
+import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
 
 class PermissionSetsHeader extends StatelessWidget {
-  const PermissionSetsHeader({super.key});
+  const PermissionSetsHeader({
+    super.key,
+    required this.sortOrder,
+    required this.allReadSelected,
+    required this.allWriteSelected,
+  });
+
+  final SortOrder sortOrder;
+  final bool allReadSelected;
+  final bool allWriteSelected;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(color: AppColorLight.pxBackground, borderRadius: BorderRadius.circular(4)),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-      child: Row(
-        spacing: 4,
-        children: [
-          Expanded(
-            child: Text(
-              L10n.of('ADMIN_TOOL.PLATFORM.ROLE'),
-              style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
-            ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final calculatedWidth = constraints.maxWidth - 150 * 2 - 12 * 2;
+
+      return DecoratedBox(
+        decoration: BoxDecoration(color: AppColorLight.pxBackground, borderRadius: BorderRadius.circular(4)),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+          child: Row(
+            spacing: 4,
+            children: [
+              StringTableHeader(
+                title: L10n.of('ADMIN_TOOL.PLATFORM.ROLE'),
+                width: calculatedWidth,
+                sortOrder: sortOrder,
+                onSearchChanged: (value) =>
+                    context.read<FieldCreatorBloc>().add(FieldCreatorEvent.searchPermissionSets(value)),
+                onSortChanged: (order) =>
+                    context.read<FieldCreatorBloc>().add(FieldCreatorEvent.changedSortOrderPermissionSets(order)),
+              ),
+              BoolTableHeader(
+                title: L10n.of('ADMIN_TOOL.PLATFORM.READ'),
+                width: 150,
+                value: allReadSelected,
+                onChanged: (value) =>
+                    context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleAllReadPermissions(value)),
+                onFilterChanged: (value) {},
+              ),
+              BoolTableHeader(
+                title: L10n.of('ADMIN_TOOL.PLATFORM.CREATE'),
+                width: 150,
+                value: allWriteSelected,
+                onChanged: (value) =>
+                    context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleAllWritePermissions(value)),
+                onFilterChanged: (value) {},
+              ),
+            ],
           ),
-          SizedBox(
-            width: 150,
-            child: Row(
-              children: [
-                Checkbox(
-                  value: null,
-                  onChanged: null,
-                  tristate: true,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  visualDensity: VisualDensity.compact,
-                  fillColor: WidgetStateProperty.all(AppColorLight.gray3),
-                ),
-                Expanded(
-                  child: Text(
-                    L10n.of('ADMIN_TOOL.PLATFORM.READ'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(
-            width: 150,
-            child: Row(
-              children: [
-                Checkbox(
-                  value: null,
-                  onChanged: null,
-                  tristate: true,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  visualDensity: VisualDensity.compact,
-                  fillColor: WidgetStateProperty.all(AppColorLight.gray3),
-                ),
-                Expanded(
-                  child: Text(
-                    L10n.of('ADMIN_TOOL.PLATFORM.WRITE'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
+        ),
+      );
+    },
   );
 }

@@ -6,7 +6,7 @@ import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_filled_button.dart';
 import 'package:platform_admin/common/ui/platform_outlined_button.dart';
-import 'package:platform_admin/common/ui/platform_text_field.dart';
+import 'package:platform_admin/common/ui/platform_text_field_with_label.dart';
 import 'package:platform_admin/domain/model/modification_decorator.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/feature/object/bloc/object_bloc.dart';
@@ -123,7 +123,7 @@ class _SettingsTabState extends State<SettingsTab> {
           child: Column(
             spacing: 16,
             children: [
-              PlatformTextField(
+              PlatformTextFieldWithLabel(
                 label: L10n.of('ADMIN_TOOL.PLATFORM.LABEL'),
                 required: true,
                 maxLength: 60,
@@ -135,7 +135,7 @@ class _SettingsTabState extends State<SettingsTab> {
                 ),
                 onChanged: (value) => context.read<ObjectBloc>().add(ObjectEvent.updateLabel(label: value)),
               ),
-              PlatformTextField(
+              PlatformTextFieldWithLabel(
                 label: L10n.of('ADMIN_TOOL.PLATFORM.API_NAME'),
                 notificationMessage: L10n.of('ADMIN_TOOL.PLATFORM.API_NAME_COPIED'),
                 required: false,
@@ -143,7 +143,7 @@ class _SettingsTabState extends State<SettingsTab> {
                 readOnly: true,
                 controller: _apiNameController,
               ),
-              PlatformTextField(
+              PlatformTextFieldWithLabel(
                 label: L10n.of('ADMIN_TOOL.PLATFORM.DESCRIPTION'),
                 minLines: 4,
                 maxLines: 16,

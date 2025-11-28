@@ -55,7 +55,7 @@ extension FieldCreatorEventPatterns on FieldCreatorEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchFieldCreatorEvent value)?  fetch,TResult Function( EditFieldCreatorEvent value)?  edit,TResult Function( SelectFieldTypeEvent value)?  selectFieldType,TResult Function( EditFieldConfigurationEvent value)?  editFieldConfiguration,TResult Function( EditSelectedFieldEvent value)?  editSelectedField,TResult Function( GoToSecurityEvent value)?  goToSecurity,TResult Function( UpdateLabelEvent value)?  updateLabel,TResult Function( UpdateDescriptionEvent value)?  updateDescription,TResult Function( ToggleFieldRequiredEvent value)?  toggleFieldRequired,TResult Function( ToggleDefaultValueEvent value)?  toggleDefaultValue,TResult Function( ToggleUniqueEvent value)?  toggleUnique,TResult Function( UpdateMaxLengthEvent value)?  updateMaxLength,TResult Function( UpdateMinValueEvent value)?  updateMinValue,TResult Function( ToggleReadPermissionEvent value)?  toggleReadPermission,TResult Function( ToggleWritePermissionEvent value)?  toggleWritePermission,TResult Function( FetchTargetObjectsEvent value)?  fetchTargetObjects,TResult Function( UpdateTargetObjectEvent value)?  updateTargetObject,TResult Function( UpdateOnDeleteActionEvent value)?  updateOnDeleteAction,TResult Function( FetchPicklistsEvent value)?  fetchPicklists,TResult Function( UpdatePicklistEvent value)?  updatePicklist,TResult Function( AddPicklistOptionEvent value)?  addPicklistOption,TResult Function( RemovePicklistOptionEvent value)?  removePicklistOption,TResult Function( UpdateDisplayFormatEvent value)?  updateDisplayFormat,TResult Function( UpdateCurrencyCodeEvent value)?  updateCurrencyCode,TResult Function( UpdatePrecisionEvent value)?  updatePrecision,TResult Function( UpdateScaleEvent value)?  updateScale,TResult Function( SearchPermissionSetsEvent value)?  searchPermissionSets,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchFieldCreatorEvent value)?  fetch,TResult Function( EditFieldCreatorEvent value)?  edit,TResult Function( SelectFieldTypeEvent value)?  selectFieldType,TResult Function( EditFieldConfigurationEvent value)?  editFieldConfiguration,TResult Function( EditSelectedFieldEvent value)?  editSelectedField,TResult Function( GoToSecurityEvent value)?  goToSecurity,TResult Function( UpdateLabelEvent value)?  updateLabel,TResult Function( UpdateDescriptionEvent value)?  updateDescription,TResult Function( ToggleFieldRequiredEvent value)?  toggleFieldRequired,TResult Function( ToggleDefaultValueEvent value)?  toggleDefaultValue,TResult Function( ToggleUniqueEvent value)?  toggleUnique,TResult Function( UpdateMaxLengthEvent value)?  updateMaxLength,TResult Function( UpdateMinValueEvent value)?  updateMinValue,TResult Function( ToggleReadPermissionEvent value)?  toggleReadPermission,TResult Function( ToggleWritePermissionEvent value)?  toggleWritePermission,TResult Function( FetchTargetObjectsEvent value)?  fetchTargetObjects,TResult Function( UpdateTargetObjectEvent value)?  updateTargetObject,TResult Function( UpdateOnDeleteActionEvent value)?  updateOnDeleteAction,TResult Function( FetchPicklistsEvent value)?  fetchPicklists,TResult Function( UpdatePicklistEvent value)?  updatePicklist,TResult Function( AddPicklistOptionEvent value)?  addPicklistOption,TResult Function( RemovePicklistOptionEvent value)?  removePicklistOption,TResult Function( UpdateDisplayFormatEvent value)?  updateDisplayFormat,TResult Function( UpdateCurrencyCodeEvent value)?  updateCurrencyCode,TResult Function( UpdatePrecisionEvent value)?  updatePrecision,TResult Function( UpdateScaleEvent value)?  updateScale,TResult Function( SearchPermissionSetsEvent value)?  searchPermissionSets,TResult Function( ChangedSortOrderPermissionSetsEvent value)?  changedSortOrderPermissionSets,TResult Function( ToggleAllReadPermissionsEvent value)?  toggleAllReadPermissions,TResult Function( ToggleAllWritePermissionsEvent value)?  toggleAllWritePermissions,TResult Function( ShowOnlyPermissionWithReadAccessEvent value)?  showOnlyPermissionWithReadAccess,TResult Function( ShowOnlyPermissionWithWriteAccessEvent value)?  showOnlyPermissionWithWriteAccess,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent() when fetch != null:
@@ -85,7 +85,12 @@ return updateDisplayFormat(_that);case UpdateCurrencyCodeEvent() when updateCurr
 return updateCurrencyCode(_that);case UpdatePrecisionEvent() when updatePrecision != null:
 return updatePrecision(_that);case UpdateScaleEvent() when updateScale != null:
 return updateScale(_that);case SearchPermissionSetsEvent() when searchPermissionSets != null:
-return searchPermissionSets(_that);case _:
+return searchPermissionSets(_that);case ChangedSortOrderPermissionSetsEvent() when changedSortOrderPermissionSets != null:
+return changedSortOrderPermissionSets(_that);case ToggleAllReadPermissionsEvent() when toggleAllReadPermissions != null:
+return toggleAllReadPermissions(_that);case ToggleAllWritePermissionsEvent() when toggleAllWritePermissions != null:
+return toggleAllWritePermissions(_that);case ShowOnlyPermissionWithReadAccessEvent() when showOnlyPermissionWithReadAccess != null:
+return showOnlyPermissionWithReadAccess(_that);case ShowOnlyPermissionWithWriteAccessEvent() when showOnlyPermissionWithWriteAccess != null:
+return showOnlyPermissionWithWriteAccess(_that);case _:
   return orElse();
 
 }
@@ -103,7 +108,7 @@ return searchPermissionSets(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchFieldCreatorEvent value)  fetch,required TResult Function( EditFieldCreatorEvent value)  edit,required TResult Function( SelectFieldTypeEvent value)  selectFieldType,required TResult Function( EditFieldConfigurationEvent value)  editFieldConfiguration,required TResult Function( EditSelectedFieldEvent value)  editSelectedField,required TResult Function( GoToSecurityEvent value)  goToSecurity,required TResult Function( UpdateLabelEvent value)  updateLabel,required TResult Function( UpdateDescriptionEvent value)  updateDescription,required TResult Function( ToggleFieldRequiredEvent value)  toggleFieldRequired,required TResult Function( ToggleDefaultValueEvent value)  toggleDefaultValue,required TResult Function( ToggleUniqueEvent value)  toggleUnique,required TResult Function( UpdateMaxLengthEvent value)  updateMaxLength,required TResult Function( UpdateMinValueEvent value)  updateMinValue,required TResult Function( ToggleReadPermissionEvent value)  toggleReadPermission,required TResult Function( ToggleWritePermissionEvent value)  toggleWritePermission,required TResult Function( FetchTargetObjectsEvent value)  fetchTargetObjects,required TResult Function( UpdateTargetObjectEvent value)  updateTargetObject,required TResult Function( UpdateOnDeleteActionEvent value)  updateOnDeleteAction,required TResult Function( FetchPicklistsEvent value)  fetchPicklists,required TResult Function( UpdatePicklistEvent value)  updatePicklist,required TResult Function( AddPicklistOptionEvent value)  addPicklistOption,required TResult Function( RemovePicklistOptionEvent value)  removePicklistOption,required TResult Function( UpdateDisplayFormatEvent value)  updateDisplayFormat,required TResult Function( UpdateCurrencyCodeEvent value)  updateCurrencyCode,required TResult Function( UpdatePrecisionEvent value)  updatePrecision,required TResult Function( UpdateScaleEvent value)  updateScale,required TResult Function( SearchPermissionSetsEvent value)  searchPermissionSets,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchFieldCreatorEvent value)  fetch,required TResult Function( EditFieldCreatorEvent value)  edit,required TResult Function( SelectFieldTypeEvent value)  selectFieldType,required TResult Function( EditFieldConfigurationEvent value)  editFieldConfiguration,required TResult Function( EditSelectedFieldEvent value)  editSelectedField,required TResult Function( GoToSecurityEvent value)  goToSecurity,required TResult Function( UpdateLabelEvent value)  updateLabel,required TResult Function( UpdateDescriptionEvent value)  updateDescription,required TResult Function( ToggleFieldRequiredEvent value)  toggleFieldRequired,required TResult Function( ToggleDefaultValueEvent value)  toggleDefaultValue,required TResult Function( ToggleUniqueEvent value)  toggleUnique,required TResult Function( UpdateMaxLengthEvent value)  updateMaxLength,required TResult Function( UpdateMinValueEvent value)  updateMinValue,required TResult Function( ToggleReadPermissionEvent value)  toggleReadPermission,required TResult Function( ToggleWritePermissionEvent value)  toggleWritePermission,required TResult Function( FetchTargetObjectsEvent value)  fetchTargetObjects,required TResult Function( UpdateTargetObjectEvent value)  updateTargetObject,required TResult Function( UpdateOnDeleteActionEvent value)  updateOnDeleteAction,required TResult Function( FetchPicklistsEvent value)  fetchPicklists,required TResult Function( UpdatePicklistEvent value)  updatePicklist,required TResult Function( AddPicklistOptionEvent value)  addPicklistOption,required TResult Function( RemovePicklistOptionEvent value)  removePicklistOption,required TResult Function( UpdateDisplayFormatEvent value)  updateDisplayFormat,required TResult Function( UpdateCurrencyCodeEvent value)  updateCurrencyCode,required TResult Function( UpdatePrecisionEvent value)  updatePrecision,required TResult Function( UpdateScaleEvent value)  updateScale,required TResult Function( SearchPermissionSetsEvent value)  searchPermissionSets,required TResult Function( ChangedSortOrderPermissionSetsEvent value)  changedSortOrderPermissionSets,required TResult Function( ToggleAllReadPermissionsEvent value)  toggleAllReadPermissions,required TResult Function( ToggleAllWritePermissionsEvent value)  toggleAllWritePermissions,required TResult Function( ShowOnlyPermissionWithReadAccessEvent value)  showOnlyPermissionWithReadAccess,required TResult Function( ShowOnlyPermissionWithWriteAccessEvent value)  showOnlyPermissionWithWriteAccess,}){
 final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent():
@@ -133,7 +138,12 @@ return updateDisplayFormat(_that);case UpdateCurrencyCodeEvent():
 return updateCurrencyCode(_that);case UpdatePrecisionEvent():
 return updatePrecision(_that);case UpdateScaleEvent():
 return updateScale(_that);case SearchPermissionSetsEvent():
-return searchPermissionSets(_that);}
+return searchPermissionSets(_that);case ChangedSortOrderPermissionSetsEvent():
+return changedSortOrderPermissionSets(_that);case ToggleAllReadPermissionsEvent():
+return toggleAllReadPermissions(_that);case ToggleAllWritePermissionsEvent():
+return toggleAllWritePermissions(_that);case ShowOnlyPermissionWithReadAccessEvent():
+return showOnlyPermissionWithReadAccess(_that);case ShowOnlyPermissionWithWriteAccessEvent():
+return showOnlyPermissionWithWriteAccess(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -147,7 +157,7 @@ return searchPermissionSets(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchFieldCreatorEvent value)?  fetch,TResult? Function( EditFieldCreatorEvent value)?  edit,TResult? Function( SelectFieldTypeEvent value)?  selectFieldType,TResult? Function( EditFieldConfigurationEvent value)?  editFieldConfiguration,TResult? Function( EditSelectedFieldEvent value)?  editSelectedField,TResult? Function( GoToSecurityEvent value)?  goToSecurity,TResult? Function( UpdateLabelEvent value)?  updateLabel,TResult? Function( UpdateDescriptionEvent value)?  updateDescription,TResult? Function( ToggleFieldRequiredEvent value)?  toggleFieldRequired,TResult? Function( ToggleDefaultValueEvent value)?  toggleDefaultValue,TResult? Function( ToggleUniqueEvent value)?  toggleUnique,TResult? Function( UpdateMaxLengthEvent value)?  updateMaxLength,TResult? Function( UpdateMinValueEvent value)?  updateMinValue,TResult? Function( ToggleReadPermissionEvent value)?  toggleReadPermission,TResult? Function( ToggleWritePermissionEvent value)?  toggleWritePermission,TResult? Function( FetchTargetObjectsEvent value)?  fetchTargetObjects,TResult? Function( UpdateTargetObjectEvent value)?  updateTargetObject,TResult? Function( UpdateOnDeleteActionEvent value)?  updateOnDeleteAction,TResult? Function( FetchPicklistsEvent value)?  fetchPicklists,TResult? Function( UpdatePicklistEvent value)?  updatePicklist,TResult? Function( AddPicklistOptionEvent value)?  addPicklistOption,TResult? Function( RemovePicklistOptionEvent value)?  removePicklistOption,TResult? Function( UpdateDisplayFormatEvent value)?  updateDisplayFormat,TResult? Function( UpdateCurrencyCodeEvent value)?  updateCurrencyCode,TResult? Function( UpdatePrecisionEvent value)?  updatePrecision,TResult? Function( UpdateScaleEvent value)?  updateScale,TResult? Function( SearchPermissionSetsEvent value)?  searchPermissionSets,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchFieldCreatorEvent value)?  fetch,TResult? Function( EditFieldCreatorEvent value)?  edit,TResult? Function( SelectFieldTypeEvent value)?  selectFieldType,TResult? Function( EditFieldConfigurationEvent value)?  editFieldConfiguration,TResult? Function( EditSelectedFieldEvent value)?  editSelectedField,TResult? Function( GoToSecurityEvent value)?  goToSecurity,TResult? Function( UpdateLabelEvent value)?  updateLabel,TResult? Function( UpdateDescriptionEvent value)?  updateDescription,TResult? Function( ToggleFieldRequiredEvent value)?  toggleFieldRequired,TResult? Function( ToggleDefaultValueEvent value)?  toggleDefaultValue,TResult? Function( ToggleUniqueEvent value)?  toggleUnique,TResult? Function( UpdateMaxLengthEvent value)?  updateMaxLength,TResult? Function( UpdateMinValueEvent value)?  updateMinValue,TResult? Function( ToggleReadPermissionEvent value)?  toggleReadPermission,TResult? Function( ToggleWritePermissionEvent value)?  toggleWritePermission,TResult? Function( FetchTargetObjectsEvent value)?  fetchTargetObjects,TResult? Function( UpdateTargetObjectEvent value)?  updateTargetObject,TResult? Function( UpdateOnDeleteActionEvent value)?  updateOnDeleteAction,TResult? Function( FetchPicklistsEvent value)?  fetchPicklists,TResult? Function( UpdatePicklistEvent value)?  updatePicklist,TResult? Function( AddPicklistOptionEvent value)?  addPicklistOption,TResult? Function( RemovePicklistOptionEvent value)?  removePicklistOption,TResult? Function( UpdateDisplayFormatEvent value)?  updateDisplayFormat,TResult? Function( UpdateCurrencyCodeEvent value)?  updateCurrencyCode,TResult? Function( UpdatePrecisionEvent value)?  updatePrecision,TResult? Function( UpdateScaleEvent value)?  updateScale,TResult? Function( SearchPermissionSetsEvent value)?  searchPermissionSets,TResult? Function( ChangedSortOrderPermissionSetsEvent value)?  changedSortOrderPermissionSets,TResult? Function( ToggleAllReadPermissionsEvent value)?  toggleAllReadPermissions,TResult? Function( ToggleAllWritePermissionsEvent value)?  toggleAllWritePermissions,TResult? Function( ShowOnlyPermissionWithReadAccessEvent value)?  showOnlyPermissionWithReadAccess,TResult? Function( ShowOnlyPermissionWithWriteAccessEvent value)?  showOnlyPermissionWithWriteAccess,}){
 final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent() when fetch != null:
@@ -177,7 +187,12 @@ return updateDisplayFormat(_that);case UpdateCurrencyCodeEvent() when updateCurr
 return updateCurrencyCode(_that);case UpdatePrecisionEvent() when updatePrecision != null:
 return updatePrecision(_that);case UpdateScaleEvent() when updateScale != null:
 return updateScale(_that);case SearchPermissionSetsEvent() when searchPermissionSets != null:
-return searchPermissionSets(_that);case _:
+return searchPermissionSets(_that);case ChangedSortOrderPermissionSetsEvent() when changedSortOrderPermissionSets != null:
+return changedSortOrderPermissionSets(_that);case ToggleAllReadPermissionsEvent() when toggleAllReadPermissions != null:
+return toggleAllReadPermissions(_that);case ToggleAllWritePermissionsEvent() when toggleAllWritePermissions != null:
+return toggleAllWritePermissions(_that);case ShowOnlyPermissionWithReadAccessEvent() when showOnlyPermissionWithReadAccess != null:
+return showOnlyPermissionWithReadAccess(_that);case ShowOnlyPermissionWithWriteAccessEvent() when showOnlyPermissionWithWriteAccess != null:
+return showOnlyPermissionWithWriteAccess(_that);case _:
   return null;
 
 }
@@ -194,7 +209,7 @@ return searchPermissionSets(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  fetch,TResult Function( FieldMetadata field)?  edit,TResult Function( FieldSubtype fieldType)?  selectFieldType,TResult Function()?  editFieldConfiguration,TResult Function()?  editSelectedField,TResult Function()?  goToSecurity,TResult Function( String label)?  updateLabel,TResult Function( String description)?  updateDescription,TResult Function()?  toggleFieldRequired,TResult Function()?  toggleDefaultValue,TResult Function()?  toggleUnique,TResult Function( String maxLength)?  updateMaxLength,TResult Function( String minValue)?  updateMinValue,TResult Function( String permissionId)?  toggleReadPermission,TResult Function( String permissionId)?  toggleWritePermission,TResult Function()?  fetchTargetObjects,TResult Function( ObjectMetadata targetObject)?  updateTargetObject,TResult Function( OnDeleteAction onDeleteAction)?  updateOnDeleteAction,TResult Function()?  fetchPicklists,TResult Function( Picklist? picklist)?  updatePicklist,TResult Function( String option)?  addPicklistOption,TResult Function( PicklistOption option)?  removePicklistOption,TResult Function( DisplayFormat displayFormat)?  updateDisplayFormat,TResult Function( CurrencyCode currencyCode)?  updateCurrencyCode,TResult Function( String precision)?  updatePrecision,TResult Function( String scale)?  updateScale,TResult Function( String query)?  searchPermissionSets,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  fetch,TResult Function( FieldMetadata field)?  edit,TResult Function( FieldSubtype fieldType)?  selectFieldType,TResult Function()?  editFieldConfiguration,TResult Function()?  editSelectedField,TResult Function()?  goToSecurity,TResult Function( String label)?  updateLabel,TResult Function( String description)?  updateDescription,TResult Function()?  toggleFieldRequired,TResult Function()?  toggleDefaultValue,TResult Function()?  toggleUnique,TResult Function( String maxLength)?  updateMaxLength,TResult Function( String minValue)?  updateMinValue,TResult Function( String permissionId)?  toggleReadPermission,TResult Function( String permissionId)?  toggleWritePermission,TResult Function()?  fetchTargetObjects,TResult Function( ObjectMetadata targetObject)?  updateTargetObject,TResult Function( OnDeleteAction onDeleteAction)?  updateOnDeleteAction,TResult Function()?  fetchPicklists,TResult Function( Picklist? picklist)?  updatePicklist,TResult Function( String option)?  addPicklistOption,TResult Function( PicklistOption option)?  removePicklistOption,TResult Function( DisplayFormat displayFormat)?  updateDisplayFormat,TResult Function( CurrencyCode currencyCode)?  updateCurrencyCode,TResult Function( String precision)?  updatePrecision,TResult Function( String scale)?  updateScale,TResult Function( String query)?  searchPermissionSets,TResult Function( SortOrder sortOrder)?  changedSortOrderPermissionSets,TResult Function( bool value)?  toggleAllReadPermissions,TResult Function( bool value)?  toggleAllWritePermissions,TResult Function( bool value)?  showOnlyPermissionWithReadAccess,TResult Function( bool value)?  showOnlyPermissionWithWriteAccess,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent() when fetch != null:
 return fetch();case EditFieldCreatorEvent() when edit != null:
@@ -223,7 +238,12 @@ return updateDisplayFormat(_that.displayFormat);case UpdateCurrencyCodeEvent() w
 return updateCurrencyCode(_that.currencyCode);case UpdatePrecisionEvent() when updatePrecision != null:
 return updatePrecision(_that.precision);case UpdateScaleEvent() when updateScale != null:
 return updateScale(_that.scale);case SearchPermissionSetsEvent() when searchPermissionSets != null:
-return searchPermissionSets(_that.query);case _:
+return searchPermissionSets(_that.query);case ChangedSortOrderPermissionSetsEvent() when changedSortOrderPermissionSets != null:
+return changedSortOrderPermissionSets(_that.sortOrder);case ToggleAllReadPermissionsEvent() when toggleAllReadPermissions != null:
+return toggleAllReadPermissions(_that.value);case ToggleAllWritePermissionsEvent() when toggleAllWritePermissions != null:
+return toggleAllWritePermissions(_that.value);case ShowOnlyPermissionWithReadAccessEvent() when showOnlyPermissionWithReadAccess != null:
+return showOnlyPermissionWithReadAccess(_that.value);case ShowOnlyPermissionWithWriteAccessEvent() when showOnlyPermissionWithWriteAccess != null:
+return showOnlyPermissionWithWriteAccess(_that.value);case _:
   return orElse();
 
 }
@@ -241,7 +261,7 @@ return searchPermissionSets(_that.query);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  fetch,required TResult Function( FieldMetadata field)  edit,required TResult Function( FieldSubtype fieldType)  selectFieldType,required TResult Function()  editFieldConfiguration,required TResult Function()  editSelectedField,required TResult Function()  goToSecurity,required TResult Function( String label)  updateLabel,required TResult Function( String description)  updateDescription,required TResult Function()  toggleFieldRequired,required TResult Function()  toggleDefaultValue,required TResult Function()  toggleUnique,required TResult Function( String maxLength)  updateMaxLength,required TResult Function( String minValue)  updateMinValue,required TResult Function( String permissionId)  toggleReadPermission,required TResult Function( String permissionId)  toggleWritePermission,required TResult Function()  fetchTargetObjects,required TResult Function( ObjectMetadata targetObject)  updateTargetObject,required TResult Function( OnDeleteAction onDeleteAction)  updateOnDeleteAction,required TResult Function()  fetchPicklists,required TResult Function( Picklist? picklist)  updatePicklist,required TResult Function( String option)  addPicklistOption,required TResult Function( PicklistOption option)  removePicklistOption,required TResult Function( DisplayFormat displayFormat)  updateDisplayFormat,required TResult Function( CurrencyCode currencyCode)  updateCurrencyCode,required TResult Function( String precision)  updatePrecision,required TResult Function( String scale)  updateScale,required TResult Function( String query)  searchPermissionSets,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  fetch,required TResult Function( FieldMetadata field)  edit,required TResult Function( FieldSubtype fieldType)  selectFieldType,required TResult Function()  editFieldConfiguration,required TResult Function()  editSelectedField,required TResult Function()  goToSecurity,required TResult Function( String label)  updateLabel,required TResult Function( String description)  updateDescription,required TResult Function()  toggleFieldRequired,required TResult Function()  toggleDefaultValue,required TResult Function()  toggleUnique,required TResult Function( String maxLength)  updateMaxLength,required TResult Function( String minValue)  updateMinValue,required TResult Function( String permissionId)  toggleReadPermission,required TResult Function( String permissionId)  toggleWritePermission,required TResult Function()  fetchTargetObjects,required TResult Function( ObjectMetadata targetObject)  updateTargetObject,required TResult Function( OnDeleteAction onDeleteAction)  updateOnDeleteAction,required TResult Function()  fetchPicklists,required TResult Function( Picklist? picklist)  updatePicklist,required TResult Function( String option)  addPicklistOption,required TResult Function( PicklistOption option)  removePicklistOption,required TResult Function( DisplayFormat displayFormat)  updateDisplayFormat,required TResult Function( CurrencyCode currencyCode)  updateCurrencyCode,required TResult Function( String precision)  updatePrecision,required TResult Function( String scale)  updateScale,required TResult Function( String query)  searchPermissionSets,required TResult Function( SortOrder sortOrder)  changedSortOrderPermissionSets,required TResult Function( bool value)  toggleAllReadPermissions,required TResult Function( bool value)  toggleAllWritePermissions,required TResult Function( bool value)  showOnlyPermissionWithReadAccess,required TResult Function( bool value)  showOnlyPermissionWithWriteAccess,}) {final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent():
 return fetch();case EditFieldCreatorEvent():
@@ -270,7 +290,12 @@ return updateDisplayFormat(_that.displayFormat);case UpdateCurrencyCodeEvent():
 return updateCurrencyCode(_that.currencyCode);case UpdatePrecisionEvent():
 return updatePrecision(_that.precision);case UpdateScaleEvent():
 return updateScale(_that.scale);case SearchPermissionSetsEvent():
-return searchPermissionSets(_that.query);}
+return searchPermissionSets(_that.query);case ChangedSortOrderPermissionSetsEvent():
+return changedSortOrderPermissionSets(_that.sortOrder);case ToggleAllReadPermissionsEvent():
+return toggleAllReadPermissions(_that.value);case ToggleAllWritePermissionsEvent():
+return toggleAllWritePermissions(_that.value);case ShowOnlyPermissionWithReadAccessEvent():
+return showOnlyPermissionWithReadAccess(_that.value);case ShowOnlyPermissionWithWriteAccessEvent():
+return showOnlyPermissionWithWriteAccess(_that.value);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -284,7 +309,7 @@ return searchPermissionSets(_that.query);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  fetch,TResult? Function( FieldMetadata field)?  edit,TResult? Function( FieldSubtype fieldType)?  selectFieldType,TResult? Function()?  editFieldConfiguration,TResult? Function()?  editSelectedField,TResult? Function()?  goToSecurity,TResult? Function( String label)?  updateLabel,TResult? Function( String description)?  updateDescription,TResult? Function()?  toggleFieldRequired,TResult? Function()?  toggleDefaultValue,TResult? Function()?  toggleUnique,TResult? Function( String maxLength)?  updateMaxLength,TResult? Function( String minValue)?  updateMinValue,TResult? Function( String permissionId)?  toggleReadPermission,TResult? Function( String permissionId)?  toggleWritePermission,TResult? Function()?  fetchTargetObjects,TResult? Function( ObjectMetadata targetObject)?  updateTargetObject,TResult? Function( OnDeleteAction onDeleteAction)?  updateOnDeleteAction,TResult? Function()?  fetchPicklists,TResult? Function( Picklist? picklist)?  updatePicklist,TResult? Function( String option)?  addPicklistOption,TResult? Function( PicklistOption option)?  removePicklistOption,TResult? Function( DisplayFormat displayFormat)?  updateDisplayFormat,TResult? Function( CurrencyCode currencyCode)?  updateCurrencyCode,TResult? Function( String precision)?  updatePrecision,TResult? Function( String scale)?  updateScale,TResult? Function( String query)?  searchPermissionSets,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  fetch,TResult? Function( FieldMetadata field)?  edit,TResult? Function( FieldSubtype fieldType)?  selectFieldType,TResult? Function()?  editFieldConfiguration,TResult? Function()?  editSelectedField,TResult? Function()?  goToSecurity,TResult? Function( String label)?  updateLabel,TResult? Function( String description)?  updateDescription,TResult? Function()?  toggleFieldRequired,TResult? Function()?  toggleDefaultValue,TResult? Function()?  toggleUnique,TResult? Function( String maxLength)?  updateMaxLength,TResult? Function( String minValue)?  updateMinValue,TResult? Function( String permissionId)?  toggleReadPermission,TResult? Function( String permissionId)?  toggleWritePermission,TResult? Function()?  fetchTargetObjects,TResult? Function( ObjectMetadata targetObject)?  updateTargetObject,TResult? Function( OnDeleteAction onDeleteAction)?  updateOnDeleteAction,TResult? Function()?  fetchPicklists,TResult? Function( Picklist? picklist)?  updatePicklist,TResult? Function( String option)?  addPicklistOption,TResult? Function( PicklistOption option)?  removePicklistOption,TResult? Function( DisplayFormat displayFormat)?  updateDisplayFormat,TResult? Function( CurrencyCode currencyCode)?  updateCurrencyCode,TResult? Function( String precision)?  updatePrecision,TResult? Function( String scale)?  updateScale,TResult? Function( String query)?  searchPermissionSets,TResult? Function( SortOrder sortOrder)?  changedSortOrderPermissionSets,TResult? Function( bool value)?  toggleAllReadPermissions,TResult? Function( bool value)?  toggleAllWritePermissions,TResult? Function( bool value)?  showOnlyPermissionWithReadAccess,TResult? Function( bool value)?  showOnlyPermissionWithWriteAccess,}) {final _that = this;
 switch (_that) {
 case FetchFieldCreatorEvent() when fetch != null:
 return fetch();case EditFieldCreatorEvent() when edit != null:
@@ -313,7 +338,12 @@ return updateDisplayFormat(_that.displayFormat);case UpdateCurrencyCodeEvent() w
 return updateCurrencyCode(_that.currencyCode);case UpdatePrecisionEvent() when updatePrecision != null:
 return updatePrecision(_that.precision);case UpdateScaleEvent() when updateScale != null:
 return updateScale(_that.scale);case SearchPermissionSetsEvent() when searchPermissionSets != null:
-return searchPermissionSets(_that.query);case _:
+return searchPermissionSets(_that.query);case ChangedSortOrderPermissionSetsEvent() when changedSortOrderPermissionSets != null:
+return changedSortOrderPermissionSets(_that.sortOrder);case ToggleAllReadPermissionsEvent() when toggleAllReadPermissions != null:
+return toggleAllReadPermissions(_that.value);case ToggleAllWritePermissionsEvent() when toggleAllWritePermissions != null:
+return toggleAllWritePermissions(_that.value);case ShowOnlyPermissionWithReadAccessEvent() when showOnlyPermissionWithReadAccess != null:
+return showOnlyPermissionWithReadAccess(_that.value);case ShowOnlyPermissionWithWriteAccessEvent() when showOnlyPermissionWithWriteAccess != null:
+return showOnlyPermissionWithWriteAccess(_that.value);case _:
   return null;
 
 }
@@ -1839,6 +1869,336 @@ class _$SearchPermissionSetsEventCopyWithImpl<$Res>
   return _then(SearchPermissionSetsEvent(
 null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class ChangedSortOrderPermissionSetsEvent implements FieldCreatorEvent {
+  const ChangedSortOrderPermissionSetsEvent(this.sortOrder);
+  
+
+ final  SortOrder sortOrder;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ChangedSortOrderPermissionSetsEventCopyWith<ChangedSortOrderPermissionSetsEvent> get copyWith => _$ChangedSortOrderPermissionSetsEventCopyWithImpl<ChangedSortOrderPermissionSetsEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChangedSortOrderPermissionSetsEvent&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,sortOrder);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.changedSortOrderPermissionSets(sortOrder: $sortOrder)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ChangedSortOrderPermissionSetsEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $ChangedSortOrderPermissionSetsEventCopyWith(ChangedSortOrderPermissionSetsEvent value, $Res Function(ChangedSortOrderPermissionSetsEvent) _then) = _$ChangedSortOrderPermissionSetsEventCopyWithImpl;
+@useResult
+$Res call({
+ SortOrder sortOrder
+});
+
+
+
+
+}
+/// @nodoc
+class _$ChangedSortOrderPermissionSetsEventCopyWithImpl<$Res>
+    implements $ChangedSortOrderPermissionSetsEventCopyWith<$Res> {
+  _$ChangedSortOrderPermissionSetsEventCopyWithImpl(this._self, this._then);
+
+  final ChangedSortOrderPermissionSetsEvent _self;
+  final $Res Function(ChangedSortOrderPermissionSetsEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? sortOrder = null,}) {
+  return _then(ChangedSortOrderPermissionSetsEvent(
+null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
+as SortOrder,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class ToggleAllReadPermissionsEvent implements FieldCreatorEvent {
+  const ToggleAllReadPermissionsEvent(this.value);
+  
+
+ final  bool value;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ToggleAllReadPermissionsEventCopyWith<ToggleAllReadPermissionsEvent> get copyWith => _$ToggleAllReadPermissionsEventCopyWithImpl<ToggleAllReadPermissionsEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToggleAllReadPermissionsEvent&&(identical(other.value, value) || other.value == value));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,value);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.toggleAllReadPermissions(value: $value)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ToggleAllReadPermissionsEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $ToggleAllReadPermissionsEventCopyWith(ToggleAllReadPermissionsEvent value, $Res Function(ToggleAllReadPermissionsEvent) _then) = _$ToggleAllReadPermissionsEventCopyWithImpl;
+@useResult
+$Res call({
+ bool value
+});
+
+
+
+
+}
+/// @nodoc
+class _$ToggleAllReadPermissionsEventCopyWithImpl<$Res>
+    implements $ToggleAllReadPermissionsEventCopyWith<$Res> {
+  _$ToggleAllReadPermissionsEventCopyWithImpl(this._self, this._then);
+
+  final ToggleAllReadPermissionsEvent _self;
+  final $Res Function(ToggleAllReadPermissionsEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? value = null,}) {
+  return _then(ToggleAllReadPermissionsEvent(
+null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class ToggleAllWritePermissionsEvent implements FieldCreatorEvent {
+  const ToggleAllWritePermissionsEvent(this.value);
+  
+
+ final  bool value;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ToggleAllWritePermissionsEventCopyWith<ToggleAllWritePermissionsEvent> get copyWith => _$ToggleAllWritePermissionsEventCopyWithImpl<ToggleAllWritePermissionsEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToggleAllWritePermissionsEvent&&(identical(other.value, value) || other.value == value));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,value);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.toggleAllWritePermissions(value: $value)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ToggleAllWritePermissionsEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $ToggleAllWritePermissionsEventCopyWith(ToggleAllWritePermissionsEvent value, $Res Function(ToggleAllWritePermissionsEvent) _then) = _$ToggleAllWritePermissionsEventCopyWithImpl;
+@useResult
+$Res call({
+ bool value
+});
+
+
+
+
+}
+/// @nodoc
+class _$ToggleAllWritePermissionsEventCopyWithImpl<$Res>
+    implements $ToggleAllWritePermissionsEventCopyWith<$Res> {
+  _$ToggleAllWritePermissionsEventCopyWithImpl(this._self, this._then);
+
+  final ToggleAllWritePermissionsEvent _self;
+  final $Res Function(ToggleAllWritePermissionsEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? value = null,}) {
+  return _then(ToggleAllWritePermissionsEvent(
+null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class ShowOnlyPermissionWithReadAccessEvent implements FieldCreatorEvent {
+  const ShowOnlyPermissionWithReadAccessEvent(this.value);
+  
+
+ final  bool value;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ShowOnlyPermissionWithReadAccessEventCopyWith<ShowOnlyPermissionWithReadAccessEvent> get copyWith => _$ShowOnlyPermissionWithReadAccessEventCopyWithImpl<ShowOnlyPermissionWithReadAccessEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowOnlyPermissionWithReadAccessEvent&&(identical(other.value, value) || other.value == value));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,value);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.showOnlyPermissionWithReadAccess(value: $value)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ShowOnlyPermissionWithReadAccessEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $ShowOnlyPermissionWithReadAccessEventCopyWith(ShowOnlyPermissionWithReadAccessEvent value, $Res Function(ShowOnlyPermissionWithReadAccessEvent) _then) = _$ShowOnlyPermissionWithReadAccessEventCopyWithImpl;
+@useResult
+$Res call({
+ bool value
+});
+
+
+
+
+}
+/// @nodoc
+class _$ShowOnlyPermissionWithReadAccessEventCopyWithImpl<$Res>
+    implements $ShowOnlyPermissionWithReadAccessEventCopyWith<$Res> {
+  _$ShowOnlyPermissionWithReadAccessEventCopyWithImpl(this._self, this._then);
+
+  final ShowOnlyPermissionWithReadAccessEvent _self;
+  final $Res Function(ShowOnlyPermissionWithReadAccessEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? value = null,}) {
+  return _then(ShowOnlyPermissionWithReadAccessEvent(
+null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class ShowOnlyPermissionWithWriteAccessEvent implements FieldCreatorEvent {
+  const ShowOnlyPermissionWithWriteAccessEvent(this.value);
+  
+
+ final  bool value;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ShowOnlyPermissionWithWriteAccessEventCopyWith<ShowOnlyPermissionWithWriteAccessEvent> get copyWith => _$ShowOnlyPermissionWithWriteAccessEventCopyWithImpl<ShowOnlyPermissionWithWriteAccessEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowOnlyPermissionWithWriteAccessEvent&&(identical(other.value, value) || other.value == value));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,value);
+
+@override
+String toString() {
+  return 'FieldCreatorEvent.showOnlyPermissionWithWriteAccess(value: $value)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ShowOnlyPermissionWithWriteAccessEventCopyWith<$Res> implements $FieldCreatorEventCopyWith<$Res> {
+  factory $ShowOnlyPermissionWithWriteAccessEventCopyWith(ShowOnlyPermissionWithWriteAccessEvent value, $Res Function(ShowOnlyPermissionWithWriteAccessEvent) _then) = _$ShowOnlyPermissionWithWriteAccessEventCopyWithImpl;
+@useResult
+$Res call({
+ bool value
+});
+
+
+
+
+}
+/// @nodoc
+class _$ShowOnlyPermissionWithWriteAccessEventCopyWithImpl<$Res>
+    implements $ShowOnlyPermissionWithWriteAccessEventCopyWith<$Res> {
+  _$ShowOnlyPermissionWithWriteAccessEventCopyWithImpl(this._self, this._then);
+
+  final ShowOnlyPermissionWithWriteAccessEvent _self;
+  final $Res Function(ShowOnlyPermissionWithWriteAccessEvent) _then;
+
+/// Create a copy of FieldCreatorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? value = null,}) {
+  return _then(ShowOnlyPermissionWithWriteAccessEvent(
+null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

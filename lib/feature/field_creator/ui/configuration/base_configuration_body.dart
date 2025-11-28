@@ -4,7 +4,7 @@ import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_divider.dart';
-import 'package:platform_admin/common/ui/platform_text_field.dart';
+import 'package:platform_admin/common/ui/platform_text_field_with_label.dart';
 import 'package:platform_admin/domain/model/field.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
@@ -42,7 +42,7 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
     spacing: 16,
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      PlatformTextField(
+      PlatformTextFieldWithLabel(
         label: L10n.of('ADMIN_TOOL.PLATFORM.LABEL'),
         required: true,
         maxLength: 60,
@@ -50,14 +50,14 @@ class _BaseConfigurationBodyState extends State<BaseConfigurationBody> {
         hasError: widget.configuration.errors[Field.label] ?? false,
         onChanged: (value) => context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateLabel(label: value)),
       ),
-      PlatformTextField(
+      PlatformTextFieldWithLabel(
         label: L10n.of('ADMIN_TOOL.PLATFORM.API_NAME'),
         readOnly: true,
         canCopy: true,
         notificationMessage: L10n.of('ADMIN_TOOL.PLATFORM.API_NAME_COPIED'),
         controller: _apiNameController,
       ),
-      PlatformTextField(
+      PlatformTextFieldWithLabel(
         label: L10n.of('ADMIN_TOOL.PLATFORM.DESCRIPTION'),
         minLines: 4,
         maxLines: 16,

@@ -98,5 +98,9 @@ const defLocalization = {
     'ADMIN_TOOL.PLATFORM.CREATING_OBJECT': 'Creating the object',
     'ADMIN_TOOL.PLATFORM.OBJECT_CREATED': 'The object has been created',
     'ADMIN_TOOL.PLATFORM.OBJECT_NOT_CREATED': 'The object was not created',
+    'ADMIN_TOOL.PLATFORM.HIDE_INACTIVE': 'Hide inactive',
+    'ADMIN_TOOL.PLATFORM.TRUE': 'True',
+    'ADMIN_TOOL.PLATFORM.FALSE': 'False',
+    'ADMIN_TOOL.PLATFORM.BOTH': 'Both',
   },
 };

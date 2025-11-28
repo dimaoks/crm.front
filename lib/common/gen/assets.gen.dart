@@ -17,6 +17,9 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/arrowDown.svg
+  SvgGenImage get arrowDown => const SvgGenImage('assets/icons/arrowDown.svg');
+
   /// File path: assets/icons/arrowLeft.svg
   SvgGenImage get arrowLeft => const SvgGenImage('assets/icons/arrowLeft.svg');
 
@@ -52,6 +55,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/fields.svg
   SvgGenImage get fields => const SvgGenImage('assets/icons/fields.svg');
+
+  /// File path: assets/icons/filter.svg
+  SvgGenImage get filter => const SvgGenImage('assets/icons/filter.svg');
 
   /// File path: assets/icons/gear.svg
   SvgGenImage get gear => const SvgGenImage('assets/icons/gear.svg');
@@ -115,6 +121,7 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [
+    arrowDown,
     arrowLeft,
     article,
     at,
@@ -127,6 +134,7 @@ class $AssetsIconsGen {
     copy,
     cube,
     fields,
+    filter,
     gear,
     link,
     listCheck,

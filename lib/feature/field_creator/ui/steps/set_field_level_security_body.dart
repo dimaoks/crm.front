@@ -22,7 +22,8 @@ class SetFieldLevelSecurityBody extends StatelessWidget {
       const DeepCollectionEquality().equals(
         current.step.fieldConfiguration?.permissions,
         previous.step.fieldConfiguration?.permissions,
-      );
+      ) ||
+      previous.sortOrder != current.sortOrder;
 
   @override
   Widget build(BuildContext context) => BlocBuilder<FieldCreatorBloc, FieldCreatorState>(
@@ -48,7 +49,15 @@ class SetFieldLevelSecurityBody extends StatelessWidget {
           AnimatedCrossFade(
             firstChild: Column(
               children: [
-                const PermissionSetsHeader(),
+                PermissionSetsHeader(
+                  sortOrder: state.sortOrder,
+                  allReadSelected: state.filteredPermissions.every(
+                    (permission) => state.step.fieldConfiguration?.permissions[permission.id]?.read == true,
+                  ),
+                  allWriteSelected: state.filteredPermissions.every(
+                    (permission) => state.step.fieldConfiguration?.permissions[permission.id]?.write == true,
+                  ),
+                ),
                 const SizedBox(height: 4),
                 BlocSelector<FieldCreatorBloc, FieldCreatorState, List<PermissionSet>>(
                   selector: (state) => state.filteredPermissions,
