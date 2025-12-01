@@ -18,7 +18,6 @@ class MultiSelectConfigurationBody extends StatelessWidget {
     additionalFields: [
       PlatformPicklistField(
         label: L10n.of('ADMIN_TOOL.PLATFORM.VALUES'),
-        items: configuration.picklists,
         alreadyCreated: configuration.alreadyCreated,
         required: true,
         hasDefault: false,

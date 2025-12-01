@@ -312,6 +312,7 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> with EffectsMi
           components: [
             {
               'type': 'CustomObject',
+              'action': DeployAction.update.key,
               'definition': {
                 'label': object.modifiedValue.label,
                 'apiName': object.modifiedValue.apiName,
@@ -373,6 +374,7 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> with EffectsMi
           components: [
             {
               'type': 'CustomObject',
+              'action': DeployAction.create.key,
               'definition': {
                 'label': object.value.label,
                 'apiName': object.value.apiName,

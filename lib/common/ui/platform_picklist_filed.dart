@@ -12,7 +12,6 @@ class PlatformPicklistField extends StatefulWidget {
   const PlatformPicklistField({
     super.key,
     required this.label,
-    required this.items,
     required this.value,
     required this.emptyListPlaceholder,
     required this.onChanged,
@@ -24,7 +23,6 @@ class PlatformPicklistField extends StatefulWidget {
   });
 
   final String label;
-  final List<Picklist> items;
   final ValueChanged<Picklist?> onChanged;
   final ValueChanged<String> onAddPicklistOption;
   final ValueChanged<PicklistOption> onRemovePicklistOption;

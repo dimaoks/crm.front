@@ -2,6 +2,8 @@ import 'package:collection/collection.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/bloc/base_bloc.dart';
 import 'package:platform_admin/common/bloc/bloc_concurrency/debounce.dart';
+import 'package:platform_admin/common/bloc/effect_mixin.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/utils/api_name_converter.dart';
 import 'package:platform_admin/domain/model/display_format.dart';
 import 'package:platform_admin/domain/model/field.dart';
@@ -12,11 +14,15 @@ import 'package:platform_admin/domain/model/picklist.dart';
 import 'package:platform_admin/domain/model/picklist_option.dart';
 import 'package:platform_admin/domain/model/sort_order.dart';
 import 'package:platform_admin/domain/repository/metadata_repository.dart';
+import 'package:platform_admin/feature/field_creator/bloc/field_creator_effect.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_state.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_step.dart';
+import 'package:platform_admin/feature/notification/bloc/app_notification.dart';
+import 'package:uuid/uuid.dart';
 
-final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorState> {
+final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorState>
+    with EffectsMixin<FieldCreatorEffect, FieldCreatorState> {
   FieldCreatorBloc({required MetadataRepository metadataRepository})
     : _metadataRepository = metadataRepository,
       super(const FieldCreatorState()) {
@@ -430,36 +436,70 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
 
     if (currentStep == null) return;
 
-    final fieldConfiguration = switch (currentStep.fieldConfiguration) {
-      final SingleSelectFieldConfiguration config => config.copyWith(
-        picklist: config.picklist.copyWith(
-          options: [
-            ...config.picklist.options,
-            PicklistOption(
-              name: event.option,
-              apiValue: ApiNameConverter.labelToApiName(event.option),
-              isDefault: config.picklist.options.isEmpty,
-            ),
-          ],
-        ),
-      ),
-      final MultiSelectFieldConfiguration config => config.copyWith(
-        picklist: config.picklist.copyWith(
-          options: [
-            ...config.picklist.options,
-            PicklistOption(
-              name: event.option,
-              apiValue: ApiNameConverter.labelToApiName(event.option),
-              isDefault: false,
-            ),
-          ],
-        ),
-      ),
-      _ => currentStep.fieldConfiguration,
-    };
+    final apiName = ApiNameConverter.labelToApiName(event.option);
+    final config = currentStep.fieldConfiguration;
 
-    if (fieldConfiguration == null) return;
-    emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
+    if (config case SingleSelectFieldConfiguration(:final picklist)) {
+      final options = picklist.options;
+
+      final optionIsAlreadyExist = options.any((op) => op.apiValue == apiName);
+
+      if (!optionIsAlreadyExist) {
+        emit(
+          state.copyWith(
+            step: currentStep.copyWith(
+              fieldConfiguration: config.copyWith(
+                picklist: config.picklist.copyWith(
+                  options: [
+                    ...config.picklist.options,
+                    PicklistOption(name: event.option, apiValue: apiName, isDefault: config.picklist.options.isEmpty),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      } else {
+        addEffect(
+          FieldCreatorEffect.showNotification(
+            notification: AppNotification.warning(
+              uuid: const Uuid().v4(),
+              title: L10n.of('ADMIN_TOOL.PLATFORM.OPTION_ALREADY_EXISTS'),
+            ),
+          ),
+        );
+      }
+    } else if (config case MultiSelectFieldConfiguration(:final picklist)) {
+      final options = picklist.options;
+
+      final optionIsAlreadyExist = options.any((op) => op.apiValue == apiName);
+
+      if (!optionIsAlreadyExist) {
+        emit(
+          state.copyWith(
+            step: currentStep.copyWith(
+              fieldConfiguration: config.copyWith(
+                picklist: config.picklist.copyWith(
+                  options: [
+                    ...config.picklist.options,
+                    PicklistOption(name: event.option, apiValue: apiName, isDefault: false),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      } else {
+        addEffect(
+          FieldCreatorEffect.showNotification(
+            notification: AppNotification.warning(
+              uuid: const Uuid().v4(),
+              title: L10n.of('ADMIN_TOOL.PLATFORM.OPTION_ALREADY_EXISTS'),
+            ),
+          ),
+        );
+      }
+    }
   }
 
   void _onRemovePicklistOption(RemovePicklistOptionEvent event, Emitter<FieldCreatorState> emit) {

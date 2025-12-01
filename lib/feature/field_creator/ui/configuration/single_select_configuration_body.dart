@@ -40,7 +40,6 @@ class _SingleSelectConfigurationBodyState extends State<SingleSelectConfiguratio
     additionalFields: [
       PlatformPicklistField(
         label: L10n.of('ADMIN_TOOL.PLATFORM.VALUES'),
-        items: widget.configuration.picklists,
         alreadyCreated: widget.configuration.alreadyCreated,
         required: true,
         hasDefault: true,

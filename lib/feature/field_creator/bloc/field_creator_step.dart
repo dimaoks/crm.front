@@ -50,11 +50,23 @@ sealed class FieldCreatorStep with _$FieldCreatorStep {
     SetFieldLevelSecurity() => true,
     EditSelectedField(:final fieldConfiguration, :final originalFieldConfiguration) =>
       fieldConfiguration.label.isNotEmpty &&
-          (fieldConfiguration.label != originalFieldConfiguration.label ||
-              fieldConfiguration.description != originalFieldConfiguration.description ||
+              (fieldConfiguration.label != originalFieldConfiguration.label ||
+                  fieldConfiguration.description != originalFieldConfiguration.description ||
+                  !const DeepCollectionEquality().equals(
+                    fieldConfiguration.permissions.values.toList(),
+                    originalFieldConfiguration.permissions.values.toList(),
+                  )) ||
+          (fieldConfiguration is MultiSelectFieldConfiguration &&
+              originalFieldConfiguration is MultiSelectFieldConfiguration &&
               !const DeepCollectionEquality().equals(
-                fieldConfiguration.permissions.values.toList(),
-                originalFieldConfiguration.permissions.values.toList(),
+                fieldConfiguration.picklist.options,
+                originalFieldConfiguration.picklist.options,
+              )) ||
+          (fieldConfiguration is SingleSelectFieldConfiguration &&
+              originalFieldConfiguration is SingleSelectFieldConfiguration &&
+              !const DeepCollectionEquality().equals(
+                fieldConfiguration.picklist.options,
+                originalFieldConfiguration.picklist.options,
               )),
   };
 }

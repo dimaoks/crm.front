@@ -23,10 +23,10 @@ class StringTableHeader extends StatelessWidget {
   final ValueChanged<SortOrder> onSortChanged;
 
   @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: () => onSortChanged(sortOrder.toggle()),
-    child: SizedBox(
-      width: width,
+  Widget build(BuildContext context) => SizedBox(
+    width: width,
+    child: InkWell(
+      onTap: () => onSortChanged(sortOrder.toggle()),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

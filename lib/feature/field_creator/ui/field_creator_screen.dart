@@ -1,4 +1,3 @@
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -44,15 +43,15 @@ class FieldCreatorScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: BlocBuilder<FieldCreatorBloc, FieldCreatorState>(
-      buildWhen: (previous, current) =>
-          previous.step != current.step ||
-          !const DeepCollectionEquality().equals(
-            previous.step.fieldConfiguration?.permissions.values.toList(),
-            current.step.fieldConfiguration?.permissions.values.toList(),
-          ) ||
-          !const DeepCollectionEquality().equals(previous.filteredPermissions, current.filteredPermissions) ||
-          previous.step.valid != current.step.valid ||
-          previous.sortOrder != current.sortOrder,
+      // buildWhen: (previous, current) =>
+      // previous.step != current.step ||
+      // !const DeepCollectionEquality().equals(
+      //   previous.step.fieldConfiguration?.permissions.values.toList(),
+      //   current.step.fieldConfiguration?.permissions.values.toList(),
+      // ) ||
+      // !const DeepCollectionEquality().equals(previous.filteredPermissions, current.filteredPermissions) ||
+      // previous.step.valid != current.step.valid ||
+      // previous.sortOrder != current.sortOrder,
       builder: (context, state) {
         final fieldConfiguration = state.step.fieldConfiguration;
 

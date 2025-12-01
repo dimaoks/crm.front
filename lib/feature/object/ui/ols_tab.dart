@@ -600,7 +600,7 @@ class _OlsTabState extends State<OlsTab> {
                     ? (value) {
                         setState(() {
                           final updatedItems = _rolesMock
-                              .map((mock) => mock.copyWith(create: value, read: value == true ? mock.read : false))
+                              .map((mock) => mock.copyWith(create: value, read: mock.read || value == true))
                               .toList();
 
                           _rolesMock = updatedItems;

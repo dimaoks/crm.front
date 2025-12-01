@@ -94,7 +94,6 @@ const defLocalization = {
     'ADMIN_TOOL.PLATFORM.OWD_CONTROLLED_BY_PARENT': 'Controlled by parent',
     'ADMIN_TOOL.PLATFORM.OWD_CONTROLLED_BY_PARENT_DESC':
         'Access level is determined by the parent organization’s settings.',
-    // NEW
     'ADMIN_TOOL.PLATFORM.CREATING_OBJECT': 'Creating the object',
     'ADMIN_TOOL.PLATFORM.OBJECT_CREATED': 'The object has been created',
     'ADMIN_TOOL.PLATFORM.OBJECT_NOT_CREATED': 'The object was not created',
@@ -102,5 +101,6 @@ const defLocalization = {
     'ADMIN_TOOL.PLATFORM.TRUE': 'True',
     'ADMIN_TOOL.PLATFORM.FALSE': 'False',
     'ADMIN_TOOL.PLATFORM.BOTH': 'Both',
+    'ADMIN_TOOL.PLATFORM.OPTION_ALREADY_EXISTS': 'An option with this name already exists.',
   },
 };
