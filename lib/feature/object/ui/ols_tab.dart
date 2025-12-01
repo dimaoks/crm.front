@@ -599,9 +599,11 @@ class _OlsTabState extends State<OlsTab> {
                 onChanged: _selectedAccessTab == ObjectAccessTab.roles
                     ? (value) {
                         setState(() {
-                          final updatedItems = _rolesMock
-                              .map((mock) => mock.copyWith(create: value, read: mock.read || value == true))
-                              .toList();
+                          final updatedItems = _rolesMock.map((mock) {
+                            if (mock.modifyAll || mock.viewAll) return mock;
+
+                            return mock.copyWith(create: value, read: mock.read || value == true);
+                          }).toList();
 
                           _rolesMock = updatedItems;
                           searchedResult = getSearchedResult();
@@ -627,16 +629,16 @@ class _OlsTabState extends State<OlsTab> {
                 onChanged: _selectedAccessTab == ObjectAccessTab.roles
                     ? (value) {
                         setState(() {
-                          final updatedItems = _rolesMock
-                              .map(
-                                (mock) => mock.copyWith(
-                                  read: value,
-                                  create: value ? mock.create : false,
-                                  update: value ? mock.update : false,
-                                  delete: value ? mock.delete : false,
-                                ),
-                              )
-                              .toList();
+                          final updatedItems = _rolesMock.map((mock) {
+                            if (mock.modifyAll || mock.viewAll) return mock;
+
+                            return mock.copyWith(
+                              read: value,
+                              create: value ? mock.create : false,
+                              update: value ? mock.update : false,
+                              delete: value ? mock.delete : false,
+                            );
+                          }).toList();
 
                           _rolesMock = updatedItems;
                           searchedResult = getSearchedResult();
@@ -662,9 +664,11 @@ class _OlsTabState extends State<OlsTab> {
                 onChanged: _selectedAccessTab == ObjectAccessTab.roles
                     ? (value) {
                         setState(() {
-                          final updatedItems = _rolesMock
-                              .map((mock) => mock.copyWith(update: value, read: mock.read || value == true))
-                              .toList();
+                          final updatedItems = _rolesMock.map((mock) {
+                            if (mock.modifyAll || mock.viewAll) return mock;
+
+                            return mock.copyWith(update: value, read: mock.read || value == true);
+                          }).toList();
 
                           _rolesMock = updatedItems;
                           searchedResult = getSearchedResult();
@@ -690,9 +694,11 @@ class _OlsTabState extends State<OlsTab> {
                 onChanged: _selectedAccessTab == ObjectAccessTab.roles
                     ? (value) {
                         setState(() {
-                          final updatedItems = _rolesMock
-                              .map((mock) => mock.copyWith(delete: value, read: mock.read || value))
-                              .toList();
+                          final updatedItems = _rolesMock.map((mock) {
+                            if (mock.modifyAll || mock.viewAll) return mock;
+
+                            return mock.copyWith(delete: value, read: mock.read || value);
+                          }).toList();
 
                           _rolesMock = updatedItems;
                           searchedResult = getSearchedResult();
