@@ -14,7 +14,9 @@ abstract class FieldCreatorState with _$FieldCreatorState {
     @Default(<PermissionSet>[]) List<PermissionSet> permissions,
     @Default(<PermissionSet>[]) List<PermissionSet> filteredPermissions,
     @Default(SortOrder.ascending) SortOrder sortOrder,
+    @Default(false) bool fetchingData,
     bool? showOnlyPermissionWithReadAccess,
     bool? showOnlyPermissionWithWriteAccess,
+    String? searchQuery,
   }) = _FieldCreatorState;
 }

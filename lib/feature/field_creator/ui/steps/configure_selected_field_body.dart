@@ -8,7 +8,9 @@ import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dar
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_state.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_step.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/association_reference_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/boolean_configuration_body.dart';
+import 'package:platform_admin/feature/field_creator/ui/configuration/composition_reference_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/date_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/date_time_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/decimal_configuration_body.dart';
@@ -17,7 +19,6 @@ import 'package:platform_admin/feature/field_creator/ui/configuration/integer_co
 import 'package:platform_admin/feature/field_creator/ui/configuration/multi_select_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/phone_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/plain_text_configuration_body.dart';
-import 'package:platform_admin/feature/field_creator/ui/configuration/reference_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/rich_text_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/single_select_configuration_body.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/text_area_configuration_body.dart';
@@ -39,7 +40,7 @@ class ConfigureSelectedFieldBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocBuilder<FieldCreatorBloc, FieldCreatorState>(
-    buildWhen: buildWhen,
+    // buildWhen: buildWhen,
     builder: (context, state) {
       final step = state.step;
       final configuration = step.fieldConfiguration;
@@ -84,7 +85,14 @@ class ConfigureSelectedFieldBody extends StatelessWidget {
                     DateFieldConfiguration() => DateConfigurationBody(configuration: configuration),
                     DateTimeFieldConfiguration() => DateTimeConfigurationBody(configuration: configuration),
                     TimeFieldConfiguration() => TimeConfigurationBody(configuration: configuration),
-                    ReferenceFieldConfiguration() => ReferenceConfigurationBody(configuration: configuration),
+                    AssociationFieldConfiguration() => AssociationReferenceConfigurationBody(
+                      configuration: configuration,
+                      readOnly: false,
+                    ),
+                    CompositionFieldConfiguration() => CompositionReferenceConfigurationBody(
+                      configuration: configuration,
+                      readOnly: false,
+                    ),
                     SingleSelectFieldConfiguration() => SingleSelectConfigurationBody(configuration: configuration),
                     MultiSelectFieldConfiguration() => MultiSelectConfigurationBody(configuration: configuration),
                     null => const SizedBox.shrink(),

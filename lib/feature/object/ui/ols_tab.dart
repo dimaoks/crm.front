@@ -596,7 +596,9 @@ class _OlsTabState extends State<OlsTab> {
                   });
                 },
                 value: searchedResult.every((item) => item.create),
-                onChanged: _selectedAccessTab == ObjectAccessTab.roles
+                onChanged: searchedResult.every((item) => item.modifyAll)
+                    ? null
+                    : _selectedAccessTab == ObjectAccessTab.roles
                     ? (value) {
                         setState(() {
                           final updatedItems = _rolesMock.map((mock) {
@@ -626,7 +628,10 @@ class _OlsTabState extends State<OlsTab> {
                   });
                 },
                 value: searchedResult.every((item) => item.read),
-                onChanged: _selectedAccessTab == ObjectAccessTab.roles
+                onChanged:
+                    searchedResult.every((item) => item.viewAll) || searchedResult.every((item) => item.modifyAll)
+                    ? null
+                    : _selectedAccessTab == ObjectAccessTab.roles
                     ? (value) {
                         setState(() {
                           final updatedItems = _rolesMock.map((mock) {
@@ -661,7 +666,9 @@ class _OlsTabState extends State<OlsTab> {
                   });
                 },
                 value: searchedResult.every((item) => item.update),
-                onChanged: _selectedAccessTab == ObjectAccessTab.roles
+                onChanged: searchedResult.every((item) => item.modifyAll)
+                    ? null
+                    : _selectedAccessTab == ObjectAccessTab.roles
                     ? (value) {
                         setState(() {
                           final updatedItems = _rolesMock.map((mock) {
@@ -691,7 +698,9 @@ class _OlsTabState extends State<OlsTab> {
                   });
                 },
                 value: searchedResult.every((item) => item.delete),
-                onChanged: _selectedAccessTab == ObjectAccessTab.roles
+                onChanged: searchedResult.every((item) => item.modifyAll)
+                    ? null
+                    : _selectedAccessTab == ObjectAccessTab.roles
                     ? (value) {
                         setState(() {
                           final updatedItems = _rolesMock.map((mock) {

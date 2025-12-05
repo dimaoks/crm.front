@@ -1,33 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_dropdown_field.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
-import 'package:platform_admin/domain/model/on_delete_action.dart';
+import 'package:platform_admin/domain/model/reference_type_policy.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
 import 'package:platform_admin/feature/field_creator/ui/configuration/base_configuration_body.dart';
 
-class ReferenceConfigurationBody extends StatefulWidget {
-  const ReferenceConfigurationBody({super.key, required this.configuration});
+class AssociationReferenceConfigurationBody extends StatefulWidget {
+  const AssociationReferenceConfigurationBody({super.key, required this.configuration, required this.readOnly});
 
-  final ReferenceFieldConfiguration configuration;
+  final AssociationFieldConfiguration configuration;
+  final bool readOnly;
 
   @override
-  State<ReferenceConfigurationBody> createState() => _ReferenceConfigurationBodyState();
+  State<AssociationReferenceConfigurationBody> createState() => _AssociationReferenceConfigurationBodyState();
 }
 
-class _ReferenceConfigurationBodyState extends State<ReferenceConfigurationBody> {
+class _AssociationReferenceConfigurationBodyState extends State<AssociationReferenceConfigurationBody> {
   void _updateTargetObject(ObjectMetadata? targetObject) {
     if (targetObject == null) return;
     context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateTargetObject(targetObject: targetObject));
   }
 
-  void _updateOnDeleteAction(OnDeleteAction? value) {
+  void _updateOnDeleteAction(ReferenceTypePolicy? value) {
     if (value == null) return;
-    context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateOnDeleteAction(onDeleteAction: value));
+    context.read<FieldCreatorBloc>().add(FieldCreatorEvent.updateReferencePolicy(policy: value));
   }
 
   @override
@@ -36,9 +38,11 @@ class _ReferenceConfigurationBodyState extends State<ReferenceConfigurationBody>
     additionalFields: [
       PlatformDropdownField<ObjectMetadata>(
         items: widget.configuration.targetObjects,
-        hintText: 'Select an option',
-        label: 'Target object',
-        required: true,
+        hintText: L10n.of('ADMIN_TOOL.PLATFORM.SELECT_OPTION'),
+        label: L10n.of('ADMIN_TOOL.PLATFORM.TARGET_OBJECT'),
+        required: widget.readOnly ? false : true,
+        readOnly: widget.readOnly,
+        value: widget.configuration.targetObject,
         onChanged: _updateTargetObject,
         itemBuilder: (item) => Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
@@ -54,17 +58,19 @@ class _ReferenceConfigurationBodyState extends State<ReferenceConfigurationBody>
         //   ),
         // ),
       ),
-      PlatformDropdownField<OnDeleteAction>(
-        items: OnDeleteAction.values,
-        hintText: 'Select an option',
-        label: 'On Delete Action',
-        required: true,
+      PlatformDropdownField<ReferenceTypePolicy>(
+        items: ReferenceTypePolicy.availablePolicies,
+        value: widget.configuration.policy,
+        hintText: L10n.of('ADMIN_TOOL.PLATFORM.SELECT_OPTION'),
+        label: L10n.of('ADMIN_TOOL.PLATFORM.POLICY'),
+        required: widget.readOnly ? false : true,
+        readOnly: widget.readOnly,
         onChanged: _updateOnDeleteAction,
         itemBuilder: (item) => Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          child: Text(item.name, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+          child: Text(item.translate, style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
         ),
-        labelBuilder: (item) => item?.name,
+        labelBuilder: (item) => item?.translate,
       ),
     ],
   );

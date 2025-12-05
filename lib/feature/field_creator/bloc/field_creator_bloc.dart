@@ -10,6 +10,7 @@ import 'package:platform_admin/domain/model/field.dart';
 import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/domain/model/field_permission.dart';
 import 'package:platform_admin/domain/model/field_subtype.dart';
+import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
 import 'package:platform_admin/domain/model/picklist_option.dart';
 import 'package:platform_admin/domain/model/sort_order.dart';
@@ -43,7 +44,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     on<ToggleWritePermissionEvent>(_onToggleWritePermission);
     on<FetchTargetObjectsEvent>(_onFetchTargetObjects);
     on<UpdateTargetObjectEvent>(_onUpdateTargetObject);
-    on<UpdateOnDeleteActionEvent>(_onUpdateOnDeleteAction);
+    on<UpdateReferencePolicyEvent>(_onUpdateOnPolicy);
     on<FetchPicklistsEvent>(_onFetchPicklists);
     on<UpdatePicklistEvent>(_onUpdatePicklist);
     on<AddPicklistOptionEvent>(_onAddPicklistOption);
@@ -61,6 +62,10 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     on<ToggleAllWritePermissionsEvent>(_onToggleAllWritePermissions);
     on<ShowOnlyPermissionWithReadAccessEvent>(_onShowOnlyPermissionWithReadAccess);
     on<ShowOnlyPermissionWithWriteAccessEvent>(_onShowOnlyPermissionWithWriteAccess);
+    on<RefreshFilteredPermissionsEvent>(
+      _onRefreshFilteredPermissions,
+      transformer: debounce(const Duration(milliseconds: 200)),
+    );
   }
 
   final MetadataRepository _metadataRepository;
@@ -73,8 +78,15 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
   }
 
   Future<void> _onEditFieldCreator(EditFieldCreatorEvent event, Emitter<FieldCreatorState> emit) async {
+    emit(state.copyWith(fetchingData: true));
+
     await executeLogic(() async {
-      final fieldConfiguration = FieldConfiguration.fromMetadata(event.field);
+      final allObjects = await switch (event.field.subtype) {
+        FieldSubtype.association || FieldSubtype.composition => _metadataRepository.getObjects(),
+        _ => Future.value(<ObjectMetadata>[]),
+      };
+
+      final fieldConfiguration = FieldConfiguration.fromMetadata(event.field, allObjects: allObjects);
       if (fieldConfiguration == null) return;
 
       emit(
@@ -104,6 +116,8 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
         ),
       );
     });
+
+    emit(state.copyWith(fetchingData: false));
   }
 
   void _onSelectFieldType(SelectFieldTypeEvent event, Emitter<FieldCreatorState> emit) {
@@ -124,7 +138,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
 
     emit(state.copyWith(step: FieldCreatorStep.configureSelectedField(fieldConfiguration: updatedFieldConfiguration)));
 
-    if (event.fieldType == FieldSubtype.reference) {
+    if (event.fieldType == FieldSubtype.association || event.fieldType == FieldSubtype.composition) {
       add(const FieldCreatorEvent.fetchTargetObjects());
     } else if (event.fieldType == FieldSubtype.singleSelect || event.fieldType == FieldSubtype.multiSelect) {
       add(const FieldCreatorEvent.fetchPicklists());
@@ -154,7 +168,14 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     final errors = <Field, bool>{...fieldConfiguration.errors, Field.label: event.label.isEmpty};
 
     final apiName = currentStep is ConfigureSelectedField
-        ? ApiNameConverter.labelToApiName(event.label)
+        ? ApiNameConverter.labelToApiName(
+            event.label,
+            suffix:
+                currentStep.fieldConfiguration is AssociationFieldConfiguration ||
+                    currentStep.fieldConfiguration is CompositionFieldConfiguration
+                ? '_id__c'
+                : '__c',
+          )
         : fieldConfiguration.apiName;
 
     emit(
@@ -299,6 +320,8 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
         step: currentStep.copyWith(fieldConfiguration: fieldConfiguration.copyWith(permissions: updatedPermissions)),
       ),
     );
+
+    add(const FieldCreatorEvent.refreshFilteredPermissions());
   }
 
   void _onToggleWritePermission(ToggleWritePermissionEvent event, Emitter<FieldCreatorState> emit) {
@@ -324,18 +347,20 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
         step: currentStep.copyWith(fieldConfiguration: fieldConfiguration.copyWith(permissions: updatedPermissions)),
       ),
     );
+
+    add(const FieldCreatorEvent.refreshFilteredPermissions());
   }
 
-  void _onFetchTargetObjects(FetchTargetObjectsEvent event, Emitter<FieldCreatorState> emit) {
+  Future<void> _onFetchTargetObjects(FetchTargetObjectsEvent event, Emitter<FieldCreatorState> emit) async {
     bool isReferenceFieldConfiguration() {
       final currentStep = state.step;
       if (currentStep is! ConfigureSelectedField) return false;
 
       final fieldConfiguration = currentStep.fieldConfiguration;
-      return fieldConfiguration is ReferenceFieldConfiguration;
+      return fieldConfiguration is AssociationFieldConfiguration || fieldConfiguration is CompositionFieldConfiguration;
     }
 
-    executeLogic(() async {
+    await executeLogic(() async {
       if (!isReferenceFieldConfiguration()) return;
 
       final targetObjects = await _metadataRepository.getObjects();
@@ -343,14 +368,15 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
       final currentStep = state.step;
       if (currentStep is! ConfigureSelectedField) return;
 
-      final fieldConfiguration = currentStep.fieldConfiguration;
-      if (fieldConfiguration is! ReferenceFieldConfiguration) return;
+      final fieldConfiguration = switch (currentStep.fieldConfiguration) {
+        final AssociationFieldConfiguration config => config.copyWith(targetObjects: targetObjects),
+        final CompositionFieldConfiguration config => config.copyWith(targetObjects: targetObjects),
+        _ => null,
+      };
 
-      emit(
-        state.copyWith(
-          step: currentStep.copyWith(fieldConfiguration: fieldConfiguration.copyWith(targetObjects: targetObjects)),
-        ),
-      );
+      if (fieldConfiguration == null) return;
+
+      emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
     });
   }
 
@@ -358,30 +384,30 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
     final currentStep = state.step;
     if (currentStep is! ConfigureSelectedField) return;
 
-    final fieldConfiguration = currentStep.fieldConfiguration;
-    if (fieldConfiguration is! ReferenceFieldConfiguration) return;
+    final fieldConfiguration = switch (currentStep.fieldConfiguration) {
+      final AssociationFieldConfiguration config => config.copyWith(targetObject: event.targetObject),
+      final CompositionFieldConfiguration config => config.copyWith(targetObject: event.targetObject),
+      _ => null,
+    };
 
-    emit(
-      state.copyWith(
-        step: currentStep.copyWith(fieldConfiguration: fieldConfiguration.copyWith(targetObject: event.targetObject)),
-      ),
-    );
+    if (fieldConfiguration == null) return;
+
+    emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
   }
 
-  void _onUpdateOnDeleteAction(UpdateOnDeleteActionEvent event, Emitter<FieldCreatorState> emit) {
+  void _onUpdateOnPolicy(UpdateReferencePolicyEvent event, Emitter<FieldCreatorState> emit) {
     final currentStep = state.step;
     if (currentStep is! ConfigureSelectedField) return;
 
-    final fieldConfiguration = currentStep.fieldConfiguration;
-    if (fieldConfiguration is! ReferenceFieldConfiguration) return;
+    final fieldConfiguration = switch (currentStep.fieldConfiguration) {
+      final AssociationFieldConfiguration config => config.copyWith(policy: event.policy),
+      final CompositionFieldConfiguration config => config.copyWith(policy: event.policy),
+      _ => null,
+    };
 
-    emit(
-      state.copyWith(
-        step: currentStep.copyWith(
-          fieldConfiguration: fieldConfiguration.copyWith(onDeleteAction: event.onDeleteAction),
-        ),
-      ),
-    );
+    if (fieldConfiguration == null) return;
+
+    emit(state.copyWith(step: currentStep.copyWith(fieldConfiguration: fieldConfiguration)));
   }
 
   void _onFetchPicklists(FetchPicklistsEvent event, Emitter<FieldCreatorState> emit) {
@@ -594,39 +620,15 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
   }
 
   void _onSearchPermissionSets(SearchPermissionSetsEvent event, Emitter<FieldCreatorState> emit) {
-    final query = event.query.toLowerCase();
+    emit(state.copyWith(searchQuery: event.query));
 
-    final filteredPermissions = state.permissions
-        .where((permission) => permission.label.toLowerCase().contains(query))
-        .where((permission) {
-          if (state.showOnlyPermissionWithWriteAccess == true) {
-            final fieldPermission = state.step.fieldConfiguration?.permissions[permission.id];
-            if (fieldPermission?.write != true) return false;
-          } else if (state.showOnlyPermissionWithReadAccess == true) {
-            final fieldPermission = state.step.fieldConfiguration?.permissions[permission.id];
-            if (fieldPermission?.read != true) return false;
-          }
-
-          return true;
-        })
-        .sorted((a, b) {
-          final comparison = a.label.compareTo(b.label);
-          return state.sortOrder == SortOrder.ascending ? comparison : -comparison;
-        })
-        .toList();
-
-    emit(state.copyWith(filteredPermissions: filteredPermissions));
+    add(const FieldCreatorEvent.refreshFilteredPermissions());
   }
 
   void _onChangedSortOrderPermissionSets(ChangedSortOrderPermissionSetsEvent event, Emitter<FieldCreatorState> emit) {
-    final sortedPermissions = [...state.filteredPermissions];
+    emit(state.copyWith(sortOrder: event.sortOrder));
 
-    sortedPermissions.sort((a, b) {
-      final comparison = a.label.compareTo(b.label);
-      return event.sortOrder == SortOrder.ascending ? comparison : -comparison;
-    });
-
-    emit(state.copyWith(filteredPermissions: sortedPermissions, sortOrder: event.sortOrder));
+    add(const FieldCreatorEvent.refreshFilteredPermissions());
   }
 
   void _onToggleAllReadPermissions(ToggleAllReadPermissionsEvent event, Emitter<FieldCreatorState> emit) {
@@ -652,6 +654,8 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
         step: currentStep.copyWith(fieldConfiguration: fieldConfiguration.copyWith(permissions: updatedPermissions)),
       ),
     );
+
+    add(const FieldCreatorEvent.refreshFilteredPermissions());
   }
 
   void _onToggleAllWritePermissions(ToggleAllWritePermissionsEvent event, Emitter<FieldCreatorState> emit) {
@@ -677,29 +681,55 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
         step: currentStep.copyWith(fieldConfiguration: fieldConfiguration.copyWith(permissions: updatedPermissions)),
       ),
     );
+
+    add(const FieldCreatorEvent.refreshFilteredPermissions());
   }
 
   void _onShowOnlyPermissionWithReadAccess(
     ShowOnlyPermissionWithReadAccessEvent event,
     Emitter<FieldCreatorState> emit,
   ) {
-    final filteredPermissions = state.filteredPermissions.where((permission) {
-      final fieldPermission = state.step.fieldConfiguration?.permissions[permission.id];
-      return fieldPermission?.read == true;
-    }).toList();
+    emit(state.copyWith(showOnlyPermissionWithReadAccess: event.value));
 
-    emit(state.copyWith(filteredPermissions: filteredPermissions, showOnlyPermissionWithReadAccess: event.value));
+    add(const FieldCreatorEvent.refreshFilteredPermissions());
   }
 
   void _onShowOnlyPermissionWithWriteAccess(
     ShowOnlyPermissionWithWriteAccessEvent event,
     Emitter<FieldCreatorState> emit,
   ) {
-    final filteredPermissions = state.filteredPermissions.where((permission) {
-      final fieldPermission = state.step.fieldConfiguration?.permissions[permission.id];
-      return fieldPermission?.write == true;
-    }).toList();
+    emit(state.copyWith(showOnlyPermissionWithWriteAccess: event.value));
 
-    emit(state.copyWith(filteredPermissions: filteredPermissions, showOnlyPermissionWithWriteAccess: event.value));
+    add(const FieldCreatorEvent.refreshFilteredPermissions());
+  }
+
+  void _onRefreshFilteredPermissions(RefreshFilteredPermissionsEvent event, Emitter<FieldCreatorState> emit) {
+    final filteredPermissions = state.permissions
+        .where((permission) => permission.label.toLowerCase().contains(state.searchQuery?.toLowerCase() ?? ''))
+        .where((permission) {
+          final showOnlyPermissionWithWriteAccess = state.showOnlyPermissionWithWriteAccess;
+          if (showOnlyPermissionWithWriteAccess == null) {
+            return true;
+          } else {
+            final fieldPermission = state.step.fieldConfiguration?.permissions[permission.id];
+            return fieldPermission?.write == showOnlyPermissionWithWriteAccess;
+          }
+        })
+        .where((permission) {
+          final showOnlyPermissionWithReadAccess = state.showOnlyPermissionWithReadAccess;
+          if (showOnlyPermissionWithReadAccess == null) {
+            return true;
+          } else {
+            final fieldPermission = state.step.fieldConfiguration?.permissions[permission.id];
+            return fieldPermission?.read == showOnlyPermissionWithReadAccess;
+          }
+        })
+        .sorted((a, b) {
+          final comparison = a.label.compareTo(b.label);
+          return state.sortOrder == SortOrder.ascending ? comparison : -comparison;
+        })
+        .toList();
+
+    emit(state.copyWith(filteredPermissions: filteredPermissions));
   }
 }

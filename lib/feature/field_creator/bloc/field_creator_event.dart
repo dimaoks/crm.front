@@ -4,9 +4,9 @@ import 'package:platform_admin/domain/model/display_format.dart';
 import 'package:platform_admin/domain/model/field_metadata.dart';
 import 'package:platform_admin/domain/model/field_subtype.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
-import 'package:platform_admin/domain/model/on_delete_action.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
 import 'package:platform_admin/domain/model/picklist_option.dart';
+import 'package:platform_admin/domain/model/reference_type_policy.dart';
 import 'package:platform_admin/domain/model/sort_order.dart';
 
 part 'field_creator_event.freezed.dart';
@@ -47,8 +47,8 @@ sealed class FieldCreatorEvent with _$FieldCreatorEvent {
 
   const factory FieldCreatorEvent.updateTargetObject({required ObjectMetadata targetObject}) = UpdateTargetObjectEvent;
 
-  const factory FieldCreatorEvent.updateOnDeleteAction({required OnDeleteAction onDeleteAction}) =
-      UpdateOnDeleteActionEvent;
+  const factory FieldCreatorEvent.updateReferencePolicy({required ReferenceTypePolicy policy}) =
+      UpdateReferencePolicyEvent;
 
   const factory FieldCreatorEvent.fetchPicklists() = FetchPicklistsEvent;
 
@@ -76,8 +76,10 @@ sealed class FieldCreatorEvent with _$FieldCreatorEvent {
 
   const factory FieldCreatorEvent.toggleAllWritePermissions(bool value) = ToggleAllWritePermissionsEvent;
 
-  const factory FieldCreatorEvent.showOnlyPermissionWithReadAccess(bool value) = ShowOnlyPermissionWithReadAccessEvent;
+  const factory FieldCreatorEvent.showOnlyPermissionWithReadAccess(bool? value) = ShowOnlyPermissionWithReadAccessEvent;
 
-  const factory FieldCreatorEvent.showOnlyPermissionWithWriteAccess(bool value) =
+  const factory FieldCreatorEvent.showOnlyPermissionWithWriteAccess(bool? value) =
       ShowOnlyPermissionWithWriteAccessEvent;
+
+  const factory FieldCreatorEvent.refreshFilteredPermissions() = RefreshFilteredPermissionsEvent;
 }

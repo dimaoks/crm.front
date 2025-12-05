@@ -42,21 +42,24 @@ class PermissionSetItem extends StatelessWidget {
                 width: 150,
                 child: Row(
                   children: [
-                    Checkbox(
-                      value: read,
-                      onChanged: (_) => context.read<FieldCreatorBloc>().add(
-                        FieldCreatorEvent.toggleReadPermission(permissionSet.id),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 16),
+                      child: Checkbox(
+                        value: read,
+                        onChanged: (_) => context.read<FieldCreatorBloc>().add(
+                          FieldCreatorEvent.toggleReadPermission(permissionSet.id),
+                        ),
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        visualDensity: VisualDensity.compact,
+                        fillColor: WidgetStateProperty.resolveWith((states) {
+                          if (states.contains(WidgetState.selected)) {
+                            return AppColorLight.pxAction;
+                          }
+                          return AppColorLight.pxBackground;
+                        }),
+                        side: const BorderSide(color: AppColorLight.gray3),
+                        checkColor: AppColorLight.foregroundWhite,
                       ),
-                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      visualDensity: VisualDensity.compact,
-                      fillColor: WidgetStateProperty.resolveWith((states) {
-                        if (states.contains(WidgetState.selected)) {
-                          return AppColorLight.pxAction;
-                        }
-                        return AppColorLight.pxBackground;
-                      }),
-                      side: const BorderSide(color: AppColorLight.gray3),
-                      checkColor: AppColorLight.foregroundWhite,
                     ),
                     Expanded(
                       child: Text(
@@ -83,21 +86,24 @@ class PermissionSetItem extends StatelessWidget {
                     : const BoxDecoration(),
                 child: Row(
                   children: [
-                    Checkbox(
-                      value: write,
-                      onChanged: (_) => context.read<FieldCreatorBloc>().add(
-                        FieldCreatorEvent.toggleWritePermission(permissionSet.id),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 16),
+                      child: Checkbox(
+                        value: write,
+                        onChanged: (_) => context.read<FieldCreatorBloc>().add(
+                          FieldCreatorEvent.toggleWritePermission(permissionSet.id),
+                        ),
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        visualDensity: VisualDensity.compact,
+                        fillColor: WidgetStateProperty.resolveWith((states) {
+                          if (states.contains(WidgetState.selected)) {
+                            return AppColorLight.pxAction;
+                          }
+                          return AppColorLight.pxBackground;
+                        }),
+                        side: const BorderSide(color: AppColorLight.gray3),
+                        checkColor: AppColorLight.foregroundWhite,
                       ),
-                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      visualDensity: VisualDensity.compact,
-                      fillColor: WidgetStateProperty.resolveWith((states) {
-                        if (states.contains(WidgetState.selected)) {
-                          return AppColorLight.pxAction;
-                        }
-                        return AppColorLight.pxBackground;
-                      }),
-                      side: const BorderSide(color: AppColorLight.gray3),
-                      checkColor: AppColorLight.foregroundWhite,
                     ),
                     Expanded(
                       child: Text(

@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/data/model/picklist_option_dto.dart';
@@ -7,9 +8,9 @@ import 'package:platform_admin/domain/model/field_metadata.dart';
 import 'package:platform_admin/domain/model/field_permission.dart';
 import 'package:platform_admin/domain/model/field_subtype.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
-import 'package:platform_admin/domain/model/on_delete_action.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
 import 'package:platform_admin/domain/model/picklist_option.dart';
+import 'package:platform_admin/domain/model/reference_type_policy.dart';
 
 part 'field_configuration.freezed.dart';
 
@@ -38,7 +39,8 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     FieldSubtype.date => const FieldConfiguration.date(),
     FieldSubtype.dateTime => const FieldConfiguration.dateTime(),
     FieldSubtype.time => const FieldConfiguration.time(),
-    FieldSubtype.reference => const FieldConfiguration.reference(),
+    FieldSubtype.association => const FieldConfiguration.association(),
+    FieldSubtype.composition => const FieldConfiguration.composition(),
     FieldSubtype.singleSelect => const FieldConfiguration.singleSelect(),
     FieldSubtype.multiSelect => const FieldConfiguration.multiSelect(),
   };
@@ -193,20 +195,35 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default(false) bool alreadyCreated,
   }) = TimeFieldConfiguration;
 
-  const factory FieldConfiguration.reference({
+  const factory FieldConfiguration.association({
     @Default('') String label,
     @Default('') String description,
     @Default(false) bool required,
     @Default('Reference') String type,
-    @Default(FieldSubtype.reference) FieldSubtype subtype,
+    @Default(FieldSubtype.association) FieldSubtype subtype,
     @Default(<ObjectMetadata>[]) List<ObjectMetadata> targetObjects,
     ObjectMetadata? targetObject,
-    @Default(OnDeleteAction.setNull) OnDeleteAction onDeleteAction,
+    @Default(ReferenceTypePolicy.noAction) ReferenceTypePolicy policy,
     @Default('') String apiName,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
     @Default(false) bool alreadyCreated,
-  }) = ReferenceFieldConfiguration;
+  }) = AssociationFieldConfiguration;
+
+  const factory FieldConfiguration.composition({
+    @Default('') String label,
+    @Default('') String description,
+    @Default(false) bool required,
+    @Default('Reference') String type,
+    @Default(FieldSubtype.composition) FieldSubtype subtype,
+    @Default(<ObjectMetadata>[]) List<ObjectMetadata> targetObjects,
+    ObjectMetadata? targetObject,
+    @Default(ReferenceTypePolicy.noAction) ReferenceTypePolicy policy,
+    @Default('') String apiName,
+    @Default(<Field, bool>{}) Map<Field, bool> errors,
+    @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
+    @Default(false) bool alreadyCreated,
+  }) = CompositionFieldConfiguration;
 
   const factory FieldConfiguration.singleSelect({
     @Default('') String label,
@@ -267,7 +284,8 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     DateFieldConfiguration() => Assets.icons.calendarDots,
     DateTimeFieldConfiguration() => Assets.icons.calendarClock,
     TimeFieldConfiguration() => Assets.icons.clock,
-    ReferenceFieldConfiguration() => Assets.icons.listMagnifyingGlass,
+    AssociationFieldConfiguration() => Assets.icons.listMagnifyingGlass,
+    CompositionFieldConfiguration() => Assets.icons.listMagnifyingGlass,
     SingleSelectFieldConfiguration() => Assets.icons.listCheck,
     MultiSelectFieldConfiguration() => Assets.icons.listChecks,
     DecimalFieldConfiguration() => Assets.icons.numberDecimal,
@@ -294,9 +312,17 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     DateTimeFieldConfiguration() => {},
     TimeFieldConfiguration() => {},
     BooleanFieldConfiguration(:final defaultValue) => {'defaultValue': defaultValue},
-    ReferenceFieldConfiguration(:final targetObject, :final onDeleteAction) => {
-      if (targetObject != null) 'targetObject': targetObject.apiName,
-      'onDeleteAction': onDeleteAction.name,
+    AssociationFieldConfiguration(:final targetObject, :final policy) => {
+      if (targetObject != null) 'target_object': targetObject.apiName,
+      'cardinality': 'one_to_many',
+      'deletion': 'hard',
+      'policy': policy.toJson(),
+    },
+    CompositionFieldConfiguration(:final targetObject, :final policy) => {
+      if (targetObject != null) 'target_object': targetObject.apiName,
+      'cardinality': 'one_to_many',
+      'deletion': 'hard',
+      'policy': policy.toJson(),
     },
     SingleSelectFieldConfiguration(:final restrictToList, :final picklist) => {
       'restrictToList': restrictToList,
@@ -339,139 +365,151 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     'config': config,
   };
 
-  static FieldConfiguration? fromMetadata(FieldMetadata field) => switch (field.subtype) {
-    FieldSubtype.plainText => PlainTextFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      maxLength: field.config['maxLength'],
-      required: field.required,
-      apiName: field.apiName,
-      alreadyCreated: true,
-    ),
-    FieldSubtype.email => EmailFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      apiName: field.apiName,
-      unique: field.config['unique'] ?? false,
-      alreadyCreated: true,
-    ),
-    FieldSubtype.phone => PhoneFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      apiName: field.apiName,
-      alreadyCreated: true,
-    ),
-    FieldSubtype.url => UrlFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      apiName: field.apiName,
-      alreadyCreated: true,
-    ),
-    FieldSubtype.textArea => TextAreaFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      apiName: field.apiName,
-      maxLength: field.config['maxLength'],
-      alreadyCreated: true,
-    ),
-    FieldSubtype.richText => RichTextFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      apiName: field.apiName,
-      alreadyCreated: true,
-    ),
-    FieldSubtype.integer => IntegerFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      minValue: field.config['minValue'] ?? 0,
-      apiName: field.apiName,
-      alreadyCreated: true,
-    ),
-    FieldSubtype.decimal => DecimalFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      apiName: field.apiName,
-      alreadyCreated: true,
-    ),
-    FieldSubtype.boolean => BooleanFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      defaultValue: field.config['defaultValue'] ?? false,
-      apiName: field.apiName,
-      alreadyCreated: true,
-    ),
-    FieldSubtype.date => DateFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      apiName: field.apiName,
-      alreadyCreated: true,
-    ),
-    FieldSubtype.dateTime => DateTimeFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      apiName: field.apiName,
-      alreadyCreated: true,
-    ),
-    FieldSubtype.time => TimeFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      alreadyCreated: true,
-    ),
-    FieldSubtype.reference => ReferenceFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      targetObject: field.config['targetObject'],
-      onDeleteAction: field.config['onDeleteAction'],
-      apiName: field.apiName,
-      alreadyCreated: true,
-    ),
-    FieldSubtype.singleSelect => SingleSelectFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      restrictToList: field.config['restrictToList'] ?? false,
-      picklist: Picklist.custom(
-        options:
-            (field.config['values'] as List<dynamic>?)
-                ?.cast<Map<String, dynamic>>()
-                .map(PicklistOptionDto.fromJson)
-                .map(PicklistOption.fromDto)
-                .toList() ??
-            [],
-      ),
+  static FieldConfiguration? fromMetadata(FieldMetadata field, {List<ObjectMetadata> allObjects = const []}) =>
+      switch (field.subtype) {
+        FieldSubtype.plainText => PlainTextFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          maxLength: field.config['maxLength'],
+          required: field.required,
+          apiName: field.apiName,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.email => EmailFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          apiName: field.apiName,
+          unique: field.config['unique'] ?? false,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.phone => PhoneFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          apiName: field.apiName,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.url => UrlFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          apiName: field.apiName,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.textArea => TextAreaFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          apiName: field.apiName,
+          maxLength: field.config['maxLength'],
+          alreadyCreated: true,
+        ),
+        FieldSubtype.richText => RichTextFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          apiName: field.apiName,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.integer => IntegerFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          minValue: field.config['minValue'] ?? 0,
+          apiName: field.apiName,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.decimal => DecimalFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          apiName: field.apiName,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.boolean => BooleanFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          defaultValue: field.config['defaultValue'] ?? false,
+          apiName: field.apiName,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.date => DateFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          apiName: field.apiName,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.dateTime => DateTimeFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          apiName: field.apiName,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.time => TimeFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.association => AssociationFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          targetObjects: allObjects,
+          targetObject: allObjects.firstWhereOrNull((obj) => obj.apiName == field.config['target_object']),
+          policy: ReferenceTypePolicy.fromJson(field.config['policy']),
+          apiName: field.apiName,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.composition => CompositionFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          targetObjects: allObjects,
+          targetObject: allObjects.firstWhereOrNull((obj) => obj.apiName == field.config['target_object']),
+          policy: ReferenceTypePolicy.fromJson(field.config['policy']),
+          apiName: field.apiName,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.singleSelect => SingleSelectFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          restrictToList: field.config['restrictToList'] ?? false,
+          picklist: Picklist.custom(
+            options:
+                (field.config['values'] as List<dynamic>?)
+                    ?.cast<Map<String, dynamic>>()
+                    .map(PicklistOptionDto.fromJson)
+                    .map(PicklistOption.fromDto)
+                    .toList() ??
+                [],
+          ),
 
-      apiName: field.apiName,
-      alreadyCreated: true,
-    ),
-    FieldSubtype.multiSelect => MultiSelectFieldConfiguration(
-      label: field.label,
-      description: field.description,
-      required: field.required,
-      restrictToList: field.config['restrictToList'] ?? false,
-      picklist: Picklist.custom(
-        options:
-            (field.config['values'] as List<dynamic>?)
-                ?.cast<Map<String, dynamic>>()
-                .map(PicklistOptionDto.fromJson)
-                .map(PicklistOption.fromDto)
-                .toList() ??
-            [],
-      ),
-      apiName: field.apiName,
-      alreadyCreated: true,
-    ),
-    null => null,
-  };
+          apiName: field.apiName,
+          alreadyCreated: true,
+        ),
+        FieldSubtype.multiSelect => MultiSelectFieldConfiguration(
+          label: field.label,
+          description: field.description,
+          required: field.required,
+          restrictToList: field.config['restrictToList'] ?? false,
+          picklist: Picklist.custom(
+            options:
+                (field.config['values'] as List<dynamic>?)
+                    ?.cast<Map<String, dynamic>>()
+                    .map(PicklistOptionDto.fromJson)
+                    .map(PicklistOption.fromDto)
+                    .toList() ??
+                [],
+          ),
+          apiName: field.apiName,
+          alreadyCreated: true,
+        ),
+        null => null,
+      };
 }

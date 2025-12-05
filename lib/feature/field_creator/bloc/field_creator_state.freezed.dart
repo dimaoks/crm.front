@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FieldCreatorState {
 
- List<FieldSubtype> get fieldTypes; FieldCreatorStep get step; List<PermissionSet> get permissions; List<PermissionSet> get filteredPermissions; SortOrder get sortOrder; bool? get showOnlyPermissionWithReadAccess; bool? get showOnlyPermissionWithWriteAccess;
+ List<FieldSubtype> get fieldTypes; FieldCreatorStep get step; List<PermissionSet> get permissions; List<PermissionSet> get filteredPermissions; SortOrder get sortOrder; bool get fetchingData; bool? get showOnlyPermissionWithReadAccess; bool? get showOnlyPermissionWithWriteAccess; String? get searchQuery;
 /// Create a copy of FieldCreatorState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $FieldCreatorStateCopyWith<FieldCreatorState> get copyWith => _$FieldCreatorStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FieldCreatorState&&const DeepCollectionEquality().equals(other.fieldTypes, fieldTypes)&&(identical(other.step, step) || other.step == step)&&const DeepCollectionEquality().equals(other.permissions, permissions)&&const DeepCollectionEquality().equals(other.filteredPermissions, filteredPermissions)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.showOnlyPermissionWithReadAccess, showOnlyPermissionWithReadAccess) || other.showOnlyPermissionWithReadAccess == showOnlyPermissionWithReadAccess)&&(identical(other.showOnlyPermissionWithWriteAccess, showOnlyPermissionWithWriteAccess) || other.showOnlyPermissionWithWriteAccess == showOnlyPermissionWithWriteAccess));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FieldCreatorState&&const DeepCollectionEquality().equals(other.fieldTypes, fieldTypes)&&(identical(other.step, step) || other.step == step)&&const DeepCollectionEquality().equals(other.permissions, permissions)&&const DeepCollectionEquality().equals(other.filteredPermissions, filteredPermissions)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.fetchingData, fetchingData) || other.fetchingData == fetchingData)&&(identical(other.showOnlyPermissionWithReadAccess, showOnlyPermissionWithReadAccess) || other.showOnlyPermissionWithReadAccess == showOnlyPermissionWithReadAccess)&&(identical(other.showOnlyPermissionWithWriteAccess, showOnlyPermissionWithWriteAccess) || other.showOnlyPermissionWithWriteAccess == showOnlyPermissionWithWriteAccess)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(fieldTypes),step,const DeepCollectionEquality().hash(permissions),const DeepCollectionEquality().hash(filteredPermissions),sortOrder,showOnlyPermissionWithReadAccess,showOnlyPermissionWithWriteAccess);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(fieldTypes),step,const DeepCollectionEquality().hash(permissions),const DeepCollectionEquality().hash(filteredPermissions),sortOrder,fetchingData,showOnlyPermissionWithReadAccess,showOnlyPermissionWithWriteAccess,searchQuery);
 
 @override
 String toString() {
-  return 'FieldCreatorState(fieldTypes: $fieldTypes, step: $step, permissions: $permissions, filteredPermissions: $filteredPermissions, sortOrder: $sortOrder, showOnlyPermissionWithReadAccess: $showOnlyPermissionWithReadAccess, showOnlyPermissionWithWriteAccess: $showOnlyPermissionWithWriteAccess)';
+  return 'FieldCreatorState(fieldTypes: $fieldTypes, step: $step, permissions: $permissions, filteredPermissions: $filteredPermissions, sortOrder: $sortOrder, fetchingData: $fetchingData, showOnlyPermissionWithReadAccess: $showOnlyPermissionWithReadAccess, showOnlyPermissionWithWriteAccess: $showOnlyPermissionWithWriteAccess, searchQuery: $searchQuery)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $FieldCreatorStateCopyWith<$Res>  {
   factory $FieldCreatorStateCopyWith(FieldCreatorState value, $Res Function(FieldCreatorState) _then) = _$FieldCreatorStateCopyWithImpl;
 @useResult
 $Res call({
- List<FieldSubtype> fieldTypes, FieldCreatorStep step, List<PermissionSet> permissions, List<PermissionSet> filteredPermissions, SortOrder sortOrder, bool? showOnlyPermissionWithReadAccess, bool? showOnlyPermissionWithWriteAccess
+ List<FieldSubtype> fieldTypes, FieldCreatorStep step, List<PermissionSet> permissions, List<PermissionSet> filteredPermissions, SortOrder sortOrder, bool fetchingData, bool? showOnlyPermissionWithReadAccess, bool? showOnlyPermissionWithWriteAccess, String? searchQuery
 });
 
 
@@ -62,16 +62,18 @@ class _$FieldCreatorStateCopyWithImpl<$Res>
 
 /// Create a copy of FieldCreatorState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? fieldTypes = null,Object? step = null,Object? permissions = null,Object? filteredPermissions = null,Object? sortOrder = null,Object? showOnlyPermissionWithReadAccess = freezed,Object? showOnlyPermissionWithWriteAccess = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? fieldTypes = null,Object? step = null,Object? permissions = null,Object? filteredPermissions = null,Object? sortOrder = null,Object? fetchingData = null,Object? showOnlyPermissionWithReadAccess = freezed,Object? showOnlyPermissionWithWriteAccess = freezed,Object? searchQuery = freezed,}) {
   return _then(_self.copyWith(
 fieldTypes: null == fieldTypes ? _self.fieldTypes : fieldTypes // ignore: cast_nullable_to_non_nullable
 as List<FieldSubtype>,step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
 as FieldCreatorStep,permissions: null == permissions ? _self.permissions : permissions // ignore: cast_nullable_to_non_nullable
 as List<PermissionSet>,filteredPermissions: null == filteredPermissions ? _self.filteredPermissions : filteredPermissions // ignore: cast_nullable_to_non_nullable
 as List<PermissionSet>,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
-as SortOrder,showOnlyPermissionWithReadAccess: freezed == showOnlyPermissionWithReadAccess ? _self.showOnlyPermissionWithReadAccess : showOnlyPermissionWithReadAccess // ignore: cast_nullable_to_non_nullable
+as SortOrder,fetchingData: null == fetchingData ? _self.fetchingData : fetchingData // ignore: cast_nullable_to_non_nullable
+as bool,showOnlyPermissionWithReadAccess: freezed == showOnlyPermissionWithReadAccess ? _self.showOnlyPermissionWithReadAccess : showOnlyPermissionWithReadAccess // ignore: cast_nullable_to_non_nullable
 as bool?,showOnlyPermissionWithWriteAccess: freezed == showOnlyPermissionWithWriteAccess ? _self.showOnlyPermissionWithWriteAccess : showOnlyPermissionWithWriteAccess // ignore: cast_nullable_to_non_nullable
-as bool?,
+as bool?,searchQuery: freezed == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 /// Create a copy of FieldCreatorState
@@ -165,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions,  List<PermissionSet> filteredPermissions,  SortOrder sortOrder,  bool? showOnlyPermissionWithReadAccess,  bool? showOnlyPermissionWithWriteAccess)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions,  List<PermissionSet> filteredPermissions,  SortOrder sortOrder,  bool fetchingData,  bool? showOnlyPermissionWithReadAccess,  bool? showOnlyPermissionWithWriteAccess,  String? searchQuery)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FieldCreatorState() when $default != null:
-return $default(_that.fieldTypes,_that.step,_that.permissions,_that.filteredPermissions,_that.sortOrder,_that.showOnlyPermissionWithReadAccess,_that.showOnlyPermissionWithWriteAccess);case _:
+return $default(_that.fieldTypes,_that.step,_that.permissions,_that.filteredPermissions,_that.sortOrder,_that.fetchingData,_that.showOnlyPermissionWithReadAccess,_that.showOnlyPermissionWithWriteAccess,_that.searchQuery);case _:
   return orElse();
 
 }
@@ -186,10 +188,10 @@ return $default(_that.fieldTypes,_that.step,_that.permissions,_that.filteredPerm
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions,  List<PermissionSet> filteredPermissions,  SortOrder sortOrder,  bool? showOnlyPermissionWithReadAccess,  bool? showOnlyPermissionWithWriteAccess)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions,  List<PermissionSet> filteredPermissions,  SortOrder sortOrder,  bool fetchingData,  bool? showOnlyPermissionWithReadAccess,  bool? showOnlyPermissionWithWriteAccess,  String? searchQuery)  $default,) {final _that = this;
 switch (_that) {
 case _FieldCreatorState():
-return $default(_that.fieldTypes,_that.step,_that.permissions,_that.filteredPermissions,_that.sortOrder,_that.showOnlyPermissionWithReadAccess,_that.showOnlyPermissionWithWriteAccess);case _:
+return $default(_that.fieldTypes,_that.step,_that.permissions,_that.filteredPermissions,_that.sortOrder,_that.fetchingData,_that.showOnlyPermissionWithReadAccess,_that.showOnlyPermissionWithWriteAccess,_that.searchQuery);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +208,10 @@ return $default(_that.fieldTypes,_that.step,_that.permissions,_that.filteredPerm
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions,  List<PermissionSet> filteredPermissions,  SortOrder sortOrder,  bool? showOnlyPermissionWithReadAccess,  bool? showOnlyPermissionWithWriteAccess)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<FieldSubtype> fieldTypes,  FieldCreatorStep step,  List<PermissionSet> permissions,  List<PermissionSet> filteredPermissions,  SortOrder sortOrder,  bool fetchingData,  bool? showOnlyPermissionWithReadAccess,  bool? showOnlyPermissionWithWriteAccess,  String? searchQuery)?  $default,) {final _that = this;
 switch (_that) {
 case _FieldCreatorState() when $default != null:
-return $default(_that.fieldTypes,_that.step,_that.permissions,_that.filteredPermissions,_that.sortOrder,_that.showOnlyPermissionWithReadAccess,_that.showOnlyPermissionWithWriteAccess);case _:
+return $default(_that.fieldTypes,_that.step,_that.permissions,_that.filteredPermissions,_that.sortOrder,_that.fetchingData,_that.showOnlyPermissionWithReadAccess,_that.showOnlyPermissionWithWriteAccess,_that.searchQuery);case _:
   return null;
 
 }
@@ -221,7 +223,7 @@ return $default(_that.fieldTypes,_that.step,_that.permissions,_that.filteredPerm
 
 
 class _FieldCreatorState implements FieldCreatorState {
-  const _FieldCreatorState({final  List<FieldSubtype> fieldTypes = FieldSubtype.values, this.step = const FieldCreatorStep.selectField(), final  List<PermissionSet> permissions = const <PermissionSet>[], final  List<PermissionSet> filteredPermissions = const <PermissionSet>[], this.sortOrder = SortOrder.ascending, this.showOnlyPermissionWithReadAccess, this.showOnlyPermissionWithWriteAccess}): _fieldTypes = fieldTypes,_permissions = permissions,_filteredPermissions = filteredPermissions;
+  const _FieldCreatorState({final  List<FieldSubtype> fieldTypes = FieldSubtype.values, this.step = const FieldCreatorStep.selectField(), final  List<PermissionSet> permissions = const <PermissionSet>[], final  List<PermissionSet> filteredPermissions = const <PermissionSet>[], this.sortOrder = SortOrder.ascending, this.fetchingData = false, this.showOnlyPermissionWithReadAccess, this.showOnlyPermissionWithWriteAccess, this.searchQuery}): _fieldTypes = fieldTypes,_permissions = permissions,_filteredPermissions = filteredPermissions;
   
 
  final  List<FieldSubtype> _fieldTypes;
@@ -247,8 +249,10 @@ class _FieldCreatorState implements FieldCreatorState {
 }
 
 @override@JsonKey() final  SortOrder sortOrder;
+@override@JsonKey() final  bool fetchingData;
 @override final  bool? showOnlyPermissionWithReadAccess;
 @override final  bool? showOnlyPermissionWithWriteAccess;
+@override final  String? searchQuery;
 
 /// Create a copy of FieldCreatorState
 /// with the given fields replaced by the non-null parameter values.
@@ -260,16 +264,16 @@ _$FieldCreatorStateCopyWith<_FieldCreatorState> get copyWith => __$FieldCreatorS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FieldCreatorState&&const DeepCollectionEquality().equals(other._fieldTypes, _fieldTypes)&&(identical(other.step, step) || other.step == step)&&const DeepCollectionEquality().equals(other._permissions, _permissions)&&const DeepCollectionEquality().equals(other._filteredPermissions, _filteredPermissions)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.showOnlyPermissionWithReadAccess, showOnlyPermissionWithReadAccess) || other.showOnlyPermissionWithReadAccess == showOnlyPermissionWithReadAccess)&&(identical(other.showOnlyPermissionWithWriteAccess, showOnlyPermissionWithWriteAccess) || other.showOnlyPermissionWithWriteAccess == showOnlyPermissionWithWriteAccess));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FieldCreatorState&&const DeepCollectionEquality().equals(other._fieldTypes, _fieldTypes)&&(identical(other.step, step) || other.step == step)&&const DeepCollectionEquality().equals(other._permissions, _permissions)&&const DeepCollectionEquality().equals(other._filteredPermissions, _filteredPermissions)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.fetchingData, fetchingData) || other.fetchingData == fetchingData)&&(identical(other.showOnlyPermissionWithReadAccess, showOnlyPermissionWithReadAccess) || other.showOnlyPermissionWithReadAccess == showOnlyPermissionWithReadAccess)&&(identical(other.showOnlyPermissionWithWriteAccess, showOnlyPermissionWithWriteAccess) || other.showOnlyPermissionWithWriteAccess == showOnlyPermissionWithWriteAccess)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_fieldTypes),step,const DeepCollectionEquality().hash(_permissions),const DeepCollectionEquality().hash(_filteredPermissions),sortOrder,showOnlyPermissionWithReadAccess,showOnlyPermissionWithWriteAccess);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_fieldTypes),step,const DeepCollectionEquality().hash(_permissions),const DeepCollectionEquality().hash(_filteredPermissions),sortOrder,fetchingData,showOnlyPermissionWithReadAccess,showOnlyPermissionWithWriteAccess,searchQuery);
 
 @override
 String toString() {
-  return 'FieldCreatorState(fieldTypes: $fieldTypes, step: $step, permissions: $permissions, filteredPermissions: $filteredPermissions, sortOrder: $sortOrder, showOnlyPermissionWithReadAccess: $showOnlyPermissionWithReadAccess, showOnlyPermissionWithWriteAccess: $showOnlyPermissionWithWriteAccess)';
+  return 'FieldCreatorState(fieldTypes: $fieldTypes, step: $step, permissions: $permissions, filteredPermissions: $filteredPermissions, sortOrder: $sortOrder, fetchingData: $fetchingData, showOnlyPermissionWithReadAccess: $showOnlyPermissionWithReadAccess, showOnlyPermissionWithWriteAccess: $showOnlyPermissionWithWriteAccess, searchQuery: $searchQuery)';
 }
 
 
@@ -280,7 +284,7 @@ abstract mixin class _$FieldCreatorStateCopyWith<$Res> implements $FieldCreatorS
   factory _$FieldCreatorStateCopyWith(_FieldCreatorState value, $Res Function(_FieldCreatorState) _then) = __$FieldCreatorStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<FieldSubtype> fieldTypes, FieldCreatorStep step, List<PermissionSet> permissions, List<PermissionSet> filteredPermissions, SortOrder sortOrder, bool? showOnlyPermissionWithReadAccess, bool? showOnlyPermissionWithWriteAccess
+ List<FieldSubtype> fieldTypes, FieldCreatorStep step, List<PermissionSet> permissions, List<PermissionSet> filteredPermissions, SortOrder sortOrder, bool fetchingData, bool? showOnlyPermissionWithReadAccess, bool? showOnlyPermissionWithWriteAccess, String? searchQuery
 });
 
 
@@ -297,16 +301,18 @@ class __$FieldCreatorStateCopyWithImpl<$Res>
 
 /// Create a copy of FieldCreatorState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? fieldTypes = null,Object? step = null,Object? permissions = null,Object? filteredPermissions = null,Object? sortOrder = null,Object? showOnlyPermissionWithReadAccess = freezed,Object? showOnlyPermissionWithWriteAccess = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? fieldTypes = null,Object? step = null,Object? permissions = null,Object? filteredPermissions = null,Object? sortOrder = null,Object? fetchingData = null,Object? showOnlyPermissionWithReadAccess = freezed,Object? showOnlyPermissionWithWriteAccess = freezed,Object? searchQuery = freezed,}) {
   return _then(_FieldCreatorState(
 fieldTypes: null == fieldTypes ? _self._fieldTypes : fieldTypes // ignore: cast_nullable_to_non_nullable
 as List<FieldSubtype>,step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
 as FieldCreatorStep,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
 as List<PermissionSet>,filteredPermissions: null == filteredPermissions ? _self._filteredPermissions : filteredPermissions // ignore: cast_nullable_to_non_nullable
 as List<PermissionSet>,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
-as SortOrder,showOnlyPermissionWithReadAccess: freezed == showOnlyPermissionWithReadAccess ? _self.showOnlyPermissionWithReadAccess : showOnlyPermissionWithReadAccess // ignore: cast_nullable_to_non_nullable
+as SortOrder,fetchingData: null == fetchingData ? _self.fetchingData : fetchingData // ignore: cast_nullable_to_non_nullable
+as bool,showOnlyPermissionWithReadAccess: freezed == showOnlyPermissionWithReadAccess ? _self.showOnlyPermissionWithReadAccess : showOnlyPermissionWithReadAccess // ignore: cast_nullable_to_non_nullable
 as bool?,showOnlyPermissionWithWriteAccess: freezed == showOnlyPermissionWithWriteAccess ? _self.showOnlyPermissionWithWriteAccess : showOnlyPermissionWithWriteAccess // ignore: cast_nullable_to_non_nullable
-as bool?,
+as bool?,searchQuery: freezed == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

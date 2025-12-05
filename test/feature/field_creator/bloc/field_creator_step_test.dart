@@ -279,7 +279,7 @@ void main() {
       group('ReferenceField', () {
         test('test_configureSelectedFieldStep_withReferenceField_validLabelAndTargetObject_shouldBeValid', () {
           const step = FieldCreatorStep.configureSelectedField(
-            fieldConfiguration: ReferenceFieldConfiguration(
+            fieldConfiguration: AssociationFieldConfiguration(
               label: 'Reference Field',
               targetObject: ObjectMetadata(
                 label: 'Account',
@@ -294,7 +294,37 @@ void main() {
 
         test('test_configureSelectedFieldStep_withReferenceField_emptyLabel_shouldBeInvalid', () {
           const step = FieldCreatorStep.configureSelectedField(
-            fieldConfiguration: ReferenceFieldConfiguration(
+            fieldConfiguration: AssociationFieldConfiguration(
+              label: '',
+              targetObject: ObjectMetadata(
+                label: 'Account',
+                apiName: 'Account',
+                type: ObjectType.custom,
+                description: 'Account object',
+              ),
+            ),
+          );
+          expect(step.valid, isFalse);
+        });
+
+        test('test_configureSelectedFieldStep_withReferenceField_validLabelAndTargetObject_shouldBeValid', () {
+          const step = FieldCreatorStep.configureSelectedField(
+            fieldConfiguration: CompositionFieldConfiguration(
+              label: 'Reference Field',
+              targetObject: ObjectMetadata(
+                label: 'Account',
+                apiName: 'Account',
+                type: ObjectType.custom,
+                description: 'Account object',
+              ),
+            ),
+          );
+          expect(step.valid, isTrue);
+        });
+
+        test('test_configureSelectedFieldStep_withReferenceField_emptyLabel_shouldBeInvalid', () {
+          const step = FieldCreatorStep.configureSelectedField(
+            fieldConfiguration: CompositionFieldConfiguration(
               label: '',
               targetObject: ObjectMetadata(
                 label: 'Account',
@@ -309,7 +339,13 @@ void main() {
 
         test('test_configureSelectedFieldStep_withReferenceField_nullTargetObject_shouldBeInvalid', () {
           const step = FieldCreatorStep.configureSelectedField(
-            fieldConfiguration: ReferenceFieldConfiguration(label: 'Reference Field', targetObject: null),
+            fieldConfiguration: AssociationFieldConfiguration(label: 'Reference Field', targetObject: null),
+          );
+          expect(step.valid, isFalse);
+        });
+        test('test_configureSelectedFieldStep_withReferenceField_nullTargetObject_shouldBeInvalid', () {
+          const step = FieldCreatorStep.configureSelectedField(
+            fieldConfiguration: CompositionFieldConfiguration(label: 'Reference Field', targetObject: null),
           );
           expect(step.valid, isFalse);
         });

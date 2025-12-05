@@ -21,6 +21,7 @@ class PlatformDropdownField<T> extends StatefulWidget {
     this.dropdownMaxHeight,
     this.required = false,
     this.enabled = true,
+    this.readOnly = false,
     this.errorText,
   });
 
@@ -49,6 +50,8 @@ class PlatformDropdownField<T> extends StatefulWidget {
   final bool enabled;
 
   final String? errorText;
+
+  final bool readOnly;
 
   @override
   State<PlatformDropdownField<T>> createState() => _PlatformDropdownFieldState<T>();
@@ -213,7 +216,7 @@ class _PlatformDropdownFieldState<T> extends State<PlatformDropdownField<T>> {
           link: _layerLink,
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
-            onTap: widget.enabled
+            onTap: widget.enabled && !widget.readOnly
                 ? () {
                     if (_isOpen) {
                       _hideOverlay();
@@ -226,6 +229,7 @@ class _PlatformDropdownFieldState<T> extends State<PlatformDropdownField<T>> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
                 border: Border.all(color: hasError ? AppColorLight.pxAlert : AppColorLight.gray5),
+                color: widget.readOnly ? AppColorLight.pxShadedBackground : AppColorLight.foregroundWhite,
               ),
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
 

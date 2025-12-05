@@ -105,10 +105,13 @@ class _PlatformBoolHeaderPopupState extends State<PlatformBoolHeaderPopup> {
       return;
     }
 
+    final RenderBox renderBox = context.findRenderObject() as RenderBox;
+
     _overlayEntry = OverlayEntry(
       builder: (context) => _PopupPosition(
         layerLink: _layerLink,
         removePopup: _removePopup,
+        parentOffset: renderBox.localToGlobal(Offset.zero),
         onSelected: (value) {
           setState(() {
             _selected = value;
@@ -153,13 +156,13 @@ class _PlatformBoolHeaderPopupState extends State<PlatformBoolHeaderPopup> {
           mainAxisAlignment: MainAxisAlignment.end,
           spacing: 6,
           children: [
-            if (_selected != null)
-              Expanded(
-                child: Text(
-                  _selected! ? 'True' : 'False',
-                  style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray2),
-                ),
-              ),
+            Expanded(
+              child: Text(switch (_selected) {
+                null => L10n.of('ADMIN_TOOL.PLATFORM.BOTH'),
+                true => L10n.of('ADMIN_TOOL.PLATFORM.TRUE'),
+                false => L10n.of('ADMIN_TOOL.PLATFORM.FALSE'),
+              }, style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray2)),
+            ),
             Assets.icons.filter.svg(),
           ],
         ),
@@ -169,11 +172,17 @@ class _PlatformBoolHeaderPopupState extends State<PlatformBoolHeaderPopup> {
 }
 
 class _PopupPosition extends StatefulWidget {
-  const _PopupPosition({required this.layerLink, required this.removePopup, required this.onSelected});
+  const _PopupPosition({
+    required this.layerLink,
+    required this.removePopup,
+    required this.onSelected,
+    required this.parentOffset,
+  });
 
   final LayerLink layerLink;
   final VoidCallback removePopup;
   final ValueChanged<bool?> onSelected;
+  final Offset parentOffset;
 
   @override
   State<_PopupPosition> createState() => _PopupPositionState();
@@ -183,18 +192,23 @@ class _PopupPositionState extends State<_PopupPosition> {
   final double _popupWidth = 140;
 
   @override
-  Widget build(BuildContext context) => AnimatedPositioned(
-    duration: Durations.short2,
-    width: _popupWidth,
-    child: CompositedTransformFollower(
-      link: widget.layerLink,
-      showWhenUnlinked: false,
-      targetAnchor: Alignment.bottomRight,
-      followerAnchor: Alignment.topRight,
-      offset: const Offset(0, 8),
-      child: _PopupMenu(removePopup: widget.removePopup, onSelected: widget.onSelected),
-    ),
-  );
+  Widget build(BuildContext context) {
+    const dropdownMaxHeight = 100;
+    final isUp = (dropdownMaxHeight + widget.parentOffset.dy) > MediaQuery.sizeOf(context).height;
+
+    return AnimatedPositioned(
+      duration: Durations.short2,
+      width: _popupWidth,
+      child: CompositedTransformFollower(
+        link: widget.layerLink,
+        showWhenUnlinked: false,
+        targetAnchor: isUp ? Alignment.topCenter : Alignment.bottomCenter,
+        followerAnchor: isUp ? Alignment.bottomCenter : Alignment.topCenter,
+        offset: Offset(0, isUp ? 8 : -8),
+        child: _PopupMenu(removePopup: widget.removePopup, onSelected: widget.onSelected),
+      ),
+    );
+  }
 }
 
 class _PopupMenu extends StatefulWidget {

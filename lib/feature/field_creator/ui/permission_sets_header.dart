@@ -21,46 +21,46 @@ class PermissionSetsHeader extends StatelessWidget {
   final bool allWriteSelected;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      final calculatedWidth = constraints.maxWidth - 150 * 2 - 12 * 2;
+  Widget build(BuildContext context) {
+    final calculatedWidth = MediaQuery.of(context).size.width * 0.4 - (150 * 2) - (40 * 2);
 
-      return DecoratedBox(
-        decoration: BoxDecoration(color: AppColorLight.pxBackground, borderRadius: BorderRadius.circular(4)),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-          child: Row(
-            spacing: 4,
-            children: [
-              StringTableHeader(
-                title: L10n.of('ADMIN_TOOL.PLATFORM.ROLE'),
-                width: calculatedWidth,
-                sortOrder: sortOrder,
-                onSearchChanged: (value) =>
-                    context.read<FieldCreatorBloc>().add(FieldCreatorEvent.searchPermissionSets(value)),
-                onSortChanged: (order) =>
-                    context.read<FieldCreatorBloc>().add(FieldCreatorEvent.changedSortOrderPermissionSets(order)),
-              ),
-              BoolTableHeader(
-                title: L10n.of('ADMIN_TOOL.PLATFORM.READ'),
-                width: 150,
-                value: allReadSelected,
-                onChanged: (value) =>
-                    context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleAllReadPermissions(value)),
-                onFilterChanged: (value) {},
-              ),
-              BoolTableHeader(
-                title: L10n.of('ADMIN_TOOL.PLATFORM.CREATE'),
-                width: 150,
-                value: allWriteSelected,
-                onChanged: (value) =>
-                    context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleAllWritePermissions(value)),
-                onFilterChanged: (value) {},
-              ),
-            ],
-          ),
+    return DecoratedBox(
+      decoration: BoxDecoration(color: AppColorLight.pxBackground, borderRadius: BorderRadius.circular(4)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+        child: Row(
+          spacing: 4,
+          children: [
+            StringTableHeader(
+              title: L10n.of('ADMIN_TOOL.PLATFORM.ROLE'),
+              width: calculatedWidth,
+              sortOrder: sortOrder,
+              onSearchChanged: (value) =>
+                  context.read<FieldCreatorBloc>().add(FieldCreatorEvent.searchPermissionSets(value)),
+              onSortChanged: (order) =>
+                  context.read<FieldCreatorBloc>().add(FieldCreatorEvent.changedSortOrderPermissionSets(order)),
+            ),
+            BoolTableHeader(
+              title: L10n.of('ADMIN_TOOL.PLATFORM.READ'),
+              width: 150,
+              value: allReadSelected,
+              onChanged: (value) =>
+                  context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleAllReadPermissions(value)),
+              onFilterChanged: (value) =>
+                  context.read<FieldCreatorBloc>().add(FieldCreatorEvent.showOnlyPermissionWithReadAccess(value)),
+            ),
+            BoolTableHeader(
+              title: L10n.of('ADMIN_TOOL.PLATFORM.CREATE'),
+              width: 150,
+              value: allWriteSelected,
+              onChanged: (value) =>
+                  context.read<FieldCreatorBloc>().add(FieldCreatorEvent.toggleAllWritePermissions(value)),
+              onFilterChanged: (value) =>
+                  context.read<FieldCreatorBloc>().add(FieldCreatorEvent.showOnlyPermissionWithWriteAccess(value)),
+            ),
+          ],
         ),
-      );
-    },
-  );
+      ),
+    );
+  }
 }

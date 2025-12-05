@@ -9,10 +9,10 @@ import 'package:platform_admin/domain/model/field_configuration.dart';
 import 'package:platform_admin/domain/model/field_subtype.dart';
 import 'package:platform_admin/domain/model/object_metadata.dart';
 import 'package:platform_admin/domain/model/object_type.dart';
-import 'package:platform_admin/domain/model/on_delete_action.dart';
 import 'package:platform_admin/domain/model/permission_set.dart';
 import 'package:platform_admin/domain/model/picklist.dart';
 import 'package:platform_admin/domain/model/picklist_option.dart';
+import 'package:platform_admin/domain/model/reference_type_policy.dart';
 import 'package:platform_admin/domain/repository/metadata_repository.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_bloc.dart';
 import 'package:platform_admin/feature/field_creator/bloc/field_creator_event.dart';
@@ -117,13 +117,45 @@ void main() {
           );
           return bloc;
         },
-        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.reference)),
+        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.association)),
         expect: () => [
           isA<FieldCreatorState>().having((state) => state.step, 'step', isA<ConfigureSelectedField>()),
           isA<FieldCreatorState>().having(
             (state) => state.step.fieldConfiguration,
             'fieldConfiguration',
-            isA<ReferenceFieldConfiguration>(),
+            isA<AssociationFieldConfiguration>(),
+          ),
+        ],
+      );
+
+      blocTest<FieldCreatorBloc, FieldCreatorState>(
+        'test_shouldTriggerFetchTargetObjects_whenReferenceFieldTypeIsSelected',
+        build: () {
+          when(() => mockMetadataRepository.getObjects()).thenAnswer(
+            (_) async => [
+              const ObjectMetadata(
+                label: 'Account',
+                apiName: 'Account',
+                type: ObjectType.custom,
+                description: 'Account object',
+              ),
+              const ObjectMetadata(
+                label: 'Contact',
+                apiName: 'Contact',
+                type: ObjectType.custom,
+                description: 'Contact object',
+              ),
+            ],
+          );
+          return bloc;
+        },
+        act: (bloc) => bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.composition)),
+        expect: () => [
+          isA<FieldCreatorState>().having((state) => state.step, 'step', isA<ConfigureSelectedField>()),
+          isA<FieldCreatorState>().having(
+            (state) => state.step.fieldConfiguration,
+            'fieldConfiguration',
+            isA<CompositionFieldConfiguration>(),
           ),
         ],
       );
@@ -501,7 +533,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldFetchTargetObjects_whenFetchTargetObjectsEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.reference));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.association));
           when(() => mockMetadataRepository.getObjects()).thenAnswer(
             (_) async => [
               const ObjectMetadata(
@@ -523,7 +555,39 @@ void main() {
         act: (bloc) => bloc.add(const FieldCreatorEvent.fetchTargetObjects()),
         expect: () => [
           isA<FieldCreatorState>().having(
-            (state) => (state.step.fieldConfiguration as ReferenceFieldConfiguration).targetObjects.length,
+            (state) => (state.step.fieldConfiguration as AssociationFieldConfiguration).targetObjects.length,
+            'targetObjects length',
+            2,
+          ),
+        ],
+        skip: 2,
+      );
+      blocTest<FieldCreatorBloc, FieldCreatorState>(
+        'test_shouldFetchTargetObjects_whenFetchTargetObjectsEventIsAdded',
+        build: () {
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.composition));
+          when(() => mockMetadataRepository.getObjects()).thenAnswer(
+            (_) async => [
+              const ObjectMetadata(
+                label: 'Account',
+                apiName: 'Account',
+                type: ObjectType.custom,
+                description: 'Account object',
+              ),
+              const ObjectMetadata(
+                label: 'Contact',
+                apiName: 'Contact',
+                type: ObjectType.custom,
+                description: 'Contact object',
+              ),
+            ],
+          );
+          return bloc;
+        },
+        act: (bloc) => bloc.add(const FieldCreatorEvent.fetchTargetObjects()),
+        expect: () => [
+          isA<FieldCreatorState>().having(
+            (state) => (state.step.fieldConfiguration as CompositionFieldConfiguration).targetObjects.length,
             'targetObjects length',
             2,
           ),
@@ -545,7 +609,7 @@ void main() {
       blocTest<FieldCreatorBloc, FieldCreatorState>(
         'test_shouldUpdateTargetObject_whenUpdateTargetObjectEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.reference));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.association));
           return bloc;
         },
         act: (bloc) => bloc.add(
@@ -560,7 +624,7 @@ void main() {
         ),
         expect: () => [
           isA<FieldCreatorState>().having(
-            (state) => (state.step.fieldConfiguration as ReferenceFieldConfiguration).targetObject?.label,
+            (state) => (state.step.fieldConfiguration as AssociationFieldConfiguration).targetObject?.label,
             'targetObject label',
             'Account',
           ),
@@ -569,17 +633,60 @@ void main() {
       );
 
       blocTest<FieldCreatorBloc, FieldCreatorState>(
-        'test_shouldUpdateOnDeleteAction_whenUpdateOnDeleteActionEventIsAdded',
+        'test_shouldUpdateTargetObject_whenUpdateTargetObjectEventIsAdded',
         build: () {
-          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.reference));
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.composition));
           return bloc;
         },
-        act: (bloc) => bloc.add(const FieldCreatorEvent.updateOnDeleteAction(onDeleteAction: OnDeleteAction.cascade)),
+        act: (bloc) => bloc.add(
+          const FieldCreatorEvent.updateTargetObject(
+            targetObject: ObjectMetadata(
+              label: 'Account',
+              apiName: 'Account',
+              type: ObjectType.custom,
+              description: 'Account object',
+            ),
+          ),
+        ),
         expect: () => [
           isA<FieldCreatorState>().having(
-            (state) => (state.step.fieldConfiguration as ReferenceFieldConfiguration).onDeleteAction,
-            'onDeleteAction',
-            OnDeleteAction.cascade,
+            (state) => (state.step.fieldConfiguration as CompositionFieldConfiguration).targetObject?.label,
+            'targetObject label',
+            'Account',
+          ),
+        ],
+        skip: 1,
+      );
+
+      blocTest<FieldCreatorBloc, FieldCreatorState>(
+        'test_shouldUpdateOnDeleteAction_whenUpdateReferencePolicyEventIsAdded',
+        build: () {
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.association));
+          return bloc;
+        },
+        act: (bloc) => bloc.add(const FieldCreatorEvent.updateReferencePolicy(policy: ReferenceTypePolicy.cascade)),
+        expect: () => [
+          isA<FieldCreatorState>().having(
+            (state) => (state.step.fieldConfiguration as AssociationFieldConfiguration).policy,
+            'policy',
+            ReferenceTypePolicy.cascade,
+          ),
+        ],
+        skip: 1,
+      );
+
+      blocTest<FieldCreatorBloc, FieldCreatorState>(
+        'test_shouldUpdateOnDeleteAction_whenUpdateReferencePolicyEventIsAdded',
+        build: () {
+          bloc.add(const FieldCreatorEvent.selectFieldType(fieldType: FieldSubtype.composition));
+          return bloc;
+        },
+        act: (bloc) => bloc.add(const FieldCreatorEvent.updateReferencePolicy(policy: ReferenceTypePolicy.cascade)),
+        expect: () => [
+          isA<FieldCreatorState>().having(
+            (state) => (state.step.fieldConfiguration as CompositionFieldConfiguration).policy,
+            'policy',
+            ReferenceTypePolicy.cascade,
           ),
         ],
         skip: 1,
