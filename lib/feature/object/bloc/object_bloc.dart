@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/bloc/base_bloc.dart';
 import 'package:platform_admin/common/bloc/effect_mixin.dart';
@@ -410,6 +411,20 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> with EffectsMi
         }
       },
       onError: (error, exception, stackTrace) {
+        if (exception case DioException(:final response)) {
+          if (response?.statusCode == 409) {
+            _notificationBloc.add(
+              AppNotificationEvent.showNotification(
+                notification: AppNotification.error(
+                  uuid: const Uuid().v4(),
+                  title: L10n.of('ADMIN_TOOL.PLATFORM.OBJECT_ALREADY_EXISTS'),
+                ),
+              ),
+            );
+            return;
+          }
+        }
+
         _notificationBloc.add(
           AppNotificationEvent.showNotification(
             notification: AppNotification.error(

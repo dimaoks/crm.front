@@ -50,7 +50,7 @@ class PermissionSetsHeader extends StatelessWidget {
                   context.read<FieldCreatorBloc>().add(FieldCreatorEvent.showOnlyPermissionWithReadAccess(value)),
             ),
             BoolTableHeader(
-              title: L10n.of('ADMIN_TOOL.PLATFORM.CREATE'),
+              title: L10n.of('ADMIN_TOOL.PLATFORM.WRITE'),
               width: 150,
               value: allWriteSelected,
               onChanged: (value) =>

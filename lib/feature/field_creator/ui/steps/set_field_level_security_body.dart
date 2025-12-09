@@ -46,12 +46,16 @@ class SetFieldLevelSecurityBody extends StatelessWidget {
               children: [
                 PermissionSetsHeader(
                   sortOrder: state.sortOrder,
-                  allReadSelected: state.filteredPermissions.every(
-                    (permission) => state.step.fieldConfiguration?.permissions[permission.id]?.read == true,
-                  ),
-                  allWriteSelected: state.filteredPermissions.every(
-                    (permission) => state.step.fieldConfiguration?.permissions[permission.id]?.write == true,
-                  ),
+                  allReadSelected:
+                      state.filteredPermissions.every(
+                        (permission) => state.step.fieldConfiguration?.permissions[permission.id]?.read == true,
+                      ) &&
+                      state.filteredPermissions.isNotEmpty,
+                  allWriteSelected:
+                      state.filteredPermissions.every(
+                        (permission) => state.step.fieldConfiguration?.permissions[permission.id]?.write == true,
+                      ) &&
+                      state.filteredPermissions.isNotEmpty,
                 ),
                 const SizedBox(height: 4),
                 BlocSelector<FieldCreatorBloc, FieldCreatorState, List<PermissionSet>>(

@@ -113,5 +113,7 @@ const defLocalization = {
     'ADMIN_TOOL.PLATFORM.POLICY_NO_ACTION': 'No Action',
     'ADMIN_TOOL.PLATFORM.POLICY_SET_DEFAULT': 'Set Default',
     'ADMIN_TOOL.PLATFORM.POLICY_AUTO': 'Auto',
+    // NEW
+    'ADMIN_TOOL.PLATFORM.OBJECT_ALREADY_EXISTS': 'Api Name already taken. Please choose a different name.',
   },
 };

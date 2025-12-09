@@ -595,8 +595,8 @@ class _OlsTabState extends State<OlsTab> {
                     searchedResult = getSearchedResult();
                   });
                 },
-                value: searchedResult.every((item) => item.create),
-                onChanged: searchedResult.every((item) => item.modifyAll)
+                value: searchedResult.every((item) => item.create) && searchedResult.isNotEmpty,
+                onChanged: searchedResult.every((item) => item.modifyAll || item.viewAll)
                     ? null
                     : _selectedAccessTab == ObjectAccessTab.roles
                     ? (value) {
@@ -627,9 +627,8 @@ class _OlsTabState extends State<OlsTab> {
                     searchedResult = getSearchedResult();
                   });
                 },
-                value: searchedResult.every((item) => item.read),
-                onChanged:
-                    searchedResult.every((item) => item.viewAll) || searchedResult.every((item) => item.modifyAll)
+                value: searchedResult.every((item) => item.read) && searchedResult.isNotEmpty,
+                onChanged: searchedResult.every((item) => item.viewAll || item.modifyAll)
                     ? null
                     : _selectedAccessTab == ObjectAccessTab.roles
                     ? (value) {
@@ -665,8 +664,8 @@ class _OlsTabState extends State<OlsTab> {
                     searchedResult = getSearchedResult();
                   });
                 },
-                value: searchedResult.every((item) => item.update),
-                onChanged: searchedResult.every((item) => item.modifyAll)
+                value: searchedResult.every((item) => item.update) && searchedResult.isNotEmpty,
+                onChanged: searchedResult.every((item) => item.modifyAll || item.viewAll)
                     ? null
                     : _selectedAccessTab == ObjectAccessTab.roles
                     ? (value) {
@@ -697,8 +696,8 @@ class _OlsTabState extends State<OlsTab> {
                     searchedResult = getSearchedResult();
                   });
                 },
-                value: searchedResult.every((item) => item.delete),
-                onChanged: searchedResult.every((item) => item.modifyAll)
+                value: searchedResult.every((item) => item.delete) && searchedResult.isNotEmpty,
+                onChanged: searchedResult.every((item) => item.modifyAll || item.viewAll)
                     ? null
                     : _selectedAccessTab == ObjectAccessTab.roles
                     ? (value) {
@@ -729,8 +728,8 @@ class _OlsTabState extends State<OlsTab> {
                     searchedResult = getSearchedResult();
                   });
                 },
-                value: searchedResult.every((item) => item.viewAll),
-                onChanged: _selectedAccessTab == ObjectAccessTab.roles
+                value: searchedResult.every((item) => item.viewAll) && searchedResult.isNotEmpty,
+                onChanged: _selectedAccessTab == ObjectAccessTab.roles && searchedResult.isNotEmpty
                     ? (value) {
                         setState(() {
                           final updatedItems = _rolesMock
@@ -768,8 +767,8 @@ class _OlsTabState extends State<OlsTab> {
                     searchedResult = getSearchedResult();
                   });
                 },
-                value: searchedResult.every((item) => item.modifyAll),
-                onChanged: _selectedAccessTab == ObjectAccessTab.roles
+                value: searchedResult.every((item) => item.modifyAll) && searchedResult.isNotEmpty,
+                onChanged: _selectedAccessTab == ObjectAccessTab.roles && searchedResult.isNotEmpty
                     ? (value) {
                         setState(() {
                           final updatedItems = _rolesMock
