@@ -37,9 +37,9 @@ class SelectFieldTypeGroup extends StatelessWidget {
 
         SelectFieldTypeGroupItem(
           title: L10n.of('ADMIN_TOOL.PLATFORM.REFERENCE'),
-          children: [
-            const SelectFieldTypeItem(fieldType: FieldSubtype.association),
-            const SelectFieldTypeItem(fieldType: FieldSubtype.composition),
+          children: const [
+            SelectFieldTypeItem(fieldType: FieldSubtype.association),
+            SelectFieldTypeItem(fieldType: FieldSubtype.composition),
           ],
         ),
         SelectFieldTypeGroupItem(

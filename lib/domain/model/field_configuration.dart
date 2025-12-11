@@ -52,6 +52,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
     @Default('Text') String type,
     @Default(FieldSubtype.plainText) FieldSubtype subtype,
     @Default('') String apiName,
+    @Default(false) bool isLabel,
     int? maxLength,
     @Default(<Field, bool>{}) Map<Field, bool> errors,
     @Default(<String, FieldPermission>{}) Map<String, FieldPermission> permissions,
@@ -292,7 +293,10 @@ sealed class FieldConfiguration with _$FieldConfiguration {
   };
 
   Map<String, dynamic> get config => switch (this) {
-    PlainTextFieldConfiguration(:final maxLength) => {if (maxLength != null) 'maxLength': maxLength},
+    PlainTextFieldConfiguration(:final maxLength, :final isLabel) => {
+      if (maxLength != null) 'maxLength': maxLength,
+      'isLabel': isLabel,
+    },
     EmailFieldConfiguration(:final unique) => {'unique': unique},
     PhoneFieldConfiguration() => {},
     UrlFieldConfiguration() => {},
@@ -373,6 +377,7 @@ sealed class FieldConfiguration with _$FieldConfiguration {
           maxLength: field.config['maxLength'],
           required: field.required,
           apiName: field.apiName,
+          isLabel: field.config['isLabel'] ?? false,
           alreadyCreated: true,
         ),
         FieldSubtype.email => EmailFieldConfiguration(

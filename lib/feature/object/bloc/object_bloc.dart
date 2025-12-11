@@ -202,7 +202,12 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> with EffectsMi
       },
       onError: (error, exception, stackTrace) {
         if (exception case DioException(:final response)) {
-          _handleErrorResponse(response);
+          _handleErrorResponse(
+            response,
+            event.action == DeployAction.create
+                ? L10n.of('ADMIN_TOOL.PLATFORM.FIELD_NOT_CREATED')
+                : L10n.of('ADMIN_TOOL.PLATFORM.FIELD_NOT_UPDATED'),
+          );
           return;
         }
 
@@ -417,7 +422,7 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> with EffectsMi
       },
       onError: (error, exception, stackTrace) {
         if (exception case DioException(:final response)) {
-          _handleErrorResponse(response);
+          _handleErrorResponse(response, L10n.of('ADMIN_TOOL.PLATFORM.OBJECT_NOT_CREATED'));
           return;
         }
 
@@ -435,7 +440,7 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> with EffectsMi
     _notificationBloc.add(AppNotificationEvent.hideNotification(uuid: loadingNotification.uuid));
   }
 
-  void _handleErrorResponse(final Response<dynamic>? response) {
+  void _handleErrorResponse(final Response<dynamic>? response, final String fallbackMessage) {
     if (response?.statusCode == 409) {
       _notificationBloc.add(
         AppNotificationEvent.showNotification(
@@ -443,6 +448,12 @@ final class ObjectBloc extends BaseBloc<ObjectEvent, ObjectState> with EffectsMi
             uuid: const Uuid().v4(),
             title: L10n.of('ADMIN_TOOL.PLATFORM.OBJECT_ALREADY_EXISTS'),
           ),
+        ),
+      );
+    } else {
+      _notificationBloc.add(
+        AppNotificationEvent.showNotification(
+          notification: AppNotification.error(uuid: const Uuid().v4(), title: fallbackMessage),
         ),
       );
     }

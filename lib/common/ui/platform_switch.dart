@@ -16,11 +16,16 @@ class PlatformSwitch extends StatelessWidget {
     // crossAxisAlignment: CrossAxisAlignment.stretch,
     mainAxisSize: MainAxisSize.min,
     spacing: 6,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       if (label != null)
         Padding(
           padding: const EdgeInsets.only(left: 8),
-          child: Text(label ?? '', style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray2)),
+          child: Text(
+            label ?? '',
+            style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray2),
+            textAlign: TextAlign.start,
+          ),
         ),
       Row(
         spacing: 16,
