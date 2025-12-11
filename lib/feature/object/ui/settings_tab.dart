@@ -147,6 +147,7 @@ class _SettingsTabState extends State<SettingsTab> {
                 label: L10n.of('ADMIN_TOOL.PLATFORM.DESCRIPTION'),
                 minLines: 4,
                 maxLines: 16,
+                maxLength: 4096,
                 controller: _descriptionController,
                 onChanged: (value) => context.read<ObjectBloc>().add(ObjectEvent.updateDescription(description: value)),
               ),
