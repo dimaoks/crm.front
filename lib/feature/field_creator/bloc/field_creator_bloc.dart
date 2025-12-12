@@ -66,6 +66,7 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
       _onRefreshFilteredPermissions,
       transformer: debounce(const Duration(milliseconds: 200)),
     );
+    on<UpdateIsLabelEvent>(_onUpdateIsLabel);
   }
 
   final MetadataRepository _metadataRepository;
@@ -731,5 +732,19 @@ final class FieldCreatorBloc extends BaseBloc<FieldCreatorEvent, FieldCreatorSta
         .toList();
 
     emit(state.copyWith(filteredPermissions: filteredPermissions));
+  }
+
+  void _onUpdateIsLabel(UpdateIsLabelEvent event, Emitter<FieldCreatorState> emit) {
+    final currentStep = state.step;
+    if (currentStep is! ConfigureSelectedField && currentStep is! EditSelectedField) return;
+
+    final fieldConfiguration = currentStep.fieldConfiguration;
+    if (fieldConfiguration is! PlainTextFieldConfiguration) return;
+
+    emit(
+      state.copyWith(
+        step: currentStep.copyWith(fieldConfiguration: fieldConfiguration.copyWith(isLabel: event.isLabel)),
+      ),
+    );
   }
 }
