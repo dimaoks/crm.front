@@ -82,4 +82,6 @@ sealed class FieldCreatorEvent with _$FieldCreatorEvent {
       ShowOnlyPermissionWithWriteAccessEvent;
 
   const factory FieldCreatorEvent.refreshFilteredPermissions() = RefreshFilteredPermissionsEvent;
+
+  const factory FieldCreatorEvent.updateIsLabel({required bool isLabel}) = UpdateIsLabelEvent;
 }
