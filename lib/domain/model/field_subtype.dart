@@ -30,7 +30,7 @@ enum FieldSubtype {
     FieldSubtype.richText => L10n.of('ADMIN_TOOL.PLATFORM.RICH_TEXT_LABEL'),
     FieldSubtype.integer => L10n.of('ADMIN_TOOL.PLATFORM.INTEGER_LABEL'),
     FieldSubtype.decimal => L10n.of('ADMIN_TOOL.PLATFORM.DECIMAL_LABEL'),
-    FieldSubtype.association => L10n.of('ADMIN_TOOL.PLATFORM.ASSOCIATION_LABEL'),
+    FieldSubtype.association => L10n.of('ADMIN_TOOL.PLATFORM.LOOKUP'),
     FieldSubtype.composition => L10n.of('ADMIN_TOOL.PLATFORM.COMPOSITION_LABEL'),
     FieldSubtype.singleSelect => L10n.of('ADMIN_TOOL.PLATFORM.SINGLE_SELECT_LABEL'),
     FieldSubtype.multiSelect => L10n.of('ADMIN_TOOL.PLATFORM.MULTI_SELECT_LABEL'),

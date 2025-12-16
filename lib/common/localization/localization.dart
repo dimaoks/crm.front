@@ -115,5 +115,8 @@ const defLocalization = {
     'ADMIN_TOOL.PLATFORM.POLICY_AUTO': 'Auto',
     // NEW
     'ADMIN_TOOL.PLATFORM.OBJECT_ALREADY_EXISTS': 'Api Name already taken. Please choose a different name.',
+    'ADMIN_TOOL.PLATFORM.IS_LABEL_HINT': 'Use this field as a label to identify records',
+    'ADMIN_TOOL.PLATFORM.IS_LABEL': 'Use as a Record Label',
+    'ADMIN_TOOL.PLATFORM.LOOKUP': 'Lookup',
   },
 };
