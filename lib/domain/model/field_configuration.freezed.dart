@@ -1365,7 +1365,7 @@ as bool,
 
 
 class AssociationFieldConfiguration extends FieldConfiguration {
-  const AssociationFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Reference', final  FieldSubtype subtype = FieldSubtype.association, final  List<ObjectMetadata> targetObjects = const <ObjectMetadata>[], this.targetObject, this.policy = ReferenceTypePolicy.noAction, final  String apiName = '', final  Map<Field, bool> errors = const <Field, bool>{}, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}, final  bool alreadyCreated = false}): _targetObjects = targetObjects,_errors = errors,_permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required, alreadyCreated: alreadyCreated, apiName: apiName);
+  const AssociationFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Reference', final  FieldSubtype subtype = FieldSubtype.association, final  List<ObjectMetadata> targetObjects = const <ObjectMetadata>[], this.targetObject, this.policy = ReferenceTypePolicy.cascade, final  String apiName = '', final  Map<Field, bool> errors = const <Field, bool>{}, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}, final  bool alreadyCreated = false}): _targetObjects = targetObjects,_errors = errors,_permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required, alreadyCreated: alreadyCreated, apiName: apiName);
   
 
  final  List<ObjectMetadata> _targetObjects;
@@ -1476,7 +1476,7 @@ $ObjectMetadataCopyWith<$Res>? get targetObject {
 
 
 class CompositionFieldConfiguration extends FieldConfiguration {
-  const CompositionFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Reference', final  FieldSubtype subtype = FieldSubtype.composition, final  List<ObjectMetadata> targetObjects = const <ObjectMetadata>[], this.targetObject, this.policy = ReferenceTypePolicy.noAction, final  String apiName = '', final  Map<Field, bool> errors = const <Field, bool>{}, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}, final  bool alreadyCreated = false}): _targetObjects = targetObjects,_errors = errors,_permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required, alreadyCreated: alreadyCreated, apiName: apiName);
+  const CompositionFieldConfiguration({final  String label = '', final  String description = '', final  bool required = false, final  String type = 'Reference', final  FieldSubtype subtype = FieldSubtype.composition, final  List<ObjectMetadata> targetObjects = const <ObjectMetadata>[], this.targetObject, this.policy = ReferenceTypePolicy.cascade, final  String apiName = '', final  Map<Field, bool> errors = const <Field, bool>{}, final  Map<String, FieldPermission> permissions = const <String, FieldPermission>{}, final  bool alreadyCreated = false}): _targetObjects = targetObjects,_errors = errors,_permissions = permissions,super._(label: label, description: description, type: type, subtype: subtype, required: required, alreadyCreated: alreadyCreated, apiName: apiName);
   
 
  final  List<ObjectMetadata> _targetObjects;

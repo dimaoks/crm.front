@@ -9,7 +9,6 @@ enum ReferenceTypePolicy {
   noAction;
 
   static List<ReferenceTypePolicy> get availablePolicies => [
-    ReferenceTypePolicy.noAction,
     ReferenceTypePolicy.setNull,
     ReferenceTypePolicy.restrict,
     ReferenceTypePolicy.cascade,
