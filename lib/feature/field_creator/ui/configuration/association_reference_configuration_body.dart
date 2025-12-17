@@ -63,7 +63,7 @@ class _AssociationReferenceConfigurationBodyState extends State<AssociationRefer
         value: widget.configuration.policy,
         hintText: L10n.of('ADMIN_TOOL.PLATFORM.SELECT_OPTION'),
         label: L10n.of('ADMIN_TOOL.PLATFORM.POLICY'),
-        required: widget.readOnly ? false : true,
+        required: false,
         readOnly: widget.readOnly,
         onChanged: _updateOnDeleteAction,
         itemBuilder: (item) => Padding(
