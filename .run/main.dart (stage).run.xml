@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+    <configuration default="false" name="main.dart (stage web chrome)" type="FlutterRunConfigurationType" factoryName="Flutter">
+        <option name="filePath" value="$PROJECT_DIR$/lib/main.dart" />
+        <option name="additionalArgs" value="--flavor=stage --dart-define=app.flavor=stage -d chrome --web-browser-flag --disable-web-security" />
+        <method v="2" />
+    </configuration>
+</component>
