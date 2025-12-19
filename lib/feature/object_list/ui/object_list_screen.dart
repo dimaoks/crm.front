@@ -59,7 +59,10 @@ class _ObjectListScreenState extends State<ObjectListScreen> {
                       style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
                     ),
                   ),
-                  AddButton(onPressed: () => context.go('./object/${AppConstants.createObjectApiName}')),
+                  AddButton(
+                    onPressed: () => context.go('./object/${AppConstants.createObjectApiName}'),
+                    text: L10n.of('ADMIN_TOOL.PLATFORM.ADD'),
+                  ),
                 ],
               ),
             ),

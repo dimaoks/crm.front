@@ -143,7 +143,9 @@ class _FieldsTabState extends State<FieldsTab> {
                 Expanded(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
-                    children: [AddButton(onPressed: _showFieldCreatorOverlay)],
+                    children: [
+                      AddButton(onPressed: _showFieldCreatorOverlay, text: L10n.of('ADMIN_TOOL.PLATFORM.ADD')),
+                    ],
                   ),
                 ),
               ],

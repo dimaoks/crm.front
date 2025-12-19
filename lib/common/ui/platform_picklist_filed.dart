@@ -161,6 +161,7 @@ class _PlatformPicklistFieldState extends State<PlatformPicklistField> {
                     ),
                   ),
                   AddButton(
+                    text: L10n.of('ADMIN_TOOL.PLATFORM.ADD'),
                     border: Border.all(color: AppColorLight.pxAction),
                     onPressed: () {
                       final value = _controller.text.trim();

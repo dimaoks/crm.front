@@ -1,0 +1,173 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/common/theme/app_color_light.dart';
+import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/common/ui/add_button.dart';
+import 'package:platform_admin/common/ui/platform_progress_indicator.dart';
+import 'package:platform_admin/common/ui/platform_scaffold.dart';
+import 'package:platform_admin/common/ui/svg_button.dart';
+import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_bloc.dart';
+import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
+
+class TerritoriesManagerScreen extends StatefulWidget {
+  const TerritoriesManagerScreen({super.key});
+
+  @override
+  State<TerritoriesManagerScreen> createState() => _TerritoriesManagerScreenState();
+}
+
+class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
+  final ValueNotifier<double> _scrollPosition = ValueNotifier(0);
+
+  @override
+  void dispose() {
+    _scrollPosition.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => BlocBuilder<TerritoriesManagerBloc, TerritoriesManagerState>(
+    builder: (context, state) => PlatformScaffold(
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final leftColumnWidth = max<double>(constraints.maxWidth * 0.25, 300);
+
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
+              children: [
+                _ModelsHeader(modelHeaderWidth: leftColumnWidth, state: state),
+                Expanded(
+                  child: Container(
+                    clipBehavior: Clip.hardEdge,
+                    decoration: BoxDecoration(
+                      color: AppColorLight.pxShadedBackground,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: switch (state) {
+                      LoadingTerritoriesManagerState() => const Center(
+                        child: PlatformProgressIndicator(
+                          lineWidth: 2.5,
+                          lineLength: 3,
+                          lineCount: 8,
+                          color: AppColorLight.foregroundWhite,
+                        ),
+                      ),
+                      LoadedTerritoriesManagerState(:final territories) => const Column(
+                        children: [Text('!!!!!! TESTING ONLY !!!!!')],
+                      ),
+                      ErrorTerritoriesManagerState(:final message) => Center(child: Text(message)),
+                    },
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    ),
+  );
+}
+
+class _ModelsHeader extends StatelessWidget {
+  const _ModelsHeader({required this.modelHeaderWidth, required this.state});
+
+  final double modelHeaderWidth;
+  final TerritoriesManagerState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final searchActive = switch (state) {
+      LoadedTerritoriesManagerState(:final territories) => territories.isNotEmpty,
+      _ => false,
+    };
+
+    final selectedTerritory = switch (state) {
+      LoadedTerritoriesManagerState(:final selectedTerritory) => selectedTerritory,
+      _ => null,
+    };
+
+    return Row(
+      children: [
+        if (selectedTerritory != null) ...[
+          SizedBox(
+            width: modelHeaderWidth,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text('Models', style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
+                ),
+                SvgButton(
+                  svgImage: Assets.icons.search,
+                  onPressed: searchActive
+                      ? () {
+                          // TODO: Implement search functionality
+                        }
+                      : null,
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Container(
+              padding: const EdgeInsets.only(left: 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(selectedTerritory.name, style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
+                  ),
+                  AddButton(
+                    text: 'Add territory',
+                    onPressed: () {
+                      // TODO: Implement add territory functionality
+                    },
+                  ),
+                  const SizedBox(width: 4),
+                  SvgButton(
+                    svgImage: Assets.icons.expand,
+                    onPressed: () {
+                      // TODO: Implement search functionality
+                    },
+                  ),
+                  const SizedBox(width: 4),
+                  SvgButton(
+                    svgImage: Assets.icons.collapse,
+                    onPressed: () {
+                      // TODO: Implement search functionality
+                    },
+                  ),
+                  const SizedBox(width: 4),
+                  SvgButton(
+                    svgImage: Assets.icons.search,
+                    onPressed: () {
+                      // TODO: Implement search functionality
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ] else ...[
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text('Models', style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
+          ),
+          SvgButton(
+            svgImage: Assets.icons.search,
+            onPressed: searchActive
+                ? () {
+                    // TODO: Implement search functionality
+                  }
+                : null,
+          ),
+          const SizedBox(width: 16),
+        ],
+      ],
+    );
+  }
+}

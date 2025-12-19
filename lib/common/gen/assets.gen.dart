@@ -47,11 +47,17 @@ class $AssetsIconsGen {
   /// File path: assets/icons/close.svg
   SvgGenImage get close => const SvgGenImage('assets/icons/close.svg');
 
+  /// File path: assets/icons/collapse.svg
+  SvgGenImage get collapse => const SvgGenImage('assets/icons/collapse.svg');
+
   /// File path: assets/icons/copy.svg
   SvgGenImage get copy => const SvgGenImage('assets/icons/copy.svg');
 
   /// File path: assets/icons/cube.svg
   SvgGenImage get cube => const SvgGenImage('assets/icons/cube.svg');
+
+  /// File path: assets/icons/expand.svg
+  SvgGenImage get expand => const SvgGenImage('assets/icons/expand.svg');
 
   /// File path: assets/icons/fields.svg
   SvgGenImage get fields => const SvgGenImage('assets/icons/fields.svg');
@@ -131,8 +137,10 @@ class $AssetsIconsGen {
     caretUpDown,
     clock,
     close,
+    collapse,
     copy,
     cube,
+    expand,
     fields,
     filter,
     gear,
