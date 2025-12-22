@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 
@@ -10,6 +11,7 @@ enum PlatformFilledButtonColorScheme {
     PlatformFilledButtonColorScheme.blue => AppColorLight.pxAction,
     PlatformFilledButtonColorScheme.black => Colors.black,
   };
+
   List<BoxShadow> get boxShadow => switch (this) {
     PlatformFilledButtonColorScheme.blue => [
       const BoxShadow(
@@ -79,11 +81,13 @@ class PlatformFilledButton extends StatelessWidget {
   const PlatformFilledButton({
     super.key,
     required this.label,
+    this.icon,
     this.onPressed,
     this.colorScheme = PlatformFilledButtonColorScheme.blue,
   });
 
   final String label;
+  final SvgGenImage? icon;
   final VoidCallback? onPressed;
   final PlatformFilledButtonColorScheme colorScheme;
 
@@ -106,7 +110,27 @@ class PlatformFilledButton extends StatelessWidget {
           decoration: BoxDecoration(boxShadow: isEnabled ? colorScheme.boxShadow : []),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
-            child: Text(label, style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.foregroundWhite)),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 4,
+              children: [
+                if (icon != null) ...[
+                  Assets.icons.plus.svg(
+                    width: 18,
+                    height: 18,
+                    colorFilter: const ColorFilter.mode(AppColorLight.foregroundWhite, BlendMode.srcIn),
+                  ),
+                ],
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.foregroundWhite),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

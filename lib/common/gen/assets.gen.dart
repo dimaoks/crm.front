@@ -32,6 +32,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/bracketsRound.svg
   SvgGenImage get bracketsRound => const SvgGenImage('assets/icons/bracketsRound.svg');
 
+  /// File path: assets/icons/browsers.svg
+  SvgGenImage get browsers => const SvgGenImage('assets/icons/browsers.svg');
+
   /// File path: assets/icons/calendarClock.svg
   SvgGenImage get calendarClock => const SvgGenImage('assets/icons/calendarClock.svg');
 
@@ -79,6 +82,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/listMagnifyingGlass.svg
   SvgGenImage get listMagnifyingGlass => const SvgGenImage('assets/icons/listMagnifyingGlass.svg');
+
+  /// File path: assets/icons/mapTrifold.svg
+  SvgGenImage get mapTrifold => const SvgGenImage('assets/icons/mapTrifold.svg');
 
   /// File path: assets/icons/minusCircle.svg
   SvgGenImage get minusCircle => const SvgGenImage('assets/icons/minusCircle.svg');
@@ -132,6 +138,7 @@ class $AssetsIconsGen {
     article,
     at,
     bracketsRound,
+    browsers,
     calendarClock,
     calendarDots,
     caretUpDown,
@@ -148,6 +155,7 @@ class $AssetsIconsGen {
     listCheck,
     listChecks,
     listMagnifyingGlass,
+    mapTrifold,
     minusCircle,
     numberDecimal,
     numberZero,

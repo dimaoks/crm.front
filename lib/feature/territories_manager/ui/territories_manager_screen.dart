@@ -11,6 +11,8 @@ import 'package:platform_admin/common/ui/platform_scaffold.dart';
 import 'package:platform_admin/common/ui/svg_button.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_bloc.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
+import 'package:platform_admin/feature/territories_manager/ui/empty_models_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/empty_territories_widget.dart';
 
 class TerritoriesManagerScreen extends StatefulWidget {
   const TerritoriesManagerScreen({super.key});
@@ -58,8 +60,21 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
                           color: AppColorLight.foregroundWhite,
                         ),
                       ),
-                      LoadedTerritoriesManagerState(:final territories) => const Column(
-                        children: [Text('!!!!!! TESTING ONLY !!!!!')],
+                      LoadedTerritoriesManagerState(:final territories) => Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          EmptyModelsWidget(
+                            onButtonPressed: () {
+                              // TODO:
+                            },
+                          ),
+                          const SizedBox(height: 16),
+                          EmptyTerritoriesWidget(
+                            onButtonPressed: () {
+                              // TODO:
+                            },
+                          ),
+                        ],
                       ),
                       ErrorTerritoriesManagerState(:final message) => Center(child: Text(message)),
                     },
