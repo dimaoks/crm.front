@@ -38,6 +38,7 @@ class LeftPanelWidget extends StatelessWidget {
             child: Scrollbar(
               thumbVisibility: true,
               child: ListView.separated(
+                primary: true,
                 padding: const EdgeInsets.only(right: 16),
                 itemBuilder: (context, index) => TerritoryModelWidget(
                   key: ValueKey(items[index].apiName),
