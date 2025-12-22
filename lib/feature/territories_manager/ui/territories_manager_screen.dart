@@ -13,6 +13,7 @@ import 'package:platform_admin/feature/territories_manager/bloc/territories_mana
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
 import 'package:platform_admin/feature/territories_manager/ui/empty_models_widget.dart';
 import 'package:platform_admin/feature/territories_manager/ui/empty_territories_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/left_panel_widget.dart';
 
 class TerritoriesManagerScreen extends StatefulWidget {
   const TerritoriesManagerScreen({super.key});
@@ -41,43 +42,69 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
             padding: const EdgeInsets.only(bottom: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.max,
               spacing: 8,
               children: [
                 _ModelsHeader(modelHeaderWidth: leftColumnWidth, state: state),
                 Expanded(
-                  child: Container(
-                    clipBehavior: Clip.hardEdge,
-                    decoration: BoxDecoration(
-                      color: AppColorLight.pxShadedBackground,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: switch (state) {
-                      LoadingTerritoriesManagerState() => const Center(
-                        child: PlatformProgressIndicator(
-                          lineWidth: 2.5,
-                          lineLength: 3,
-                          lineCount: 8,
-                          color: AppColorLight.foregroundWhite,
+                  child: Row(
+                    children: [
+                      switch (state) {
+                        LoadingTerritoriesManagerState _ => const SizedBox.shrink(),
+                        ErrorTerritoriesManagerState _ => const SizedBox.shrink(),
+                        LoadedTerritoriesManagerState(:final territories, :final selectedTerritory) =>
+                          territories.isEmpty
+                              ? const SizedBox.shrink()
+                              : Container(
+                                  margin: const EdgeInsets.only(right: 4),
+                                  width: leftColumnWidth,
+                                  child: LeftPanelWidget(items: territories, selectedItem: selectedTerritory),
+                                ),
+                      },
+                      Expanded(
+                        child: Container(
+                          clipBehavior: Clip.hardEdge,
+                          decoration: BoxDecoration(
+                            color: AppColorLight.pxShadedBackground,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: switch (state) {
+                            LoadingTerritoriesManagerState() => const Center(
+                              child: PlatformProgressIndicator(
+                                lineWidth: 2.5,
+                                lineLength: 3,
+                                lineCount: 8,
+                                color: AppColorLight.foregroundWhite,
+                              ),
+                            ),
+                            LoadedTerritoriesManagerState(:final territories, :final selectedTerritoriesList) => Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                if (territories.isEmpty) ...[
+                                  EmptyModelsWidget(
+                                    onButtonPressed: () {
+                                      // TODO: open UI for create new model
+                                    },
+                                  ),
+                                ] else ...[
+                                  if (selectedTerritoriesList == null || selectedTerritoriesList.isNotEmpty) ...[
+                                    EmptyTerritoriesWidget(
+                                      onButtonPressed: () {
+                                        // TODO: open UI for create new territory
+                                      },
+                                    ),
+                                  ] else ...[
+                                    Container(color: Colors.red),
+                                    // TODO: show list of selected territories
+                                  ],
+                                ],
+                              ],
+                            ),
+                            ErrorTerritoriesManagerState(:final message) => Center(child: Text(message)),
+                          },
                         ),
                       ),
-                      LoadedTerritoriesManagerState(:final territories) => Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          EmptyModelsWidget(
-                            onButtonPressed: () {
-                              // TODO:
-                            },
-                          ),
-                          const SizedBox(height: 16),
-                          EmptyTerritoriesWidget(
-                            onButtonPressed: () {
-                              // TODO:
-                            },
-                          ),
-                        ],
-                      ),
-                      ErrorTerritoriesManagerState(:final message) => Center(child: Text(message)),
-                    },
+                    ],
                   ),
                 ),
               ],

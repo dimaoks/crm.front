@@ -8,18 +8,27 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
   TerritoriesManagerBloc({required TerritoriesRepository territoriesRepository})
     : _territoriesRepository = territoriesRepository,
       super(const TerritoriesManagerState.loading()) {
-    on<FetchTerritoriesManagerEvent>(_onFetchTerritoriesManager);
+    on<FetchTerritoriesEvent>(_onFetchTerritoriesManager);
+    on<SelectTerritoryModelEvent>(_onSelectTerritoryModelEvent);
   }
 
   final TerritoriesRepository _territoriesRepository;
 
-  Future<void> _onFetchTerritoriesManager(
-    FetchTerritoriesManagerEvent event,
-    Emitter<TerritoriesManagerState> emit,
-  ) async {
+  Future<void> _onFetchTerritoriesManager(FetchTerritoriesEvent event, Emitter<TerritoriesManagerState> emit) async {
     await executeLogic(() async {
       final territories = await _territoriesRepository.getTerritories();
-      emit(TerritoriesManagerState.loaded(territories: territories));
+      emit(TerritoriesManagerState.loaded(territories: territories, selectedTerritory: territories.firstOrNull));
     }, onError: (error, exception, stackTrace) => emit(TerritoriesManagerState.error(error.toString())));
+  }
+
+  Future<void> _onSelectTerritoryModelEvent(
+    SelectTerritoryModelEvent event,
+    Emitter<TerritoriesManagerState> emit,
+  ) async {
+    final state = this.state;
+
+    if (state is LoadedTerritoriesManagerState) {
+      emit(state.copyWith(selectedTerritory: event.model));
+    }
   }
 }

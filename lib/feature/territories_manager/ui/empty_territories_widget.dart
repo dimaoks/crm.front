@@ -12,7 +12,7 @@ class EmptyTerritoriesWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(
     child: SizedBox(
-      width: 180,
+      width: 200,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -43,7 +43,11 @@ class EmptyTerritoriesWidget extends StatelessWidget {
             textAlign: TextAlign.start,
           ),
           const SizedBox(height: 8),
-          PlatformFilledButton(label: 'Add territory', icon: Assets.icons.plus, onPressed: () => onButtonPressed()),
+          Row(
+            children: [
+              PlatformFilledButton(label: 'Add territory', icon: Assets.icons.plus, onPressed: () => onButtonPressed()),
+            ],
+          ),
         ],
       ),
     ),

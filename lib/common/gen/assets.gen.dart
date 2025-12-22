@@ -59,6 +59,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/cube.svg
   SvgGenImage get cube => const SvgGenImage('assets/icons/cube.svg');
 
+  /// File path: assets/icons/dotsThreeVertical.svg
+  SvgGenImage get dotsThreeVertical => const SvgGenImage('assets/icons/dotsThreeVertical.svg');
+
   /// File path: assets/icons/expand.svg
   SvgGenImage get expand => const SvgGenImage('assets/icons/expand.svg');
 
@@ -95,11 +98,17 @@ class $AssetsIconsGen {
   /// File path: assets/icons/numberZero.svg
   SvgGenImage get numberZero => const SvgGenImage('assets/icons/numberZero.svg');
 
+  /// File path: assets/icons/pause.svg
+  SvgGenImage get pause => const SvgGenImage('assets/icons/pause.svg');
+
   /// File path: assets/icons/pencil.svg
   SvgGenImage get pencil => const SvgGenImage('assets/icons/pencil.svg');
 
   /// File path: assets/icons/phone.svg
   SvgGenImage get phone => const SvgGenImage('assets/icons/phone.svg');
+
+  /// File path: assets/icons/play.svg
+  SvgGenImage get play => const SvgGenImage('assets/icons/play.svg');
 
   /// File path: assets/icons/plus.svg
   SvgGenImage get plus => const SvgGenImage('assets/icons/plus.svg');
@@ -147,6 +156,7 @@ class $AssetsIconsGen {
     collapse,
     copy,
     cube,
+    dotsThreeVertical,
     expand,
     fields,
     filter,
@@ -159,8 +169,10 @@ class $AssetsIconsGen {
     minusCircle,
     numberDecimal,
     numberZero,
+    pause,
     pencil,
     phone,
+    play,
     plus,
     required,
     search,

@@ -4,5 +4,11 @@ part 'territory_model.freezed.dart';
 
 @freezed
 abstract class TerritoryModel with _$TerritoryModel {
-  const factory TerritoryModel({required String name}) = _TerritoryModel;
+  const factory TerritoryModel({
+    required String apiName,
+    required String name,
+    required DateTime dateFrom,
+    required DateTime dateTo,
+    required bool isActive,
+  }) = _TerritoryModel;
 }

@@ -55,11 +55,12 @@ extension TerritoriesManagerEventPatterns on TerritoriesManagerEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchTerritoriesManagerEvent value)?  fetch,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchTerritoriesEvent value)?  fetch,TResult Function( SelectTerritoryModelEvent value)?  selectTerritoryModel,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case FetchTerritoriesManagerEvent() when fetch != null:
-return fetch(_that);case _:
+case FetchTerritoriesEvent() when fetch != null:
+return fetch(_that);case SelectTerritoryModelEvent() when selectTerritoryModel != null:
+return selectTerritoryModel(_that);case _:
   return orElse();
 
 }
@@ -77,11 +78,12 @@ return fetch(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchTerritoriesManagerEvent value)  fetch,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchTerritoriesEvent value)  fetch,required TResult Function( SelectTerritoryModelEvent value)  selectTerritoryModel,}){
 final _that = this;
 switch (_that) {
-case FetchTerritoriesManagerEvent():
-return fetch(_that);}
+case FetchTerritoriesEvent():
+return fetch(_that);case SelectTerritoryModelEvent():
+return selectTerritoryModel(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -95,11 +97,12 @@ return fetch(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchTerritoriesManagerEvent value)?  fetch,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchTerritoriesEvent value)?  fetch,TResult? Function( SelectTerritoryModelEvent value)?  selectTerritoryModel,}){
 final _that = this;
 switch (_that) {
-case FetchTerritoriesManagerEvent() when fetch != null:
-return fetch(_that);case _:
+case FetchTerritoriesEvent() when fetch != null:
+return fetch(_that);case SelectTerritoryModelEvent() when selectTerritoryModel != null:
+return selectTerritoryModel(_that);case _:
   return null;
 
 }
@@ -116,10 +119,11 @@ return fetch(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  fetch,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  fetch,TResult Function( TerritoryModel model)?  selectTerritoryModel,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case FetchTerritoriesManagerEvent() when fetch != null:
-return fetch();case _:
+case FetchTerritoriesEvent() when fetch != null:
+return fetch();case SelectTerritoryModelEvent() when selectTerritoryModel != null:
+return selectTerritoryModel(_that.model);case _:
   return orElse();
 
 }
@@ -137,10 +141,11 @@ return fetch();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  fetch,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  fetch,required TResult Function( TerritoryModel model)  selectTerritoryModel,}) {final _that = this;
 switch (_that) {
-case FetchTerritoriesManagerEvent():
-return fetch();}
+case FetchTerritoriesEvent():
+return fetch();case SelectTerritoryModelEvent():
+return selectTerritoryModel(_that.model);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -154,10 +159,11 @@ return fetch();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  fetch,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  fetch,TResult? Function( TerritoryModel model)?  selectTerritoryModel,}) {final _that = this;
 switch (_that) {
-case FetchTerritoriesManagerEvent() when fetch != null:
-return fetch();case _:
+case FetchTerritoriesEvent() when fetch != null:
+return fetch();case SelectTerritoryModelEvent() when selectTerritoryModel != null:
+return selectTerritoryModel(_that.model);case _:
   return null;
 
 }
@@ -168,8 +174,8 @@ return fetch();case _:
 /// @nodoc
 
 
-class FetchTerritoriesManagerEvent implements TerritoriesManagerEvent {
-  const FetchTerritoriesManagerEvent();
+class FetchTerritoriesEvent implements TerritoriesManagerEvent {
+  const FetchTerritoriesEvent();
   
 
 
@@ -179,7 +185,7 @@ class FetchTerritoriesManagerEvent implements TerritoriesManagerEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FetchTerritoriesManagerEvent);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FetchTerritoriesEvent);
 }
 
 
@@ -196,5 +202,80 @@ String toString() {
 
 
 
+
+/// @nodoc
+
+
+class SelectTerritoryModelEvent implements TerritoriesManagerEvent {
+  const SelectTerritoryModelEvent({required this.model});
+  
+
+ final  TerritoryModel model;
+
+/// Create a copy of TerritoriesManagerEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SelectTerritoryModelEventCopyWith<SelectTerritoryModelEvent> get copyWith => _$SelectTerritoryModelEventCopyWithImpl<SelectTerritoryModelEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SelectTerritoryModelEvent&&(identical(other.model, model) || other.model == model));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,model);
+
+@override
+String toString() {
+  return 'TerritoriesManagerEvent.selectTerritoryModel(model: $model)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SelectTerritoryModelEventCopyWith<$Res> implements $TerritoriesManagerEventCopyWith<$Res> {
+  factory $SelectTerritoryModelEventCopyWith(SelectTerritoryModelEvent value, $Res Function(SelectTerritoryModelEvent) _then) = _$SelectTerritoryModelEventCopyWithImpl;
+@useResult
+$Res call({
+ TerritoryModel model
+});
+
+
+$TerritoryModelCopyWith<$Res> get model;
+
+}
+/// @nodoc
+class _$SelectTerritoryModelEventCopyWithImpl<$Res>
+    implements $SelectTerritoryModelEventCopyWith<$Res> {
+  _$SelectTerritoryModelEventCopyWithImpl(this._self, this._then);
+
+  final SelectTerritoryModelEvent _self;
+  final $Res Function(SelectTerritoryModelEvent) _then;
+
+/// Create a copy of TerritoriesManagerEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? model = null,}) {
+  return _then(SelectTerritoryModelEvent(
+model: null == model ? _self.model : model // ignore: cast_nullable_to_non_nullable
+as TerritoryModel,
+  ));
+}
+
+/// Create a copy of TerritoriesManagerEvent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TerritoryModelCopyWith<$Res> get model {
+  
+  return $TerritoryModelCopyWith<$Res>(_self.model, (value) {
+    return _then(_self.copyWith(model: value));
+  });
+}
+}
 
 // dart format on

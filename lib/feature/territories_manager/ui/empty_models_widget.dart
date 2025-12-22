@@ -12,7 +12,7 @@ class EmptyModelsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(
     child: SizedBox(
-      width: 180,
+      width: 200,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -43,10 +43,14 @@ class EmptyModelsWidget extends StatelessWidget {
             textAlign: TextAlign.start,
           ),
           const SizedBox(height: 8),
-          PlatformFilledButton(
-            label: 'Create a new model',
-            icon: Assets.icons.plus,
-            onPressed: () => onButtonPressed(),
+          Row(
+            children: [
+              PlatformFilledButton(
+                label: 'Create a new model',
+                icon: Assets.icons.plus,
+                onPressed: () => onButtonPressed(),
+              ),
+            ],
           ),
         ],
       ),

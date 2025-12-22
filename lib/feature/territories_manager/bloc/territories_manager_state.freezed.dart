@@ -122,11 +122,11 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<TerritoryModel> territories,  TerritoryModel? selectedTerritory)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<TerritoryModel> territories,  TerritoryModel? selectedTerritory,  List<TerritoryListItemModel>? selectedTerritoriesList)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case LoadingTerritoriesManagerState() when loading != null:
 return loading();case LoadedTerritoriesManagerState() when loaded != null:
-return loaded(_that.territories,_that.selectedTerritory);case ErrorTerritoriesManagerState() when error != null:
+return loaded(_that.territories,_that.selectedTerritory,_that.selectedTerritoriesList);case ErrorTerritoriesManagerState() when error != null:
 return error(_that.message);case _:
   return orElse();
 
@@ -145,11 +145,11 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<TerritoryModel> territories,  TerritoryModel? selectedTerritory)  loaded,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<TerritoryModel> territories,  TerritoryModel? selectedTerritory,  List<TerritoryListItemModel>? selectedTerritoriesList)  loaded,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
 case LoadingTerritoriesManagerState():
 return loading();case LoadedTerritoriesManagerState():
-return loaded(_that.territories,_that.selectedTerritory);case ErrorTerritoriesManagerState():
+return loaded(_that.territories,_that.selectedTerritory,_that.selectedTerritoriesList);case ErrorTerritoriesManagerState():
 return error(_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -164,11 +164,11 @@ return error(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<TerritoryModel> territories,  TerritoryModel? selectedTerritory)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<TerritoryModel> territories,  TerritoryModel? selectedTerritory,  List<TerritoryListItemModel>? selectedTerritoriesList)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
 case LoadingTerritoriesManagerState() when loading != null:
 return loading();case LoadedTerritoriesManagerState() when loaded != null:
-return loaded(_that.territories,_that.selectedTerritory);case ErrorTerritoriesManagerState() when error != null:
+return loaded(_that.territories,_that.selectedTerritory,_that.selectedTerritoriesList);case ErrorTerritoriesManagerState() when error != null:
 return error(_that.message);case _:
   return null;
 
@@ -213,7 +213,7 @@ String toString() {
 
 
 class LoadedTerritoriesManagerState implements TerritoriesManagerState {
-  const LoadedTerritoriesManagerState({required final  List<TerritoryModel> territories, this.selectedTerritory}): _territories = territories;
+  const LoadedTerritoriesManagerState({required final  List<TerritoryModel> territories, required this.selectedTerritory, final  List<TerritoryListItemModel>? selectedTerritoriesList}): _territories = territories,_selectedTerritoriesList = selectedTerritoriesList;
   
 
  final  List<TerritoryModel> _territories;
@@ -224,6 +224,15 @@ class LoadedTerritoriesManagerState implements TerritoriesManagerState {
 }
 
  final  TerritoryModel? selectedTerritory;
+ final  List<TerritoryListItemModel>? _selectedTerritoriesList;
+ List<TerritoryListItemModel>? get selectedTerritoriesList {
+  final value = _selectedTerritoriesList;
+  if (value == null) return null;
+  if (_selectedTerritoriesList is EqualUnmodifiableListView) return _selectedTerritoriesList;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
 
 /// Create a copy of TerritoriesManagerState
 /// with the given fields replaced by the non-null parameter values.
@@ -235,16 +244,16 @@ $LoadedTerritoriesManagerStateCopyWith<LoadedTerritoriesManagerState> get copyWi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadedTerritoriesManagerState&&const DeepCollectionEquality().equals(other._territories, _territories)&&(identical(other.selectedTerritory, selectedTerritory) || other.selectedTerritory == selectedTerritory));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadedTerritoriesManagerState&&const DeepCollectionEquality().equals(other._territories, _territories)&&(identical(other.selectedTerritory, selectedTerritory) || other.selectedTerritory == selectedTerritory)&&const DeepCollectionEquality().equals(other._selectedTerritoriesList, _selectedTerritoriesList));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_territories),selectedTerritory);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_territories),selectedTerritory,const DeepCollectionEquality().hash(_selectedTerritoriesList));
 
 @override
 String toString() {
-  return 'TerritoriesManagerState.loaded(territories: $territories, selectedTerritory: $selectedTerritory)';
+  return 'TerritoriesManagerState.loaded(territories: $territories, selectedTerritory: $selectedTerritory, selectedTerritoriesList: $selectedTerritoriesList)';
 }
 
 
@@ -255,7 +264,7 @@ abstract mixin class $LoadedTerritoriesManagerStateCopyWith<$Res> implements $Te
   factory $LoadedTerritoriesManagerStateCopyWith(LoadedTerritoriesManagerState value, $Res Function(LoadedTerritoriesManagerState) _then) = _$LoadedTerritoriesManagerStateCopyWithImpl;
 @useResult
 $Res call({
- List<TerritoryModel> territories, TerritoryModel? selectedTerritory
+ List<TerritoryModel> territories, TerritoryModel? selectedTerritory, List<TerritoryListItemModel>? selectedTerritoriesList
 });
 
 
@@ -272,11 +281,12 @@ class _$LoadedTerritoriesManagerStateCopyWithImpl<$Res>
 
 /// Create a copy of TerritoriesManagerState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? territories = null,Object? selectedTerritory = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? territories = null,Object? selectedTerritory = freezed,Object? selectedTerritoriesList = freezed,}) {
   return _then(LoadedTerritoriesManagerState(
 territories: null == territories ? _self._territories : territories // ignore: cast_nullable_to_non_nullable
 as List<TerritoryModel>,selectedTerritory: freezed == selectedTerritory ? _self.selectedTerritory : selectedTerritory // ignore: cast_nullable_to_non_nullable
-as TerritoryModel?,
+as TerritoryModel?,selectedTerritoriesList: freezed == selectedTerritoriesList ? _self._selectedTerritoriesList : selectedTerritoriesList // ignore: cast_nullable_to_non_nullable
+as List<TerritoryListItemModel>?,
   ));
 }
 

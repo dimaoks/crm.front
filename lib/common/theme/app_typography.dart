@@ -11,4 +11,5 @@ final class AppTypography {
   static TextStyle pxBodyMedium = GoogleFonts.ibmPlexSans(fontSize: 14, fontWeight: FontWeight.w500);
   static TextStyle pxBody = GoogleFonts.ibmPlexSans(fontSize: 14, fontWeight: FontWeight.w400);
   static TextStyle pxFinePrint = GoogleFonts.ibmPlexSans(fontSize: 12, fontWeight: FontWeight.w400);
+  static TextStyle pxFinePrintBold = GoogleFonts.ibmPlexSans(fontSize: 12, fontWeight: FontWeight.w500);
 }
