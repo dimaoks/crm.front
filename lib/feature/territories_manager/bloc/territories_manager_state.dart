@@ -9,10 +9,38 @@ sealed class TerritoriesManagerState with _$TerritoriesManagerState {
   const factory TerritoriesManagerState.loading() = LoadingTerritoriesManagerState;
 
   const factory TerritoriesManagerState.loaded({
-    required List<TerritoryModel> territories,
+    required List<TerritoryModel> territoryModels,
     required TerritoryModel? selectedTerritory,
-    List<TerritoryListItemModel>? selectedTerritoriesList,
+    required Map<TerritoryModel, LoadingState> loadingStates,
+    required Map<TerritoryModel, List<TerritoryListItemModel>> territories,
   }) = LoadedTerritoriesManagerState;
 
   const factory TerritoriesManagerState.error(String message) = ErrorTerritoriesManagerState;
+}
+
+extension LoadedTerritoriesManagerStateExt on LoadedTerritoriesManagerState {
+  List<TerritoryListItemModel> get selectedTerritories {
+    if (selectedTerritory == null || !territories.containsKey(selectedTerritory)) {
+      return [];
+    }
+    return territories[selectedTerritory!] ?? [];
+  }
+
+  LoadingState get selectedTerritoryModelLoadingState {
+    if (selectedTerritory == null || !loadingStates.containsKey(selectedTerritory)) {
+      return LoadingState.idle;
+    }
+    return loadingStates[selectedTerritory!] ?? LoadingState.idle;
+  }
+}
+
+enum LoadingState {
+  /// Means nothing is loading
+  idle,
+
+  /// Means that loading is in progress
+  loading,
+
+  /// Means that loading has been completed and no any another items
+  loaded,
 }

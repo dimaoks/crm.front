@@ -3,11 +3,12 @@ import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 
 class SvgButton extends StatelessWidget {
-  const SvgButton({super.key, required this.svgImage, this.onPressed, this.border = const Border()});
+  const SvgButton({super.key, required this.svgImage, this.onPressed, this.border = const Border(), this.svgActiveColor});
 
   final SvgGenImage svgImage;
   final VoidCallback? onPressed;
   final Border border;
+  final Color? svgActiveColor;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -24,7 +25,7 @@ class SvgButton extends StatelessWidget {
           height: 24,
           colorFilter: onPressed == null
               ? const ColorFilter.mode(AppColorLight.pxDisabled, BlendMode.srcIn)
-              : const ColorFilter.mode(AppColorLight.pxAction, BlendMode.srcIn),
+              : ColorFilter.mode(svgActiveColor ?? AppColorLight.pxAction, BlendMode.srcIn),
         ),
       ),
     ),

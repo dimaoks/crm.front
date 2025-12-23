@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:platform_admin/domain/repository/territories_repository.dart';
+import 'package:platform_admin/domain/repository/territories/territories_repository.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_bloc.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_event.dart';
 import 'package:platform_admin/feature/territories_manager/di/territories_manager_module.dart';

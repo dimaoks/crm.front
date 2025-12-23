@@ -4,6 +4,10 @@ part 'territory_list_item_model.freezed.dart';
 
 @freezed
 abstract class TerritoryListItemModel with _$TerritoryListItemModel {
-  const factory TerritoryListItemModel({required String id, required String name, required String parentId}) =
-      _TerritoryListItemModel;
+  const factory TerritoryListItemModel({
+    required String id,
+    required String name,
+    TerritoryListItemModel? parent,
+    @Default([]) List<TerritoryListItemModel> items,
+  }) = _TerritoryListItemModel;
 }

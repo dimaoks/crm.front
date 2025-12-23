@@ -41,6 +41,12 @@ class $AssetsIconsGen {
   /// File path: assets/icons/calendarDots.svg
   SvgGenImage get calendarDots => const SvgGenImage('assets/icons/calendarDots.svg');
 
+  /// File path: assets/icons/caretDown.svg
+  SvgGenImage get caretDown => const SvgGenImage('assets/icons/caretDown.svg');
+
+  /// File path: assets/icons/caretRight.svg
+  SvgGenImage get caretRight => const SvgGenImage('assets/icons/caretRight.svg');
+
   /// File path: assets/icons/caretUpDown.svg
   SvgGenImage get caretUpDown => const SvgGenImage('assets/icons/caretUpDown.svg');
 
@@ -73,6 +79,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/gear.svg
   SvgGenImage get gear => const SvgGenImage('assets/icons/gear.svg');
+
+  /// File path: assets/icons/info.svg
+  SvgGenImage get info => const SvgGenImage('assets/icons/info.svg');
 
   /// File path: assets/icons/link.svg
   SvgGenImage get link => const SvgGenImage('assets/icons/link.svg');
@@ -113,6 +122,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/plus.svg
   SvgGenImage get plus => const SvgGenImage('assets/icons/plus.svg');
 
+  /// File path: assets/icons/polygon.svg
+  SvgGenImage get polygon => const SvgGenImage('assets/icons/polygon.svg');
+
   /// File path: assets/icons/required.svg
   SvgGenImage get required => const SvgGenImage('assets/icons/required.svg');
 
@@ -150,6 +162,8 @@ class $AssetsIconsGen {
     browsers,
     calendarClock,
     calendarDots,
+    caretDown,
+    caretRight,
     caretUpDown,
     clock,
     close,
@@ -161,6 +175,7 @@ class $AssetsIconsGen {
     fields,
     filter,
     gear,
+    info,
     link,
     listCheck,
     listChecks,
@@ -174,6 +189,7 @@ class $AssetsIconsGen {
     phone,
     play,
     plus,
+    polygon,
     required,
     search,
     shapes,

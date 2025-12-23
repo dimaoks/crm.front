@@ -4,11 +4,11 @@ import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/data/network/metadata_api.dart';
 import 'package:platform_admin/data/network/network_client.dart';
 import 'package:platform_admin/data/repository/metadata_repository_impl.dart';
-import 'package:platform_admin/data/repository/territories_repository_impl.dart';
+import 'package:platform_admin/data/repository/territories/territories_repository_impl.dart';
 import 'package:platform_admin/data/source/remote/metadata_remote_data_source_impl.dart';
 import 'package:platform_admin/data/storage/local_storage_service.dart';
 import 'package:platform_admin/domain/repository/metadata_repository.dart';
-import 'package:platform_admin/domain/repository/territories_repository.dart';
+import 'package:platform_admin/domain/repository/territories/territories_repository.dart';
 import 'package:platform_admin/domain/source/remote/metadata_remote_data_source.dart';
 
 final class AppModule extends DiModule {

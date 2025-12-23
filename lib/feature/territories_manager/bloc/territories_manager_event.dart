@@ -9,4 +9,6 @@ sealed class TerritoriesManagerEvent with _$TerritoriesManagerEvent {
 
   const factory TerritoriesManagerEvent.selectTerritoryModel({required TerritoryModel model}) =
       SelectTerritoryModelEvent;
+
+  const factory TerritoriesManagerEvent.loadTerritories({required TerritoryModel model}) = LoadTerritoriesEvent;
 }

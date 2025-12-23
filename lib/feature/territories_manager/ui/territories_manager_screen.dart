@@ -14,6 +14,7 @@ import 'package:platform_admin/feature/territories_manager/bloc/territories_mana
 import 'package:platform_admin/feature/territories_manager/ui/empty_models_widget.dart';
 import 'package:platform_admin/feature/territories_manager/ui/empty_territories_widget.dart';
 import 'package:platform_admin/feature/territories_manager/ui/left_panel_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/territories_widget.dart';
 
 class TerritoriesManagerScreen extends StatefulWidget {
   const TerritoriesManagerScreen({super.key});
@@ -44,13 +45,13 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
                       switch (state) {
                         LoadingTerritoriesManagerState _ => const SizedBox.shrink(),
                         ErrorTerritoriesManagerState _ => const SizedBox.shrink(),
-                        LoadedTerritoriesManagerState(:final territories, :final selectedTerritory) =>
-                          territories.isEmpty
+                        LoadedTerritoriesManagerState(:final territoryModels, :final selectedTerritory) =>
+                          territoryModels.isEmpty
                               ? const SizedBox.shrink()
                               : Container(
                                   margin: const EdgeInsets.only(right: 4),
                                   width: leftColumnWidth,
-                                  child: LeftPanelWidget(items: territories, selectedItem: selectedTerritory),
+                                  child: LeftPanelWidget(items: territoryModels, selectedItem: selectedTerritory),
                                 ),
                       },
                       Expanded(
@@ -63,35 +64,54 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
                           child: switch (state) {
                             LoadingTerritoriesManagerState() => const Center(
                               child: PlatformProgressIndicator(
-                                lineWidth: 2.5,
-                                lineLength: 3,
-                                lineCount: 8,
-                                color: AppColorLight.foregroundWhite,
+                                lineWidth: 3,
+                                lineLength: 10,
+                                lineCount: 10,
+                                color: AppColorLight.pxAction,
                               ),
                             ),
-                            LoadedTerritoriesManagerState(:final territories, :final selectedTerritoriesList) => Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                if (territories.isEmpty) ...[
-                                  EmptyModelsWidget(
-                                    onButtonPressed: () {
-                                      // TODO: open UI for create new model
-                                    },
-                                  ),
-                                ] else ...[
-                                  if (selectedTerritoriesList == null || selectedTerritoriesList.isNotEmpty) ...[
-                                    EmptyTerritoriesWidget(
+                            LoadedTerritoriesManagerState(
+                              :final territoryModels,
+                              :final selectedTerritory,
+                              :final selectedTerritories,
+                              :final selectedTerritoryModelLoadingState,
+                            ) =>
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  if (territoryModels.isEmpty) ...[
+                                    EmptyModelsWidget(
                                       onButtonPressed: () {
-                                        // TODO: open UI for create new territory
+                                        // TODO: open UI for create new model
                                       },
                                     ),
                                   ] else ...[
-                                    Container(color: Colors.red),
-                                    // TODO: show list of selected territories
+                                    if (selectedTerritoryModelLoadingState == LoadingState.loading) ...[
+                                      const Center(
+                                        child: PlatformProgressIndicator(
+                                          lineWidth: 3,
+                                          lineLength: 10,
+                                          lineCount: 10,
+                                          color: AppColorLight.pxAction,
+                                        ),
+                                      ),
+                                    ] else if (selectedTerritories.isEmpty) ...[
+                                      EmptyTerritoriesWidget(
+                                        onButtonPressed: () {
+                                          // TODO: open UI for create new territory
+                                        },
+                                      ),
+                                    ] else ...[
+                                      Expanded(
+                                        child: TerritoriesWidget(
+                                          territory: selectedTerritory!,
+                                          items: selectedTerritories,
+                                        ),
+                                      ),
+                                    ],
                                   ],
                                 ],
-                              ],
-                            ),
+                              ),
                             ErrorTerritoriesManagerState(:final message) => Center(child: Text(message)),
                           },
                         ),
@@ -117,7 +137,7 @@ class _ModelsHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final searchActive = switch (state) {
-      LoadedTerritoriesManagerState(:final territories) => territories.isNotEmpty,
+      LoadedTerritoriesManagerState(:final territoryModels) => territoryModels.isNotEmpty,
       _ => false,
     };
 
