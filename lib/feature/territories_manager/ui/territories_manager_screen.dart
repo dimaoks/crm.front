@@ -23,14 +23,6 @@ class TerritoriesManagerScreen extends StatefulWidget {
 }
 
 class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
-  final ValueNotifier<double> _scrollPosition = ValueNotifier(0);
-
-  @override
-  void dispose() {
-    _scrollPosition.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) => BlocBuilder<TerritoriesManagerBloc, TerritoriesManagerState>(
     builder: (context, state) => PlatformScaffold(
