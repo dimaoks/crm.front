@@ -31,9 +31,9 @@ class _TerritoriesManagerScopeState extends State<TerritoriesManagerScope> {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-      create: (context) =>
-          TerritoriesManagerBloc(territoriesRepository: _territoriesManagerDiModule.get<TerritoriesRepository>())
-            ..add(const TerritoriesManagerEvent.fetch()),
-      child: widget.child,
-    );
+    create: (context) =>
+        TerritoriesManagerBloc(territoriesRepository: _territoriesManagerDiModule.get<TerritoriesRepository>())
+          ..add(const TerritoriesManagerEvent.loadTerritoryModels()),
+    child: widget.child,
+  );
 }

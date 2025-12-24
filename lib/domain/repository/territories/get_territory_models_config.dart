@@ -8,5 +8,8 @@ abstract class GetTerritoryModelsConfig with _$GetTerritoryModelsConfig {
 
   factory GetTerritoryModelsConfig.firstPage() => const GetTerritoryModelsConfig(limit: pageSize, after: null);
 
+  factory GetTerritoryModelsConfig.nextPagePage({required String apiName}) =>
+      GetTerritoryModelsConfig(limit: pageSize, after: apiName);
+
   static const int pageSize = 20;
 }

@@ -55,11 +55,11 @@ extension TerritoriesManagerEventPatterns on TerritoriesManagerEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchTerritoriesEvent value)?  fetch,TResult Function( SelectTerritoryModelEvent value)?  selectTerritoryModel,TResult Function( LoadTerritoriesEvent value)?  loadTerritories,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( LoadTerritoryModelsEvent value)?  loadTerritoryModels,TResult Function( SelectTerritoryModelEvent value)?  selectTerritoryModel,TResult Function( LoadTerritoriesEvent value)?  loadTerritories,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case FetchTerritoriesEvent() when fetch != null:
-return fetch(_that);case SelectTerritoryModelEvent() when selectTerritoryModel != null:
+case LoadTerritoryModelsEvent() when loadTerritoryModels != null:
+return loadTerritoryModels(_that);case SelectTerritoryModelEvent() when selectTerritoryModel != null:
 return selectTerritoryModel(_that);case LoadTerritoriesEvent() when loadTerritories != null:
 return loadTerritories(_that);case _:
   return orElse();
@@ -79,11 +79,11 @@ return loadTerritories(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchTerritoriesEvent value)  fetch,required TResult Function( SelectTerritoryModelEvent value)  selectTerritoryModel,required TResult Function( LoadTerritoriesEvent value)  loadTerritories,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( LoadTerritoryModelsEvent value)  loadTerritoryModels,required TResult Function( SelectTerritoryModelEvent value)  selectTerritoryModel,required TResult Function( LoadTerritoriesEvent value)  loadTerritories,}){
 final _that = this;
 switch (_that) {
-case FetchTerritoriesEvent():
-return fetch(_that);case SelectTerritoryModelEvent():
+case LoadTerritoryModelsEvent():
+return loadTerritoryModels(_that);case SelectTerritoryModelEvent():
 return selectTerritoryModel(_that);case LoadTerritoriesEvent():
 return loadTerritories(_that);}
 }
@@ -99,11 +99,11 @@ return loadTerritories(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchTerritoriesEvent value)?  fetch,TResult? Function( SelectTerritoryModelEvent value)?  selectTerritoryModel,TResult? Function( LoadTerritoriesEvent value)?  loadTerritories,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( LoadTerritoryModelsEvent value)?  loadTerritoryModels,TResult? Function( SelectTerritoryModelEvent value)?  selectTerritoryModel,TResult? Function( LoadTerritoriesEvent value)?  loadTerritories,}){
 final _that = this;
 switch (_that) {
-case FetchTerritoriesEvent() when fetch != null:
-return fetch(_that);case SelectTerritoryModelEvent() when selectTerritoryModel != null:
+case LoadTerritoryModelsEvent() when loadTerritoryModels != null:
+return loadTerritoryModels(_that);case SelectTerritoryModelEvent() when selectTerritoryModel != null:
 return selectTerritoryModel(_that);case LoadTerritoriesEvent() when loadTerritories != null:
 return loadTerritories(_that);case _:
   return null;
@@ -122,10 +122,10 @@ return loadTerritories(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  fetch,TResult Function( TerritoryModel model)?  selectTerritoryModel,TResult Function( TerritoryModel model)?  loadTerritories,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loadTerritoryModels,TResult Function( TerritoryModel model)?  selectTerritoryModel,TResult Function( TerritoryModel model)?  loadTerritories,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case FetchTerritoriesEvent() when fetch != null:
-return fetch();case SelectTerritoryModelEvent() when selectTerritoryModel != null:
+case LoadTerritoryModelsEvent() when loadTerritoryModels != null:
+return loadTerritoryModels();case SelectTerritoryModelEvent() when selectTerritoryModel != null:
 return selectTerritoryModel(_that.model);case LoadTerritoriesEvent() when loadTerritories != null:
 return loadTerritories(_that.model);case _:
   return orElse();
@@ -145,10 +145,10 @@ return loadTerritories(_that.model);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  fetch,required TResult Function( TerritoryModel model)  selectTerritoryModel,required TResult Function( TerritoryModel model)  loadTerritories,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loadTerritoryModels,required TResult Function( TerritoryModel model)  selectTerritoryModel,required TResult Function( TerritoryModel model)  loadTerritories,}) {final _that = this;
 switch (_that) {
-case FetchTerritoriesEvent():
-return fetch();case SelectTerritoryModelEvent():
+case LoadTerritoryModelsEvent():
+return loadTerritoryModels();case SelectTerritoryModelEvent():
 return selectTerritoryModel(_that.model);case LoadTerritoriesEvent():
 return loadTerritories(_that.model);}
 }
@@ -164,10 +164,10 @@ return loadTerritories(_that.model);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  fetch,TResult? Function( TerritoryModel model)?  selectTerritoryModel,TResult? Function( TerritoryModel model)?  loadTerritories,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loadTerritoryModels,TResult? Function( TerritoryModel model)?  selectTerritoryModel,TResult? Function( TerritoryModel model)?  loadTerritories,}) {final _that = this;
 switch (_that) {
-case FetchTerritoriesEvent() when fetch != null:
-return fetch();case SelectTerritoryModelEvent() when selectTerritoryModel != null:
+case LoadTerritoryModelsEvent() when loadTerritoryModels != null:
+return loadTerritoryModels();case SelectTerritoryModelEvent() when selectTerritoryModel != null:
 return selectTerritoryModel(_that.model);case LoadTerritoriesEvent() when loadTerritories != null:
 return loadTerritories(_that.model);case _:
   return null;
@@ -180,8 +180,8 @@ return loadTerritories(_that.model);case _:
 /// @nodoc
 
 
-class FetchTerritoriesEvent implements TerritoriesManagerEvent {
-  const FetchTerritoriesEvent();
+class LoadTerritoryModelsEvent implements TerritoriesManagerEvent {
+  const LoadTerritoryModelsEvent();
   
 
 
@@ -191,7 +191,7 @@ class FetchTerritoriesEvent implements TerritoriesManagerEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FetchTerritoriesEvent);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadTerritoryModelsEvent);
 }
 
 
@@ -200,7 +200,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'TerritoriesManagerEvent.fetch()';
+  return 'TerritoriesManagerEvent.loadTerritoryModels()';
 }
 
 

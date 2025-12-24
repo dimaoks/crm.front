@@ -5,7 +5,7 @@ part 'territories_manager_event.freezed.dart';
 
 @freezed
 sealed class TerritoriesManagerEvent with _$TerritoriesManagerEvent {
-  const factory TerritoriesManagerEvent.fetch() = FetchTerritoriesEvent;
+  const factory TerritoriesManagerEvent.loadTerritoryModels() = LoadTerritoryModelsEvent;
 
   const factory TerritoriesManagerEvent.selectTerritoryModel({required TerritoryModel model}) =
       SelectTerritoryModelEvent;

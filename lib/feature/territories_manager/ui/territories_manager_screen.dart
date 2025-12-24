@@ -62,13 +62,13 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
                       switch (state) {
                         LoadingTerritoriesManagerState _ => const SizedBox.shrink(),
                         ErrorTerritoriesManagerState _ => const SizedBox.shrink(),
-                        LoadedTerritoriesManagerState(:final territoryModels, :final selectedTerritory) =>
+                        LoadedTerritoriesManagerState(:final territoryModels) =>
                           territoryModels.isEmpty
                               ? const SizedBox.shrink()
                               : Container(
                                   margin: const EdgeInsets.only(right: 4),
                                   width: leftColumnWidth,
-                                  child: LeftPanelWidget(items: territoryModels, selectedItem: selectedTerritory),
+                                  child: const LeftPanelWidget(),
                                 ),
                       },
                       Expanded(
