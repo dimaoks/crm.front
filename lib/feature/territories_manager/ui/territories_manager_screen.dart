@@ -24,6 +24,14 @@ class TerritoriesManagerScreen extends StatefulWidget {
 }
 
 class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
+  final _expandAllController = ExpandAllController();
+
+  @override
+  void dispose() {
+    _expandAllController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => BlocBuilder<TerritoriesManagerBloc, TerritoriesManagerState>(
     builder: (context, state) => PlatformScaffold(
@@ -38,7 +46,16 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
               mainAxisSize: MainAxisSize.max,
               spacing: 8,
               children: [
-                _ModelsHeader(modelHeaderWidth: leftColumnWidth, state: state),
+                _ModelsHeader(
+                  modelHeaderWidth: leftColumnWidth,
+                  state: state,
+                  onCollapseAllPressed: () {
+                    _expandAllController.collapseAll();
+                  },
+                  onExpandAllPressed: () {
+                    _expandAllController.expandAll();
+                  },
+                ),
                 Expanded(
                   child: Row(
                     children: [
@@ -106,6 +123,7 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
                                         child: TerritoriesWidget(
                                           territory: selectedTerritory!,
                                           items: selectedTerritories,
+                                          expandAllController: _expandAllController,
                                         ),
                                       ),
                                     ],
@@ -129,10 +147,17 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
 }
 
 class _ModelsHeader extends StatelessWidget {
-  const _ModelsHeader({required this.modelHeaderWidth, required this.state});
+  const _ModelsHeader({
+    required this.modelHeaderWidth,
+    required this.state,
+    required this.onCollapseAllPressed,
+    required this.onExpandAllPressed,
+  });
 
   final double modelHeaderWidth;
   final TerritoriesManagerState state;
+  final VoidCallback onCollapseAllPressed;
+  final VoidCallback onExpandAllPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -182,19 +207,9 @@ class _ModelsHeader extends StatelessWidget {
                     },
                   ),
                   const SizedBox(width: 4),
-                  SvgButton(
-                    svgImage: Assets.icons.expand,
-                    onPressed: () {
-                      // TODO: Implement search functionality
-                    },
-                  ),
+                  SvgButton(svgImage: Assets.icons.expand, onPressed: onExpandAllPressed),
                   const SizedBox(width: 4),
-                  SvgButton(
-                    svgImage: Assets.icons.collapse,
-                    onPressed: () {
-                      // TODO: Implement search functionality
-                    },
-                  ),
+                  SvgButton(svgImage: Assets.icons.collapse, onPressed: onCollapseAllPressed),
                   const SizedBox(width: 4),
                   SvgButton(
                     svgImage: Assets.icons.search,

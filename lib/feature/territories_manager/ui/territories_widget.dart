@@ -10,12 +10,18 @@ import 'package:platform_admin/domain/model/territories/territory_list_item_mode
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
 import 'package:platform_admin/feature/territories_manager/ui/delete_territory_dialog.dart';
 
-class TerritoriesWidget extends StatelessWidget {
+class TerritoriesWidget extends StatefulWidget {
   final TerritoryModel territory;
   final List<TerritoryListItemModel> items;
+  final ExpandAllController expandAllController;
 
-  const TerritoriesWidget({super.key, required this.territory, required this.items});
+  const TerritoriesWidget({super.key, required this.territory, required this.items, required this.expandAllController});
 
+  @override
+  State<TerritoriesWidget> createState() => _TerritoriesWidgetState();
+}
+
+class _TerritoriesWidgetState extends State<TerritoriesWidget> {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
@@ -35,13 +41,14 @@ class TerritoriesWidget extends StatelessWidget {
                 thumbVisibility: true,
                 child: ListView.separated(
                   padding: const EdgeInsets.only(right: 16),
-                  itemCount: items.length,
+                  itemCount: widget.items.length,
                   separatorBuilder: (context, index) => Container(height: 4, color: AppColorLight.gray5),
                   itemBuilder: (context, index) => CustomExpansionTile(
-                    item: items[index],
+                    item: widget.items[index],
                     level: 0,
                     apiNameWidth: apiNameWidth,
                     maxOffestValue: maxOffestValue,
+                    expandAllController: widget.expandAllController,
                   ),
                 ),
               ),
@@ -113,12 +120,14 @@ class CustomExpansionTile extends StatefulWidget {
     required this.level,
     required this.apiNameWidth,
     required this.maxOffestValue,
+    required this.expandAllController,
   });
 
   final TerritoryListItemModel item;
   final double apiNameWidth;
   final double maxOffestValue;
   final int level;
+  final ExpandAllController expandAllController;
 
   @override
   State<CustomExpansionTile> createState() => _CustomExpansionTileState();
@@ -126,9 +135,65 @@ class CustomExpansionTile extends StatefulWidget {
 
 class _CustomExpansionTileState extends State<CustomExpansionTile> with AutomaticKeepAliveClientMixin {
   bool _isExpanded = false;
+  final _controller = ExpansibleController();
+
+  int _lastAppliedRevision = -1;
 
   @override
   bool get wantKeepAlive => true;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.expandAllController.addListener(_onExpandAllCommand);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _applyExpandAllIfNeeded(force: true); // важно для newly-mounted детей
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant CustomExpansionTile oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.expandAllController != widget.expandAllController) {
+      oldWidget.expandAllController.removeListener(_onExpandAllCommand);
+      widget.expandAllController.addListener(_onExpandAllCommand);
+      _lastAppliedRevision = -1;
+    }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _applyExpandAllIfNeeded(force: true);
+    });
+  }
+
+  @override
+  void dispose() {
+    widget.expandAllController.removeListener(_onExpandAllCommand);
+    super.dispose();
+  }
+
+  void _onExpandAllCommand() => _applyExpandAllIfNeeded();
+
+  void _applyExpandAllIfNeeded({bool force = false}) {
+    if (!widget.item.hasChild) return;
+
+    final rev = widget.expandAllController.revision;
+    if (!force && rev == _lastAppliedRevision) return;
+    _lastAppliedRevision = rev;
+
+    final shouldExpand = widget.expandAllController.isExpanded;
+
+    if (shouldExpand && !_isExpanded) {
+      _controller.expand();
+      setState(() => _isExpanded = true);
+    } else if (!shouldExpand && _isExpanded) {
+      _controller.collapse();
+      setState(() => _isExpanded = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -138,6 +203,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with Automati
       final offset = min(widget.maxOffestValue, (widget.level + 1) * 32.0);
       return ExpansionTile(
         key: ValueKey(widget.item.id),
+        controller: _controller,
         backgroundColor: AppColorLight.foregroundWhite,
         collapsedBackgroundColor: AppColorLight.foregroundWhite,
         controlAffinity: ListTileControlAffinity.leading,
@@ -241,6 +307,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with Automati
                       level: widget.level + 1,
                       apiNameWidth: widget.apiNameWidth,
                       maxOffestValue: widget.maxOffestValue,
+                      expandAllController: widget.expandAllController,
                     ),
                   ),
                 ],
@@ -250,4 +317,29 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with Automati
       );
     },
   );
+}
+
+class ExpandAllController extends ChangeNotifier {
+  bool _isExpanded = false;
+  int _revision = 0;
+
+  bool get isExpanded => _isExpanded;
+
+  int get revision => _revision;
+
+  void expandAll() {
+    if (_isExpanded) return;
+    _isExpanded = true;
+    _revision++;
+    notifyListeners();
+  }
+
+  void collapseAll() {
+    if (!_isExpanded) return;
+    _isExpanded = false;
+    _revision++;
+    notifyListeners();
+  }
+
+  void toggle() => _isExpanded ? collapseAll() : expandAll();
 }
