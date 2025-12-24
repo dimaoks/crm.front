@@ -3,8 +3,8 @@ import 'package:intl/intl.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
-import 'package:platform_admin/common/ui/svg_button.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
+import 'package:platform_admin/feature/territories_manager/data/territory_model_actions.dart';
 
 class TerritoryModelWidget extends StatelessWidget {
   static final _dateFormatter = DateFormat('dd.MM.yyyy');
@@ -73,11 +73,39 @@ class TerritoryModelWidget extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
-                    SvgButton(
-                      svgImage: Assets.icons.dotsThreeVertical,
-                      onPressed: () {
-                        // TODO:
+                    PopupMenuButton<TerritoryModelActions>(
+                      icon: Assets.icons.dotsThreeVertical.svg(
+                        width: 24,
+                        height: 24,
+                        colorFilter: const ColorFilter.mode(AppColorLight.pxAction, BlendMode.srcIn),
+                      ),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      offset: const Offset(18, 40),
+                      menuPadding: EdgeInsets.zero,
+                      clipBehavior: Clip.hardEdge,
+                      onSelected: (value) {
+                        switch (value) {
+                          case TerritoryModelActions.edit:
+                            // TODO: open edit territory model
+                            break;
+                        }
                       },
+                      itemBuilder: (BuildContext context) => [
+                        PopupMenuItem<TerritoryModelActions>(
+                          value: TerritoryModelActions.edit,
+                          child: Row(
+                            children: [
+                              Assets.icons.pencil.svg(
+                                width: 24,
+                                height: 24,
+                                colorFilter: const ColorFilter.mode(AppColorLight.gray1, BlendMode.srcIn),
+                              ),
+                              const SizedBox(width: 12),
+                              Text('Edit', style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
