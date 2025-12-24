@@ -134,7 +134,11 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> {
         collapsedBackgroundColor: AppColorLight.foregroundWhite,
         controlAffinity: ListTileControlAffinity.leading,
         enabled: widget.item.items.isNotEmpty,
-        leading: widget.item.items.isEmpty ? const SizedBox.shrink() : null,
+        leading: widget.item.items.isEmpty ? const SizedBox.shrink() : AnimatedRotation(
+          turns: _isExpanded ? 0.25 : 0,
+          duration: const Duration(milliseconds: 200),
+          child:  Assets.icons.caretRight.svg(width: 18, height: 18),
+        ),
         shape: widget.level == 0
             ? const RoundedRectangleBorder(side: BorderSide.none)
             : const Border(top: BorderSide(color: AppColorLight.gray3, width: 1)),
