@@ -7,6 +7,7 @@ abstract class TerritoryListItemModel with _$TerritoryListItemModel {
   const factory TerritoryListItemModel({
     required String id,
     required String name,
+    required bool hasChild,
     TerritoryListItemModel? parent,
     @Default([]) List<TerritoryListItemModel> items,
   }) = _TerritoryListItemModel;

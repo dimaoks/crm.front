@@ -8,6 +8,7 @@ import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/svg_button.dart';
 import 'package:platform_admin/domain/model/territories/territory_list_item_model.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
+import 'package:platform_admin/feature/territories_manager/ui/delete_territory_dialog.dart';
 
 class TerritoriesWidget extends StatelessWidget {
   final TerritoryModel territory;
@@ -33,6 +34,7 @@ class TerritoriesWidget extends StatelessWidget {
               child: Scrollbar(
                 thumbVisibility: true,
                 child: ListView.separated(
+                  padding: const EdgeInsets.only(right: 16),
                   itemCount: items.length,
                   separatorBuilder: (context, index) => Container(height: 4, color: AppColorLight.gray5),
                   itemBuilder: (context, index) => CustomExpansionTile(
@@ -122,23 +124,31 @@ class CustomExpansionTile extends StatefulWidget {
   State<CustomExpansionTile> createState() => _CustomExpansionTileState();
 }
 
-class _CustomExpansionTileState extends State<CustomExpansionTile> {
+class _CustomExpansionTileState extends State<CustomExpansionTile> with AutomaticKeepAliveClientMixin {
   bool _isExpanded = false;
+
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
+      super.build(context);
+
       final offset = min(widget.maxOffestValue, (widget.level + 1) * 32.0);
       return ExpansionTile(
+        key: ValueKey(widget.item.id),
         backgroundColor: AppColorLight.foregroundWhite,
         collapsedBackgroundColor: AppColorLight.foregroundWhite,
         controlAffinity: ListTileControlAffinity.leading,
-        enabled: widget.item.items.isNotEmpty,
-        leading: widget.item.items.isEmpty ? const SizedBox.shrink() : AnimatedRotation(
-          turns: _isExpanded ? 0.25 : 0,
-          duration: const Duration(milliseconds: 200),
-          child:  Assets.icons.caretRight.svg(width: 18, height: 18),
-        ),
+        enabled: widget.item.hasChild,
+        leading: widget.item.hasChild
+            ? AnimatedRotation(
+                turns: _isExpanded ? 0.25 : 0,
+                duration: const Duration(milliseconds: 200),
+                child: Assets.icons.caretRight.svg(width: 18, height: 18),
+              )
+            : const SizedBox.shrink(),
         shape: widget.level == 0
             ? const RoundedRectangleBorder(side: BorderSide.none)
             : const Border(top: BorderSide(color: AppColorLight.gray3, width: 1)),
@@ -179,21 +189,21 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> {
             SvgButton(
               svgImage: Assets.icons.plus,
               onPressed: () {
-                // TODO:
+                // TODO: Implement add sub-territory functionality
               },
             ),
             const SizedBox(width: 32),
             SvgButton(
               svgImage: Assets.icons.info,
               onPressed: () {
-                // TODO:
+                // TODO: Show info about the territory
               },
             ),
             const SizedBox(width: 16),
             SvgButton(
               svgImage: Assets.icons.polygon,
               onPressed: () {
-                // TODO:
+                // TODO: Show relationships of the territory
               },
             ),
             const SizedBox(width: 16),
@@ -201,7 +211,16 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> {
               svgImage: Assets.icons.trash,
               svgActiveColor: AppColorLight.pxAlert,
               onPressed: () {
-                // TODO:
+                showDialog(
+                  context: context,
+                  builder: (context) => DeleteTerritoryDialog(
+                    item: widget.item,
+                    onDelete: () {
+                      // TODO: Implement delete territory functionality
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                );
               },
             ),
           ],
