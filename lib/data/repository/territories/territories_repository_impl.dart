@@ -5,7 +5,7 @@ import 'package:platform_admin/domain/repository/territories/get_territory_model
 import 'package:platform_admin/domain/repository/territories/territories_repository.dart';
 
 final class TerritoriesRepositoryImpl implements TerritoriesRepository {
-  final List<TerritoryModel> _tempList = [
+  final List<TerritoryModel> _tempListFull = [
     TerritoryModel(
       apiName: 'q2_2025_1',
       name: '2025 Q2',
@@ -63,7 +63,82 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateTo: DateTime(2025, 11, 30),
       isActive: false,
     ),
+    TerritoryModel(
+      apiName: 'q2_2025_9',
+      name: '2025 Q2',
+      dateFrom: DateTime(2025, 4, 1),
+      dateTo: DateTime(2025, 7, 30),
+      isActive: true,
+    ),
+    TerritoryModel(
+      apiName: 'q3_2025_10',
+      name: '2025 Q3',
+      dateFrom: DateTime(2025, 8, 1),
+      dateTo: DateTime(2025, 11, 30),
+      isActive: false,
+    ),
+    TerritoryModel(
+      apiName: 'q2_2025_11',
+      name: '2025 Q2',
+      dateFrom: DateTime(2025, 4, 1),
+      dateTo: DateTime(2025, 7, 30),
+      isActive: true,
+    ),
+    TerritoryModel(
+      apiName: 'q3_2025_12',
+      name: '2025 Q3',
+      dateFrom: DateTime(2025, 8, 1),
+      dateTo: DateTime(2025, 11, 30),
+      isActive: false,
+    ),
   ];
+
+  final List<TerritoryModel> _tempListSearch = [
+    TerritoryModel(
+      apiName: 'q3_2025_2',
+      name: '2025 Q3',
+      dateFrom: DateTime(2025, 8, 1),
+      dateTo: DateTime(2025, 11, 30),
+      isActive: false,
+    ),
+    TerritoryModel(
+      apiName: 'q3_2025_4',
+      name: '2025 Q3',
+      dateFrom: DateTime(2025, 8, 1),
+      dateTo: DateTime(2025, 11, 30),
+      isActive: false,
+    ),
+    TerritoryModel(
+      apiName: 'q3_2025_6',
+      name: '2025 Q3',
+      dateFrom: DateTime(2025, 8, 1),
+      dateTo: DateTime(2025, 11, 30),
+      isActive: false,
+    ),
+    TerritoryModel(
+      apiName: 'q3_2025_8',
+      name: '2025 Q3',
+      dateFrom: DateTime(2025, 8, 1),
+      dateTo: DateTime(2025, 11, 30),
+      isActive: false,
+    ),
+    TerritoryModel(
+      apiName: 'q3_2025_10',
+      name: '2025 Q3',
+      dateFrom: DateTime(2025, 8, 1),
+      dateTo: DateTime(2025, 11, 30),
+      isActive: false,
+    ),
+    TerritoryModel(
+      apiName: 'q3_2025_12',
+      name: '2025 Q3',
+      dateFrom: DateTime(2025, 8, 1),
+      dateTo: DateTime(2025, 11, 30),
+      isActive: false,
+    ),
+  ];
+
+  final List<TerritoryModel> _tempListEmpty = [];
 
   final List<TerritoryListItemModel> _tempTerritoriesList = [
     const TerritoryListItemModel(id: '1', name: 'North Region', hasChild: false),
@@ -155,13 +230,19 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
   @override
   Future<List<TerritoryModel>> getTerritoryModels({required GetTerritoryModelsConfig config}) async {
     // TODO: should be implemented
-    await Future.delayed(const Duration(seconds: 3));
-    return Future.value(_tempList);
+    await Future.delayed(const Duration(seconds: 1));
+    //return Future.value(_tempListEmpty);
+
+    if (config.searchText?.isNotEmpty ?? false) {
+      return Future.value(_tempListSearch);
+    } else {
+      return Future.value(_tempListFull);
+    }
   }
 
   @override
   Future<List<TerritoryListItemModel>> getTerritories({required GetTerritoriesConfig config}) async {
-    await Future.delayed(const Duration(seconds: 3));
+    await Future.delayed(const Duration(seconds: 1));
     return Future.value(_tempTerritoriesList);
   }
 }

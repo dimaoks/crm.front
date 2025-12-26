@@ -67,6 +67,8 @@ class _LeftPanelWidgetState extends State<LeftPanelWidget> {
             :final selectedTerritory,
             :final selectedTerritories,
             :final selectedTerritoryModelLoadingState,
+            :final searchText,
+            :final isLoadingTerritoryModels,
           ) =>
             Container(
               padding: const EdgeInsets.only(top: 8, bottom: 0, left: 8, right: 0),
@@ -96,7 +98,9 @@ class _LeftPanelWidgetState extends State<LeftPanelWidget> {
                           state: _pagingState,
                           padding: const EdgeInsets.only(right: 16),
                           fetchNextPage: () {
-                            _bloc.add(const LoadTerritoryModelsEvent());
+                            if (!isLoadingTerritoryModels) {
+                              _bloc.add(LoadTerritoryModelsEvent(reset: false, searchText: searchText));
+                            }
                           },
                           builderDelegate: PagedChildBuilderDelegate(
                             itemBuilder: (context, item, index) {
@@ -111,7 +115,7 @@ class _LeftPanelWidgetState extends State<LeftPanelWidget> {
                             },
                             firstPageProgressIndicatorBuilder: (_) => _TerritoryModelsProgressWidget(),
                             newPageProgressIndicatorBuilder: (_) => _TerritoryModelsProgressWidget(),
-                            noItemsFoundIndicatorBuilder: (_) => const SizedBox.shrink(),
+                            noItemsFoundIndicatorBuilder: (_) => _TerritoryModelsProgressWidget(),
                           ),
                           separatorBuilder: (context, index) => const SizedBox(height: 16),
                         ),

@@ -14,6 +14,8 @@ sealed class TerritoriesManagerState with _$TerritoriesManagerState {
     required Map<TerritoryModel, LoadingState> loadingStates,
     required Map<TerritoryModel, List<TerritoryListItemModel>> territories,
     required bool isTerritoryModelsLastPage,
+    required bool isLoadingTerritoryModels,
+    String? searchText,
   }) = LoadedTerritoriesManagerState;
 
   const factory TerritoriesManagerState.error(String message) = ErrorTerritoriesManagerState;

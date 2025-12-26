@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/bloc/base_bloc.dart';
+import 'package:platform_admin/common/bloc/bloc_concurrency/debounce.dart';
 import 'package:platform_admin/domain/model/territories/territory_list_item_model.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
 import 'package:platform_admin/domain/repository/territories/get_territories_config.dart';
@@ -12,7 +13,7 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
   TerritoriesManagerBloc({required TerritoriesRepository territoriesRepository})
     : _territoriesRepository = territoriesRepository,
       super(const TerritoriesManagerState.loading()) {
-    on<LoadTerritoryModelsEvent>(_onLoadTerritoryModelsEvent);
+    on<LoadTerritoryModelsEvent>(_onLoadTerritoryModelsEvent, transformer: debounce(const Duration(milliseconds: 300)));
     on<SelectTerritoryModelEvent>(_onSelectTerritoryModelEvent);
     on<LoadTerritoriesEvent>(_onLoadTerritoriesEvent);
   }
@@ -25,24 +26,53 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
   ) async {
     await executeLogic(() async {
       var state = this.state;
-      final needLoad = state is! LoadedTerritoriesManagerState || (!state.isTerritoryModelsLastPage);
+      final needLoad = event.reset || state is! LoadedTerritoriesManagerState || (!state.isTerritoryModelsLastPage);
       if (!needLoad) {
         return;
       }
 
-      final loadFirstPage = state is! LoadedTerritoriesManagerState || state.territoryModels.isEmpty;
+      if (state is LoadedTerritoriesManagerState) {
+        emit(
+          state.copyWith(
+            isLoadingTerritoryModels: true,
+            searchText: event.searchText,
+            territoryModels: event.reset ? [] : state.territoryModels,
+          ),
+        );
+      }
+
+      final loadFirstPage = event.reset || state is! LoadedTerritoriesManagerState || state.territoryModels.isEmpty;
       final lastLoadedModel = state is LoadedTerritoriesManagerState ? state.territoryModels.firstOrNull : null;
       final territories = loadFirstPage || lastLoadedModel == null
-          ? await _territoriesRepository.getTerritoryModels(config: GetTerritoryModelsConfig.firstPage())
+          ? await _territoriesRepository.getTerritoryModels(
+              config: GetTerritoryModelsConfig.firstPage(searchText: event.searchText),
+            )
           : await _territoriesRepository.getTerritoryModels(
-              config: GetTerritoryModelsConfig.nextPagePage(apiName: lastLoadedModel.apiName),
+              config: GetTerritoryModelsConfig.nextPagePage(
+                searchText: event.searchText,
+                apiName: lastLoadedModel.apiName,
+              ),
             );
 
       state = this.state;
-      final isLatPage = territories.length < GetTerritoryModelsConfig.pageSize;
-      if (state is LoadedTerritoriesManagerState && !loadFirstPage) {
-        final updatedTerritories = List<TerritoryModel>.from(state.territoryModels)..addAll(territories);
-        emit(state.copyWith(territoryModels: updatedTerritories, isTerritoryModelsLastPage: isLatPage));
+      final isLastPage = territories.length < GetTerritoryModelsConfig.pageSize;
+      if (state is LoadedTerritoriesManagerState) {
+        final updatedTerritories = loadFirstPage
+            ? territories
+            : (List<TerritoryModel>.from(state.territoryModels)..addAll(territories));
+        final selectedPresent = updatedTerritories.contains(state.selectedTerritory);
+        final selectedTerritory = selectedPresent ? state.selectedTerritory : updatedTerritories.firstOrNull;
+        emit(
+          state.copyWith(
+            territoryModels: updatedTerritories,
+            isTerritoryModelsLastPage: isLastPage,
+            isLoadingTerritoryModels: false,
+            selectedTerritory: selectedTerritory,
+          ),
+        );
+        if (!selectedPresent && selectedTerritory != null) {
+          add(LoadTerritoriesEvent(model: selectedTerritory));
+        }
       } else {
         emit(
           TerritoriesManagerState.loaded(
@@ -50,7 +80,8 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
             selectedTerritory: territories.firstOrNull,
             loadingStates: {},
             territories: {},
-            isTerritoryModelsLastPage: isLatPage,
+            isTerritoryModelsLastPage: isLastPage,
+            isLoadingTerritoryModels: false,
           ),
         );
         if (territories.firstOrNull != null) {

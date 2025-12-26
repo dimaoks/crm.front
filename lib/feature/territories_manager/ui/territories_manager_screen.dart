@@ -10,10 +10,12 @@ import 'package:platform_admin/common/ui/platform_progress_indicator.dart';
 import 'package:platform_admin/common/ui/platform_scaffold.dart';
 import 'package:platform_admin/common/ui/svg_button.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_bloc.dart';
+import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_event.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
 import 'package:platform_admin/feature/territories_manager/ui/empty_models_widget.dart';
 import 'package:platform_admin/feature/territories_manager/ui/empty_territories_widget.dart';
 import 'package:platform_admin/feature/territories_manager/ui/left_panel_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/search_panel_widget.dart';
 import 'package:platform_admin/feature/territories_manager/ui/territories_widget.dart';
 
 class TerritoriesManagerScreen extends StatefulWidget {
@@ -62,8 +64,8 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
                       switch (state) {
                         LoadingTerritoriesManagerState _ => const SizedBox.shrink(),
                         ErrorTerritoriesManagerState _ => const SizedBox.shrink(),
-                        LoadedTerritoriesManagerState(:final territoryModels) =>
-                          territoryModels.isEmpty
+                        LoadedTerritoriesManagerState(:final territoryModels, :final searchText) =>
+                          (territoryModels.isEmpty && searchText == null)
                               ? const SizedBox.shrink()
                               : Container(
                                   margin: const EdgeInsets.only(right: 4),
@@ -92,11 +94,12 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
                               :final selectedTerritory,
                               :final selectedTerritories,
                               :final selectedTerritoryModelLoadingState,
+                              :final searchText,
                             ) =>
                               Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  if (territoryModels.isEmpty) ...[
+                                  if (territoryModels.isEmpty && searchText == null) ...[
                                     EmptyModelsWidget(
                                       onButtonPressed: () {
                                         // TODO: open UI for create new model
@@ -179,15 +182,21 @@ class _ModelsHeader extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
+                  flex: 0,
                   child: Text('Models', style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
                 ),
-                SvgButton(
-                  svgImage: Assets.icons.search,
-                  onPressed: searchActive
-                      ? () {
-                          // TODO: Implement search functionality
-                        }
-                      : null,
+                SizedBox(width: modelHeaderWidth * 0.2),
+                Expanded(
+                  flex: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 16),
+                    child: SearchPanelWidget(
+                      searchActive: searchActive,
+                      onChanged: (value) => context.read<TerritoriesManagerBloc>().add(
+                        LoadTerritoryModelsEvent(reset: true, searchText: value),
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),

@@ -33,7 +33,7 @@ class _TerritoriesManagerScopeState extends State<TerritoriesManagerScope> {
   Widget build(BuildContext context) => BlocProvider(
     create: (context) =>
         TerritoriesManagerBloc(territoriesRepository: _territoriesManagerDiModule.get<TerritoriesRepository>())
-          ..add(const TerritoriesManagerEvent.loadTerritoryModels()),
+          ..add(const LoadTerritoryModelsEvent(reset: true)),
     child: widget.child,
   );
 }

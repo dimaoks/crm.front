@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GetTerritoryModelsConfig {
 
- int get limit; String? get after;
+ String? get searchText; int get limit; String? get after;
 /// Create a copy of GetTerritoryModelsConfig
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $GetTerritoryModelsConfigCopyWith<GetTerritoryModelsConfig> get copyWith => _$Ge
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetTerritoryModelsConfig&&(identical(other.limit, limit) || other.limit == limit)&&(identical(other.after, after) || other.after == after));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetTerritoryModelsConfig&&(identical(other.searchText, searchText) || other.searchText == searchText)&&(identical(other.limit, limit) || other.limit == limit)&&(identical(other.after, after) || other.after == after));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,limit,after);
+int get hashCode => Object.hash(runtimeType,searchText,limit,after);
 
 @override
 String toString() {
-  return 'GetTerritoryModelsConfig(limit: $limit, after: $after)';
+  return 'GetTerritoryModelsConfig(searchText: $searchText, limit: $limit, after: $after)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $GetTerritoryModelsConfigCopyWith<$Res>  {
   factory $GetTerritoryModelsConfigCopyWith(GetTerritoryModelsConfig value, $Res Function(GetTerritoryModelsConfig) _then) = _$GetTerritoryModelsConfigCopyWithImpl;
 @useResult
 $Res call({
- int limit, String? after
+ String? searchText, int limit, String? after
 });
 
 
@@ -62,9 +62,10 @@ class _$GetTerritoryModelsConfigCopyWithImpl<$Res>
 
 /// Create a copy of GetTerritoryModelsConfig
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? limit = null,Object? after = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? searchText = freezed,Object? limit = null,Object? after = freezed,}) {
   return _then(_self.copyWith(
-limit: null == limit ? _self.limit : limit // ignore: cast_nullable_to_non_nullable
+searchText: freezed == searchText ? _self.searchText : searchText // ignore: cast_nullable_to_non_nullable
+as String?,limit: null == limit ? _self.limit : limit // ignore: cast_nullable_to_non_nullable
 as int,after: freezed == after ? _self.after : after // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -151,10 +152,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int limit,  String? after)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? searchText,  int limit,  String? after)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GetTerritoryModelsConfig() when $default != null:
-return $default(_that.limit,_that.after);case _:
+return $default(_that.searchText,_that.limit,_that.after);case _:
   return orElse();
 
 }
@@ -172,10 +173,10 @@ return $default(_that.limit,_that.after);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int limit,  String? after)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? searchText,  int limit,  String? after)  $default,) {final _that = this;
 switch (_that) {
 case _GetTerritoryModelsConfig():
-return $default(_that.limit,_that.after);case _:
+return $default(_that.searchText,_that.limit,_that.after);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -192,10 +193,10 @@ return $default(_that.limit,_that.after);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int limit,  String? after)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? searchText,  int limit,  String? after)?  $default,) {final _that = this;
 switch (_that) {
 case _GetTerritoryModelsConfig() when $default != null:
-return $default(_that.limit,_that.after);case _:
+return $default(_that.searchText,_that.limit,_that.after);case _:
   return null;
 
 }
@@ -207,9 +208,10 @@ return $default(_that.limit,_that.after);case _:
 
 
 class _GetTerritoryModelsConfig implements GetTerritoryModelsConfig {
-  const _GetTerritoryModelsConfig({required this.limit, required this.after});
+  const _GetTerritoryModelsConfig({required this.searchText, required this.limit, required this.after});
   
 
+@override final  String? searchText;
 @override final  int limit;
 @override final  String? after;
 
@@ -223,16 +225,16 @@ _$GetTerritoryModelsConfigCopyWith<_GetTerritoryModelsConfig> get copyWith => __
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetTerritoryModelsConfig&&(identical(other.limit, limit) || other.limit == limit)&&(identical(other.after, after) || other.after == after));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetTerritoryModelsConfig&&(identical(other.searchText, searchText) || other.searchText == searchText)&&(identical(other.limit, limit) || other.limit == limit)&&(identical(other.after, after) || other.after == after));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,limit,after);
+int get hashCode => Object.hash(runtimeType,searchText,limit,after);
 
 @override
 String toString() {
-  return 'GetTerritoryModelsConfig(limit: $limit, after: $after)';
+  return 'GetTerritoryModelsConfig(searchText: $searchText, limit: $limit, after: $after)';
 }
 
 
@@ -243,7 +245,7 @@ abstract mixin class _$GetTerritoryModelsConfigCopyWith<$Res> implements $GetTer
   factory _$GetTerritoryModelsConfigCopyWith(_GetTerritoryModelsConfig value, $Res Function(_GetTerritoryModelsConfig) _then) = __$GetTerritoryModelsConfigCopyWithImpl;
 @override @useResult
 $Res call({
- int limit, String? after
+ String? searchText, int limit, String? after
 });
 
 
@@ -260,9 +262,10 @@ class __$GetTerritoryModelsConfigCopyWithImpl<$Res>
 
 /// Create a copy of GetTerritoryModelsConfig
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? limit = null,Object? after = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? searchText = freezed,Object? limit = null,Object? after = freezed,}) {
   return _then(_GetTerritoryModelsConfig(
-limit: null == limit ? _self.limit : limit // ignore: cast_nullable_to_non_nullable
+searchText: freezed == searchText ? _self.searchText : searchText // ignore: cast_nullable_to_non_nullable
+as String?,limit: null == limit ? _self.limit : limit // ignore: cast_nullable_to_non_nullable
 as int,after: freezed == after ? _self.after : after // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
