@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TerritoryListItemModel {
 
- String get id; String get name; bool get hasChild; TerritoryListItemModel? get parent; List<TerritoryListItemModel> get items;
+ String get id; String get name; bool get hasChild; TerritoryListItemModel? get parent;
 /// Create a copy of TerritoryListItemModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $TerritoryListItemModelCopyWith<TerritoryListItemModel> get copyWith => _$Territ
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TerritoryListItemModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.hasChild, hasChild) || other.hasChild == hasChild)&&(identical(other.parent, parent) || other.parent == parent)&&const DeepCollectionEquality().equals(other.items, items));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TerritoryListItemModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.hasChild, hasChild) || other.hasChild == hasChild)&&(identical(other.parent, parent) || other.parent == parent));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,hasChild,parent,const DeepCollectionEquality().hash(items));
+int get hashCode => Object.hash(runtimeType,id,name,hasChild,parent);
 
 @override
 String toString() {
-  return 'TerritoryListItemModel(id: $id, name: $name, hasChild: $hasChild, parent: $parent, items: $items)';
+  return 'TerritoryListItemModel(id: $id, name: $name, hasChild: $hasChild, parent: $parent)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $TerritoryListItemModelCopyWith<$Res>  {
   factory $TerritoryListItemModelCopyWith(TerritoryListItemModel value, $Res Function(TerritoryListItemModel) _then) = _$TerritoryListItemModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, bool hasChild, TerritoryListItemModel? parent, List<TerritoryListItemModel> items
+ String id, String name, bool hasChild, TerritoryListItemModel? parent
 });
 
 
@@ -62,14 +62,13 @@ class _$TerritoryListItemModelCopyWithImpl<$Res>
 
 /// Create a copy of TerritoryListItemModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? hasChild = null,Object? parent = freezed,Object? items = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? hasChild = null,Object? parent = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,hasChild: null == hasChild ? _self.hasChild : hasChild // ignore: cast_nullable_to_non_nullable
 as bool,parent: freezed == parent ? _self.parent : parent // ignore: cast_nullable_to_non_nullable
-as TerritoryListItemModel?,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
-as List<TerritoryListItemModel>,
+as TerritoryListItemModel?,
   ));
 }
 /// Create a copy of TerritoryListItemModel
@@ -166,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  bool hasChild,  TerritoryListItemModel? parent,  List<TerritoryListItemModel> items)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  bool hasChild,  TerritoryListItemModel? parent)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TerritoryListItemModel() when $default != null:
-return $default(_that.id,_that.name,_that.hasChild,_that.parent,_that.items);case _:
+return $default(_that.id,_that.name,_that.hasChild,_that.parent);case _:
   return orElse();
 
 }
@@ -187,10 +186,10 @@ return $default(_that.id,_that.name,_that.hasChild,_that.parent,_that.items);cas
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  bool hasChild,  TerritoryListItemModel? parent,  List<TerritoryListItemModel> items)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  bool hasChild,  TerritoryListItemModel? parent)  $default,) {final _that = this;
 switch (_that) {
 case _TerritoryListItemModel():
-return $default(_that.id,_that.name,_that.hasChild,_that.parent,_that.items);case _:
+return $default(_that.id,_that.name,_that.hasChild,_that.parent);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +206,10 @@ return $default(_that.id,_that.name,_that.hasChild,_that.parent,_that.items);cas
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  bool hasChild,  TerritoryListItemModel? parent,  List<TerritoryListItemModel> items)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  bool hasChild,  TerritoryListItemModel? parent)?  $default,) {final _that = this;
 switch (_that) {
 case _TerritoryListItemModel() when $default != null:
-return $default(_that.id,_that.name,_that.hasChild,_that.parent,_that.items);case _:
+return $default(_that.id,_that.name,_that.hasChild,_that.parent);case _:
   return null;
 
 }
@@ -222,20 +221,13 @@ return $default(_that.id,_that.name,_that.hasChild,_that.parent,_that.items);cas
 
 
 class _TerritoryListItemModel implements TerritoryListItemModel {
-  const _TerritoryListItemModel({required this.id, required this.name, required this.hasChild, this.parent, final  List<TerritoryListItemModel> items = const []}): _items = items;
+  const _TerritoryListItemModel({required this.id, required this.name, required this.hasChild, this.parent});
   
 
 @override final  String id;
 @override final  String name;
 @override final  bool hasChild;
 @override final  TerritoryListItemModel? parent;
- final  List<TerritoryListItemModel> _items;
-@override@JsonKey() List<TerritoryListItemModel> get items {
-  if (_items is EqualUnmodifiableListView) return _items;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_items);
-}
-
 
 /// Create a copy of TerritoryListItemModel
 /// with the given fields replaced by the non-null parameter values.
@@ -247,16 +239,16 @@ _$TerritoryListItemModelCopyWith<_TerritoryListItemModel> get copyWith => __$Ter
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TerritoryListItemModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.hasChild, hasChild) || other.hasChild == hasChild)&&(identical(other.parent, parent) || other.parent == parent)&&const DeepCollectionEquality().equals(other._items, _items));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TerritoryListItemModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.hasChild, hasChild) || other.hasChild == hasChild)&&(identical(other.parent, parent) || other.parent == parent));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,hasChild,parent,const DeepCollectionEquality().hash(_items));
+int get hashCode => Object.hash(runtimeType,id,name,hasChild,parent);
 
 @override
 String toString() {
-  return 'TerritoryListItemModel(id: $id, name: $name, hasChild: $hasChild, parent: $parent, items: $items)';
+  return 'TerritoryListItemModel(id: $id, name: $name, hasChild: $hasChild, parent: $parent)';
 }
 
 
@@ -267,7 +259,7 @@ abstract mixin class _$TerritoryListItemModelCopyWith<$Res> implements $Territor
   factory _$TerritoryListItemModelCopyWith(_TerritoryListItemModel value, $Res Function(_TerritoryListItemModel) _then) = __$TerritoryListItemModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, bool hasChild, TerritoryListItemModel? parent, List<TerritoryListItemModel> items
+ String id, String name, bool hasChild, TerritoryListItemModel? parent
 });
 
 
@@ -284,14 +276,13 @@ class __$TerritoryListItemModelCopyWithImpl<$Res>
 
 /// Create a copy of TerritoryListItemModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? hasChild = null,Object? parent = freezed,Object? items = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? hasChild = null,Object? parent = freezed,}) {
   return _then(_TerritoryListItemModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,hasChild: null == hasChild ? _self.hasChild : hasChild // ignore: cast_nullable_to_non_nullable
 as bool,parent: freezed == parent ? _self.parent : parent // ignore: cast_nullable_to_non_nullable
-as TerritoryListItemModel?,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
-as List<TerritoryListItemModel>,
+as TerritoryListItemModel?,
   ));
 }
 

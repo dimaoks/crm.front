@@ -2,61 +2,114 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/svg_button.dart';
 import 'package:platform_admin/domain/model/territories/territory_list_item_model.dart';
-import 'package:platform_admin/domain/model/territories/territory_model.dart';
+import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_bloc.dart';
+import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_event.dart';
+import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
 import 'package:platform_admin/feature/territories_manager/ui/delete_territory_dialog.dart';
 
 class TerritoriesWidget extends StatefulWidget {
-  final TerritoryModel territory;
-  final List<TerritoryListItemModel> items;
   final ExpandAllController expandAllController;
 
-  const TerritoriesWidget({super.key, required this.territory, required this.items, required this.expandAllController});
+  const TerritoriesWidget({super.key, required this.expandAllController});
 
   @override
   State<TerritoriesWidget> createState() => _TerritoriesWidgetState();
 }
 
 class _TerritoriesWidgetState extends State<TerritoriesWidget> {
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      final apiNameWidth = constraints.maxWidth * 0.2;
-      final maxOffestValue = constraints.maxWidth * 0.5;
+  late final TerritoriesManagerBloc _bloc;
+  late PagingController<int, TerritoryListItemModel> pagingController;
 
-      return Column(
-        children: [
-          _Header(apiNameWidth: apiNameWidth - 16, actionsWidth: 220),
-          Container(height: 4, color: AppColorLight.gray5),
-          Expanded(
-            child: ScrollConfiguration(
-              behavior: ScrollConfiguration.of(
-                context,
-              ).copyWith(dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse}, scrollbars: false),
-              child: Scrollbar(
-                thumbVisibility: true,
-                child: ListView.separated(
-                  padding: const EdgeInsets.only(right: 16),
-                  itemCount: widget.items.length,
-                  separatorBuilder: (context, index) => Container(height: 4, color: AppColorLight.gray5),
-                  itemBuilder: (context, index) => CustomExpansionTile(
-                    item: widget.items[index],
-                    level: 0,
-                    apiNameWidth: apiNameWidth,
-                    maxOffestValue: maxOffestValue,
-                    expandAllController: widget.expandAllController,
+  @override
+  void initState() {
+    _bloc = context.read<TerritoriesManagerBloc>();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) => BlocProvider.value(
+    value: _bloc,
+    child: BlocBuilder<TerritoriesManagerBloc, TerritoriesManagerState>(
+      builder: (context, state) => switch (state) {
+        LoadingTerritoriesManagerState() => const SizedBox.shrink(),
+        ErrorTerritoriesManagerState() => const SizedBox.shrink(),
+        LoadedTerritoriesManagerState(:final selectedTerritory) => LayoutBuilder(
+          builder: (context, constraints) {
+            final apiNameWidth = constraints.maxWidth * 0.2;
+            final maxOffestValue = constraints.maxWidth * 0.5;
+            final record = state.getTerritoriesRecord();
+            final status = record.$1;
+            final items = record.$2;
+            final showActionItem = status != LoadingState.loaded;
+            final itemsCount = items.length + (showActionItem ? 1 : 0);
+
+            return Column(
+              children: [
+                _Header(apiNameWidth: apiNameWidth - 16, actionsWidth: 220),
+                Container(height: 4, color: AppColorLight.gray5),
+                Expanded(
+                  child: ScrollConfiguration(
+                    behavior: ScrollConfiguration.of(
+                      context,
+                    ).copyWith(dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse}, scrollbars: false),
+                    child: Scrollbar(
+                      thumbVisibility: true,
+                      child: ListView.separated(
+                        padding: const EdgeInsets.only(right: 16),
+                        itemCount: itemsCount,
+                        separatorBuilder: (context, index) => Container(height: 4, color: AppColorLight.gray5),
+                        itemBuilder: (context, index) {
+                          if (index == itemsCount - 1 && showActionItem) {
+                            return Material(
+                              color: AppColorLight.foregroundWhite,
+                              child: InkWell(
+                                onTap: status == LoadingState.idle
+                                    ? () {
+                                        _bloc.add(LoadTerritoriesEvent(model: selectedTerritory!, parent: null));
+                                      }
+                                    : null,
+                                child: Container(
+                                  alignment: Alignment.center,
+                                  height: 48,
+                                  child: Text(
+                                    status == LoadingState.idle
+                                        ? 'Load more territories'
+                                        : status == LoadingState.loadingFirstPage ||
+                                              status == LoadingState.loadingNextPage
+                                        ? 'Loading...'
+                                        : 'All territories loaded',
+                                    style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.pxAction),
+                                  ),
+                                ),
+                              ),
+                            );
+                          }
+
+                          return CustomExpansionTile(
+                            item: items[index],
+                            level: 0,
+                            apiNameWidth: apiNameWidth,
+                            maxOffestValue: maxOffestValue,
+                            expandAllController: widget.expandAllController,
+                          );
+                        },
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ),
-        ],
-      );
-    },
+              ],
+            );
+          },
+        ),
+      },
+    ),
   );
 }
 
@@ -149,7 +202,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with Automati
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _applyExpandAllIfNeeded(force: true); // важно для newly-mounted детей
+      _applyExpandAllIfNeeded(force: true);
     });
   }
 
@@ -296,24 +349,24 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with Automati
             _isExpanded = expanded;
           });
         },
-        children: widget.item.items
-            .map(
-              (e) => Row(
-                children: [
-                  SizedBox(width: offset),
-                  Expanded(
-                    child: CustomExpansionTile(
-                      item: e,
-                      level: widget.level + 1,
-                      apiNameWidth: widget.apiNameWidth,
-                      maxOffestValue: widget.maxOffestValue,
-                      expandAllController: widget.expandAllController,
-                    ),
-                  ),
-                ],
-              ),
-            )
-            .toList(),
+        // children: widget.item.items
+        //     .map(
+        //       (e) => Row(
+        //         children: [
+        //           SizedBox(width: offset),
+        //           Expanded(
+        //             child: CustomExpansionTile(
+        //               item: e,
+        //               level: widget.level + 1,
+        //               apiNameWidth: widget.apiNameWidth,
+        //               maxOffestValue: widget.maxOffestValue,
+        //               expandAllController: widget.expandAllController,
+        //             ),
+        //           ),
+        //         ],
+        //       ),
+        //     )
+        //     .toList(),
       );
     },
   );

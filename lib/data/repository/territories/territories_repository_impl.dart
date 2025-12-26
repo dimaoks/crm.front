@@ -143,48 +143,8 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
   final List<TerritoryListItemModel> _tempTerritoriesList = [
     const TerritoryListItemModel(id: '1', name: 'North Region', hasChild: false),
     const TerritoryListItemModel(id: '2', name: 'South Region', hasChild: false),
-    const TerritoryListItemModel(
-      id: '3',
-      name: 'East Region',
-      hasChild: true,
-      items: [
-        TerritoryListItemModel(
-          id: '4',
-          name: 'North Region 11111',
-          hasChild: true,
-          items: [
-            TerritoryListItemModel(id: '5', name: 'North Region 9999', hasChild: false),
-            TerritoryListItemModel(id: '6', name: 'South Region 8888', hasChild: false),
-            TerritoryListItemModel(id: '7', name: 'East Region 7777', hasChild: false),
-            TerritoryListItemModel(id: '8', name: 'West Region 6666', hasChild: false),
-          ],
-        ),
-        TerritoryListItemModel(id: '9', name: 'South Region 33333', hasChild: false),
-        TerritoryListItemModel(id: '10', name: 'East Region 44444', hasChild: false),
-        TerritoryListItemModel(id: '11', name: 'West Region 555555', hasChild: false),
-      ],
-    ),
-    const TerritoryListItemModel(
-      id: '12',
-      name: 'East Region',
-      hasChild: true,
-      items: [
-        TerritoryListItemModel(
-          id: '13',
-          name: 'North Region 11111',
-          hasChild: true,
-          items: [
-            TerritoryListItemModel(id: '14', name: 'North Region 9999', hasChild: false),
-            TerritoryListItemModel(id: '15', name: 'South Region 8888', hasChild: false),
-            TerritoryListItemModel(id: '16', name: 'East Region 7777', hasChild: false),
-            TerritoryListItemModel(id: '17', name: 'West Region 6666', hasChild: false),
-          ],
-        ),
-        TerritoryListItemModel(id: '18', name: 'South Region 33333', hasChild: false),
-        TerritoryListItemModel(id: '19', name: 'East Region 44444', hasChild: false),
-        TerritoryListItemModel(id: '20', name: 'West Region 555555', hasChild: false),
-      ],
-    ),
+    const TerritoryListItemModel(id: '3', name: 'East Region', hasChild: true),
+    const TerritoryListItemModel(id: '12', name: 'East Region', hasChild: true),
     const TerritoryListItemModel(id: '21', name: 'West Region', hasChild: false),
     const TerritoryListItemModel(id: '22', name: 'West Region', hasChild: false),
     const TerritoryListItemModel(id: '23', name: 'West Region', hasChild: false),
@@ -204,27 +164,16 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
     const TerritoryListItemModel(id: '37', name: 'West Region', hasChild: false),
     const TerritoryListItemModel(id: '38', name: 'West Region', hasChild: false),
     const TerritoryListItemModel(id: '39', name: 'West Region', hasChild: false),
-    const TerritoryListItemModel(
-      id: '40',
-      name: 'East Region',
-      hasChild: true,
-      items: [
-        TerritoryListItemModel(
-          id: '41',
-          name: 'North Region 11111',
-          hasChild: true,
-          items: [
-            TerritoryListItemModel(id: '42', name: 'North Region 9999', hasChild: false),
-            TerritoryListItemModel(id: '43', name: 'South Region 8888', hasChild: false),
-            TerritoryListItemModel(id: '44', name: 'East Region 7777', hasChild: false),
-            TerritoryListItemModel(id: '45', name: 'West Region 6666', hasChild: false),
-          ],
-        ),
-        TerritoryListItemModel(id: '46', name: 'South Region 33333', hasChild: false),
-        TerritoryListItemModel(id: '47', name: 'East Region 44444', hasChild: false),
-        TerritoryListItemModel(id: '48', name: 'West Region 555555', hasChild: false),
-      ],
-    ),
+    const TerritoryListItemModel(id: '40', name: 'East Region', hasChild: true),
+  ];
+
+  final List<TerritoryListItemModel> _tempTerritoriesSubList = [
+    const TerritoryListItemModel(id: '1', name: 'North Region', hasChild: false),
+    const TerritoryListItemModel(id: '2', name: 'South Region', hasChild: false),
+    const TerritoryListItemModel(id: '3', name: 'East Region', hasChild: true),
+    const TerritoryListItemModel(id: '9', name: 'South Region 33333', hasChild: false),
+    const TerritoryListItemModel(id: '10', name: 'East Region 44444', hasChild: false),
+    const TerritoryListItemModel(id: '11', name: 'West Region 555555', hasChild: false),
   ];
 
   @override
@@ -243,6 +192,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
   @override
   Future<List<TerritoryListItemModel>> getTerritories({required GetTerritoriesConfig config}) async {
     await Future.delayed(const Duration(seconds: 1));
-    return Future.value(_tempTerritoriesList);
+    final result = (config.parent == null) ? _tempTerritoriesList : _tempTerritoriesSubList;
+    return result.map((e) => e.copyWith(parent: config.parent)).toList().sublist(0, GetTerritoriesConfig.pageSize);
   }
 }

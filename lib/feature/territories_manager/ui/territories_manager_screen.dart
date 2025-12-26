@@ -64,8 +64,8 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
                       switch (state) {
                         LoadingTerritoriesManagerState _ => const SizedBox.shrink(),
                         ErrorTerritoriesManagerState _ => const SizedBox.shrink(),
-                        LoadedTerritoriesManagerState(:final territoryModels, :final searchText) =>
-                          (territoryModels.isEmpty && searchText == null)
+                        LoadedTerritoriesManagerState(:final territoryModels, :final territoryModelsSearchText) =>
+                          (territoryModels.isEmpty && territoryModelsSearchText == null)
                               ? const SizedBox.shrink()
                               : Container(
                                   margin: const EdgeInsets.only(right: 4),
@@ -89,50 +89,41 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
                                 color: AppColorLight.pxAction,
                               ),
                             ),
-                            LoadedTerritoriesManagerState(
-                              :final territoryModels,
-                              :final selectedTerritory,
-                              :final selectedTerritories,
-                              :final selectedTerritoryModelLoadingState,
-                              :final searchText,
-                            ) =>
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  if (territoryModels.isEmpty && searchText == null) ...[
-                                    EmptyModelsWidget(
-                                      onButtonPressed: () {
-                                        // TODO: open UI for create new model
-                                      },
-                                    ),
-                                  ] else ...[
-                                    if (selectedTerritoryModelLoadingState == LoadingState.loading) ...[
-                                      const Center(
-                                        child: PlatformProgressIndicator(
-                                          lineWidth: 3,
-                                          lineLength: 10,
-                                          lineCount: 10,
-                                          color: AppColorLight.pxAction,
-                                        ),
-                                      ),
-                                    ] else if (selectedTerritories.isEmpty) ...[
-                                      EmptyTerritoriesWidget(
+                            LoadedTerritoriesManagerState(:final territoryModels, :final territoryModelsSearchText) =>
+                              (() {
+                                final record = state.getTerritoriesRecord();
+                                return Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    if (territoryModels.isEmpty && territoryModelsSearchText == null) ...[
+                                      EmptyModelsWidget(
                                         onButtonPressed: () {
-                                          // TODO: open UI for create new territory
+                                          // TODO: open UI for create new model
                                         },
                                       ),
                                     ] else ...[
-                                      Expanded(
-                                        child: TerritoriesWidget(
-                                          territory: selectedTerritory!,
-                                          items: selectedTerritories,
-                                          expandAllController: _expandAllController,
+                                      if (record.$1 == LoadingState.loadingFirstPage) ...[
+                                        const Center(
+                                          child: PlatformProgressIndicator(
+                                            lineWidth: 3,
+                                            lineLength: 10,
+                                            lineCount: 10,
+                                            color: AppColorLight.pxAction,
+                                          ),
                                         ),
-                                      ),
+                                      ] else if (record.$2.isEmpty) ...[
+                                        EmptyTerritoriesWidget(
+                                          onButtonPressed: () {
+                                            // TODO: open UI for create new territory
+                                          },
+                                        ),
+                                      ] else ...[
+                                        Expanded(child: TerritoriesWidget(expandAllController: _expandAllController)),
+                                      ],
                                     ],
                                   ],
-                                ],
-                              ),
+                                );
+                              })(),
                             ErrorTerritoriesManagerState(:final message) => Center(child: Text(message)),
                           },
                         ),

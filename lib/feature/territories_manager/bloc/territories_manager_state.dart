@@ -11,29 +11,25 @@ sealed class TerritoriesManagerState with _$TerritoriesManagerState {
   const factory TerritoriesManagerState.loaded({
     required List<TerritoryModel> territoryModels,
     required TerritoryModel? selectedTerritory,
-    required Map<TerritoryModel, LoadingState> loadingStates,
-    required Map<TerritoryModel, List<TerritoryListItemModel>> territories,
+    required Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)> territories,
     required bool isTerritoryModelsLastPage,
     required bool isLoadingTerritoryModels,
-    String? searchText,
+    String? territoryModelsSearchText,
+    String? territoriesItemsSearchText,
   }) = LoadedTerritoriesManagerState;
 
   const factory TerritoriesManagerState.error(String message) = ErrorTerritoriesManagerState;
 }
 
 extension LoadedTerritoriesManagerStateExt on LoadedTerritoriesManagerState {
-  List<TerritoryListItemModel> get selectedTerritories {
-    if (selectedTerritory == null || !territories.containsKey(selectedTerritory)) {
-      return [];
-    }
-    return territories[selectedTerritory!] ?? [];
-  }
+  (LoadingState, List<TerritoryListItemModel>) getTerritoriesRecord({TerritoryListItemModel? parent}) {
+    final key = parent ?? TerritoryListItemModel.root();
 
-  LoadingState get selectedTerritoryModelLoadingState {
-    if (selectedTerritory == null || !loadingStates.containsKey(selectedTerritory)) {
-      return LoadingState.idle;
+    if (territories.containsKey(key)) {
+      return territories[key]!;
     }
-    return loadingStates[selectedTerritory!] ?? LoadingState.idle;
+
+    return territories[parent] ?? (LoadingState.idle, []);
   }
 }
 
@@ -42,7 +38,10 @@ enum LoadingState {
   idle,
 
   /// Means that loading is in progress
-  loading,
+  loadingFirstPage,
+
+  /// Means that loading next page is in progress
+  loadingNextPage,
 
   /// Means that loading has been completed and no any another items
   loaded,

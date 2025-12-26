@@ -65,9 +65,7 @@ class _LeftPanelWidgetState extends State<LeftPanelWidget> {
           LoadedTerritoriesManagerState(
             :final territoryModels,
             :final selectedTerritory,
-            :final selectedTerritories,
-            :final selectedTerritoryModelLoadingState,
-            :final searchText,
+            :final territoryModelsSearchText,
             :final isLoadingTerritoryModels,
           ) =>
             Container(
@@ -99,7 +97,7 @@ class _LeftPanelWidgetState extends State<LeftPanelWidget> {
                           padding: const EdgeInsets.only(right: 16),
                           fetchNextPage: () {
                             if (!isLoadingTerritoryModels) {
-                              _bloc.add(LoadTerritoryModelsEvent(reset: false, searchText: searchText));
+                              _bloc.add(LoadTerritoryModelsEvent(reset: false, searchText: territoryModelsSearchText));
                             }
                           },
                           builderDelegate: PagedChildBuilderDelegate(

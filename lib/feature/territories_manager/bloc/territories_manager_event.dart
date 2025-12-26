@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:platform_admin/domain/model/territories/territory_list_item_model.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
 
 part 'territories_manager_event.freezed.dart';
@@ -11,5 +12,9 @@ sealed class TerritoriesManagerEvent with _$TerritoriesManagerEvent {
   const factory TerritoriesManagerEvent.selectTerritoryModel({required TerritoryModel model}) =
       SelectTerritoryModelEvent;
 
-  const factory TerritoriesManagerEvent.loadTerritories({required TerritoryModel model}) = LoadTerritoriesEvent;
+  const factory TerritoriesManagerEvent.loadTerritories({
+    required TerritoryModel model,
+    required TerritoryListItemModel? parent,
+    String? searchText,
+  }) = LoadTerritoriesEvent;
 }

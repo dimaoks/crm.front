@@ -122,11 +122,11 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<TerritoryModel> territoryModels,  TerritoryModel? selectedTerritory,  Map<TerritoryModel, LoadingState> loadingStates,  Map<TerritoryModel, List<TerritoryListItemModel>> territories,  bool isTerritoryModelsLastPage,  bool isLoadingTerritoryModels,  String? searchText)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<TerritoryModel> territoryModels,  TerritoryModel? selectedTerritory,  Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)> territories,  bool isTerritoryModelsLastPage,  bool isLoadingTerritoryModels,  String? territoryModelsSearchText,  String? territoriesItemsSearchText)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case LoadingTerritoriesManagerState() when loading != null:
 return loading();case LoadedTerritoriesManagerState() when loaded != null:
-return loaded(_that.territoryModels,_that.selectedTerritory,_that.loadingStates,_that.territories,_that.isTerritoryModelsLastPage,_that.isLoadingTerritoryModels,_that.searchText);case ErrorTerritoriesManagerState() when error != null:
+return loaded(_that.territoryModels,_that.selectedTerritory,_that.territories,_that.isTerritoryModelsLastPage,_that.isLoadingTerritoryModels,_that.territoryModelsSearchText,_that.territoriesItemsSearchText);case ErrorTerritoriesManagerState() when error != null:
 return error(_that.message);case _:
   return orElse();
 
@@ -145,11 +145,11 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<TerritoryModel> territoryModels,  TerritoryModel? selectedTerritory,  Map<TerritoryModel, LoadingState> loadingStates,  Map<TerritoryModel, List<TerritoryListItemModel>> territories,  bool isTerritoryModelsLastPage,  bool isLoadingTerritoryModels,  String? searchText)  loaded,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<TerritoryModel> territoryModels,  TerritoryModel? selectedTerritory,  Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)> territories,  bool isTerritoryModelsLastPage,  bool isLoadingTerritoryModels,  String? territoryModelsSearchText,  String? territoriesItemsSearchText)  loaded,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
 case LoadingTerritoriesManagerState():
 return loading();case LoadedTerritoriesManagerState():
-return loaded(_that.territoryModels,_that.selectedTerritory,_that.loadingStates,_that.territories,_that.isTerritoryModelsLastPage,_that.isLoadingTerritoryModels,_that.searchText);case ErrorTerritoriesManagerState():
+return loaded(_that.territoryModels,_that.selectedTerritory,_that.territories,_that.isTerritoryModelsLastPage,_that.isLoadingTerritoryModels,_that.territoryModelsSearchText,_that.territoriesItemsSearchText);case ErrorTerritoriesManagerState():
 return error(_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -164,11 +164,11 @@ return error(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<TerritoryModel> territoryModels,  TerritoryModel? selectedTerritory,  Map<TerritoryModel, LoadingState> loadingStates,  Map<TerritoryModel, List<TerritoryListItemModel>> territories,  bool isTerritoryModelsLastPage,  bool isLoadingTerritoryModels,  String? searchText)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<TerritoryModel> territoryModels,  TerritoryModel? selectedTerritory,  Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)> territories,  bool isTerritoryModelsLastPage,  bool isLoadingTerritoryModels,  String? territoryModelsSearchText,  String? territoriesItemsSearchText)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
 case LoadingTerritoriesManagerState() when loading != null:
 return loading();case LoadedTerritoriesManagerState() when loaded != null:
-return loaded(_that.territoryModels,_that.selectedTerritory,_that.loadingStates,_that.territories,_that.isTerritoryModelsLastPage,_that.isLoadingTerritoryModels,_that.searchText);case ErrorTerritoriesManagerState() when error != null:
+return loaded(_that.territoryModels,_that.selectedTerritory,_that.territories,_that.isTerritoryModelsLastPage,_that.isLoadingTerritoryModels,_that.territoryModelsSearchText,_that.territoriesItemsSearchText);case ErrorTerritoriesManagerState() when error != null:
 return error(_that.message);case _:
   return null;
 
@@ -213,7 +213,7 @@ String toString() {
 
 
 class LoadedTerritoriesManagerState implements TerritoriesManagerState {
-  const LoadedTerritoriesManagerState({required final  List<TerritoryModel> territoryModels, required this.selectedTerritory, required final  Map<TerritoryModel, LoadingState> loadingStates, required final  Map<TerritoryModel, List<TerritoryListItemModel>> territories, required this.isTerritoryModelsLastPage, required this.isLoadingTerritoryModels, this.searchText}): _territoryModels = territoryModels,_loadingStates = loadingStates,_territories = territories;
+  const LoadedTerritoriesManagerState({required final  List<TerritoryModel> territoryModels, required this.selectedTerritory, required final  Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)> territories, required this.isTerritoryModelsLastPage, required this.isLoadingTerritoryModels, this.territoryModelsSearchText, this.territoriesItemsSearchText}): _territoryModels = territoryModels,_territories = territories;
   
 
  final  List<TerritoryModel> _territoryModels;
@@ -224,15 +224,8 @@ class LoadedTerritoriesManagerState implements TerritoriesManagerState {
 }
 
  final  TerritoryModel? selectedTerritory;
- final  Map<TerritoryModel, LoadingState> _loadingStates;
- Map<TerritoryModel, LoadingState> get loadingStates {
-  if (_loadingStates is EqualUnmodifiableMapView) return _loadingStates;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableMapView(_loadingStates);
-}
-
- final  Map<TerritoryModel, List<TerritoryListItemModel>> _territories;
- Map<TerritoryModel, List<TerritoryListItemModel>> get territories {
+ final  Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)> _territories;
+ Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)> get territories {
   if (_territories is EqualUnmodifiableMapView) return _territories;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableMapView(_territories);
@@ -240,7 +233,8 @@ class LoadedTerritoriesManagerState implements TerritoriesManagerState {
 
  final  bool isTerritoryModelsLastPage;
  final  bool isLoadingTerritoryModels;
- final  String? searchText;
+ final  String? territoryModelsSearchText;
+ final  String? territoriesItemsSearchText;
 
 /// Create a copy of TerritoriesManagerState
 /// with the given fields replaced by the non-null parameter values.
@@ -252,16 +246,16 @@ $LoadedTerritoriesManagerStateCopyWith<LoadedTerritoriesManagerState> get copyWi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadedTerritoriesManagerState&&const DeepCollectionEquality().equals(other._territoryModels, _territoryModels)&&(identical(other.selectedTerritory, selectedTerritory) || other.selectedTerritory == selectedTerritory)&&const DeepCollectionEquality().equals(other._loadingStates, _loadingStates)&&const DeepCollectionEquality().equals(other._territories, _territories)&&(identical(other.isTerritoryModelsLastPage, isTerritoryModelsLastPage) || other.isTerritoryModelsLastPage == isTerritoryModelsLastPage)&&(identical(other.isLoadingTerritoryModels, isLoadingTerritoryModels) || other.isLoadingTerritoryModels == isLoadingTerritoryModels)&&(identical(other.searchText, searchText) || other.searchText == searchText));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadedTerritoriesManagerState&&const DeepCollectionEquality().equals(other._territoryModels, _territoryModels)&&(identical(other.selectedTerritory, selectedTerritory) || other.selectedTerritory == selectedTerritory)&&const DeepCollectionEquality().equals(other._territories, _territories)&&(identical(other.isTerritoryModelsLastPage, isTerritoryModelsLastPage) || other.isTerritoryModelsLastPage == isTerritoryModelsLastPage)&&(identical(other.isLoadingTerritoryModels, isLoadingTerritoryModels) || other.isLoadingTerritoryModels == isLoadingTerritoryModels)&&(identical(other.territoryModelsSearchText, territoryModelsSearchText) || other.territoryModelsSearchText == territoryModelsSearchText)&&(identical(other.territoriesItemsSearchText, territoriesItemsSearchText) || other.territoriesItemsSearchText == territoriesItemsSearchText));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_territoryModels),selectedTerritory,const DeepCollectionEquality().hash(_loadingStates),const DeepCollectionEquality().hash(_territories),isTerritoryModelsLastPage,isLoadingTerritoryModels,searchText);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_territoryModels),selectedTerritory,const DeepCollectionEquality().hash(_territories),isTerritoryModelsLastPage,isLoadingTerritoryModels,territoryModelsSearchText,territoriesItemsSearchText);
 
 @override
 String toString() {
-  return 'TerritoriesManagerState.loaded(territoryModels: $territoryModels, selectedTerritory: $selectedTerritory, loadingStates: $loadingStates, territories: $territories, isTerritoryModelsLastPage: $isTerritoryModelsLastPage, isLoadingTerritoryModels: $isLoadingTerritoryModels, searchText: $searchText)';
+  return 'TerritoriesManagerState.loaded(territoryModels: $territoryModels, selectedTerritory: $selectedTerritory, territories: $territories, isTerritoryModelsLastPage: $isTerritoryModelsLastPage, isLoadingTerritoryModels: $isLoadingTerritoryModels, territoryModelsSearchText: $territoryModelsSearchText, territoriesItemsSearchText: $territoriesItemsSearchText)';
 }
 
 
@@ -272,7 +266,7 @@ abstract mixin class $LoadedTerritoriesManagerStateCopyWith<$Res> implements $Te
   factory $LoadedTerritoriesManagerStateCopyWith(LoadedTerritoriesManagerState value, $Res Function(LoadedTerritoriesManagerState) _then) = _$LoadedTerritoriesManagerStateCopyWithImpl;
 @useResult
 $Res call({
- List<TerritoryModel> territoryModels, TerritoryModel? selectedTerritory, Map<TerritoryModel, LoadingState> loadingStates, Map<TerritoryModel, List<TerritoryListItemModel>> territories, bool isTerritoryModelsLastPage, bool isLoadingTerritoryModels, String? searchText
+ List<TerritoryModel> territoryModels, TerritoryModel? selectedTerritory, Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)> territories, bool isTerritoryModelsLastPage, bool isLoadingTerritoryModels, String? territoryModelsSearchText, String? territoriesItemsSearchText
 });
 
 
@@ -289,15 +283,15 @@ class _$LoadedTerritoriesManagerStateCopyWithImpl<$Res>
 
 /// Create a copy of TerritoriesManagerState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? territoryModels = null,Object? selectedTerritory = freezed,Object? loadingStates = null,Object? territories = null,Object? isTerritoryModelsLastPage = null,Object? isLoadingTerritoryModels = null,Object? searchText = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? territoryModels = null,Object? selectedTerritory = freezed,Object? territories = null,Object? isTerritoryModelsLastPage = null,Object? isLoadingTerritoryModels = null,Object? territoryModelsSearchText = freezed,Object? territoriesItemsSearchText = freezed,}) {
   return _then(LoadedTerritoriesManagerState(
 territoryModels: null == territoryModels ? _self._territoryModels : territoryModels // ignore: cast_nullable_to_non_nullable
 as List<TerritoryModel>,selectedTerritory: freezed == selectedTerritory ? _self.selectedTerritory : selectedTerritory // ignore: cast_nullable_to_non_nullable
-as TerritoryModel?,loadingStates: null == loadingStates ? _self._loadingStates : loadingStates // ignore: cast_nullable_to_non_nullable
-as Map<TerritoryModel, LoadingState>,territories: null == territories ? _self._territories : territories // ignore: cast_nullable_to_non_nullable
-as Map<TerritoryModel, List<TerritoryListItemModel>>,isTerritoryModelsLastPage: null == isTerritoryModelsLastPage ? _self.isTerritoryModelsLastPage : isTerritoryModelsLastPage // ignore: cast_nullable_to_non_nullable
+as TerritoryModel?,territories: null == territories ? _self._territories : territories // ignore: cast_nullable_to_non_nullable
+as Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)>,isTerritoryModelsLastPage: null == isTerritoryModelsLastPage ? _self.isTerritoryModelsLastPage : isTerritoryModelsLastPage // ignore: cast_nullable_to_non_nullable
 as bool,isLoadingTerritoryModels: null == isLoadingTerritoryModels ? _self.isLoadingTerritoryModels : isLoadingTerritoryModels // ignore: cast_nullable_to_non_nullable
-as bool,searchText: freezed == searchText ? _self.searchText : searchText // ignore: cast_nullable_to_non_nullable
+as bool,territoryModelsSearchText: freezed == territoryModelsSearchText ? _self.territoryModelsSearchText : territoryModelsSearchText // ignore: cast_nullable_to_non_nullable
+as String?,territoriesItemsSearchText: freezed == territoriesItemsSearchText ? _self.territoriesItemsSearchText : territoriesItemsSearchText // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
