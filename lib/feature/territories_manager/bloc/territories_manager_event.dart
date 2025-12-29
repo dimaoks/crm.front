@@ -18,4 +18,10 @@ sealed class TerritoriesManagerEvent with _$TerritoriesManagerEvent {
     required TerritoryListItemModel? parent,
     String? searchText,
   }) = LoadTerritoriesEvent;
+
+  const factory TerritoriesManagerEvent.updateTerritoryModelsSearchActive({required bool value}) =
+      UpdateTerritoryModelsSearchActiveEvent;
+
+  const factory TerritoriesManagerEvent.updateTerritoriesSearchActive({required bool value}) =
+      UpdateTerritoriesSearchActiveEvent;
 }

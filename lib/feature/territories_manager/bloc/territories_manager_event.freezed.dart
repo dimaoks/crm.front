@@ -55,13 +55,15 @@ extension TerritoriesManagerEventPatterns on TerritoriesManagerEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( LoadTerritoryModelsEvent value)?  loadTerritoryModels,TResult Function( SelectTerritoryModelEvent value)?  selectTerritoryModel,TResult Function( LoadTerritoriesEvent value)?  loadTerritories,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( LoadTerritoryModelsEvent value)?  loadTerritoryModels,TResult Function( SelectTerritoryModelEvent value)?  selectTerritoryModel,TResult Function( LoadTerritoriesEvent value)?  loadTerritories,TResult Function( UpdateTerritoryModelsSearchActiveEvent value)?  updateTerritoryModelsSearchActive,TResult Function( UpdateTerritoriesSearchActiveEvent value)?  updateTerritoriesSearchActive,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case LoadTerritoryModelsEvent() when loadTerritoryModels != null:
 return loadTerritoryModels(_that);case SelectTerritoryModelEvent() when selectTerritoryModel != null:
 return selectTerritoryModel(_that);case LoadTerritoriesEvent() when loadTerritories != null:
-return loadTerritories(_that);case _:
+return loadTerritories(_that);case UpdateTerritoryModelsSearchActiveEvent() when updateTerritoryModelsSearchActive != null:
+return updateTerritoryModelsSearchActive(_that);case UpdateTerritoriesSearchActiveEvent() when updateTerritoriesSearchActive != null:
+return updateTerritoriesSearchActive(_that);case _:
   return orElse();
 
 }
@@ -79,13 +81,15 @@ return loadTerritories(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( LoadTerritoryModelsEvent value)  loadTerritoryModels,required TResult Function( SelectTerritoryModelEvent value)  selectTerritoryModel,required TResult Function( LoadTerritoriesEvent value)  loadTerritories,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( LoadTerritoryModelsEvent value)  loadTerritoryModels,required TResult Function( SelectTerritoryModelEvent value)  selectTerritoryModel,required TResult Function( LoadTerritoriesEvent value)  loadTerritories,required TResult Function( UpdateTerritoryModelsSearchActiveEvent value)  updateTerritoryModelsSearchActive,required TResult Function( UpdateTerritoriesSearchActiveEvent value)  updateTerritoriesSearchActive,}){
 final _that = this;
 switch (_that) {
 case LoadTerritoryModelsEvent():
 return loadTerritoryModels(_that);case SelectTerritoryModelEvent():
 return selectTerritoryModel(_that);case LoadTerritoriesEvent():
-return loadTerritories(_that);}
+return loadTerritories(_that);case UpdateTerritoryModelsSearchActiveEvent():
+return updateTerritoryModelsSearchActive(_that);case UpdateTerritoriesSearchActiveEvent():
+return updateTerritoriesSearchActive(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -99,13 +103,15 @@ return loadTerritories(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( LoadTerritoryModelsEvent value)?  loadTerritoryModels,TResult? Function( SelectTerritoryModelEvent value)?  selectTerritoryModel,TResult? Function( LoadTerritoriesEvent value)?  loadTerritories,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( LoadTerritoryModelsEvent value)?  loadTerritoryModels,TResult? Function( SelectTerritoryModelEvent value)?  selectTerritoryModel,TResult? Function( LoadTerritoriesEvent value)?  loadTerritories,TResult? Function( UpdateTerritoryModelsSearchActiveEvent value)?  updateTerritoryModelsSearchActive,TResult? Function( UpdateTerritoriesSearchActiveEvent value)?  updateTerritoriesSearchActive,}){
 final _that = this;
 switch (_that) {
 case LoadTerritoryModelsEvent() when loadTerritoryModels != null:
 return loadTerritoryModels(_that);case SelectTerritoryModelEvent() when selectTerritoryModel != null:
 return selectTerritoryModel(_that);case LoadTerritoriesEvent() when loadTerritories != null:
-return loadTerritories(_that);case _:
+return loadTerritories(_that);case UpdateTerritoryModelsSearchActiveEvent() when updateTerritoryModelsSearchActive != null:
+return updateTerritoryModelsSearchActive(_that);case UpdateTerritoriesSearchActiveEvent() when updateTerritoriesSearchActive != null:
+return updateTerritoriesSearchActive(_that);case _:
   return null;
 
 }
@@ -122,12 +128,14 @@ return loadTerritories(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( bool reset,  String? searchText)?  loadTerritoryModels,TResult Function( TerritoryModel model)?  selectTerritoryModel,TResult Function( bool reset,  TerritoryModel model,  TerritoryListItemModel? parent,  String? searchText)?  loadTerritories,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( bool reset,  String? searchText)?  loadTerritoryModels,TResult Function( TerritoryModel model)?  selectTerritoryModel,TResult Function( bool reset,  TerritoryModel model,  TerritoryListItemModel? parent,  String? searchText)?  loadTerritories,TResult Function( bool value)?  updateTerritoryModelsSearchActive,TResult Function( bool value)?  updateTerritoriesSearchActive,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case LoadTerritoryModelsEvent() when loadTerritoryModels != null:
 return loadTerritoryModels(_that.reset,_that.searchText);case SelectTerritoryModelEvent() when selectTerritoryModel != null:
 return selectTerritoryModel(_that.model);case LoadTerritoriesEvent() when loadTerritories != null:
-return loadTerritories(_that.reset,_that.model,_that.parent,_that.searchText);case _:
+return loadTerritories(_that.reset,_that.model,_that.parent,_that.searchText);case UpdateTerritoryModelsSearchActiveEvent() when updateTerritoryModelsSearchActive != null:
+return updateTerritoryModelsSearchActive(_that.value);case UpdateTerritoriesSearchActiveEvent() when updateTerritoriesSearchActive != null:
+return updateTerritoriesSearchActive(_that.value);case _:
   return orElse();
 
 }
@@ -145,12 +153,14 @@ return loadTerritories(_that.reset,_that.model,_that.parent,_that.searchText);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( bool reset,  String? searchText)  loadTerritoryModels,required TResult Function( TerritoryModel model)  selectTerritoryModel,required TResult Function( bool reset,  TerritoryModel model,  TerritoryListItemModel? parent,  String? searchText)  loadTerritories,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( bool reset,  String? searchText)  loadTerritoryModels,required TResult Function( TerritoryModel model)  selectTerritoryModel,required TResult Function( bool reset,  TerritoryModel model,  TerritoryListItemModel? parent,  String? searchText)  loadTerritories,required TResult Function( bool value)  updateTerritoryModelsSearchActive,required TResult Function( bool value)  updateTerritoriesSearchActive,}) {final _that = this;
 switch (_that) {
 case LoadTerritoryModelsEvent():
 return loadTerritoryModels(_that.reset,_that.searchText);case SelectTerritoryModelEvent():
 return selectTerritoryModel(_that.model);case LoadTerritoriesEvent():
-return loadTerritories(_that.reset,_that.model,_that.parent,_that.searchText);}
+return loadTerritories(_that.reset,_that.model,_that.parent,_that.searchText);case UpdateTerritoryModelsSearchActiveEvent():
+return updateTerritoryModelsSearchActive(_that.value);case UpdateTerritoriesSearchActiveEvent():
+return updateTerritoriesSearchActive(_that.value);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -164,12 +174,14 @@ return loadTerritories(_that.reset,_that.model,_that.parent,_that.searchText);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( bool reset,  String? searchText)?  loadTerritoryModels,TResult? Function( TerritoryModel model)?  selectTerritoryModel,TResult? Function( bool reset,  TerritoryModel model,  TerritoryListItemModel? parent,  String? searchText)?  loadTerritories,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( bool reset,  String? searchText)?  loadTerritoryModels,TResult? Function( TerritoryModel model)?  selectTerritoryModel,TResult? Function( bool reset,  TerritoryModel model,  TerritoryListItemModel? parent,  String? searchText)?  loadTerritories,TResult? Function( bool value)?  updateTerritoryModelsSearchActive,TResult? Function( bool value)?  updateTerritoriesSearchActive,}) {final _that = this;
 switch (_that) {
 case LoadTerritoryModelsEvent() when loadTerritoryModels != null:
 return loadTerritoryModels(_that.reset,_that.searchText);case SelectTerritoryModelEvent() when selectTerritoryModel != null:
 return selectTerritoryModel(_that.model);case LoadTerritoriesEvent() when loadTerritories != null:
-return loadTerritories(_that.reset,_that.model,_that.parent,_that.searchText);case _:
+return loadTerritories(_that.reset,_that.model,_that.parent,_that.searchText);case UpdateTerritoryModelsSearchActiveEvent() when updateTerritoryModelsSearchActive != null:
+return updateTerritoryModelsSearchActive(_that.value);case UpdateTerritoriesSearchActiveEvent() when updateTerritoriesSearchActive != null:
+return updateTerritoriesSearchActive(_that.value);case _:
   return null;
 
 }
@@ -411,6 +423,138 @@ $TerritoryListItemModelCopyWith<$Res>? get parent {
     return _then(_self.copyWith(parent: value));
   });
 }
+}
+
+/// @nodoc
+
+
+class UpdateTerritoryModelsSearchActiveEvent implements TerritoriesManagerEvent {
+  const UpdateTerritoryModelsSearchActiveEvent({required this.value});
+  
+
+ final  bool value;
+
+/// Create a copy of TerritoriesManagerEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdateTerritoryModelsSearchActiveEventCopyWith<UpdateTerritoryModelsSearchActiveEvent> get copyWith => _$UpdateTerritoryModelsSearchActiveEventCopyWithImpl<UpdateTerritoryModelsSearchActiveEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateTerritoryModelsSearchActiveEvent&&(identical(other.value, value) || other.value == value));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,value);
+
+@override
+String toString() {
+  return 'TerritoriesManagerEvent.updateTerritoryModelsSearchActive(value: $value)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdateTerritoryModelsSearchActiveEventCopyWith<$Res> implements $TerritoriesManagerEventCopyWith<$Res> {
+  factory $UpdateTerritoryModelsSearchActiveEventCopyWith(UpdateTerritoryModelsSearchActiveEvent value, $Res Function(UpdateTerritoryModelsSearchActiveEvent) _then) = _$UpdateTerritoryModelsSearchActiveEventCopyWithImpl;
+@useResult
+$Res call({
+ bool value
+});
+
+
+
+
+}
+/// @nodoc
+class _$UpdateTerritoryModelsSearchActiveEventCopyWithImpl<$Res>
+    implements $UpdateTerritoryModelsSearchActiveEventCopyWith<$Res> {
+  _$UpdateTerritoryModelsSearchActiveEventCopyWithImpl(this._self, this._then);
+
+  final UpdateTerritoryModelsSearchActiveEvent _self;
+  final $Res Function(UpdateTerritoryModelsSearchActiveEvent) _then;
+
+/// Create a copy of TerritoriesManagerEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? value = null,}) {
+  return _then(UpdateTerritoryModelsSearchActiveEvent(
+value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class UpdateTerritoriesSearchActiveEvent implements TerritoriesManagerEvent {
+  const UpdateTerritoriesSearchActiveEvent({required this.value});
+  
+
+ final  bool value;
+
+/// Create a copy of TerritoriesManagerEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdateTerritoriesSearchActiveEventCopyWith<UpdateTerritoriesSearchActiveEvent> get copyWith => _$UpdateTerritoriesSearchActiveEventCopyWithImpl<UpdateTerritoriesSearchActiveEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateTerritoriesSearchActiveEvent&&(identical(other.value, value) || other.value == value));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,value);
+
+@override
+String toString() {
+  return 'TerritoriesManagerEvent.updateTerritoriesSearchActive(value: $value)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdateTerritoriesSearchActiveEventCopyWith<$Res> implements $TerritoriesManagerEventCopyWith<$Res> {
+  factory $UpdateTerritoriesSearchActiveEventCopyWith(UpdateTerritoriesSearchActiveEvent value, $Res Function(UpdateTerritoriesSearchActiveEvent) _then) = _$UpdateTerritoriesSearchActiveEventCopyWithImpl;
+@useResult
+$Res call({
+ bool value
+});
+
+
+
+
+}
+/// @nodoc
+class _$UpdateTerritoriesSearchActiveEventCopyWithImpl<$Res>
+    implements $UpdateTerritoriesSearchActiveEventCopyWith<$Res> {
+  _$UpdateTerritoriesSearchActiveEventCopyWithImpl(this._self, this._then);
+
+  final UpdateTerritoriesSearchActiveEvent _self;
+  final $Res Function(UpdateTerritoriesSearchActiveEvent) _then;
+
+/// Create a copy of TerritoriesManagerEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? value = null,}) {
+  return _then(UpdateTerritoriesSearchActiveEvent(
+value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
 }
 
 // dart format on

@@ -4,11 +4,13 @@ import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/common/ui/svg_button.dart';
 
 class SearchPanelWidget extends StatefulWidget {
   const SearchPanelWidget({
     super.key,
-    required this.searchActive,
+    required this.enable,
+    required this.isSearchActive,
     this.onChanged,
     this.maxLines = 1,
     this.minLines = 1,
@@ -19,6 +21,7 @@ class SearchPanelWidget extends StatefulWidget {
     this.keyboardType,
     this.inputFormatters,
     this.controller,
+    required this.onSearchActiveChanged,
   });
 
   final ValueChanged<String>? onChanged;
@@ -34,29 +37,24 @@ class SearchPanelWidget extends StatefulWidget {
   final List<TextInputFormatter>? inputFormatters;
   final TextEditingController? controller;
 
-  final bool searchActive;
+  final bool enable;
+  final bool isSearchActive;
+  final ValueChanged<bool> onSearchActiveChanged;
 
   @override
   State<SearchPanelWidget> createState() => _PlatformSearchTextFieldState();
 }
 
 class _PlatformSearchTextFieldState extends State<SearchPanelWidget> {
-  late bool canCleanContent = widget.initialValue?.isNotEmpty ?? false;
-
-  void _changeCanCleanContent(bool canClean) {
-    if (canCleanContent != canClean) {
-      setState(() {
-        canCleanContent = canClean;
-      });
-    }
-  }
-
   late final border = OutlineInputBorder(
     borderSide: BorderSide(color: widget.hasError ? AppColorLight.pxAlert : AppColorLight.gray5, width: 1),
     borderRadius: BorderRadius.circular(4),
   );
 
   late final _controller = widget.controller ?? TextEditingController();
+  late final _focusNode = FocusNode();
+
+  String _previousText = '';
 
   @override
   void dispose() {
@@ -67,70 +65,86 @@ class _PlatformSearchTextFieldState extends State<SearchPanelWidget> {
   }
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.max,
-    children: [
-      Expanded(
-        child: SizedBox(
-          child: TextFormField(
-            initialValue: widget.initialValue,
-            minLines: widget.minLines,
-            maxLines: widget.maxLines,
-            onChanged: (value) {
-              widget.onChanged?.call(value);
-              _changeCanCleanContent(value.isNotEmpty);
-            },
-            controller: _controller,
-            keyboardType: widget.keyboardType,
-            inputFormatters: widget.inputFormatters,
-            decoration: InputDecoration(
-              focusColor: AppColorLight.gray4,
-              fillColor: widget.fillColor,
-              filled: widget.filled,
-              border: border,
-              enabledBorder: border,
-              hintText: L10n.of('ADMIN_TOOL.PLATFORM.SEARCH'),
-              focusedBorder: border,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 8).copyWith(bottom: 4),
-              constraints: BoxConstraints(maxHeight: (32 * widget.minLines).toDouble()),
-              floatingLabelBehavior: FloatingLabelBehavior.always,
-              suffixIcon: GestureDetector(
-                onTap: () {
-                  if (canCleanContent) {
-                    _controller.clear();
-                    _changeCanCleanContent(false);
-                    widget.onChanged?.call('');
+  Widget build(BuildContext context) {
+    if (widget.isSearchActive && widget.enable) {
+      return Row(
+        mainAxisSize: MainAxisSize.max,
+        children: [
+          Expanded(
+            child: SizedBox(
+              child: TextFormField(
+                initialValue: widget.initialValue,
+                minLines: widget.minLines,
+                maxLines: widget.maxLines,
+                onChanged: (value) {
+                  if (_previousText != value) {
+                    widget.onChanged?.call(value);
+                    _previousText = value;
                   }
                 },
-                child: Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: canCleanContent
-                      ? Assets.icons.close.svg(width: 24, height: 24)
-                      : Assets.icons.search.svg(width: 24, height: 24),
+                controller: _controller,
+                focusNode: _focusNode,
+                keyboardType: widget.keyboardType,
+                inputFormatters: widget.inputFormatters,
+                decoration: InputDecoration(
+                  focusColor: AppColorLight.gray4,
+                  fillColor: widget.fillColor,
+                  filled: widget.filled,
+                  border: border,
+                  enabledBorder: border,
+                  hintText: L10n.of('ADMIN_TOOL.PLATFORM.SEARCH'),
+                  focusedBorder: border,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 8).copyWith(bottom: 4),
+                  constraints: BoxConstraints(maxHeight: (32 * widget.minLines).toDouble()),
+                  floatingLabelBehavior: FloatingLabelBehavior.always,
+                  suffixIcon: GestureDetector(
+                    onTap: _clearSearch,
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: Assets.icons.close.svg(width: 24, height: 24),
+                    ),
+                  ),
+                  suffixIconConstraints: const BoxConstraints(maxHeight: 24, maxWidth: 24),
                 ),
+                cursorHeight: 14,
+                cursorWidth: 1,
+                cursorColor: AppColorLight.gray2,
+                expands: false,
+                //onTap: () => _changeCanCleanContent(_controller.text.isNotEmpty),
+                onTapOutside: (_) {
+                  FocusManager.instance.primaryFocus?.unfocus();
+                },
+                style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
               ),
-              suffixIconConstraints: const BoxConstraints(maxHeight: 24, maxWidth: 24),
             ),
-            cursorHeight: 14,
-            cursorWidth: 1,
-            cursorColor: AppColorLight.gray2,
-            expands: false,
-            onTap: () => _changeCanCleanContent(_controller.text.isNotEmpty),
-            onTapOutside: (_) {
-              FocusManager.instance.primaryFocus?.unfocus();
-            },
-            style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
           ),
-        ),
-      ),
-      // SvgButton(
-      //   svgImage: Assets.icons.search,
-      //   onPressed: widget.searchActive
-      //       ? () {
-      //           // TODO: Implement search functionality
-      //         }
-      //       : null,
-      // ),
-    ],
-  );
+        ],
+      );
+    } else {
+      return Row(
+        mainAxisSize: MainAxisSize.max,
+        children: [
+          const Spacer(),
+          SvgButton(svgImage: Assets.icons.search, onPressed: widget.enable ? _toggleSearch : null),
+        ],
+      );
+    }
+  }
+
+  void _toggleSearch() {
+    widget.onSearchActiveChanged(true);
+    _focusNode.requestFocus();
+  }
+
+  void _clearSearch() {
+    _controller.clear();
+
+    if (_previousText != '') {
+      widget.onChanged?.call('');
+      _previousText = '';
+    }
+
+    widget.onSearchActiveChanged(false);
+    FocusManager.instance.primaryFocus?.unfocus();
+  }
 }

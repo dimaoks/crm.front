@@ -15,6 +15,8 @@ sealed class TerritoriesManagerState with _$TerritoriesManagerState {
     required bool isTerritoryModelsLastPage,
     required bool isLoadingTerritoryModels,
     required bool isLoadingTerritories,
+    required bool isTerritoryModelsSearchActive,
+    required bool isTerritoriesSearchActive,
     String? territoryModelsSearchText,
     String? territoriesItemsSearchText,
   }) = LoadedTerritoriesManagerState;

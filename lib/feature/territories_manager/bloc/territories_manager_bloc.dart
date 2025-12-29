@@ -15,7 +15,10 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
       super(const TerritoriesManagerState.loading()) {
     on<LoadTerritoryModelsEvent>(_onLoadTerritoryModelsEvent, transformer: debounce(const Duration(milliseconds: 300)));
     on<SelectTerritoryModelEvent>(_onSelectTerritoryModelEvent);
+    // TODO: need improve
     on<LoadTerritoriesEvent>(_onLoadTerritoriesEvent, transformer: debounce(const Duration(milliseconds: 300)));
+    on<UpdateTerritoryModelsSearchActiveEvent>(_onUpdateTerritoryModelsSearchActiveEvent);
+    on<UpdateTerritoriesSearchActiveEvent>(_onUpdateTerritoriesSearchActiveEvent);
   }
 
   final TerritoriesRepository _territoriesRepository;
@@ -32,6 +35,10 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
       }
 
       if (state is LoadedTerritoriesManagerState) {
+        if (event.reset && (event.searchText ?? '') == (state.territoryModelsSearchText ?? '')) {
+          return;
+        }
+
         emit(
           state.copyWith(
             isLoadingTerritoryModels: true,
@@ -82,6 +89,8 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
             isTerritoryModelsLastPage: isLastPage,
             isLoadingTerritoryModels: false,
             isLoadingTerritories: false,
+            isTerritoryModelsSearchActive: false,
+            isTerritoriesSearchActive: false,
           ),
         );
         if (territories.firstOrNull != null) {
@@ -159,5 +168,27 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
         }
       }
     });
+  }
+
+  Future<void> _onUpdateTerritoriesSearchActiveEvent(
+    UpdateTerritoriesSearchActiveEvent event,
+    Emitter<TerritoriesManagerState> emit,
+  ) async {
+    final state = this.state;
+
+    if (state is LoadedTerritoriesManagerState) {
+      emit(state.copyWith(isTerritoriesSearchActive: event.value));
+    }
+  }
+
+  Future<void> _onUpdateTerritoryModelsSearchActiveEvent(
+    UpdateTerritoryModelsSearchActiveEvent event,
+    Emitter<TerritoriesManagerState> emit,
+  ) async {
+    final state = this.state;
+
+    if (state is LoadedTerritoriesManagerState) {
+      emit(state.copyWith(isTerritoryModelsSearchActive: event.value));
+    }
   }
 }
