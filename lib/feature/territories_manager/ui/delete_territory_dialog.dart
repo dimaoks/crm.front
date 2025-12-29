@@ -31,10 +31,7 @@ class _DeleteTerritoryDialogState extends State<DeleteTerritoryDialog> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Title
-          Text(
-            'Delete "${widget.item.name}"',
-            style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
-          ),
+          Text('Delete "${widget.item.name}"', style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
           const SizedBox(height: 24),
           Text(
             'Deleting "${widget.item.name}" will move all of its sub-territories to the upper level. You can also choose to delete the sub-territories as well.',

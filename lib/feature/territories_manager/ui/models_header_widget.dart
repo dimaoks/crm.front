@@ -1,0 +1,113 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/common/theme/app_color_light.dart';
+import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/common/ui/add_button.dart';
+import 'package:platform_admin/common/ui/svg_button.dart';
+import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_bloc.dart';
+import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_event.dart';
+import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
+import 'package:platform_admin/feature/territories_manager/ui/search_panel_widget.dart';
+
+class ModelsHeaderWidget extends StatelessWidget {
+  const ModelsHeaderWidget({
+    super.key,
+    required this.modelHeaderWidth,
+    required this.state,
+    required this.onCollapseAllPressed,
+    required this.onExpandAllPressed,
+  });
+
+  final double modelHeaderWidth;
+  final TerritoriesManagerState state;
+  final VoidCallback onCollapseAllPressed;
+  final VoidCallback onExpandAllPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final searchActive = switch (state) {
+      LoadedTerritoriesManagerState(:final territoryModels) => territoryModels.isNotEmpty,
+      _ => false,
+    };
+
+    final selectedTerritory = switch (state) {
+      LoadedTerritoriesManagerState(:final selectedTerritory) => selectedTerritory,
+      _ => null,
+    };
+
+    return Row(
+      children: [
+        if (selectedTerritory != null) ...[
+          SizedBox(
+            width: modelHeaderWidth,
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 0,
+                  child: Text('Models', style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
+                ),
+                SizedBox(width: modelHeaderWidth * 0.2),
+                Expanded(
+                  flex: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 16),
+                    child: SearchPanelWidget(
+                      searchActive: searchActive,
+                      onChanged: (value) => context.read<TerritoriesManagerBloc>().add(
+                        LoadTerritoryModelsEvent(reset: true, searchText: value),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Container(
+              padding: const EdgeInsets.only(left: 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(selectedTerritory.name, style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
+                  ),
+                  AddButton(
+                    text: 'Add territory',
+                    onPressed: () {
+                      // TODO: Implement add territory functionality
+                    },
+                  ),
+                  const SizedBox(width: 4),
+                  SvgButton(svgImage: Assets.icons.expand, onPressed: onExpandAllPressed),
+                  const SizedBox(width: 4),
+                  SvgButton(svgImage: Assets.icons.collapse, onPressed: onCollapseAllPressed),
+                  const SizedBox(width: 4),
+                  SvgButton(
+                    svgImage: Assets.icons.search,
+                    onPressed: () {
+                      // TODO: Implement search functionality
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ] else ...[
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text('Models', style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
+          ),
+          SvgButton(
+            svgImage: Assets.icons.search,
+            onPressed: searchActive
+                ? () {
+                    // TODO: Implement search functionality
+                  }
+                : null,
+          ),
+          const SizedBox(width: 16),
+        ],
+      ],
+    );
+  }
+}
