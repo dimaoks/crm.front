@@ -192,7 +192,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
   @override
   Future<List<TerritoryListItemModel>> getTerritories({required GetTerritoriesConfig config}) async {
     await Future.delayed(const Duration(seconds: 1));
-    final result = (config.parent == null) ? _tempTerritoriesList : _tempTerritoriesSubList;
-    return result.map((e) => e.copyWith(parent: config.parent)).toList().sublist(0, GetTerritoriesConfig.pageSize);
+    final result = (config.parent == null) ? _tempTerritoriesList.sublist(0, GetTerritoriesConfig.pageSize) : _tempTerritoriesSubList;
+    return result.map((e) => e.copyWith(parent: config.parent)).toList();
   }
 }
