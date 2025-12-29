@@ -13,7 +13,7 @@ class LoadModeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      if (showDivider) ...[const Divider(height: 1, color: AppColorLight.gray3)],
+      if (showDivider) ...[const Divider(height: 1, color: AppColorLight.gray5)],
       Material(
         color: AppColorLight.foregroundWhite,
         child: InkWell(

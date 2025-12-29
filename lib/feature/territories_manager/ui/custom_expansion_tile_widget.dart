@@ -81,6 +81,17 @@ class _CustomExpansionTileWidgetState extends State<CustomExpansionTileWidget> w
   void _applyExpandAllIfNeeded({bool force = false}) {
     if (!widget.item.hasChild) return;
 
+    if (_bloc.state is LoadedTerritoriesManagerState) {
+      final state = _bloc.state as LoadedTerritoriesManagerState;
+      final childRecord = state.getTerritoriesRecord(parent: widget.item);
+      final status = childRecord.$1;
+      final childItems = childRecord.$2;
+      final needExpand = widget.item.hasChild && (childItems.isNotEmpty || status == LoadingState.loadingFirstPage);
+      if (!needExpand) {
+        return;
+      }
+    }
+
     final rev = widget.expandAllController.revision;
     if (!force && rev == _lastAppliedRevision) return;
     _lastAppliedRevision = rev;
@@ -130,10 +141,10 @@ class _CustomExpansionTileWidgetState extends State<CustomExpansionTileWidget> w
                   : const SizedBox.shrink(),
               shape: widget.level == 0
                   ? const RoundedRectangleBorder(side: BorderSide.none)
-                  : const Border(top: BorderSide(color: AppColorLight.gray3, width: 1)),
+                  : const Border(top: BorderSide(color: AppColorLight.gray5, width: 1)),
               collapsedShape: widget.level == 0
                   ? const RoundedRectangleBorder(side: BorderSide.none)
-                  : const Border(top: BorderSide(color: AppColorLight.gray3, width: 1)),
+                  : const Border(top: BorderSide(color: AppColorLight.gray5, width: 1)),
               tilePadding: const EdgeInsets.only(left: 16, right: 8),
               title: Row(
                 children: [
@@ -208,6 +219,13 @@ class _CustomExpansionTileWidgetState extends State<CustomExpansionTileWidget> w
                 setState(() {
                   _isExpanded = expanded;
                   widget.expandAllController.reset();
+
+                  final childRecord = state.getTerritoriesRecord(parent: widget.item);
+                  final status = childRecord.$1;
+                  final childItems = childRecord.$2;
+                  if (widget.item.hasChild && childItems.isEmpty && status == LoadingState.idle) {
+                    _bloc.add(LoadTerritoriesEvent(model: selectedTerritory!, parent: widget.item));
+                  }
                 });
               },
               children: [
