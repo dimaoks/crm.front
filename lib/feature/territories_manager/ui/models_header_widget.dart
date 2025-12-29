@@ -71,6 +71,19 @@ class ModelsHeaderWidget extends StatelessWidget {
                   Expanded(
                     child: Text(selectedTerritory.name, style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
                   ),
+                  // TODO: should be refactored
+                  SizedBox(
+                    width: 300,
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 16),
+                      child: SearchPanelWidget(
+                        searchActive: searchActive,
+                        onChanged: (value) => context.read<TerritoriesManagerBloc>().add(
+                          LoadTerritoriesEvent(reset: true, searchText: value, model: selectedTerritory, parent: null),
+                        ),
+                      ),
+                    ),
+                  ),
                   AddButton(
                     text: 'Add territory',
                     onPressed: () {

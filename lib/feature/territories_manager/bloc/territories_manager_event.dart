@@ -13,6 +13,7 @@ sealed class TerritoriesManagerEvent with _$TerritoriesManagerEvent {
       SelectTerritoryModelEvent;
 
   const factory TerritoriesManagerEvent.loadTerritories({
+    required bool reset,
     required TerritoryModel model,
     required TerritoryListItemModel? parent,
     String? searchText,

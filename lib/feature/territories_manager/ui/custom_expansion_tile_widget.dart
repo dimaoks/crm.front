@@ -224,7 +224,7 @@ class _CustomExpansionTileWidgetState extends State<CustomExpansionTileWidget> w
                   final status = childRecord.$1;
                   final childItems = childRecord.$2;
                   if (widget.item.hasChild && childItems.isEmpty && status == LoadingState.idle) {
-                    _bloc.add(LoadTerritoriesEvent(model: selectedTerritory!, parent: widget.item));
+                    _bloc.add(LoadTerritoriesEvent(model: selectedTerritory!, parent: widget.item, reset: false));
                   }
                 });
               },
@@ -239,7 +239,7 @@ class _CustomExpansionTileWidgetState extends State<CustomExpansionTileWidget> w
                         state: status,
                         showDivider: true,
                         onTap: () {
-                          _bloc.add(LoadTerritoriesEvent(model: selectedTerritory!, parent: widget.item));
+                          _bloc.add(LoadTerritoriesEvent(model: selectedTerritory!, parent: widget.item, reset: false));
                         },
                       );
                     }

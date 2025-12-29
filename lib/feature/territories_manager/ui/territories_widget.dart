@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
+import 'package:platform_admin/common/ui/platform_progress_indicator.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_bloc.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_event.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
@@ -50,41 +51,56 @@ class _TerritoriesWidgetState extends State<TerritoriesWidget> {
               children: [
                 TerritoriesHeaderWidget(apiNameWidth: apiNameWidth - 16, actionsWidth: 220),
                 Container(height: 4, color: AppColorLight.gray5),
-                Expanded(
-                  child: ScrollConfiguration(
-                    behavior: ScrollConfiguration.of(
-                      context,
-                    ).copyWith(dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse}, scrollbars: false),
-                    child: Scrollbar(
-                      thumbVisibility: true,
-                      child: ListView.separated(
-                        padding: const EdgeInsets.only(right: 16),
-                        itemCount: itemsCount,
-                        separatorBuilder: (context, index) => Container(height: 4, color: AppColorLight.gray5),
-                        itemBuilder: (context, index) {
-                          if (index == itemsCount - 1 && showActionItem) {
-                            return LoadModeWidget(
-                              state: status,
-                              showDivider: false,
-                              onTap: () {
-                                _bloc.add(LoadTerritoriesEvent(model: selectedTerritory!, parent: null));
-                              },
-                            );
-                          }
-
-                          return CustomExpansionTileWidget(
-                            key: ValueKey(items[index].id),
-                            item: items[index],
-                            level: 0,
-                            apiNameWidth: apiNameWidth,
-                            maxOffestValue: maxOffestValue,
-                            expandAllController: widget.expandAllController,
-                          );
-                        },
+                if (state.isLoadingTerritories) ...[
+                  const Expanded(
+                    child: Center(
+                      child: PlatformProgressIndicator(
+                        lineWidth: 3,
+                        lineLength: 10,
+                        lineCount: 10,
+                        color: AppColorLight.pxAction,
                       ),
                     ),
                   ),
-                ),
+                ] else ...[
+                  Expanded(
+                    child: ScrollConfiguration(
+                      behavior: ScrollConfiguration.of(
+                        context,
+                      ).copyWith(dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse}, scrollbars: false),
+                      child: Scrollbar(
+                        thumbVisibility: true,
+                        child: ListView.separated(
+                          padding: const EdgeInsets.only(right: 16),
+                          itemCount: itemsCount,
+                          separatorBuilder: (context, index) => Container(height: 4, color: AppColorLight.gray5),
+                          itemBuilder: (context, index) {
+                            if (index == itemsCount - 1 && showActionItem) {
+                              return LoadModeWidget(
+                                state: status,
+                                showDivider: false,
+                                onTap: () {
+                                  _bloc.add(
+                                    LoadTerritoriesEvent(model: selectedTerritory!, parent: null, reset: false),
+                                  );
+                                },
+                              );
+                            }
+
+                            return CustomExpansionTileWidget(
+                              key: ValueKey(items[index].id),
+                              item: items[index],
+                              level: 0,
+                              apiNameWidth: apiNameWidth,
+                              maxOffestValue: maxOffestValue,
+                              expandAllController: widget.expandAllController,
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ],
             );
           },

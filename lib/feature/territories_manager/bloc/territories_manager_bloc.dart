@@ -15,7 +15,7 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
       super(const TerritoriesManagerState.loading()) {
     on<LoadTerritoryModelsEvent>(_onLoadTerritoryModelsEvent, transformer: debounce(const Duration(milliseconds: 300)));
     on<SelectTerritoryModelEvent>(_onSelectTerritoryModelEvent);
-    on<LoadTerritoriesEvent>(_onLoadTerritoriesEvent);
+    on<LoadTerritoriesEvent>(_onLoadTerritoriesEvent, transformer: debounce(const Duration(milliseconds: 300)));
   }
 
   final TerritoriesRepository _territoriesRepository;
@@ -71,7 +71,7 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
           ),
         );
         if (!selectedPresent && selectedTerritory != null) {
-          add(LoadTerritoriesEvent(model: selectedTerritory, parent: null));
+          add(LoadTerritoriesEvent(model: selectedTerritory, parent: null, reset: true));
         }
       } else {
         emit(
@@ -81,10 +81,11 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
             territories: {},
             isTerritoryModelsLastPage: isLastPage,
             isLoadingTerritoryModels: false,
+            isLoadingTerritories: false,
           ),
         );
         if (territories.firstOrNull != null) {
-          add(LoadTerritoriesEvent(model: territories.first, parent: null));
+          add(LoadTerritoriesEvent(model: territories.first, parent: null, reset: true));
         }
       }
     }, onError: (error, exception, stackTrace) => emit(TerritoriesManagerState.error(error.toString())));
@@ -98,50 +99,65 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
 
     if (state is LoadedTerritoriesManagerState) {
       emit(state.copyWith(selectedTerritory: event.model, territories: {}));
-      add(LoadTerritoriesEvent(model: event.model, parent: null));
+      add(LoadTerritoriesEvent(model: event.model, parent: null, reset: true));
     }
   }
 
   Future<void> _onLoadTerritoriesEvent(LoadTerritoriesEvent event, Emitter<TerritoriesManagerState> emit) async {
-    var state = this.state;
+    await executeLogic(() async {
+      var state = this.state;
 
-    if (state is LoadedTerritoriesManagerState) {
-      final key = event.parent ?? TerritoryListItemModel.root();
-      final territoriesRecord = state.getTerritoriesRecord(parent: key);
+      if (state is LoadedTerritoriesManagerState) {
+        if (event.reset) {
+          state = state.copyWith(territories: {});
+          emit(state);
+        }
 
-      if (territoriesRecord.$1 == LoadingState.idle) {
-        final territories = Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)>.from(
-          state.territories,
-        );
-        final isFirstPage = territoriesRecord.$2.isEmpty;
-        territories[key] = (
-          isFirstPage ? LoadingState.loadingFirstPage : LoadingState.loadingNextPage,
-          territoriesRecord.$2,
-        );
-        emit(state.copyWith(territories: territories));
-
-        final result = await _territoriesRepository.getTerritories(
-          config: GetTerritoriesConfig.firstPage(
-            territoryModel: event.model,
-            parent: event.parent,
-            // TODO: need implement logic with search
-            searchText: '',
-          ),
+        state = state.copyWith(
+          territoriesItemsSearchText: event.searchText,
+          isLoadingTerritories: event.reset || (event.parent == null && state.territories.isEmpty),
         );
 
-        state = this.state;
+        emit(state);
 
-        if (state is LoadedTerritoriesManagerState) {
+        final key = event.parent ?? TerritoryListItemModel.root();
+        var territoriesRecord = state.getTerritoriesRecord(parent: key);
+
+        if (territoriesRecord.$1 == LoadingState.idle) {
           final territories = Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)>.from(
             state.territories,
           );
+          territoriesRecord = state.getTerritoriesRecord(parent: key);
+          final isFirstPage = territoriesRecord.$2.isEmpty;
           territories[key] = (
-            result.length < GetTerritoriesConfig.pageSize ? LoadingState.loaded : LoadingState.idle,
-            [...territoriesRecord.$2, ...result],
+            isFirstPage ? LoadingState.loadingFirstPage : LoadingState.loadingNextPage,
+            territoriesRecord.$2,
           );
           emit(state.copyWith(territories: territories));
+
+          final result = await _territoriesRepository.getTerritories(
+            config: GetTerritoriesConfig.firstPage(
+              territoryModel: event.model,
+              parent: event.parent,
+              searchText: event.searchText,
+            ),
+          );
+
+          state = this.state;
+
+          if (state is LoadedTerritoriesManagerState) {
+            territoriesRecord = state.getTerritoriesRecord(parent: key);
+            final territories = Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)>.from(
+              state.territories,
+            );
+            territories[key] = (
+              result.length < GetTerritoriesConfig.pageSize ? LoadingState.loaded : LoadingState.idle,
+              [...territoriesRecord.$2, ...result],
+            );
+            emit(state.copyWith(territories: territories, isLoadingTerritories: false));
+          }
         }
       }
-    }
+    });
   }
 }

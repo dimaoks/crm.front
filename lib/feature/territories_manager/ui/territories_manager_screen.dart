@@ -98,7 +98,7 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
                                         },
                                       ),
                                     ] else ...[
-                                      if (record.$1 == LoadingState.loadingFirstPage) ...[
+                                      if (record.$2.isEmpty && record.$1 != LoadingState.loaded) ...[
                                         const Center(
                                           child: PlatformProgressIndicator(
                                             lineWidth: 3,
@@ -107,7 +107,7 @@ class _TerritoriesManagerScreenState extends State<TerritoriesManagerScreen> {
                                             color: AppColorLight.pxAction,
                                           ),
                                         ),
-                                      ] else if (record.$2.isEmpty) ...[
+                                      ] else if (record.$2.isEmpty && record.$1 == LoadingState.loaded) ...[
                                         EmptyTerritoriesWidget(
                                           onButtonPressed: () {
                                             // TODO: open UI for create new territory
