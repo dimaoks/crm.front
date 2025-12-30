@@ -11,7 +11,7 @@ import 'package:platform_admin/feature/territories_manager/bloc/territories_mana
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_event.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
 import 'package:platform_admin/feature/territories_manager/ui/delete_territory_dialog.dart';
-import 'package:platform_admin/feature/territories_manager/ui/load_mode_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/territories/load_mode_widget.dart';
 
 import 'expand_all_controller.dart';
 

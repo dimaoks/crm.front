@@ -7,10 +7,10 @@ import 'package:platform_admin/common/ui/platform_progress_indicator.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_bloc.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_event.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
-import 'package:platform_admin/feature/territories_manager/ui/custom_expansion_tile_widget.dart';
-import 'package:platform_admin/feature/territories_manager/ui/expand_all_controller.dart';
-import 'package:platform_admin/feature/territories_manager/ui/load_mode_widget.dart';
-import 'package:platform_admin/feature/territories_manager/ui/territories_header_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/territories/custom_expansion_tile_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/territories/expand_all_controller.dart';
+import 'package:platform_admin/feature/territories_manager/ui/territories/load_mode_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/territories/territories_header_widget.dart';
 
 class TerritoriesWidget extends StatefulWidget {
   final ExpandAllController expandAllController;

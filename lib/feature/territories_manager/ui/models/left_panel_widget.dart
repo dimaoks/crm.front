@@ -13,7 +13,7 @@ import 'package:platform_admin/domain/model/territories/territory_model.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_bloc.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_event.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
-import 'package:platform_admin/feature/territories_manager/ui/territory_model_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/models/territory_model_widget.dart';
 
 class LeftPanelWidget extends StatefulWidget {
   const LeftPanelWidget({super.key});

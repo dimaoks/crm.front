@@ -7,12 +7,12 @@ import 'package:platform_admin/common/ui/platform_progress_indicator.dart';
 import 'package:platform_admin/common/ui/platform_scaffold.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_bloc.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
-import 'package:platform_admin/feature/territories_manager/ui/empty_models_widget.dart';
-import 'package:platform_admin/feature/territories_manager/ui/empty_territories_widget.dart';
-import 'package:platform_admin/feature/territories_manager/ui/expand_all_controller.dart';
-import 'package:platform_admin/feature/territories_manager/ui/left_panel_widget.dart';
-import 'package:platform_admin/feature/territories_manager/ui/models_header_widget.dart';
-import 'package:platform_admin/feature/territories_manager/ui/territories_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/territories/expand_all_controller.dart';
+import 'package:platform_admin/feature/territories_manager/ui/models/empty_models_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/models/left_panel_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/models/models_header_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/territories/empty_territories_widget.dart';
+import 'package:platform_admin/feature/territories_manager/ui/territories/territories_widget.dart';
 
 class TerritoriesManagerScreen extends StatefulWidget {
   const TerritoriesManagerScreen({super.key});
