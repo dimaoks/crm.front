@@ -28,110 +28,155 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
     on<UpdateSortFieldEvent>(_onUpdateSortFieldEvent, transformer: debounce(const Duration(milliseconds: 300)));
   }
 
+  final TerritoriesRepository _territoriesRepository;
+  int _territoriesEpoch = 0;
+
   Future<void> _onUpdateSortFieldEvent(UpdateSortFieldEvent event, Emitter<TerritoriesManagerState> emit) async {
     final state = this.state;
+    if (state is! LoadedTerritoriesManagerState) return;
 
-    if (state is LoadedTerritoriesManagerState) {
-      emit(state.copyWith(sortField: event.value));
-      final selectedTerritory = state.selectedTerritory;
-      if (selectedTerritory != null) {
-        add(LoadTerritoriesEvent(model: selectedTerritory, parent: null, reset: true));
-      }
+    emit(state.copyWith(sortField: event.value));
+
+    final selectedTerritory = state.selectedTerritory;
+    if (selectedTerritory != null) {
+      add(LoadTerritoriesEvent(model: selectedTerritory, parent: null, reset: true));
     }
   }
 
   Future<void> _onUpdateSortOrderEvent(UpdateSortOrderEvent event, Emitter<TerritoriesManagerState> emit) async {
     final state = this.state;
+    if (state is! LoadedTerritoriesManagerState) return;
 
-    if (state is LoadedTerritoriesManagerState) {
-      emit(state.copyWith(sortOrder: event.value));
-      final selectedTerritory = state.selectedTerritory;
-      if (selectedTerritory != null) {
-        add(LoadTerritoriesEvent(model: selectedTerritory, parent: null, reset: true));
-      }
+    emit(state.copyWith(sortOrder: event.value));
+
+    final selectedTerritory = state.selectedTerritory;
+    if (selectedTerritory != null) {
+      add(LoadTerritoriesEvent(model: selectedTerritory, parent: null, reset: true));
     }
   }
-
-  final TerritoriesRepository _territoriesRepository;
-  int _territoriesEpoch = 0;
 
   Future<void> _onLoadTerritoryModelsEvent(
     LoadTerritoryModelsEvent event,
     Emitter<TerritoriesManagerState> emit,
   ) async {
     await executeLogic(() async {
-      var state = this.state;
-      final needLoad = event.reset || state is! LoadedTerritoriesManagerState || (!state.isTerritoryModelsLastPage);
-      if (!needLoad) {
+      final currentState = state;
+
+      if (!_shouldLoadTerritoryModels(currentState, event)) {
         return;
       }
 
-      if (state is LoadedTerritoriesManagerState) {
-        if (event.reset && (event.searchText ?? '') == (state.territoryModelsSearchText ?? '')) {
+      if (currentState is LoadedTerritoriesManagerState) {
+        if (_isDuplicateSearchRequest(currentState, event)) {
           return;
         }
 
-        emit(
-          state.copyWith(
-            isLoadingTerritoryModels: true,
-            territoryModelsSearchText: event.searchText,
-            territoryModels: event.reset ? [] : state.territoryModels,
-          ),
-        );
+        emit(_emitLoadingState(currentState, event));
       }
 
-      final loadFirstPage = event.reset || state is! LoadedTerritoriesManagerState || state.territoryModels.isEmpty;
-      final lastLoadedModel = state is LoadedTerritoriesManagerState ? state.territoryModels.firstOrNull : null;
-      final territories = loadFirstPage || lastLoadedModel == null
-          ? await _territoriesRepository.getTerritoryModels(
-              config: GetTerritoryModelsConfig.firstPage(searchText: event.searchText),
-            )
-          : await _territoriesRepository.getTerritoryModels(
-              config: GetTerritoryModelsConfig.nextPagePage(
-                searchText: event.searchText,
-                apiName: lastLoadedModel.apiName,
-              ),
-            );
+      final territories = await _fetchTerritoryModels(currentState, event);
 
-      state = this.state;
-      final isLastPage = territories.length < GetTerritoryModelsConfig.pageSize;
-      if (state is LoadedTerritoriesManagerState) {
-        final updatedTerritories = loadFirstPage
-            ? territories
-            : (List<TerritoryModel>.from(state.territoryModels)..addAll(territories));
-        final selectedPresent = updatedTerritories.contains(state.selectedTerritory);
-        final selectedTerritory = selectedPresent ? state.selectedTerritory : updatedTerritories.firstOrNull;
-        emit(
-          state.copyWith(
-            territoryModels: updatedTerritories,
-            isTerritoryModelsLastPage: isLastPage,
-            isLoadingTerritoryModels: false,
-            selectedTerritory: selectedTerritory,
-          ),
-        );
-        if (!selectedPresent && selectedTerritory != null) {
-          add(LoadTerritoriesEvent(model: selectedTerritory, parent: null, reset: true));
-        }
+      final updatedState = state;
+      if (updatedState is LoadedTerritoriesManagerState) {
+        _handleLoadedModels(updatedState, territories, event, emit);
       } else {
-        emit(
-          TerritoriesManagerState.loaded(
-            territoryModels: territories,
-            selectedTerritory: territories.firstOrNull,
-            territories: {},
-            isTerritoryModelsLastPage: isLastPage,
-            isLoadingTerritoryModels: false,
-            isLoadingTerritories: false,
-            isTerritoryModelsSearchActive: false,
-            isTerritoriesSearchActive: false,
-            sortOrder: SortOrder.ascending,
-            sortField: SortField.territory,
-          ),
-        );
-        if (territories.firstOrNull != null) {
-          add(LoadTerritoriesEvent(model: territories.first, parent: null, reset: true));
-        }
+        _handleInitialModels(territories, emit);
       }
     }, onError: (error, exception, stackTrace) => emit(TerritoriesManagerState.error(error.toString())));
+  }
+
+  bool _shouldLoadTerritoryModels(TerritoriesManagerState state, LoadTerritoryModelsEvent event) =>
+      event.reset || state is! LoadedTerritoriesManagerState || !state.isTerritoryModelsLastPage;
+
+  bool _isDuplicateSearchRequest(LoadedTerritoriesManagerState state, LoadTerritoryModelsEvent event) =>
+      event.reset && (event.searchText ?? '') == (state.territoryModelsSearchText ?? '');
+
+  LoadedTerritoriesManagerState _emitLoadingState(
+    LoadedTerritoriesManagerState state,
+    LoadTerritoryModelsEvent event,
+  ) => state.copyWith(
+    isLoadingTerritoryModels: true,
+    territoryModelsSearchText: event.searchText,
+    territoryModels: event.reset ? [] : state.territoryModels,
+  );
+
+  Future<List<TerritoryModel>> _fetchTerritoryModels(
+    TerritoriesManagerState state,
+    LoadTerritoryModelsEvent event,
+  ) async {
+    final loadFirstPage = _shouldLoadFirstPage(state, event);
+
+    if (loadFirstPage) {
+      return _territoriesRepository.getTerritoryModels(
+        config: GetTerritoryModelsConfig.firstPage(searchText: event.searchText),
+      );
+    }
+
+    final loadedState = state as LoadedTerritoriesManagerState;
+    final lastModel = loadedState.territoryModels.firstOrNull;
+
+    if (lastModel == null) {
+      return _territoriesRepository.getTerritoryModels(
+        config: GetTerritoryModelsConfig.firstPage(searchText: event.searchText),
+      );
+    }
+
+    return _territoriesRepository.getTerritoryModels(
+      config: GetTerritoryModelsConfig.nextPagePage(searchText: event.searchText, apiName: lastModel.apiName),
+    );
+  }
+
+  bool _shouldLoadFirstPage(TerritoriesManagerState state, LoadTerritoryModelsEvent event) =>
+      event.reset || state is! LoadedTerritoriesManagerState || state.territoryModels.isEmpty;
+
+  void _handleLoadedModels(
+    LoadedTerritoriesManagerState state,
+    List<TerritoryModel> territories,
+    LoadTerritoryModelsEvent event,
+    Emitter<TerritoriesManagerState> emit,
+  ) {
+    final loadFirstPage = _shouldLoadFirstPage(state, event);
+    final updatedTerritories = loadFirstPage ? territories : [...state.territoryModels, ...territories];
+
+    final isLastPage = territories.length < GetTerritoryModelsConfig.pageSize;
+    final selectedPresent = updatedTerritories.contains(state.selectedTerritory);
+    final selectedTerritory = selectedPresent ? state.selectedTerritory : updatedTerritories.firstOrNull;
+
+    emit(
+      state.copyWith(
+        territoryModels: updatedTerritories,
+        isTerritoryModelsLastPage: isLastPage,
+        isLoadingTerritoryModels: false,
+        selectedTerritory: selectedTerritory,
+      ),
+    );
+
+    if (!selectedPresent && selectedTerritory != null) {
+      add(LoadTerritoriesEvent(model: selectedTerritory, parent: null, reset: true));
+    }
+  }
+
+  void _handleInitialModels(List<TerritoryModel> territories, Emitter<TerritoriesManagerState> emit) {
+    final isLastPage = territories.length < GetTerritoryModelsConfig.pageSize;
+
+    emit(
+      TerritoriesManagerState.loaded(
+        territoryModels: territories,
+        selectedTerritory: territories.firstOrNull,
+        territories: {},
+        isTerritoryModelsLastPage: isLastPage,
+        isLoadingTerritoryModels: false,
+        isLoadingTerritories: false,
+        isTerritoryModelsSearchActive: false,
+        isTerritoriesSearchActive: false,
+        sortOrder: SortOrder.ascending,
+        sortField: SortField.territory,
+      ),
+    );
+
+    if (territories.isNotEmpty) {
+      add(LoadTerritoriesEvent(model: territories.first, parent: null, reset: true));
+    }
   }
 
   Future<void> _onSelectTerritoryModelEvent(
@@ -139,81 +184,99 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
     Emitter<TerritoriesManagerState> emit,
   ) async {
     final state = this.state;
+    if (state is! LoadedTerritoriesManagerState) return;
 
-    if (state is LoadedTerritoriesManagerState) {
-      emit(state.copyWith(selectedTerritory: event.model, territories: {}));
-      add(LoadTerritoriesEvent(model: event.model, parent: null, reset: true));
-    }
+    emit(state.copyWith(selectedTerritory: event.model, territories: {}));
+    add(LoadTerritoriesEvent(model: event.model, parent: null, reset: true));
   }
 
   Future<void> _onLoadTerritoriesEvent(LoadTerritoriesEvent event, Emitter<TerritoriesManagerState> emit) async {
-    // If reset=true — invalidate ALL previous in-flight requests
-    final int myEpoch = event.reset ? ++_territoriesEpoch : _territoriesEpoch;
-    bool isStale() => myEpoch != _territoriesEpoch;
+    final myEpoch = event.reset ? ++_territoriesEpoch : _territoriesEpoch;
 
     await executeLogic(() async {
-      var state = this.state;
-      if (state is! LoadedTerritoriesManagerState) return;
+      if (_isStaleRequest(myEpoch)) return;
+
+      var currentState = state;
+      if (currentState is! LoadedTerritoriesManagerState) return;
 
       if (event.reset) {
-        state = state.copyWith(territories: {});
-        emit(state);
+        currentState = currentState.copyWith(territories: {});
+        emit(currentState);
       }
 
-      // Before emitting anything — check
-      if (isStale()) return;
+      if (_isStaleRequest(myEpoch)) return;
 
-      state = state.copyWith(
-        territoriesItemsSearchText: event.searchText,
-        isLoadingTerritories: event.reset || (event.parent == null && state.territories.isEmpty),
-      );
-      emit(state);
+      currentState = _emitTerritoriesLoadingState(currentState, event);
+      emit(currentState);
 
       final key = event.parent ?? TerritoryListItemModel.root();
-      final territoriesRecord = state.getTerritoriesRecord(parent: key);
+      final territoriesRecord = currentState.getTerritoriesRecord(parent: key);
 
       if (territoriesRecord.$1 != LoadingState.idle) return;
 
-      final territories = Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)>.from(
-        state.territories,
-      );
-      final isFirstPage = territoriesRecord.$2.isEmpty;
+      final updatedTerritories = _updateTerritoriesWithLoadingState(currentState.territories, key, territoriesRecord);
+      emit(currentState.copyWith(territories: updatedTerritories));
 
-      territories[key] = (
-        isFirstPage ? LoadingState.loadingFirstPage : LoadingState.loadingNextPage,
-        territoriesRecord.$2,
-      );
-      emit(state.copyWith(territories: territories));
+      final result = await _fetchTerritories(event, currentState);
 
-      // network call
-      final result = await _territoriesRepository.getTerritories(
-        config: GetTerritoriesConfig.firstPage(
-          territoryModel: event.model,
-          parent: event.parent,
-          searchText: event.searchText,
-          sortOrder: state.sortOrder,
-          sortField: state.sortField,
-        ),
-      );
+      if (_isStaleRequest(myEpoch)) return;
 
-      // After await — check again
-      if (isStale()) return;
-
-      state = this.state;
-      if (state is! LoadedTerritoriesManagerState) return;
-
-      final updatedRecord = state.getTerritoriesRecord(parent: key);
-      final updatedTerritories = Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)>.from(
-        state.territories,
-      );
-
-      updatedTerritories[key] = (
-        result.length < GetTerritoriesConfig.pageSize ? LoadingState.loaded : LoadingState.idle,
-        [...updatedRecord.$2, ...result],
-      );
-
-      emit(state.copyWith(territories: updatedTerritories, isLoadingTerritories: false));
+      _handleTerritoriesResult(result, key, emit);
     });
+  }
+
+  bool _isStaleRequest(int epoch) => epoch != _territoriesEpoch;
+
+  LoadedTerritoriesManagerState _emitTerritoriesLoadingState(
+    LoadedTerritoriesManagerState state,
+    LoadTerritoriesEvent event,
+  ) => state.copyWith(
+    territoriesItemsSearchText: event.searchText,
+    isLoadingTerritories: event.reset || (event.parent == null && state.territories.isEmpty),
+  );
+
+  Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)> _updateTerritoriesWithLoadingState(
+    Map<TerritoryListItemModel, (LoadingState, List<TerritoryListItemModel>)> territories,
+    TerritoryListItemModel key,
+    (LoadingState, List<TerritoryListItemModel>) record,
+  ) {
+    final isFirstPage = record.$2.isEmpty;
+    final loadingState = isFirstPage ? LoadingState.loadingFirstPage : LoadingState.loadingNextPage;
+
+    return {...territories, key: (loadingState, record.$2)};
+  }
+
+  Future<List<TerritoryListItemModel>> _fetchTerritories(
+    LoadTerritoriesEvent event,
+    LoadedTerritoriesManagerState state,
+  ) async => _territoriesRepository.getTerritories(
+    config: GetTerritoriesConfig.firstPage(
+      territoryModel: event.model,
+      parent: event.parent,
+      searchText: event.searchText,
+      sortOrder: state.sortOrder,
+      sortField: state.sortField,
+    ),
+  );
+
+  void _handleTerritoriesResult(
+    List<TerritoryListItemModel> result,
+    TerritoryListItemModel key,
+    Emitter<TerritoriesManagerState> emit,
+  ) {
+    final currentState = state;
+    if (currentState is! LoadedTerritoriesManagerState) return;
+
+    final record = currentState.getTerritoriesRecord(parent: key);
+    final isLastPage = result.length < GetTerritoriesConfig.pageSize;
+    final newLoadingState = isLastPage ? LoadingState.loaded : LoadingState.idle;
+
+    final updatedTerritories = {
+      ...currentState.territories,
+      key: (newLoadingState, [...record.$2, ...result]),
+    };
+
+    emit(currentState.copyWith(territories: updatedTerritories, isLoadingTerritories: false));
   }
 
   Future<void> _onUpdateTerritoriesSearchActiveEvent(
@@ -221,10 +284,9 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
     Emitter<TerritoriesManagerState> emit,
   ) async {
     final state = this.state;
+    if (state is! LoadedTerritoriesManagerState) return;
 
-    if (state is LoadedTerritoriesManagerState) {
-      emit(state.copyWith(isTerritoriesSearchActive: event.value));
-    }
+    emit(state.copyWith(isTerritoriesSearchActive: event.value));
   }
 
   Future<void> _onUpdateTerritoryModelsSearchActiveEvent(
@@ -232,9 +294,8 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
     Emitter<TerritoriesManagerState> emit,
   ) async {
     final state = this.state;
+    if (state is! LoadedTerritoriesManagerState) return;
 
-    if (state is LoadedTerritoriesManagerState) {
-      emit(state.copyWith(isTerritoryModelsSearchActive: event.value));
-    }
+    emit(state.copyWith(isTerritoryModelsSearchActive: event.value));
   }
 }
