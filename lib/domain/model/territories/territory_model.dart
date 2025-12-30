@@ -10,5 +10,6 @@ abstract class TerritoryModel with _$TerritoryModel {
     required DateTime dateFrom,
     required DateTime dateTo,
     required bool isActive,
+    required DateTime createdAt,
   }) = _TerritoryModel;
 }

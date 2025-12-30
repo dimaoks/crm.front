@@ -1,8 +1,10 @@
 import 'package:platform_admin/domain/model/territories/territory_list_item_model.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
+import 'package:platform_admin/domain/repository/territories/add_territory_config.dart';
 import 'package:platform_admin/domain/repository/territories/get_territories_config.dart';
 import 'package:platform_admin/domain/repository/territories/get_territory_models_config.dart';
 import 'package:platform_admin/domain/repository/territories/territories_repository.dart';
+import 'package:platform_admin/domain/repository/territories/update_territory_config.dart';
 
 final class TerritoriesRepositoryImpl implements TerritoriesRepository {
   final List<TerritoryModel> _tempListFull = [
@@ -12,6 +14,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 4, 1),
       dateTo: DateTime(2025, 7, 30),
       isActive: true,
+      createdAt: DateTime(2025, 3, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_2',
@@ -19,6 +22,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 8, 1),
       dateTo: DateTime(2025, 11, 30),
       isActive: false,
+      createdAt: DateTime(2025, 7, 1),
     ),
 
     TerritoryModel(
@@ -27,6 +31,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 4, 1),
       dateTo: DateTime(2025, 7, 30),
       isActive: true,
+      createdAt: DateTime(2025, 3, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_4',
@@ -34,6 +39,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 8, 1),
       dateTo: DateTime(2025, 11, 30),
       isActive: false,
+      createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q2_2025_5',
@@ -41,6 +47,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 4, 1),
       dateTo: DateTime(2025, 7, 30),
       isActive: true,
+      createdAt: DateTime(2025, 3, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_6',
@@ -48,6 +55,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 8, 1),
       dateTo: DateTime(2025, 11, 30),
       isActive: false,
+      createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q2_2025_7',
@@ -55,6 +63,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 4, 1),
       dateTo: DateTime(2025, 7, 30),
       isActive: true,
+      createdAt: DateTime(2025, 3, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_8',
@@ -62,6 +71,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 8, 1),
       dateTo: DateTime(2025, 11, 30),
       isActive: false,
+      createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q2_2025_9',
@@ -69,6 +79,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 4, 1),
       dateTo: DateTime(2025, 7, 30),
       isActive: true,
+      createdAt: DateTime(2025, 3, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_10',
@@ -76,6 +87,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 8, 1),
       dateTo: DateTime(2025, 11, 30),
       isActive: false,
+      createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q2_2025_11',
@@ -83,6 +95,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 4, 1),
       dateTo: DateTime(2025, 7, 30),
       isActive: true,
+      createdAt: DateTime(2025, 3, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_12',
@@ -90,6 +103,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 8, 1),
       dateTo: DateTime(2025, 11, 30),
       isActive: false,
+      createdAt: DateTime(2025, 7, 1),
     ),
   ];
 
@@ -100,6 +114,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 8, 1),
       dateTo: DateTime(2025, 11, 30),
       isActive: false,
+      createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_4',
@@ -107,6 +122,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 8, 1),
       dateTo: DateTime(2025, 11, 30),
       isActive: false,
+      createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_6',
@@ -114,6 +130,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 8, 1),
       dateTo: DateTime(2025, 11, 30),
       isActive: false,
+      createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_8',
@@ -121,6 +138,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 8, 1),
       dateTo: DateTime(2025, 11, 30),
       isActive: false,
+      createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_10',
@@ -128,6 +146,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 8, 1),
       dateTo: DateTime(2025, 11, 30),
       isActive: false,
+      createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_12',
@@ -135,6 +154,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
       dateFrom: DateTime(2025, 8, 1),
       dateTo: DateTime(2025, 11, 30),
       isActive: false,
+      createdAt: DateTime(2025, 7, 1),
     ),
   ];
 
@@ -190,7 +210,35 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
   Future<List<TerritoryListItemModel>> getTerritories({required GetTerritoriesConfig config}) async {
     await Future.delayed(const Duration(seconds: 1));
     // return Future.value([]);
-    final result = (config.parent == null) ? _tempTerritoriesList.sublist(0, GetTerritoriesConfig.pageSize) : _tempTerritoriesSubList;
+    final result = (config.parent == null)
+        ? _tempTerritoriesList.sublist(0, GetTerritoriesConfig.pageSize)
+        : _tempTerritoriesSubList;
     return result.map((e) => e.copyWith(parent: config.parent)).toList();
+  }
+
+  @override
+  Future<TerritoryModel> addTerritoryModel({required AddTerritoryConfig config}) async {
+    await Future.delayed(const Duration(seconds: 1));
+    return TerritoryModel(
+      apiName: 'test_territory',
+      name: 'Test Territory',
+      dateFrom: DateTime(2025, 1, 1),
+      dateTo: DateTime(2025, 12, 31),
+      isActive: true,
+      createdAt: DateTime(2025, 1, 1),
+    );
+  }
+
+  @override
+  Future<TerritoryModel> updateTerritoryModel({required UpdateTerritoryConfig config}) async {
+    await Future.delayed(const Duration(seconds: 1));
+    return TerritoryModel(
+      apiName: 'test_territory',
+      name: 'Test Territory',
+      dateFrom: DateTime(2025, 1, 1),
+      dateTo: DateTime(2025, 12, 31),
+      isActive: true,
+      createdAt: DateTime(2025, 1, 1),
+    );
   }
 }
