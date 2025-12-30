@@ -1,6 +1,9 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:platform_admin/domain/model/sort_field.dart';
+import 'package:platform_admin/domain/model/sort_order.dart';
 import 'package:platform_admin/domain/model/territories/territory_list_item_model.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
+import 'package:platform_admin/domain/repository/territories/get_territories_config.dart';
 
 part 'territories_manager_event.freezed.dart';
 
@@ -24,4 +27,8 @@ sealed class TerritoriesManagerEvent with _$TerritoriesManagerEvent {
 
   const factory TerritoriesManagerEvent.updateTerritoriesSearchActive({required bool value}) =
       UpdateTerritoriesSearchActiveEvent;
+
+  const factory TerritoriesManagerEvent.updateSortOrder({required SortOrder value}) = UpdateSortOrderEvent;
+
+  const factory TerritoriesManagerEvent.updateSortField({required SortField value}) = UpdateSortFieldEvent;
 }

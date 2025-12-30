@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GetTerritoriesConfig {
 
- TerritoryModel get territoryModel; TerritoryListItemModel? get parent; String? get searchText; int get page; int get limit;
+ TerritoryModel get territoryModel; TerritoryListItemModel? get parent; String? get searchText; int get page; int get limit; SortOrder? get sortOrder; SortField? get sortField;
 /// Create a copy of GetTerritoriesConfig
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $GetTerritoriesConfigCopyWith<GetTerritoriesConfig> get copyWith => _$GetTerrito
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetTerritoriesConfig&&(identical(other.territoryModel, territoryModel) || other.territoryModel == territoryModel)&&(identical(other.parent, parent) || other.parent == parent)&&(identical(other.searchText, searchText) || other.searchText == searchText)&&(identical(other.page, page) || other.page == page)&&(identical(other.limit, limit) || other.limit == limit));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetTerritoriesConfig&&(identical(other.territoryModel, territoryModel) || other.territoryModel == territoryModel)&&(identical(other.parent, parent) || other.parent == parent)&&(identical(other.searchText, searchText) || other.searchText == searchText)&&(identical(other.page, page) || other.page == page)&&(identical(other.limit, limit) || other.limit == limit)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.sortField, sortField) || other.sortField == sortField));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,territoryModel,parent,searchText,page,limit);
+int get hashCode => Object.hash(runtimeType,territoryModel,parent,searchText,page,limit,sortOrder,sortField);
 
 @override
 String toString() {
-  return 'GetTerritoriesConfig(territoryModel: $territoryModel, parent: $parent, searchText: $searchText, page: $page, limit: $limit)';
+  return 'GetTerritoriesConfig(territoryModel: $territoryModel, parent: $parent, searchText: $searchText, page: $page, limit: $limit, sortOrder: $sortOrder, sortField: $sortField)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $GetTerritoriesConfigCopyWith<$Res>  {
   factory $GetTerritoriesConfigCopyWith(GetTerritoriesConfig value, $Res Function(GetTerritoriesConfig) _then) = _$GetTerritoriesConfigCopyWithImpl;
 @useResult
 $Res call({
- TerritoryModel territoryModel, TerritoryListItemModel? parent, String? searchText, int page, int limit
+ TerritoryModel territoryModel, TerritoryListItemModel? parent, String? searchText, int page, int limit, SortOrder? sortOrder, SortField? sortField
 });
 
 
@@ -62,14 +62,16 @@ class _$GetTerritoriesConfigCopyWithImpl<$Res>
 
 /// Create a copy of GetTerritoriesConfig
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? territoryModel = null,Object? parent = freezed,Object? searchText = freezed,Object? page = null,Object? limit = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? territoryModel = null,Object? parent = freezed,Object? searchText = freezed,Object? page = null,Object? limit = null,Object? sortOrder = freezed,Object? sortField = freezed,}) {
   return _then(_self.copyWith(
 territoryModel: null == territoryModel ? _self.territoryModel : territoryModel // ignore: cast_nullable_to_non_nullable
 as TerritoryModel,parent: freezed == parent ? _self.parent : parent // ignore: cast_nullable_to_non_nullable
 as TerritoryListItemModel?,searchText: freezed == searchText ? _self.searchText : searchText // ignore: cast_nullable_to_non_nullable
 as String?,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,limit: null == limit ? _self.limit : limit // ignore: cast_nullable_to_non_nullable
-as int,
+as int,sortOrder: freezed == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
+as SortOrder?,sortField: freezed == sortField ? _self.sortField : sortField // ignore: cast_nullable_to_non_nullable
+as SortField?,
   ));
 }
 /// Create a copy of GetTerritoriesConfig
@@ -175,10 +177,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( TerritoryModel territoryModel,  TerritoryListItemModel? parent,  String? searchText,  int page,  int limit)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( TerritoryModel territoryModel,  TerritoryListItemModel? parent,  String? searchText,  int page,  int limit,  SortOrder? sortOrder,  SortField? sortField)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GetTerritoriesConfig() when $default != null:
-return $default(_that.territoryModel,_that.parent,_that.searchText,_that.page,_that.limit);case _:
+return $default(_that.territoryModel,_that.parent,_that.searchText,_that.page,_that.limit,_that.sortOrder,_that.sortField);case _:
   return orElse();
 
 }
@@ -196,10 +198,10 @@ return $default(_that.territoryModel,_that.parent,_that.searchText,_that.page,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( TerritoryModel territoryModel,  TerritoryListItemModel? parent,  String? searchText,  int page,  int limit)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( TerritoryModel territoryModel,  TerritoryListItemModel? parent,  String? searchText,  int page,  int limit,  SortOrder? sortOrder,  SortField? sortField)  $default,) {final _that = this;
 switch (_that) {
 case _GetTerritoriesConfig():
-return $default(_that.territoryModel,_that.parent,_that.searchText,_that.page,_that.limit);case _:
+return $default(_that.territoryModel,_that.parent,_that.searchText,_that.page,_that.limit,_that.sortOrder,_that.sortField);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -216,10 +218,10 @@ return $default(_that.territoryModel,_that.parent,_that.searchText,_that.page,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( TerritoryModel territoryModel,  TerritoryListItemModel? parent,  String? searchText,  int page,  int limit)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( TerritoryModel territoryModel,  TerritoryListItemModel? parent,  String? searchText,  int page,  int limit,  SortOrder? sortOrder,  SortField? sortField)?  $default,) {final _that = this;
 switch (_that) {
 case _GetTerritoriesConfig() when $default != null:
-return $default(_that.territoryModel,_that.parent,_that.searchText,_that.page,_that.limit);case _:
+return $default(_that.territoryModel,_that.parent,_that.searchText,_that.page,_that.limit,_that.sortOrder,_that.sortField);case _:
   return null;
 
 }
@@ -231,7 +233,7 @@ return $default(_that.territoryModel,_that.parent,_that.searchText,_that.page,_t
 
 
 class _GetTerritoriesConfig implements GetTerritoriesConfig {
-  const _GetTerritoriesConfig({required this.territoryModel, required this.parent, required this.searchText, required this.page, required this.limit});
+  const _GetTerritoriesConfig({required this.territoryModel, required this.parent, required this.searchText, required this.page, required this.limit, required this.sortOrder, required this.sortField});
   
 
 @override final  TerritoryModel territoryModel;
@@ -239,6 +241,8 @@ class _GetTerritoriesConfig implements GetTerritoriesConfig {
 @override final  String? searchText;
 @override final  int page;
 @override final  int limit;
+@override final  SortOrder? sortOrder;
+@override final  SortField? sortField;
 
 /// Create a copy of GetTerritoriesConfig
 /// with the given fields replaced by the non-null parameter values.
@@ -250,16 +254,16 @@ _$GetTerritoriesConfigCopyWith<_GetTerritoriesConfig> get copyWith => __$GetTerr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetTerritoriesConfig&&(identical(other.territoryModel, territoryModel) || other.territoryModel == territoryModel)&&(identical(other.parent, parent) || other.parent == parent)&&(identical(other.searchText, searchText) || other.searchText == searchText)&&(identical(other.page, page) || other.page == page)&&(identical(other.limit, limit) || other.limit == limit));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetTerritoriesConfig&&(identical(other.territoryModel, territoryModel) || other.territoryModel == territoryModel)&&(identical(other.parent, parent) || other.parent == parent)&&(identical(other.searchText, searchText) || other.searchText == searchText)&&(identical(other.page, page) || other.page == page)&&(identical(other.limit, limit) || other.limit == limit)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.sortField, sortField) || other.sortField == sortField));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,territoryModel,parent,searchText,page,limit);
+int get hashCode => Object.hash(runtimeType,territoryModel,parent,searchText,page,limit,sortOrder,sortField);
 
 @override
 String toString() {
-  return 'GetTerritoriesConfig(territoryModel: $territoryModel, parent: $parent, searchText: $searchText, page: $page, limit: $limit)';
+  return 'GetTerritoriesConfig(territoryModel: $territoryModel, parent: $parent, searchText: $searchText, page: $page, limit: $limit, sortOrder: $sortOrder, sortField: $sortField)';
 }
 
 
@@ -270,7 +274,7 @@ abstract mixin class _$GetTerritoriesConfigCopyWith<$Res> implements $GetTerrito
   factory _$GetTerritoriesConfigCopyWith(_GetTerritoriesConfig value, $Res Function(_GetTerritoriesConfig) _then) = __$GetTerritoriesConfigCopyWithImpl;
 @override @useResult
 $Res call({
- TerritoryModel territoryModel, TerritoryListItemModel? parent, String? searchText, int page, int limit
+ TerritoryModel territoryModel, TerritoryListItemModel? parent, String? searchText, int page, int limit, SortOrder? sortOrder, SortField? sortField
 });
 
 
@@ -287,14 +291,16 @@ class __$GetTerritoriesConfigCopyWithImpl<$Res>
 
 /// Create a copy of GetTerritoriesConfig
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? territoryModel = null,Object? parent = freezed,Object? searchText = freezed,Object? page = null,Object? limit = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? territoryModel = null,Object? parent = freezed,Object? searchText = freezed,Object? page = null,Object? limit = null,Object? sortOrder = freezed,Object? sortField = freezed,}) {
   return _then(_GetTerritoriesConfig(
 territoryModel: null == territoryModel ? _self.territoryModel : territoryModel // ignore: cast_nullable_to_non_nullable
 as TerritoryModel,parent: freezed == parent ? _self.parent : parent // ignore: cast_nullable_to_non_nullable
 as TerritoryListItemModel?,searchText: freezed == searchText ? _self.searchText : searchText // ignore: cast_nullable_to_non_nullable
 as String?,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,limit: null == limit ? _self.limit : limit // ignore: cast_nullable_to_non_nullable
-as int,
+as int,sortOrder: freezed == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
+as SortOrder?,sortField: freezed == sortField ? _self.sortField : sortField // ignore: cast_nullable_to_non_nullable
+as SortField?,
   ));
 }
 

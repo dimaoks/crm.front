@@ -1,12 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/domain/model/sort_field.dart';
+import 'package:platform_admin/domain/model/sort_order.dart';
+import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_bloc.dart';
+import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_event.dart';
 
 class TerritoriesHeaderWidget extends StatelessWidget {
-  const TerritoriesHeaderWidget({super.key, required this.apiNameWidth, required this.actionsWidth});
+  const TerritoriesHeaderWidget({
+    super.key,
+    required this.apiNameWidth,
+    required this.actionsWidth,
+    required this.sortOrder,
+    required this.sortField,
+  });
 
   final double apiNameWidth;
   final double actionsWidth;
+  final SortOrder sortOrder;
+  final SortField sortField;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -17,11 +31,28 @@ class TerritoriesHeaderWidget extends StatelessWidget {
         const SizedBox(width: 16),
         Expanded(
           flex: 1,
-          child: Text(
-            'Territory',
-            style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          child: InkWell(
+            child: Row(
+              children: [
+                Text(
+                  'Territory',
+                  style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                if (sortField == SortField.territory) ...[
+                  const SizedBox(width: 8),
+                  AnimatedRotation(
+                    turns: sortOrder == SortOrder.ascending ? 0.5 : 0,
+                    duration: const Duration(milliseconds: 200),
+                    child: Assets.icons.arrowDown.svg(),
+                  ),
+                ],
+              ],
+            ),
+            onTap: () {
+              context.read<TerritoriesManagerBloc>().add(UpdateSortOrderEvent(value: sortOrder.toggle()));
+            },
           ),
         ),
         Container(height: 18, width: 2, color: AppColorLight.gray5, margin: const EdgeInsets.only(left: 16, right: 16)),

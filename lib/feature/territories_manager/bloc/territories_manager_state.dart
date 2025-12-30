@@ -1,6 +1,9 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:platform_admin/domain/model/sort_field.dart';
+import 'package:platform_admin/domain/model/sort_order.dart';
 import 'package:platform_admin/domain/model/territories/territory_list_item_model.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
+import 'package:platform_admin/domain/repository/territories/get_territories_config.dart';
 
 part 'territories_manager_state.freezed.dart';
 
@@ -17,6 +20,8 @@ sealed class TerritoriesManagerState with _$TerritoriesManagerState {
     required bool isLoadingTerritories,
     required bool isTerritoryModelsSearchActive,
     required bool isTerritoriesSearchActive,
+    required SortOrder sortOrder,
+    required SortField sortField,
     String? territoryModelsSearchText,
     String? territoriesItemsSearchText,
   }) = LoadedTerritoriesManagerState;

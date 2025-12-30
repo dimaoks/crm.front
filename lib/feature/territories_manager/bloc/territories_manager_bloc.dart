@@ -2,6 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/bloc/base_bloc.dart';
 import 'package:platform_admin/common/bloc/bloc_concurrency/debounce.dart';
 import 'package:platform_admin/common/bloc/bloc_concurrency/debounce_if.dart';
+import 'package:platform_admin/domain/model/sort_field.dart';
+import 'package:platform_admin/domain/model/sort_order.dart';
 import 'package:platform_admin/domain/model/territories/territory_list_item_model.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
 import 'package:platform_admin/domain/repository/territories/get_territories_config.dart';
@@ -22,6 +24,32 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
     );
     on<UpdateTerritoryModelsSearchActiveEvent>(_onUpdateTerritoryModelsSearchActiveEvent);
     on<UpdateTerritoriesSearchActiveEvent>(_onUpdateTerritoriesSearchActiveEvent);
+    on<UpdateSortOrderEvent>(_onUpdateSortOrderEvent);
+    on<UpdateSortFieldEvent>(_onUpdateSortFieldEvent);
+  }
+
+  Future<void> _onUpdateSortFieldEvent(UpdateSortFieldEvent event, Emitter<TerritoriesManagerState> emit) async {
+    final state = this.state;
+
+    if (state is LoadedTerritoriesManagerState) {
+      emit(state.copyWith(sortField: event.value));
+      final selectedTerritory = state.selectedTerritory;
+      if (selectedTerritory != null) {
+        add(LoadTerritoriesEvent(model: selectedTerritory, parent: null, reset: true));
+      }
+    }
+  }
+
+  Future<void> _onUpdateSortOrderEvent(UpdateSortOrderEvent event, Emitter<TerritoriesManagerState> emit) async {
+    final state = this.state;
+
+    if (state is LoadedTerritoriesManagerState) {
+      emit(state.copyWith(sortOrder: event.value));
+      final selectedTerritory = state.selectedTerritory;
+      if (selectedTerritory != null) {
+        add(LoadTerritoriesEvent(model: selectedTerritory, parent: null, reset: true));
+      }
+    }
   }
 
   final TerritoriesRepository _territoriesRepository;
@@ -95,6 +123,8 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
             isLoadingTerritories: false,
             isTerritoryModelsSearchActive: false,
             isTerritoriesSearchActive: false,
+            sortOrder: SortOrder.ascending,
+            sortField: SortField.territory,
           ),
         );
         if (territories.firstOrNull != null) {
@@ -161,6 +191,8 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
           territoryModel: event.model,
           parent: event.parent,
           searchText: event.searchText,
+          sortOrder: state.sortOrder,
+          sortField: state.sortField,
         ),
       );
 

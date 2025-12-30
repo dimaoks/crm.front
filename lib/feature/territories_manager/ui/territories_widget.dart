@@ -49,7 +49,12 @@ class _TerritoriesWidgetState extends State<TerritoriesWidget> {
 
             return Column(
               children: [
-                TerritoriesHeaderWidget(apiNameWidth: apiNameWidth - 16, actionsWidth: 220),
+                TerritoriesHeaderWidget(
+                  apiNameWidth: apiNameWidth - 16,
+                  actionsWidth: 220,
+                  sortOrder: state.sortOrder,
+                  sortField: state.sortField,
+                ),
                 Container(height: 4, color: AppColorLight.gray5),
                 if (state.isLoadingTerritories) ...[
                   const Expanded(
