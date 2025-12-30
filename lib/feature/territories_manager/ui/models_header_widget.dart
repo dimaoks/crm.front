@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/add_button.dart';
@@ -56,7 +57,10 @@ class ModelsHeaderWidget extends StatelessWidget {
                 if (!isTerritoryModelsSearchActive) ...[
                   Expanded(
                     flex: 0,
-                    child: Text('Models', style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
+                    child: Text(
+                      L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_MODELS'),
+                      style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
+                    ),
                   ),
                   SizedBox(width: modelHeaderWidth * 0.2),
                 ],
@@ -91,7 +95,7 @@ class ModelsHeaderWidget extends StatelessWidget {
                   ),
                   if (!isTerritoriesSearchActive) ...[
                     AddButton(
-                      text: 'Add territory',
+                      text: L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ADD_TERRITORY'),
                       onPressed: () {
                         // TODO: Implement add territory functionality
                       },
@@ -125,7 +129,10 @@ class ModelsHeaderWidget extends StatelessWidget {
         ] else ...[
           const SizedBox(width: 16),
           Expanded(
-            child: Text('Models', style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
+            child: Text(
+              L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_MODELS'),
+              style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
+            ),
           ),
           SvgButton(
             svgImage: Assets.icons.search,

@@ -3,7 +3,6 @@ import 'package:platform_admin/domain/model/sort_field.dart';
 import 'package:platform_admin/domain/model/sort_order.dart';
 import 'package:platform_admin/domain/model/territories/territory_list_item_model.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
-import 'package:platform_admin/domain/repository/territories/get_territories_config.dart';
 
 part 'territories_manager_state.freezed.dart';
 

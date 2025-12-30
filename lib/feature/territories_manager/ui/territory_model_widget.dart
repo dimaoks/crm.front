@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
@@ -66,7 +67,9 @@ class TerritoryModelWidget extends StatelessWidget {
                                 ),
                           const SizedBox(width: 4),
                           Text(
-                            territory.isActive ? 'Active' : 'Inactive',
+                            territory.isActive
+                                ? L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ACTIVE')
+                                : L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_INACTIVE'),
                             style: AppTypography.pxFinePrintBold.copyWith(color: AppColorLight.gray3),
                           ),
                         ],
@@ -101,7 +104,10 @@ class TerritoryModelWidget extends StatelessWidget {
                                 colorFilter: const ColorFilter.mode(AppColorLight.gray1, BlendMode.srcIn),
                               ),
                               const SizedBox(width: 12),
-                              Text('Edit', style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1)),
+                              Text(
+                                L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_EDIT'),
+                                style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
+                              ),
                             ],
                           ),
                         ),

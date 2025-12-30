@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_filled_button.dart';
@@ -32,20 +33,24 @@ class EmptyTerritoriesWidget extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           Text(
-            'No territories added',
+            L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_NO_TERRITORIES'),
             style: AppTypography.pxH2.copyWith(color: AppColorLight.gray1),
             textAlign: TextAlign.start,
           ),
           const SizedBox(height: 16),
           Text(
-            'All your territories hierarchy will appear here when added. Start by adding the route level one.',
+            L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_NO_TERRITORIES_HINT'),
             style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
             textAlign: TextAlign.start,
           ),
           const SizedBox(height: 8),
           Row(
             children: [
-              PlatformFilledButton(label: 'Add territory', icon: Assets.icons.plus, onPressed: () => onButtonPressed()),
+              PlatformFilledButton(
+                label: L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ADD_TERRITORY'),
+                icon: Assets.icons.plus,
+                onPressed: () => onButtonPressed(),
+              ),
             ],
           ),
         ],

@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/ui/add_button.dart';
 import 'package:platform_admin/common/ui/platform_progress_indicator.dart';
@@ -76,7 +77,7 @@ class _LeftPanelWidgetState extends State<LeftPanelWidget> {
                   Row(
                     children: [
                       AddButton(
-                        text: 'Create a model',
+                        text: L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_CREATE_NEW_MODEL'),
                         onPressed: () {
                           // TODO: Implement add territory functionality
                         },

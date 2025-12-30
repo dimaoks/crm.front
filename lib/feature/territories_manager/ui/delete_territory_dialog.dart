@@ -31,10 +31,13 @@ class _DeleteTerritoryDialogState extends State<DeleteTerritoryDialog> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Title
-          Text('Delete "${widget.item.name}"', style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
+          Text(
+            L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_DELETE_TERRITORY_TITLE', {'name': widget.item.name}),
+            style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
+          ),
           const SizedBox(height: 24),
           Text(
-            'Deleting "${widget.item.name}" will move all of its sub-territories to the upper level. You can also choose to delete the sub-territories as well.',
+            L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_DELETE_TERRITORY_MESSAGE', {'name': widget.item.name}),
             style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
           ),
           const SizedBox(height: 24),
@@ -48,7 +51,9 @@ class _DeleteTerritoryDialogState extends State<DeleteTerritoryDialog> {
               ),
               const SizedBox(width: 12),
               PlatformFilledButton(
-                label: 'Delete a territory',
+                label: L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_DELETE_TERRITORY_TITLE', {
+                  'name': widget.item.name,
+                }),
                 onPressed: widget.onDelete,
                 icon: Assets.icons.trash,
                 colorScheme: PlatformFilledButtonColorScheme.red,

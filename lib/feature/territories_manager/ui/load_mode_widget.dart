@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
@@ -23,10 +24,10 @@ class LoadModeWidget extends StatelessWidget {
             height: 48,
             child: Text(
               state == LoadingState.idle
-                  ? 'Load more territories'
+                  ? L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_LOAD_MORE')
                   : state == LoadingState.loadingFirstPage || state == LoadingState.loadingNextPage
-                  ? 'Loading...'
-                  : 'All territories loaded',
+                  ? L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_LOADING')
+                  : L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ALL_LOADED'),
               style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.pxAction),
             ),
           ),

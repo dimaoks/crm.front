@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_filled_button.dart';
@@ -32,13 +33,13 @@ class EmptyModelsWidget extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           Text(
-            'No models',
+            L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_NO_MODELS'),
             style: AppTypography.pxH2.copyWith(color: AppColorLight.gray1),
             textAlign: TextAlign.start,
           ),
           const SizedBox(height: 16),
           Text(
-            'In order to add territories, you need to select a model first. Please start with creating one.',
+            L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_NO_MODELS_HINT'),
             style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
             textAlign: TextAlign.start,
           ),
@@ -46,7 +47,7 @@ class EmptyModelsWidget extends StatelessWidget {
           Row(
             children: [
               PlatformFilledButton(
-                label: 'Create a new model',
+                label: L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_CREATE_NEW_MODEL'),
                 icon: Assets.icons.plus,
                 onPressed: () => onButtonPressed(),
               ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
+import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/domain/model/sort_field.dart';
@@ -35,7 +36,7 @@ class TerritoriesHeaderWidget extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  'Territory',
+                  L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_TERRITORY'),
                   style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -61,7 +62,7 @@ class TerritoriesHeaderWidget extends StatelessWidget {
           child: SizedBox(
             width: apiNameWidth,
             child: Text(
-              'API Name',
+              L10n.of('ADMIN_TOOL.PLATFORM.API_NAME'),
               style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -74,7 +75,7 @@ class TerritoriesHeaderWidget extends StatelessWidget {
           child: SizedBox(
             width: actionsWidth,
             child: Text(
-              'Actions',
+              L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ACTIONS'),
               style: AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

@@ -118,5 +118,26 @@ const defLocalization = {
     'ADMIN_TOOL.PLATFORM.IS_LABEL_HINT': 'Use this field as a label to identify records',
     'ADMIN_TOOL.PLATFORM.IS_LABEL': 'Use as a Record Label',
     'ADMIN_TOOL.PLATFORM.LOOKUP': 'Lookup',
+    // TERRITORY MANAGER
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_NO_MODELS': 'No models',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_NO_MODELS_HINT':
+        'In order to add territories, you need to select a model first. Please start with creating one.',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_CREATE_NEW_MODEL': 'Create a new model',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_NO_TERRITORIES': 'No territories added',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_NO_TERRITORIES_HINT':
+        'All your territories hierarchy will appear here when added. Start by adding the route level one.',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ADD_TERRITORY': 'Add territory',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_MODELS': 'Models',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_DELETE_TERRITORY_TITLE': 'Delete {name}',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_DELETE_TERRITORY_MESSAGE':
+        'Deleting {name} will move all of its sub-territories to the upper level. You can also choose to delete the sub-territories as well.',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_TERRITORY': 'Territory',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ACTIONS': 'Actions',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ACTIVE': 'Active',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_INACTIVE': 'Inactive',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_EDIT': 'Edit',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_LOAD_MORE': 'Load more territories',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_LOADING': 'Loading...',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ALL_LOADED': 'All territories loaded',
   },
 };
