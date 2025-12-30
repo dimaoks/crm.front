@@ -56,7 +56,7 @@ class _TerritoriesWidgetState extends State<TerritoriesWidget> {
                   sortField: state.sortField,
                 ),
                 Container(height: 4, color: AppColorLight.gray5),
-                if (state.isLoadingTerritories) ...[
+                if (state.isLoadingTerritories || record.$2.isEmpty && record.$1 != LoadingState.loaded) ...[
                   const Expanded(
                     child: Center(
                       child: PlatformProgressIndicator(

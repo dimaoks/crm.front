@@ -138,8 +138,6 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
     ),
   ];
 
-  final List<TerritoryModel> _tempListEmpty = [];
-
   final List<TerritoryListItemModel> _tempTerritoriesList = [
     const TerritoryListItemModel(id: '1', name: 'North Region', hasChild: false),
     const TerritoryListItemModel(id: '2', name: 'South Region', hasChild: false),
@@ -180,8 +178,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
   Future<List<TerritoryModel>> getTerritoryModels({required GetTerritoryModelsConfig config}) async {
     // TODO: should be implemented
     await Future.delayed(const Duration(seconds: 1));
-    //return Future.value(_tempListEmpty);
-
+    // return Future.value([]);
     if (config.searchText?.isNotEmpty ?? false) {
       return Future.value(_tempListSearch);
     } else {
@@ -192,6 +189,7 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
   @override
   Future<List<TerritoryListItemModel>> getTerritories({required GetTerritoriesConfig config}) async {
     await Future.delayed(const Duration(seconds: 1));
+    // return Future.value([]);
     final result = (config.parent == null) ? _tempTerritoriesList.sublist(0, GetTerritoriesConfig.pageSize) : _tempTerritoriesSubList;
     return result.map((e) => e.copyWith(parent: config.parent)).toList();
   }
