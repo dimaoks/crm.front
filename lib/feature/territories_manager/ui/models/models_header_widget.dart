@@ -26,125 +26,219 @@ class ModelsHeaderWidget extends StatelessWidget {
   final VoidCallback onExpandAllPressed;
 
   @override
-  Widget build(BuildContext context) {
-    final searchEnable = switch (state) {
-      LoadedTerritoriesManagerState() => true,
-      _ => false,
-    };
+  Widget build(BuildContext context) => switch (state) {
+    LoadedTerritoriesManagerState(:final selectedTerritory) when selectedTerritory != null => _LoadedHeader(
+      modelHeaderWidth: modelHeaderWidth,
+      state: state as LoadedTerritoriesManagerState,
+      selectedTerritory: selectedTerritory,
+      onCollapseAllPressed: onCollapseAllPressed,
+      onExpandAllPressed: onExpandAllPressed,
+    ),
+    LoadedTerritoriesManagerState() => const _EmptyHeader(searchEnable: true),
+    _ => const _EmptyHeader(searchEnable: false),
+  };
+}
 
-    final selectedTerritory = switch (state) {
-      LoadedTerritoriesManagerState(:final selectedTerritory) => selectedTerritory,
-      _ => null,
-    };
+// Header when a territory is selected
+class _LoadedHeader extends StatelessWidget {
+  const _LoadedHeader({
+    required this.modelHeaderWidth,
+    required this.state,
+    required this.selectedTerritory,
+    required this.onCollapseAllPressed,
+    required this.onExpandAllPressed,
+  });
 
-    final isTerritoryModelsSearchActive = switch (state) {
-      LoadedTerritoriesManagerState(:final isTerritoryModelsSearchActive) => isTerritoryModelsSearchActive,
-      _ => false,
-    };
+  final double modelHeaderWidth;
+  final LoadedTerritoriesManagerState state;
+  final dynamic selectedTerritory;
+  final VoidCallback onCollapseAllPressed;
+  final VoidCallback onExpandAllPressed;
 
-    final isTerritoriesSearchActive = switch (state) {
-      LoadedTerritoriesManagerState(:final isTerritoriesSearchActive) => isTerritoriesSearchActive,
-      _ => false,
-    };
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      SizedBox(
+        width: modelHeaderWidth,
+        child: _ModelsSection(
+          modelHeaderWidth: modelHeaderWidth,
+          isTerritoryModelsSearchActive: state.isTerritoryModelsSearchActive,
+        ),
+      ),
+      Expanded(
+        child: _TerritorySection(
+          modelHeaderWidth: modelHeaderWidth,
+          selectedTerritory: selectedTerritory,
+          isTerritoriesSearchActive: state.isTerritoriesSearchActive,
+          onCollapseAllPressed: onCollapseAllPressed,
+          onExpandAllPressed: onExpandAllPressed,
+        ),
+      ),
+    ],
+  );
+}
 
-    return Row(
-      children: [
-        if (selectedTerritory != null) ...[
-          SizedBox(
-            width: modelHeaderWidth,
-            child: Row(
-              children: [
-                if (!isTerritoryModelsSearchActive) ...[
-                  Expanded(
-                    flex: 0,
-                    child: Text(
-                      L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_MODELS'),
-                      style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
-                    ),
-                  ),
-                  SizedBox(width: modelHeaderWidth * 0.2),
-                ],
-                Expanded(
-                  flex: 1,
-                  child: Padding(
-                    padding: const EdgeInsets.only(right: 16, left: 8),
-                    child: SearchPanelWidget(
-                      enable: searchEnable,
-                      isSearchActive: isTerritoryModelsSearchActive,
-                      onChanged: (value) => context.read<TerritoriesManagerBloc>().add(
-                        LoadTerritoryModelsEvent(reset: true, searchText: value),
-                      ),
-                      onSearchActiveChanged: (value) {
-                        context.read<TerritoriesManagerBloc>().add(
-                          UpdateTerritoryModelsSearchActiveEvent(value: value),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-              ],
-            ),
+// Models section (left side)
+class _ModelsSection extends StatelessWidget {
+  const _ModelsSection({required this.modelHeaderWidth, required this.isTerritoryModelsSearchActive});
+
+  final double modelHeaderWidth;
+  final bool isTerritoryModelsSearchActive;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      if (!isTerritoryModelsSearchActive) ...[
+        Flexible(
+          flex: 0,
+          fit: FlexFit.loose,
+          child: Text(
+            L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_MODELS'),
+            style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
           ),
-          Expanded(
-            child: Container(
-              padding: const EdgeInsets.only(left: 16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(selectedTerritory.name, style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
-                  ),
-                  if (!isTerritoriesSearchActive) ...[
-                    AddButton(
-                      text: L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ADD_TERRITORY'),
-                      onPressed: () {
-                        // TODO: Implement add territory functionality
-                      },
-                    ),
-                    const SizedBox(width: 4),
-                    SvgButton(svgImage: Assets.icons.expand, onPressed: onExpandAllPressed),
-                    const SizedBox(width: 4),
-                    SvgButton(svgImage: Assets.icons.collapse, onPressed: onCollapseAllPressed),
-                    const SizedBox(width: 4),
-                  ],
-                  SizedBox(
-                    width: isTerritoriesSearchActive ? modelHeaderWidth : 60,
-                    child: Padding(
-                      padding: const EdgeInsets.only(right: 16),
-                      child: SearchPanelWidget(
-                        enable: searchEnable,
-                        isSearchActive: isTerritoriesSearchActive,
-                        onChanged: (value) => context.read<TerritoriesManagerBloc>().add(
-                          LoadTerritoriesEvent(reset: true, searchText: value, model: selectedTerritory, parent: null),
-                        ),
-                        onSearchActiveChanged: (value) {
-                          context.read<TerritoriesManagerBloc>().add(UpdateTerritoriesSearchActiveEvent(value: value));
-                        },
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ] else ...[
-          const SizedBox(width: 16),
-          Expanded(
-            child: Text(
-              L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_MODELS'),
-              style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
-            ),
-          ),
-          SvgButton(
-            svgImage: Assets.icons.search,
-            onPressed: searchEnable
-                ? () {
-                    // TODO: Implement search functionality
-                  }
-                : null,
-          ),
-          const SizedBox(width: 16),
-        ],
+        ),
+        SizedBox(width: modelHeaderWidth * 0.2),
       ],
-    );
-  }
+      Expanded(
+        child: Padding(
+          padding: const EdgeInsets.only(right: 16, left: 8),
+          child: _TerritoryModelsSearch(isSearchActive: isTerritoryModelsSearchActive),
+        ),
+      ),
+    ],
+  );
+}
+
+// Territory section (right side)
+class _TerritorySection extends StatelessWidget {
+  const _TerritorySection({
+    required this.modelHeaderWidth,
+    required this.selectedTerritory,
+    required this.isTerritoriesSearchActive,
+    required this.onCollapseAllPressed,
+    required this.onExpandAllPressed,
+  });
+
+  final double modelHeaderWidth;
+  final dynamic selectedTerritory;
+  final bool isTerritoriesSearchActive;
+  final VoidCallback onCollapseAllPressed;
+  final VoidCallback onExpandAllPressed;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.only(left: 16),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(selectedTerritory.name, style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2)),
+        ),
+        if (!isTerritoriesSearchActive)
+          _TerritoryActions(onCollapseAllPressed: onCollapseAllPressed, onExpandAllPressed: onExpandAllPressed),
+        SizedBox(
+          width: isTerritoriesSearchActive ? modelHeaderWidth : 60,
+          child: Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: _TerritoriesSearch(isSearchActive: isTerritoriesSearchActive, selectedTerritory: selectedTerritory),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+// Territory action buttons (Add, Expand, Collapse)
+class _TerritoryActions extends StatelessWidget {
+  const _TerritoryActions({required this.onCollapseAllPressed, required this.onExpandAllPressed});
+
+  final VoidCallback onCollapseAllPressed;
+  final VoidCallback onExpandAllPressed;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      AddButton(
+        text: L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ADD_TERRITORY'),
+        onPressed: () {
+          // TODO: Implement add territory functionality
+        },
+      ),
+      const SizedBox(width: 4),
+      SvgButton(svgImage: Assets.icons.expand, onPressed: onExpandAllPressed),
+      const SizedBox(width: 4),
+      SvgButton(svgImage: Assets.icons.collapse, onPressed: onCollapseAllPressed),
+      const SizedBox(width: 4),
+    ],
+  );
+}
+
+// Search widget for territory models
+class _TerritoryModelsSearch extends StatelessWidget {
+  const _TerritoryModelsSearch({required this.isSearchActive});
+
+  final bool isSearchActive;
+
+  @override
+  Widget build(BuildContext context) => SearchPanelWidget(
+    enable: true,
+    isSearchActive: isSearchActive,
+    onChanged: (value) {
+      context.read<TerritoriesManagerBloc>().add(LoadTerritoryModelsEvent(reset: true, searchText: value));
+    },
+    onSearchActiveChanged: (value) {
+      context.read<TerritoriesManagerBloc>().add(UpdateTerritoryModelsSearchActiveEvent(value: value));
+    },
+  );
+}
+
+// Search widget for territories
+class _TerritoriesSearch extends StatelessWidget {
+  const _TerritoriesSearch({required this.isSearchActive, required this.selectedTerritory});
+
+  final bool isSearchActive;
+  final dynamic selectedTerritory;
+
+  @override
+  Widget build(BuildContext context) => SearchPanelWidget(
+    enable: true,
+    isSearchActive: isSearchActive,
+    onChanged: (value) {
+      context.read<TerritoriesManagerBloc>().add(
+        LoadTerritoriesEvent(reset: true, searchText: value, model: selectedTerritory, parent: null),
+      );
+    },
+    onSearchActiveChanged: (value) {
+      context.read<TerritoriesManagerBloc>().add(UpdateTerritoriesSearchActiveEvent(value: value));
+    },
+  );
+}
+
+// Header when no territory is selected
+class _EmptyHeader extends StatelessWidget {
+  const _EmptyHeader({required this.searchEnable});
+
+  final bool searchEnable;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      const SizedBox(width: 16),
+      Expanded(
+        child: Text(
+          L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_MODELS'),
+          style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
+        ),
+      ),
+      SvgButton(
+        svgImage: Assets.icons.search,
+        onPressed: searchEnable
+            ? () {
+                // TODO: Implement search functionality
+              }
+            : null,
+      ),
+      const SizedBox(width: 16),
+    ],
+  );
 }

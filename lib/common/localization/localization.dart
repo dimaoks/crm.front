@@ -139,5 +139,6 @@ const defLocalization = {
     'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_LOAD_MORE': 'Load more territories',
     'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_LOADING': 'Loading...',
     'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ALL_LOADED': 'All territories loaded',
+    'ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ALL_TO': 'to',
   },
 };

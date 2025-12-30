@@ -25,6 +25,10 @@ class CustomExpansionTileWidget extends StatefulWidget {
     required this.expandAllController,
   });
 
+  static const _animationDuration = Duration(milliseconds: 200);
+  static const _offsetPerLevel = 32.0;
+  static const _iconSize = 18.0;
+
   final TerritoryListItemModel item;
   final double apiNameWidth;
   final double maxOffestValue;
@@ -37,10 +41,9 @@ class CustomExpansionTileWidget extends StatefulWidget {
 
 class _CustomExpansionTileWidgetState extends State<CustomExpansionTileWidget> with AutomaticKeepAliveClientMixin {
   late final TerritoriesManagerBloc _bloc;
+  late final ExpansibleController _controller;
 
   bool _isExpanded = false;
-  final _controller = ExpansibleController();
-
   int _lastAppliedRevision = -1;
 
   @override
@@ -48,14 +51,15 @@ class _CustomExpansionTileWidgetState extends State<CustomExpansionTileWidget> w
 
   @override
   void initState() {
-    _bloc = context.read<TerritoriesManagerBloc>();
-
     super.initState();
+    _bloc = context.read<TerritoriesManagerBloc>();
+    _controller = ExpansibleController();
     widget.expandAllController.addListener(_onExpandAllCommand);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      _applyExpandAllIfNeeded(force: true);
+      if (mounted) {
+        _applyExpandAllIfNeeded(force: true);
+      }
     });
   }
 
@@ -81,17 +85,17 @@ class _CustomExpansionTileWidgetState extends State<CustomExpansionTileWidget> w
   void _applyExpandAllIfNeeded({bool force = false}) {
     if (!widget.item.hasChild) return;
 
-    if (_bloc.state is LoadedTerritoriesManagerState) {
-      final state = _bloc.state as LoadedTerritoriesManagerState;
+    // Check if we should expand based on current state
+    if (_bloc.state case final LoadedTerritoriesManagerState state) {
       final childRecord = state.getTerritoriesRecord(parent: widget.item);
       final status = childRecord.$1;
       final childItems = childRecord.$2;
       final needExpand = widget.item.hasChild && (childItems.isNotEmpty || status == LoadingState.loadingFirstPage);
-      if (!needExpand) {
-        return;
-      }
+
+      if (!needExpand) return;
     }
 
+    // Check revision to avoid redundant updates
     final rev = widget.expandAllController.revision;
     if (!force && rev == _lastAppliedRevision) return;
     _lastAppliedRevision = rev;
@@ -108,163 +112,257 @@ class _CustomExpansionTileWidgetState extends State<CustomExpansionTileWidget> w
   }
 
   @override
-  Widget build(BuildContext context) => BlocProvider.value(
-    value: _bloc,
-    child: BlocBuilder<TerritoriesManagerBloc, TerritoriesManagerState>(
+  Widget build(BuildContext context) {
+    super.build(context);
+
+    return BlocBuilder<TerritoriesManagerBloc, TerritoriesManagerState>(
+      bloc: _bloc,
       builder: (context, state) => switch (state) {
-        LoadingTerritoriesManagerState() => const SizedBox.shrink(),
-        ErrorTerritoriesManagerState() => const SizedBox.shrink(),
-        LoadedTerritoriesManagerState(:final selectedTerritory) => LayoutBuilder(
-          builder: (context, constraints) {
-            super.build(context);
-
-            final childRecord = state.getTerritoriesRecord(parent: widget.item);
-            final status = childRecord.$1;
-            final childItems = childRecord.$2;
-            final showActionItem = widget.item.hasChild && status != LoadingState.loaded;
-            final childCount = childItems.length + (showActionItem ? 1 : 0);
-            final offset = min(widget.maxOffestValue, (widget.level + 1) * 32.0);
-
-            return ExpansionTile(
-              key: ValueKey(widget.item.id),
-              controller: _controller,
-              backgroundColor: AppColorLight.foregroundWhite,
-              collapsedBackgroundColor: AppColorLight.foregroundWhite,
-              controlAffinity: ListTileControlAffinity.leading,
-              enabled: widget.item.hasChild,
-              leading: widget.item.hasChild
-                  ? AnimatedRotation(
-                      turns: _isExpanded ? 0.25 : 0,
-                      duration: const Duration(milliseconds: 200),
-                      child: Assets.icons.caretRight.svg(width: 18, height: 18),
-                    )
-                  : const SizedBox.shrink(),
-              shape: widget.level == 0
-                  ? const RoundedRectangleBorder(side: BorderSide.none)
-                  : const Border(top: BorderSide(color: AppColorLight.gray5, width: 1)),
-              collapsedShape: widget.level == 0
-                  ? const RoundedRectangleBorder(side: BorderSide.none)
-                  : const Border(top: BorderSide(color: AppColorLight.gray5, width: 1)),
-              tilePadding: const EdgeInsets.only(left: 16, right: 8),
-              title: Row(
-                children: [
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      widget.item.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: _isExpanded
-                          ? AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1)
-                          : AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 0,
-                    child: SizedBox(
-                      width: widget.apiNameWidth,
-                      child: Text(
-                        widget.item.id,
-                        style: AppTypography.pxBody.copyWith(color: AppColorLight.gray1),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SvgButton(
-                    svgImage: Assets.icons.plus,
-                    onPressed: () {
-                      // TODO: Implement add sub-territory functionality
-                    },
-                  ),
-                  const SizedBox(width: 32),
-                  SvgButton(
-                    svgImage: Assets.icons.info,
-                    onPressed: () {
-                      // TODO: Show info about the territory
-                    },
-                  ),
-                  const SizedBox(width: 16),
-                  SvgButton(
-                    svgImage: Assets.icons.polygon,
-                    onPressed: () {
-                      // TODO: Show relationships of the territory
-                    },
-                  ),
-                  const SizedBox(width: 16),
-                  SvgButton(
-                    svgImage: Assets.icons.trash,
-                    svgActiveColor: AppColorLight.pxAlert,
-                    onPressed: () {
-                      showDialog(
-                        context: context,
-                        builder: (context) => DeleteTerritoryDialog(
-                          item: widget.item,
-                          onDelete: () {
-                            // TODO: Implement delete territory functionality
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
-              onExpansionChanged: (bool expanded) {
-                setState(() {
-                  _isExpanded = expanded;
-                  widget.expandAllController.reset();
-
-                  final childRecord = state.getTerritoriesRecord(parent: widget.item);
-                  final status = childRecord.$1;
-                  final childItems = childRecord.$2;
-                  if (widget.item.hasChild && childItems.isEmpty && status == LoadingState.idle) {
-                    _bloc.add(LoadTerritoriesEvent(model: selectedTerritory!, parent: widget.item, reset: false));
-                  }
-                });
-              },
-              children: [
-                ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: childCount,
-                  itemBuilder: (context, index) {
-                    if (index == childCount - 1 && showActionItem) {
-                      return LoadModeWidget(
-                        state: status,
-                        showDivider: true,
-                        onTap: () {
-                          _bloc.add(LoadTerritoriesEvent(model: selectedTerritory!, parent: widget.item, reset: false));
-                        },
-                      );
-                    }
-
-                    return Row(
-                      children: [
-                        SizedBox(width: offset),
-                        Expanded(
-                          child: CustomExpansionTileWidget(
-                            item: childItems[index],
-                            level: widget.level + 1,
-                            apiNameWidth: widget.apiNameWidth,
-                            maxOffestValue: widget.maxOffestValue,
-                            expandAllController: widget.expandAllController,
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ],
-            );
-          },
-        ),
+        LoadingTerritoriesManagerState() || ErrorTerritoriesManagerState() => const SizedBox.shrink(),
+        LoadedTerritoriesManagerState() => _buildExpansionTile(state),
       },
-    ),
+    );
+  }
+
+  Widget _buildExpansionTile(LoadedTerritoriesManagerState state) {
+    final childRecord = state.getTerritoriesRecord(parent: widget.item);
+    final status = childRecord.$1;
+    final childItems = childRecord.$2;
+    final showActionItem = widget.item.hasChild && status != LoadingState.loaded;
+    final childCount = childItems.length + (showActionItem ? 1 : 0);
+    final offset = min(widget.maxOffestValue, (widget.level + 1) * CustomExpansionTileWidget._offsetPerLevel);
+
+    return ExpansionTile(
+      key: ValueKey(widget.item.id),
+      controller: _controller,
+      backgroundColor: AppColorLight.foregroundWhite,
+      collapsedBackgroundColor: AppColorLight.foregroundWhite,
+      controlAffinity: ListTileControlAffinity.leading,
+      enabled: widget.item.hasChild,
+      leading: _buildLeading(),
+      shape: _buildShape(),
+      collapsedShape: _buildShape(),
+      tilePadding: const EdgeInsets.only(left: 16, right: 8),
+      title: _TitleRow(item: widget.item, isExpanded: _isExpanded, apiNameWidth: widget.apiNameWidth),
+      trailing: _ActionButtons(item: widget.item, onDeleteConfirmed: () => Navigator.of(context).pop()),
+      onExpansionChanged: (expanded) => _handleExpansionChanged(expanded, state),
+      children: [
+        _ChildrenList(
+          bloc: _bloc,
+          childCount: childCount,
+          childItems: childItems,
+          showActionItem: showActionItem,
+          status: status,
+          offset: offset,
+          item: widget.item,
+          level: widget.level,
+          apiNameWidth: widget.apiNameWidth,
+          maxOffestValue: widget.maxOffestValue,
+          expandAllController: widget.expandAllController,
+          selectedTerritory: state.selectedTerritory!,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLeading() {
+    if (!widget.item.hasChild) {
+      return const SizedBox.shrink();
+    }
+
+    return AnimatedRotation(
+      turns: _isExpanded ? 0.25 : 0,
+      duration: CustomExpansionTileWidget._animationDuration,
+      child: Assets.icons.caretRight.svg(
+        width: CustomExpansionTileWidget._iconSize,
+        height: CustomExpansionTileWidget._iconSize,
+      ),
+    );
+  }
+
+  ShapeBorder _buildShape() => widget.level == 0
+      ? const RoundedRectangleBorder(side: BorderSide.none)
+      : const Border(top: BorderSide(color: AppColorLight.gray5, width: 1));
+
+  void _handleExpansionChanged(bool expanded, LoadedTerritoriesManagerState state) {
+    setState(() {
+      _isExpanded = expanded;
+      widget.expandAllController.reset();
+
+      if (expanded && widget.item.hasChild) {
+        final childRecord = state.getTerritoriesRecord(parent: widget.item);
+        final status = childRecord.$1;
+        final childItems = childRecord.$2;
+
+        if (childItems.isEmpty && status == LoadingState.idle) {
+          _bloc.add(LoadTerritoriesEvent(model: state.selectedTerritory!, parent: widget.item, reset: false));
+        }
+      }
+    });
+  }
+}
+
+// Title row with name and API name
+class _TitleRow extends StatelessWidget {
+  const _TitleRow({required this.item, required this.isExpanded, required this.apiNameWidth});
+
+  final TerritoryListItemModel item;
+  final bool isExpanded;
+  final double apiNameWidth;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(
+        child: _TerritoryName(name: item.name, isExpanded: isExpanded),
+      ),
+      _ApiName(apiName: item.id, width: apiNameWidth),
+    ],
   );
+}
+
+// Territory name text
+class _TerritoryName extends StatelessWidget {
+  const _TerritoryName({required this.name, required this.isExpanded});
+
+  final String name;
+  final bool isExpanded;
+
+  static final _expandedStyle = AppTypography.pxBodyMedium.copyWith(color: AppColorLight.gray1);
+
+  static final _collapsedStyle = AppTypography.pxBody.copyWith(color: AppColorLight.gray1);
+
+  @override
+  Widget build(BuildContext context) =>
+      Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: isExpanded ? _expandedStyle : _collapsedStyle);
+}
+
+// API name text
+class _ApiName extends StatelessWidget {
+  const _ApiName({required this.apiName, required this.width});
+
+  final String apiName;
+  final double width;
+
+  static final _style = AppTypography.pxBody.copyWith(color: AppColorLight.gray1);
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: width,
+    child: Text(apiName, style: _style, maxLines: 1, overflow: TextOverflow.ellipsis),
+  );
+}
+
+// Action buttons row
+class _ActionButtons extends StatelessWidget {
+  const _ActionButtons({required this.item, required this.onDeleteConfirmed});
+
+  final TerritoryListItemModel item;
+  final VoidCallback onDeleteConfirmed;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      SvgButton(
+        svgImage: Assets.icons.plus,
+        onPressed: () {
+          // TODO: Implement add sub-territory functionality
+        },
+      ),
+      const SizedBox(width: 32),
+      SvgButton(
+        svgImage: Assets.icons.info,
+        onPressed: () {
+          // TODO: Show info about the territory
+        },
+      ),
+      const SizedBox(width: 16),
+      SvgButton(
+        svgImage: Assets.icons.polygon,
+        onPressed: () {
+          // TODO: Show relationships of the territory
+        },
+      ),
+      const SizedBox(width: 16),
+      SvgButton(
+        svgImage: Assets.icons.trash,
+        svgActiveColor: AppColorLight.pxAlert,
+        onPressed: () => _showDeleteDialog(context),
+      ),
+    ],
+  );
+
+  void _showDeleteDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (_) => DeleteTerritoryDialog(item: item, onDelete: onDeleteConfirmed),
+    );
+  }
+}
+
+// Children list builder
+class _ChildrenList extends StatelessWidget {
+  const _ChildrenList({
+    required this.bloc,
+    required this.childCount,
+    required this.childItems,
+    required this.showActionItem,
+    required this.status,
+    required this.offset,
+    required this.item,
+    required this.level,
+    required this.apiNameWidth,
+    required this.maxOffestValue,
+    required this.expandAllController,
+    required this.selectedTerritory,
+  });
+
+  final TerritoriesManagerBloc bloc;
+  final int childCount;
+  final List childItems;
+  final bool showActionItem;
+  final LoadingState status;
+  final double offset;
+  final TerritoryListItemModel item;
+  final int level;
+  final double apiNameWidth;
+  final double maxOffestValue;
+  final ExpandAllController expandAllController;
+  final dynamic selectedTerritory;
+
+  @override
+  Widget build(BuildContext context) => ListView.builder(
+    shrinkWrap: true,
+    physics: const NeverScrollableScrollPhysics(),
+    itemCount: childCount,
+    itemBuilder: (_, index) => _buildChild(index),
+  );
+
+  Widget _buildChild(int index) {
+    // Show load more button at the end
+    if (index == childCount - 1 && showActionItem) {
+      return LoadModeWidget(state: status, showDivider: true, onTap: () => _handleLoadMore());
+    }
+
+    // Show child territory
+    return Row(
+      children: [
+        SizedBox(width: offset),
+        Expanded(
+          child: CustomExpansionTileWidget(
+            item: childItems[index],
+            level: level + 1,
+            apiNameWidth: apiNameWidth,
+            maxOffestValue: maxOffestValue,
+            expandAllController: expandAllController,
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _handleLoadMore() {
+    bloc.add(LoadTerritoriesEvent(model: selectedTerritory, parent: item, reset: false));
+  }
 }
