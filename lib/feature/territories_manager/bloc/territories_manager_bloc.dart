@@ -24,8 +24,8 @@ final class TerritoriesManagerBloc extends BaseBloc<TerritoriesManagerEvent, Ter
     );
     on<UpdateTerritoryModelsSearchActiveEvent>(_onUpdateTerritoryModelsSearchActiveEvent);
     on<UpdateTerritoriesSearchActiveEvent>(_onUpdateTerritoriesSearchActiveEvent);
-    on<UpdateSortOrderEvent>(_onUpdateSortOrderEvent);
-    on<UpdateSortFieldEvent>(_onUpdateSortFieldEvent);
+    on<UpdateSortOrderEvent>(_onUpdateSortOrderEvent, transformer: debounce(const Duration(milliseconds: 300)));
+    on<UpdateSortFieldEvent>(_onUpdateSortFieldEvent, transformer: debounce(const Duration(milliseconds: 300)));
   }
 
   Future<void> _onUpdateSortFieldEvent(UpdateSortFieldEvent event, Emitter<TerritoriesManagerState> emit) async {
