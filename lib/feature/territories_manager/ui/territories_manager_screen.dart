@@ -13,6 +13,7 @@ import 'package:platform_admin/feature/territories_manager/ui/models/models_head
 import 'package:platform_admin/feature/territories_manager/ui/territories/empty_territories_widget.dart';
 import 'package:platform_admin/feature/territories_manager/ui/territories/expand_all_controller.dart';
 import 'package:platform_admin/feature/territories_manager/ui/territories/territories_widget.dart';
+import 'package:platform_admin/feature/territory_model_creator/ui/territory_model_creator_screen.dart';
 
 class TerritoriesManagerScreen extends StatefulWidget {
   const TerritoriesManagerScreen({super.key});
@@ -172,11 +173,7 @@ class _EmptyModelsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-    child: EmptyModelsWidget(
-      onButtonPressed: () {
-        // TODO: open UI for create new model
-      },
-    ),
+    child: EmptyModelsWidget(onButtonPressed: () => TerritoryModelCreatorScreen.show(context: context)),
   );
 }
 

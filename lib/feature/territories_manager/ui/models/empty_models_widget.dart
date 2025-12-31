@@ -19,7 +19,7 @@ class EmptyModelsWidget extends StatelessWidget {
     child: SizedBox(
       width: _contentWidth,
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const _IconContainer(),

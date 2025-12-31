@@ -6,6 +6,7 @@ import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
 import 'package:platform_admin/feature/territories_manager/data/territory_model_actions.dart';
+import 'package:platform_admin/feature/territory_model_creator/ui/territory_model_creator_screen.dart';
 
 class TerritoryModelWidget extends StatelessWidget {
   static final _dateFormatter = DateFormat('dd.MM.yyyy');
@@ -39,7 +40,10 @@ class TerritoryModelWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _Header(isActive: territory.isActive, onMenuSelected: _handleMenuAction),
+              _Header(
+                isActive: territory.isActive,
+                onMenuSelected: (action) => _handleMenuAction(action: action, context: context),
+              ),
               const Divider(height: 1, thickness: 1, color: AppColorLight.pxSubtleShadeBorders),
               _Content(name: territory.name, dateRange: _formatDateRange),
             ],
@@ -56,10 +60,10 @@ class TerritoryModelWidget extends StatelessWidget {
     return '$from $separator $to';
   }
 
-  void _handleMenuAction(TerritoryModelActions action) {
+  void _handleMenuAction({required TerritoryModelActions action, required BuildContext context}) {
     switch (action) {
       case TerritoryModelActions.edit:
-        // TODO: open edit territory model
+        TerritoryModelCreatorScreen.show(context: context, territory: territory);
         break;
     }
   }

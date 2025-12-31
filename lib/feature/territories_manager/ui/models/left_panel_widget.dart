@@ -12,6 +12,7 @@ import 'package:platform_admin/feature/territories_manager/bloc/territories_mana
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_event.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
 import 'package:platform_admin/feature/territories_manager/ui/models/territory_model_widget.dart';
+import 'package:platform_admin/feature/territory_model_creator/ui/territory_model_creator_screen.dart';
 
 class LeftPanelWidget extends StatefulWidget {
   const LeftPanelWidget({super.key});
@@ -90,9 +91,7 @@ class _LoadedContent extends StatelessWidget {
           children: [
             AddButton(
               text: L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_CREATE_NEW_MODEL'),
-              onPressed: () {
-                // TODO: Implement add territory functionality
-              },
+              onPressed: () => TerritoryModelCreatorScreen.show(context: context),
             ),
           ],
         ),
