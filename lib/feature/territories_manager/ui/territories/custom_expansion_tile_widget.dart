@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
-import 'package:platform_admin/common/ui/svg_button.dart';
+import 'package:platform_admin/common/ui/platform_icon_button.dart';
 import 'package:platform_admin/domain/model/territories/territory_list_item_model.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_bloc.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_event.dart';
@@ -264,28 +264,28 @@ class _ActionButtons extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      SvgButton(
+      PlatformIconButton(
         svgImage: Assets.icons.plus,
         onPressed: () {
           // TODO: Implement add sub-territory functionality
         },
       ),
       const SizedBox(width: 32),
-      SvgButton(
+      PlatformIconButton(
         svgImage: Assets.icons.info,
         onPressed: () {
           // TODO: Show info about the territory
         },
       ),
       const SizedBox(width: 16),
-      SvgButton(
+      PlatformIconButton(
         svgImage: Assets.icons.polygon,
         onPressed: () {
           // TODO: Show relationships of the territory
         },
       ),
       const SizedBox(width: 16),
-      SvgButton(
+      PlatformIconButton(
         svgImage: Assets.icons.trash,
         svgActiveColor: AppColorLight.pxAlert,
         onPressed: () => _showDeleteDialog(context),

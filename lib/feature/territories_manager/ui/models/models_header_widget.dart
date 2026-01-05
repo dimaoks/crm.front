@@ -5,7 +5,7 @@ import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/add_button.dart';
-import 'package:platform_admin/common/ui/svg_button.dart';
+import 'package:platform_admin/common/ui/platform_icon_button.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_bloc.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_event.dart';
 import 'package:platform_admin/feature/territories_manager/bloc/territories_manager_state.dart';
@@ -165,9 +165,9 @@ class _TerritoryActions extends StatelessWidget {
         },
       ),
       const SizedBox(width: 4),
-      SvgButton(svgImage: Assets.icons.expand, onPressed: onExpandAllPressed),
+      PlatformIconButton(svgImage: Assets.icons.expand, onPressed: onExpandAllPressed),
       const SizedBox(width: 4),
-      SvgButton(svgImage: Assets.icons.collapse, onPressed: onCollapseAllPressed),
+      PlatformIconButton(svgImage: Assets.icons.collapse, onPressed: onCollapseAllPressed),
       const SizedBox(width: 4),
     ],
   );
@@ -230,7 +230,7 @@ class _EmptyHeader extends StatelessWidget {
           style: AppTypography.pxH1.copyWith(color: AppColorLight.gray2),
         ),
       ),
-      SvgButton(
+      PlatformIconButton(
         svgImage: Assets.icons.search,
         onPressed: searchEnable
             ? () {

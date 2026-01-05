@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TerritoryModelCreatorState {
 
- TerritoryModel? get territory; String? get name; String? get apiName; DateTime? get startDate; DateTime? get endDate; bool get isActive;
+ ModificationDecorator<EditTerritoryModel, TerritoryModelKeys, bool> get territoryModel;
 /// Create a copy of TerritoryModelCreatorState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $TerritoryModelCreatorStateCopyWith<TerritoryModelCreatorState> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TerritoryModelCreatorState&&(identical(other.territory, territory) || other.territory == territory)&&(identical(other.name, name) || other.name == name)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.isActive, isActive) || other.isActive == isActive));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TerritoryModelCreatorState&&(identical(other.territoryModel, territoryModel) || other.territoryModel == territoryModel));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,territory,name,apiName,startDate,endDate,isActive);
+int get hashCode => Object.hash(runtimeType,territoryModel);
 
 @override
 String toString() {
-  return 'TerritoryModelCreatorState(territory: $territory, name: $name, apiName: $apiName, startDate: $startDate, endDate: $endDate, isActive: $isActive)';
+  return 'TerritoryModelCreatorState(territoryModel: $territoryModel)';
 }
 
 
@@ -45,11 +45,11 @@ abstract mixin class $TerritoryModelCreatorStateCopyWith<$Res>  {
   factory $TerritoryModelCreatorStateCopyWith(TerritoryModelCreatorState value, $Res Function(TerritoryModelCreatorState) _then) = _$TerritoryModelCreatorStateCopyWithImpl;
 @useResult
 $Res call({
- TerritoryModel? territory, String? name, String? apiName, DateTime? startDate, DateTime? endDate, bool isActive
+ ModificationDecorator<EditTerritoryModel, TerritoryModelKeys, bool> territoryModel
 });
 
 
-$TerritoryModelCopyWith<$Res>? get territory;
+$ModificationDecoratorCopyWith<EditTerritoryModel, TerritoryModelKeys, bool, $Res> get territoryModel;
 
 }
 /// @nodoc
@@ -62,28 +62,20 @@ class _$TerritoryModelCreatorStateCopyWithImpl<$Res>
 
 /// Create a copy of TerritoryModelCreatorState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? territory = freezed,Object? name = freezed,Object? apiName = freezed,Object? startDate = freezed,Object? endDate = freezed,Object? isActive = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? territoryModel = null,}) {
   return _then(_self.copyWith(
-territory: freezed == territory ? _self.territory : territory // ignore: cast_nullable_to_non_nullable
-as TerritoryModel?,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String?,apiName: freezed == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
-as String?,startDate: freezed == startDate ? _self.startDate : startDate // ignore: cast_nullable_to_non_nullable
-as DateTime?,endDate: freezed == endDate ? _self.endDate : endDate // ignore: cast_nullable_to_non_nullable
-as DateTime?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
-as bool,
+territoryModel: null == territoryModel ? _self.territoryModel : territoryModel // ignore: cast_nullable_to_non_nullable
+as ModificationDecorator<EditTerritoryModel, TerritoryModelKeys, bool>,
   ));
 }
 /// Create a copy of TerritoryModelCreatorState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$TerritoryModelCopyWith<$Res>? get territory {
-    if (_self.territory == null) {
-    return null;
-  }
-
-  return $TerritoryModelCopyWith<$Res>(_self.territory!, (value) {
-    return _then(_self.copyWith(territory: value));
+$ModificationDecoratorCopyWith<EditTerritoryModel, TerritoryModelKeys, bool, $Res> get territoryModel {
+  
+  return $ModificationDecoratorCopyWith<EditTerritoryModel, TerritoryModelKeys, bool, $Res>(_self.territoryModel, (value) {
+    return _then(_self.copyWith(territoryModel: value));
   });
 }
 }
@@ -164,10 +156,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( TerritoryModel? territory,  String? name,  String? apiName,  DateTime? startDate,  DateTime? endDate,  bool isActive)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ModificationDecorator<EditTerritoryModel, TerritoryModelKeys, bool> territoryModel)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TerritoryModelCreatorState() when $default != null:
-return $default(_that.territory,_that.name,_that.apiName,_that.startDate,_that.endDate,_that.isActive);case _:
+return $default(_that.territoryModel);case _:
   return orElse();
 
 }
@@ -185,10 +177,10 @@ return $default(_that.territory,_that.name,_that.apiName,_that.startDate,_that.e
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( TerritoryModel? territory,  String? name,  String? apiName,  DateTime? startDate,  DateTime? endDate,  bool isActive)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ModificationDecorator<EditTerritoryModel, TerritoryModelKeys, bool> territoryModel)  $default,) {final _that = this;
 switch (_that) {
 case _TerritoryModelCreatorState():
-return $default(_that.territory,_that.name,_that.apiName,_that.startDate,_that.endDate,_that.isActive);}
+return $default(_that.territoryModel);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -202,10 +194,10 @@ return $default(_that.territory,_that.name,_that.apiName,_that.startDate,_that.e
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( TerritoryModel? territory,  String? name,  String? apiName,  DateTime? startDate,  DateTime? endDate,  bool isActive)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ModificationDecorator<EditTerritoryModel, TerritoryModelKeys, bool> territoryModel)?  $default,) {final _that = this;
 switch (_that) {
 case _TerritoryModelCreatorState() when $default != null:
-return $default(_that.territory,_that.name,_that.apiName,_that.startDate,_that.endDate,_that.isActive);case _:
+return $default(_that.territoryModel);case _:
   return null;
 
 }
@@ -217,15 +209,10 @@ return $default(_that.territory,_that.name,_that.apiName,_that.startDate,_that.e
 
 
 class _TerritoryModelCreatorState implements TerritoryModelCreatorState {
-  const _TerritoryModelCreatorState({this.territory, this.name, this.apiName, this.startDate, this.endDate, this.isActive = false});
+  const _TerritoryModelCreatorState({required this.territoryModel});
   
 
-@override final  TerritoryModel? territory;
-@override final  String? name;
-@override final  String? apiName;
-@override final  DateTime? startDate;
-@override final  DateTime? endDate;
-@override@JsonKey() final  bool isActive;
+@override final  ModificationDecorator<EditTerritoryModel, TerritoryModelKeys, bool> territoryModel;
 
 /// Create a copy of TerritoryModelCreatorState
 /// with the given fields replaced by the non-null parameter values.
@@ -237,16 +224,16 @@ _$TerritoryModelCreatorStateCopyWith<_TerritoryModelCreatorState> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TerritoryModelCreatorState&&(identical(other.territory, territory) || other.territory == territory)&&(identical(other.name, name) || other.name == name)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.isActive, isActive) || other.isActive == isActive));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TerritoryModelCreatorState&&(identical(other.territoryModel, territoryModel) || other.territoryModel == territoryModel));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,territory,name,apiName,startDate,endDate,isActive);
+int get hashCode => Object.hash(runtimeType,territoryModel);
 
 @override
 String toString() {
-  return 'TerritoryModelCreatorState(territory: $territory, name: $name, apiName: $apiName, startDate: $startDate, endDate: $endDate, isActive: $isActive)';
+  return 'TerritoryModelCreatorState(territoryModel: $territoryModel)';
 }
 
 
@@ -257,11 +244,11 @@ abstract mixin class _$TerritoryModelCreatorStateCopyWith<$Res> implements $Terr
   factory _$TerritoryModelCreatorStateCopyWith(_TerritoryModelCreatorState value, $Res Function(_TerritoryModelCreatorState) _then) = __$TerritoryModelCreatorStateCopyWithImpl;
 @override @useResult
 $Res call({
- TerritoryModel? territory, String? name, String? apiName, DateTime? startDate, DateTime? endDate, bool isActive
+ ModificationDecorator<EditTerritoryModel, TerritoryModelKeys, bool> territoryModel
 });
 
 
-@override $TerritoryModelCopyWith<$Res>? get territory;
+@override $ModificationDecoratorCopyWith<EditTerritoryModel, TerritoryModelKeys, bool, $Res> get territoryModel;
 
 }
 /// @nodoc
@@ -274,15 +261,10 @@ class __$TerritoryModelCreatorStateCopyWithImpl<$Res>
 
 /// Create a copy of TerritoryModelCreatorState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? territory = freezed,Object? name = freezed,Object? apiName = freezed,Object? startDate = freezed,Object? endDate = freezed,Object? isActive = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? territoryModel = null,}) {
   return _then(_TerritoryModelCreatorState(
-territory: freezed == territory ? _self.territory : territory // ignore: cast_nullable_to_non_nullable
-as TerritoryModel?,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String?,apiName: freezed == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
-as String?,startDate: freezed == startDate ? _self.startDate : startDate // ignore: cast_nullable_to_non_nullable
-as DateTime?,endDate: freezed == endDate ? _self.endDate : endDate // ignore: cast_nullable_to_non_nullable
-as DateTime?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
-as bool,
+territoryModel: null == territoryModel ? _self.territoryModel : territoryModel // ignore: cast_nullable_to_non_nullable
+as ModificationDecorator<EditTerritoryModel, TerritoryModelKeys, bool>,
   ));
 }
 
@@ -290,13 +272,10 @@ as bool,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$TerritoryModelCopyWith<$Res>? get territory {
-    if (_self.territory == null) {
-    return null;
-  }
-
-  return $TerritoryModelCopyWith<$Res>(_self.territory!, (value) {
-    return _then(_self.copyWith(territory: value));
+$ModificationDecoratorCopyWith<EditTerritoryModel, TerritoryModelKeys, bool, $Res> get territoryModel {
+  
+  return $ModificationDecoratorCopyWith<EditTerritoryModel, TerritoryModelKeys, bool, $Res>(_self.territoryModel, (value) {
+    return _then(_self.copyWith(territoryModel: value));
   });
 }
 }

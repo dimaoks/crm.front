@@ -7,6 +7,7 @@ import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
 import 'package:platform_admin/common/ui/platform_filled_button.dart';
+import 'package:platform_admin/common/ui/platform_filled_button_color_scheme.dart';
 import 'package:platform_admin/common/ui/platform_progress_indicator.dart';
 import 'package:platform_admin/feature/notification/bloc/app_notification.dart';
 import 'package:platform_admin/feature/notification/bloc/app_notification_bloc.dart';
@@ -16,6 +17,7 @@ class AppNotificationBanner extends StatefulWidget {
   const AppNotificationBanner({super.key, required this.appNotification});
 
   final AppNotification appNotification;
+
   @override
   State<AppNotificationBanner> createState() => _AppNotificationBannerState();
 }

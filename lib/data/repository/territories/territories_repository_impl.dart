@@ -1,5 +1,6 @@
 import 'package:platform_admin/domain/model/territories/territory_list_item_model.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
+import 'package:platform_admin/domain/model/territories/territory_model_status.dart';
 import 'package:platform_admin/domain/repository/territories/add_territory_config.dart';
 import 'package:platform_admin/domain/repository/territories/get_territories_config.dart';
 import 'package:platform_admin/domain/repository/territories/get_territory_models_config.dart';
@@ -11,98 +12,98 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
     TerritoryModel(
       apiName: 'q2_2025_1',
       name: '2025 Q2',
-      dateFrom: DateTime(2025, 4, 1),
-      dateTo: DateTime(2025, 7, 30),
-      isActive: true,
+      dateStart: DateTime(2025, 4, 1),
+      dateEnd: DateTime(2025, 7, 30),
+      status: TerritoryModelStatus.active,
       createdAt: DateTime(2025, 3, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_2',
       name: '2025 Q3',
-      dateFrom: DateTime(2025, 8, 1),
-      dateTo: DateTime(2025, 11, 30),
-      isActive: false,
+      dateStart: DateTime(2025, 8, 1),
+      dateEnd: DateTime(2025, 11, 30),
+      status: TerritoryModelStatus.inactive,
       createdAt: DateTime(2025, 7, 1),
     ),
 
     TerritoryModel(
       apiName: 'q2_2025_3',
       name: '2025 Q2',
-      dateFrom: DateTime(2025, 4, 1),
-      dateTo: DateTime(2025, 7, 30),
-      isActive: true,
+      dateStart: DateTime(2025, 4, 1),
+      dateEnd: DateTime(2025, 7, 30),
+      status: TerritoryModelStatus.active,
       createdAt: DateTime(2025, 3, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_4',
       name: '2025 Q3',
-      dateFrom: DateTime(2025, 8, 1),
-      dateTo: DateTime(2025, 11, 30),
-      isActive: false,
+      dateStart: DateTime(2025, 8, 1),
+      dateEnd: DateTime(2025, 11, 30),
+      status: TerritoryModelStatus.inactive,
       createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q2_2025_5',
       name: '2025 Q2',
-      dateFrom: DateTime(2025, 4, 1),
-      dateTo: DateTime(2025, 7, 30),
-      isActive: true,
+      dateStart: DateTime(2025, 4, 1),
+      dateEnd: DateTime(2025, 7, 30),
+      status: TerritoryModelStatus.active,
       createdAt: DateTime(2025, 3, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_6',
       name: '2025 Q3',
-      dateFrom: DateTime(2025, 8, 1),
-      dateTo: DateTime(2025, 11, 30),
-      isActive: false,
+      dateStart: DateTime(2025, 8, 1),
+      dateEnd: DateTime(2025, 11, 30),
+      status: TerritoryModelStatus.inactive,
       createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q2_2025_7',
       name: '2025 Q2',
-      dateFrom: DateTime(2025, 4, 1),
-      dateTo: DateTime(2025, 7, 30),
-      isActive: true,
+      dateStart: DateTime(2025, 4, 1),
+      dateEnd: DateTime(2025, 7, 30),
+      status: TerritoryModelStatus.active,
       createdAt: DateTime(2025, 3, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_8',
       name: '2025 Q3',
-      dateFrom: DateTime(2025, 8, 1),
-      dateTo: DateTime(2025, 11, 30),
-      isActive: false,
+      dateStart: DateTime(2025, 8, 1),
+      dateEnd: DateTime(2025, 11, 30),
+      status: TerritoryModelStatus.inactive,
       createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q2_2025_9',
       name: '2025 Q2',
-      dateFrom: DateTime(2025, 4, 1),
-      dateTo: DateTime(2025, 7, 30),
-      isActive: true,
+      dateStart: DateTime(2025, 4, 1),
+      dateEnd: DateTime(2025, 7, 30),
+      status: TerritoryModelStatus.active,
       createdAt: DateTime(2025, 3, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_10',
       name: '2025 Q3',
-      dateFrom: DateTime(2025, 8, 1),
-      dateTo: DateTime(2025, 11, 30),
-      isActive: false,
+      dateStart: DateTime(2025, 8, 1),
+      dateEnd: DateTime(2025, 11, 30),
+      status: TerritoryModelStatus.inactive,
       createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q2_2025_11',
       name: '2025 Q2',
-      dateFrom: DateTime(2025, 4, 1),
-      dateTo: DateTime(2025, 7, 30),
-      isActive: true,
+      dateStart: DateTime(2025, 4, 1),
+      dateEnd: DateTime(2025, 7, 30),
+      status: TerritoryModelStatus.active,
       createdAt: DateTime(2025, 3, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_12',
       name: '2025 Q3',
-      dateFrom: DateTime(2025, 8, 1),
-      dateTo: DateTime(2025, 11, 30),
-      isActive: false,
+      dateStart: DateTime(2025, 8, 1),
+      dateEnd: DateTime(2025, 11, 30),
+      status: TerritoryModelStatus.inactive,
       createdAt: DateTime(2025, 7, 1),
     ),
   ];
@@ -111,49 +112,49 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
     TerritoryModel(
       apiName: 'q3_2025_2',
       name: '2025 Q3',
-      dateFrom: DateTime(2025, 8, 1),
-      dateTo: DateTime(2025, 11, 30),
-      isActive: false,
+      dateStart: DateTime(2025, 8, 1),
+      dateEnd: DateTime(2025, 11, 30),
+      status: TerritoryModelStatus.inactive,
       createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_4',
       name: '2025 Q3',
-      dateFrom: DateTime(2025, 8, 1),
-      dateTo: DateTime(2025, 11, 30),
-      isActive: false,
+      dateStart: DateTime(2025, 8, 1),
+      dateEnd: DateTime(2025, 11, 30),
+      status: TerritoryModelStatus.inactive,
       createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_6',
       name: '2025 Q3',
-      dateFrom: DateTime(2025, 8, 1),
-      dateTo: DateTime(2025, 11, 30),
-      isActive: false,
+      dateStart: DateTime(2025, 8, 1),
+      dateEnd: DateTime(2025, 11, 30),
+      status: TerritoryModelStatus.inactive,
       createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_8',
       name: '2025 Q3',
-      dateFrom: DateTime(2025, 8, 1),
-      dateTo: DateTime(2025, 11, 30),
-      isActive: false,
+      dateStart: DateTime(2025, 8, 1),
+      dateEnd: DateTime(2025, 11, 30),
+      status: TerritoryModelStatus.inactive,
       createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_10',
       name: '2025 Q3',
-      dateFrom: DateTime(2025, 8, 1),
-      dateTo: DateTime(2025, 11, 30),
-      isActive: false,
+      dateStart: DateTime(2025, 8, 1),
+      dateEnd: DateTime(2025, 11, 30),
+      status: TerritoryModelStatus.inactive,
       createdAt: DateTime(2025, 7, 1),
     ),
     TerritoryModel(
       apiName: 'q3_2025_12',
       name: '2025 Q3',
-      dateFrom: DateTime(2025, 8, 1),
-      dateTo: DateTime(2025, 11, 30),
-      isActive: false,
+      dateStart: DateTime(2025, 8, 1),
+      dateEnd: DateTime(2025, 11, 30),
+      status: TerritoryModelStatus.inactive,
       createdAt: DateTime(2025, 7, 1),
     ),
   ];
@@ -217,28 +218,30 @@ final class TerritoriesRepositoryImpl implements TerritoriesRepository {
   }
 
   @override
-  Future<TerritoryModel> addTerritoryModel({required AddTerritoryConfig config}) async {
+  Future<bool> addTerritoryModel({required AddTerritoryConfig config}) async {
     await Future.delayed(const Duration(seconds: 1));
-    return TerritoryModel(
-      apiName: 'test_territory',
-      name: 'Test Territory',
-      dateFrom: DateTime(2025, 1, 1),
-      dateTo: DateTime(2025, 12, 31),
-      isActive: true,
-      createdAt: DateTime(2025, 1, 1),
-    );
+    // return TerritoryModel(
+    //   apiName: 'test_territory',
+    //   name: 'Test Territory',
+    //   dateStart: DateTime(2025, 1, 1),
+    //   dateEnd: DateTime(2025, 12, 31),
+    //   status: TerritoryModelStatus.active,
+    //   createdAt: DateTime(2025, 1, 1),
+    // );
+    return true;
   }
 
   @override
-  Future<TerritoryModel> updateTerritoryModel({required UpdateTerritoryConfig config}) async {
+  Future<bool> updateTerritoryModel({required UpdateTerritoryConfig config}) async {
     await Future.delayed(const Duration(seconds: 1));
-    return TerritoryModel(
-      apiName: 'test_territory',
-      name: 'Test Territory',
-      dateFrom: DateTime(2025, 1, 1),
-      dateTo: DateTime(2025, 12, 31),
-      isActive: true,
-      createdAt: DateTime(2025, 1, 1),
-    );
+    // return TerritoryModel(
+    //   apiName: 'test_territory',
+    //   name: 'Test Territory',
+    //   dateStart: DateTime(2025, 1, 1),
+    //   dateEnd: DateTime(2025, 12, 31),
+    //   status: TerritoryModelStatus.active,
+    //   createdAt: DateTime(2025, 1, 1),
+    // );
+    return true;
   }
 }

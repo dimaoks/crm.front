@@ -35,6 +35,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/browsers.svg
   SvgGenImage get browsers => const SvgGenImage('assets/icons/browsers.svg');
 
+  /// File path: assets/icons/calendar.svg
+  SvgGenImage get calendar => const SvgGenImage('assets/icons/calendar.svg');
+
   /// File path: assets/icons/calendarClock.svg
   SvgGenImage get calendarClock => const SvgGenImage('assets/icons/calendarClock.svg');
 
@@ -160,6 +163,7 @@ class $AssetsIconsGen {
     at,
     bracketsRound,
     browsers,
+    calendar,
     calendarClock,
     calendarDots,
     caretDown,

@@ -10,7 +10,7 @@ abstract class TerritoriesRepository {
 
   Future<List<TerritoryListItemModel>> getTerritories({required GetTerritoriesConfig config});
 
-  Future<TerritoryModel> addTerritoryModel({required AddTerritoryConfig config});
+  Future<bool> addTerritoryModel({required AddTerritoryConfig config});
 
-  Future<TerritoryModel> updateTerritoryModel({required UpdateTerritoryConfig config});
+  Future<bool> updateTerritoryModel({required UpdateTerritoryConfig config});
 }

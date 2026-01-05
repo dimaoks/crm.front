@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:platform_admin/domain/model/territories/territory_model_status.dart';
 
 part 'update_territory_config.freezed.dart';
 
@@ -9,6 +10,6 @@ abstract class UpdateTerritoryConfig with _$UpdateTerritoryConfig {
     String? name,
     DateTime? dateFrom,
     DateTime? dateTo,
-    bool? isActive,
+    TerritoryModelStatus? status,
   }) = _UpdateTerritoryConfig;
 }

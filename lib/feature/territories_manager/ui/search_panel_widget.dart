@@ -4,7 +4,7 @@ import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
-import 'package:platform_admin/common/ui/svg_button.dart';
+import 'package:platform_admin/common/ui/platform_icon_button.dart';
 
 class SearchPanelWidget extends StatefulWidget {
   const SearchPanelWidget({
@@ -225,7 +225,7 @@ class _InactiveSearchButton extends StatelessWidget {
     mainAxisSize: MainAxisSize.max,
     children: [
       const Spacer(),
-      SvgButton(svgImage: Assets.icons.search, onPressed: enable ? onToggleSearch : null),
+      PlatformIconButton(svgImage: Assets.icons.search, onPressed: enable ? onToggleSearch : null),
     ],
   );
 }

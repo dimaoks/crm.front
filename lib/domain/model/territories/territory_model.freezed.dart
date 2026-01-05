@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TerritoryModel {
 
- String get apiName; String get name; DateTime get dateFrom; DateTime get dateTo; bool get isActive; DateTime get createdAt;
+ String get apiName; String get name; DateTime get dateStart; DateTime get dateEnd; DateTime get createdAt; TerritoryModelStatus get status;
 /// Create a copy of TerritoryModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $TerritoryModelCopyWith<TerritoryModel> get copyWith => _$TerritoryModelCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TerritoryModel&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.name, name) || other.name == name)&&(identical(other.dateFrom, dateFrom) || other.dateFrom == dateFrom)&&(identical(other.dateTo, dateTo) || other.dateTo == dateTo)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TerritoryModel&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.name, name) || other.name == name)&&(identical(other.dateStart, dateStart) || other.dateStart == dateStart)&&(identical(other.dateEnd, dateEnd) || other.dateEnd == dateEnd)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,apiName,name,dateFrom,dateTo,isActive,createdAt);
+int get hashCode => Object.hash(runtimeType,apiName,name,dateStart,dateEnd,createdAt,status);
 
 @override
 String toString() {
-  return 'TerritoryModel(apiName: $apiName, name: $name, dateFrom: $dateFrom, dateTo: $dateTo, isActive: $isActive, createdAt: $createdAt)';
+  return 'TerritoryModel(apiName: $apiName, name: $name, dateStart: $dateStart, dateEnd: $dateEnd, createdAt: $createdAt, status: $status)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $TerritoryModelCopyWith<$Res>  {
   factory $TerritoryModelCopyWith(TerritoryModel value, $Res Function(TerritoryModel) _then) = _$TerritoryModelCopyWithImpl;
 @useResult
 $Res call({
- String apiName, String name, DateTime dateFrom, DateTime dateTo, bool isActive, DateTime createdAt
+ String apiName, String name, DateTime dateStart, DateTime dateEnd, DateTime createdAt, TerritoryModelStatus status
 });
 
 
@@ -62,15 +62,15 @@ class _$TerritoryModelCopyWithImpl<$Res>
 
 /// Create a copy of TerritoryModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? apiName = null,Object? name = null,Object? dateFrom = null,Object? dateTo = null,Object? isActive = null,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? apiName = null,Object? name = null,Object? dateStart = null,Object? dateEnd = null,Object? createdAt = null,Object? status = null,}) {
   return _then(_self.copyWith(
 apiName: null == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,dateFrom: null == dateFrom ? _self.dateFrom : dateFrom // ignore: cast_nullable_to_non_nullable
-as DateTime,dateTo: null == dateTo ? _self.dateTo : dateTo // ignore: cast_nullable_to_non_nullable
-as DateTime,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
-as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as String,dateStart: null == dateStart ? _self.dateStart : dateStart // ignore: cast_nullable_to_non_nullable
+as DateTime,dateEnd: null == dateEnd ? _self.dateEnd : dateEnd // ignore: cast_nullable_to_non_nullable
+as DateTime,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as TerritoryModelStatus,
   ));
 }
 
@@ -155,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String apiName,  String name,  DateTime dateFrom,  DateTime dateTo,  bool isActive,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String apiName,  String name,  DateTime dateStart,  DateTime dateEnd,  DateTime createdAt,  TerritoryModelStatus status)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TerritoryModel() when $default != null:
-return $default(_that.apiName,_that.name,_that.dateFrom,_that.dateTo,_that.isActive,_that.createdAt);case _:
+return $default(_that.apiName,_that.name,_that.dateStart,_that.dateEnd,_that.createdAt,_that.status);case _:
   return orElse();
 
 }
@@ -176,10 +176,10 @@ return $default(_that.apiName,_that.name,_that.dateFrom,_that.dateTo,_that.isAct
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String apiName,  String name,  DateTime dateFrom,  DateTime dateTo,  bool isActive,  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String apiName,  String name,  DateTime dateStart,  DateTime dateEnd,  DateTime createdAt,  TerritoryModelStatus status)  $default,) {final _that = this;
 switch (_that) {
 case _TerritoryModel():
-return $default(_that.apiName,_that.name,_that.dateFrom,_that.dateTo,_that.isActive,_that.createdAt);case _:
+return $default(_that.apiName,_that.name,_that.dateStart,_that.dateEnd,_that.createdAt,_that.status);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +196,10 @@ return $default(_that.apiName,_that.name,_that.dateFrom,_that.dateTo,_that.isAct
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String apiName,  String name,  DateTime dateFrom,  DateTime dateTo,  bool isActive,  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String apiName,  String name,  DateTime dateStart,  DateTime dateEnd,  DateTime createdAt,  TerritoryModelStatus status)?  $default,) {final _that = this;
 switch (_that) {
 case _TerritoryModel() when $default != null:
-return $default(_that.apiName,_that.name,_that.dateFrom,_that.dateTo,_that.isActive,_that.createdAt);case _:
+return $default(_that.apiName,_that.name,_that.dateStart,_that.dateEnd,_that.createdAt,_that.status);case _:
   return null;
 
 }
@@ -211,15 +211,15 @@ return $default(_that.apiName,_that.name,_that.dateFrom,_that.dateTo,_that.isAct
 
 
 class _TerritoryModel implements TerritoryModel {
-  const _TerritoryModel({required this.apiName, required this.name, required this.dateFrom, required this.dateTo, required this.isActive, required this.createdAt});
+  const _TerritoryModel({required this.apiName, required this.name, required this.dateStart, required this.dateEnd, required this.createdAt, required this.status});
   
 
 @override final  String apiName;
 @override final  String name;
-@override final  DateTime dateFrom;
-@override final  DateTime dateTo;
-@override final  bool isActive;
+@override final  DateTime dateStart;
+@override final  DateTime dateEnd;
 @override final  DateTime createdAt;
+@override final  TerritoryModelStatus status;
 
 /// Create a copy of TerritoryModel
 /// with the given fields replaced by the non-null parameter values.
@@ -231,16 +231,16 @@ _$TerritoryModelCopyWith<_TerritoryModel> get copyWith => __$TerritoryModelCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TerritoryModel&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.name, name) || other.name == name)&&(identical(other.dateFrom, dateFrom) || other.dateFrom == dateFrom)&&(identical(other.dateTo, dateTo) || other.dateTo == dateTo)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TerritoryModel&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.name, name) || other.name == name)&&(identical(other.dateStart, dateStart) || other.dateStart == dateStart)&&(identical(other.dateEnd, dateEnd) || other.dateEnd == dateEnd)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,apiName,name,dateFrom,dateTo,isActive,createdAt);
+int get hashCode => Object.hash(runtimeType,apiName,name,dateStart,dateEnd,createdAt,status);
 
 @override
 String toString() {
-  return 'TerritoryModel(apiName: $apiName, name: $name, dateFrom: $dateFrom, dateTo: $dateTo, isActive: $isActive, createdAt: $createdAt)';
+  return 'TerritoryModel(apiName: $apiName, name: $name, dateStart: $dateStart, dateEnd: $dateEnd, createdAt: $createdAt, status: $status)';
 }
 
 
@@ -251,7 +251,7 @@ abstract mixin class _$TerritoryModelCopyWith<$Res> implements $TerritoryModelCo
   factory _$TerritoryModelCopyWith(_TerritoryModel value, $Res Function(_TerritoryModel) _then) = __$TerritoryModelCopyWithImpl;
 @override @useResult
 $Res call({
- String apiName, String name, DateTime dateFrom, DateTime dateTo, bool isActive, DateTime createdAt
+ String apiName, String name, DateTime dateStart, DateTime dateEnd, DateTime createdAt, TerritoryModelStatus status
 });
 
 
@@ -268,15 +268,15 @@ class __$TerritoryModelCopyWithImpl<$Res>
 
 /// Create a copy of TerritoryModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? apiName = null,Object? name = null,Object? dateFrom = null,Object? dateTo = null,Object? isActive = null,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? apiName = null,Object? name = null,Object? dateStart = null,Object? dateEnd = null,Object? createdAt = null,Object? status = null,}) {
   return _then(_TerritoryModel(
 apiName: null == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,dateFrom: null == dateFrom ? _self.dateFrom : dateFrom // ignore: cast_nullable_to_non_nullable
-as DateTime,dateTo: null == dateTo ? _self.dateTo : dateTo // ignore: cast_nullable_to_non_nullable
-as DateTime,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
-as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as String,dateStart: null == dateStart ? _self.dateStart : dateStart // ignore: cast_nullable_to_non_nullable
+as DateTime,dateEnd: null == dateEnd ? _self.dateEnd : dateEnd // ignore: cast_nullable_to_non_nullable
+as DateTime,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as TerritoryModelStatus,
   ));
 }
 

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:platform_admin/common/gen/assets.gen.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
 import 'package:platform_admin/common/theme/app_color_light.dart';
 import 'package:platform_admin/common/theme/app_typography.dart';
+import 'package:platform_admin/domain/extension/territories/territory_model_ext.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
+import 'package:platform_admin/domain/model/territories/territory_model_status.dart';
 import 'package:platform_admin/feature/territories_manager/data/territory_model_actions.dart';
 import 'package:platform_admin/feature/territory_model_creator/ui/territory_model_creator_screen.dart';
 
 class TerritoryModelWidget extends StatelessWidget {
-  static final _dateFormatter = DateFormat('dd.MM.yyyy');
   static const _borderRadius = BorderRadius.all(Radius.circular(7));
   static const _iconSize = 14.0;
   static const _menuIconSize = 24.0;
@@ -41,24 +41,17 @@ class TerritoryModelWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _Header(
-                isActive: territory.isActive,
+                status: territory.status,
                 onMenuSelected: (action) => _handleMenuAction(action: action, context: context),
               ),
               const Divider(height: 1, thickness: 1, color: AppColorLight.pxSubtleShadeBorders),
-              _Content(name: territory.name, dateRange: _formatDateRange),
+              _Content(name: territory.name, dateRange: territory.formatDateRange),
             ],
           ),
         ),
       ),
     ),
   );
-
-  String get _formatDateRange {
-    final from = _dateFormatter.format(territory.dateFrom);
-    final to = _dateFormatter.format(territory.dateTo);
-    final separator = L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ALL_TO');
-    return '$from $separator $to';
-  }
 
   void _handleMenuAction({required TerritoryModelActions action, required BuildContext context}) {
     switch (action) {
@@ -71,9 +64,9 @@ class TerritoryModelWidget extends StatelessWidget {
 
 // Header with status badge and menu
 class _Header extends StatelessWidget {
-  const _Header({required this.isActive, required this.onMenuSelected});
+  const _Header({required this.status, required this.onMenuSelected});
 
-  final bool isActive;
+  final TerritoryModelStatus status;
   final ValueChanged<TerritoryModelActions> onMenuSelected;
 
   @override
@@ -81,7 +74,7 @@ class _Header extends StatelessWidget {
     padding: const EdgeInsets.all(8),
     child: Row(
       children: [
-        _StatusBadge(isActive: isActive),
+        _StatusBadge(status: status),
         const Spacer(),
         _MenuButton(onSelected: onMenuSelected),
       ],
@@ -91,9 +84,9 @@ class _Header extends StatelessWidget {
 
 // Status badge (Active/Inactive)
 class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({required this.isActive});
+  const _StatusBadge({required this.status});
 
-  final bool isActive;
+  final TerritoryModelStatus status;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -106,9 +99,9 @@ class _StatusBadge extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _StatusIcon(isActive: isActive),
+        _StatusIcon(status: status),
         const SizedBox(width: 4),
-        _StatusText(isActive: isActive),
+        Text(status.translate, style: AppTypography.pxFinePrintBold.copyWith(color: AppColorLight.gray3)),
       ],
     ),
   );
@@ -116,38 +109,20 @@ class _StatusBadge extends StatelessWidget {
 
 // Status icon (play/pause)
 class _StatusIcon extends StatelessWidget {
-  const _StatusIcon({required this.isActive});
+  const _StatusIcon({required this.status});
 
-  final bool isActive;
+  final TerritoryModelStatus status;
 
   static const _colorFilter = ColorFilter.mode(AppColorLight.gray3, BlendMode.srcIn);
 
   @override
   Widget build(BuildContext context) {
-    final icon = isActive ? Assets.icons.play : Assets.icons.pause;
+    final icon = status == TerritoryModelStatus.active ? Assets.icons.play : Assets.icons.pause;
     return icon.svg(
       width: TerritoryModelWidget._iconSize,
       height: TerritoryModelWidget._iconSize,
       colorFilter: _colorFilter,
     );
-  }
-}
-
-// Status text label
-class _StatusText extends StatelessWidget {
-  const _StatusText({required this.isActive});
-
-  final bool isActive;
-
-  static final _textStyle = AppTypography.pxFinePrintBold.copyWith(color: AppColorLight.gray3);
-
-  @override
-  Widget build(BuildContext context) {
-    final text = isActive
-        ? L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_ACTIVE')
-        : L10n.of('ADMIN_TOOL.PLATFORM.TERRITORY_MANAGER_INACTIVE');
-
-    return Text(text, style: _textStyle);
   }
 }
 

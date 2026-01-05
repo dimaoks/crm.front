@@ -55,16 +55,17 @@ extension TerritoryModelCreatorEventPatterns on TerritoryModelCreatorEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SaveEvent value)?  save,TResult Function( UpdateNameEvent value)?  updateName,TResult Function( UpdateApiNameEvent value)?  updateApiName,TResult Function( UpdateStartDateEvent value)?  updateStartDate,TResult Function( UpdateEndDateEvent value)?  updateEndDate,TResult Function( UpdateIsActiveEvent value)?  updateIsActive,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( CreateEvent value)?  create,TResult Function( UpdateEvent value)?  update,TResult Function( UpdateNameEvent value)?  updateName,TResult Function( UpdateApiNameEvent value)?  updateApiName,TResult Function( UpdateStartDateEvent value)?  updateStartDate,TResult Function( UpdateEndDateEvent value)?  updateEndDate,TResult Function( UpdateStatusEvent value)?  updateStatus,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case SaveEvent() when save != null:
-return save(_that);case UpdateNameEvent() when updateName != null:
+case CreateEvent() when create != null:
+return create(_that);case UpdateEvent() when update != null:
+return update(_that);case UpdateNameEvent() when updateName != null:
 return updateName(_that);case UpdateApiNameEvent() when updateApiName != null:
 return updateApiName(_that);case UpdateStartDateEvent() when updateStartDate != null:
 return updateStartDate(_that);case UpdateEndDateEvent() when updateEndDate != null:
-return updateEndDate(_that);case UpdateIsActiveEvent() when updateIsActive != null:
-return updateIsActive(_that);case _:
+return updateEndDate(_that);case UpdateStatusEvent() when updateStatus != null:
+return updateStatus(_that);case _:
   return orElse();
 
 }
@@ -82,16 +83,17 @@ return updateIsActive(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SaveEvent value)  save,required TResult Function( UpdateNameEvent value)  updateName,required TResult Function( UpdateApiNameEvent value)  updateApiName,required TResult Function( UpdateStartDateEvent value)  updateStartDate,required TResult Function( UpdateEndDateEvent value)  updateEndDate,required TResult Function( UpdateIsActiveEvent value)  updateIsActive,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( CreateEvent value)  create,required TResult Function( UpdateEvent value)  update,required TResult Function( UpdateNameEvent value)  updateName,required TResult Function( UpdateApiNameEvent value)  updateApiName,required TResult Function( UpdateStartDateEvent value)  updateStartDate,required TResult Function( UpdateEndDateEvent value)  updateEndDate,required TResult Function( UpdateStatusEvent value)  updateStatus,}){
 final _that = this;
 switch (_that) {
-case SaveEvent():
-return save(_that);case UpdateNameEvent():
+case CreateEvent():
+return create(_that);case UpdateEvent():
+return update(_that);case UpdateNameEvent():
 return updateName(_that);case UpdateApiNameEvent():
 return updateApiName(_that);case UpdateStartDateEvent():
 return updateStartDate(_that);case UpdateEndDateEvent():
-return updateEndDate(_that);case UpdateIsActiveEvent():
-return updateIsActive(_that);}
+return updateEndDate(_that);case UpdateStatusEvent():
+return updateStatus(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -105,16 +107,17 @@ return updateIsActive(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SaveEvent value)?  save,TResult? Function( UpdateNameEvent value)?  updateName,TResult? Function( UpdateApiNameEvent value)?  updateApiName,TResult? Function( UpdateStartDateEvent value)?  updateStartDate,TResult? Function( UpdateEndDateEvent value)?  updateEndDate,TResult? Function( UpdateIsActiveEvent value)?  updateIsActive,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( CreateEvent value)?  create,TResult? Function( UpdateEvent value)?  update,TResult? Function( UpdateNameEvent value)?  updateName,TResult? Function( UpdateApiNameEvent value)?  updateApiName,TResult? Function( UpdateStartDateEvent value)?  updateStartDate,TResult? Function( UpdateEndDateEvent value)?  updateEndDate,TResult? Function( UpdateStatusEvent value)?  updateStatus,}){
 final _that = this;
 switch (_that) {
-case SaveEvent() when save != null:
-return save(_that);case UpdateNameEvent() when updateName != null:
+case CreateEvent() when create != null:
+return create(_that);case UpdateEvent() when update != null:
+return update(_that);case UpdateNameEvent() when updateName != null:
 return updateName(_that);case UpdateApiNameEvent() when updateApiName != null:
 return updateApiName(_that);case UpdateStartDateEvent() when updateStartDate != null:
 return updateStartDate(_that);case UpdateEndDateEvent() when updateEndDate != null:
-return updateEndDate(_that);case UpdateIsActiveEvent() when updateIsActive != null:
-return updateIsActive(_that);case _:
+return updateEndDate(_that);case UpdateStatusEvent() when updateStatus != null:
+return updateStatus(_that);case _:
   return null;
 
 }
@@ -131,15 +134,16 @@ return updateIsActive(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  save,TResult Function( String value)?  updateName,TResult Function( String value)?  updateApiName,TResult Function( DateTime value)?  updateStartDate,TResult Function( DateTime value)?  updateEndDate,TResult Function( bool value)?  updateIsActive,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  create,TResult Function()?  update,TResult Function( String value)?  updateName,TResult Function( String value)?  updateApiName,TResult Function( DateTime? value)?  updateStartDate,TResult Function( DateTime? value)?  updateEndDate,TResult Function( TerritoryModelStatus value)?  updateStatus,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case SaveEvent() when save != null:
-return save();case UpdateNameEvent() when updateName != null:
+case CreateEvent() when create != null:
+return create();case UpdateEvent() when update != null:
+return update();case UpdateNameEvent() when updateName != null:
 return updateName(_that.value);case UpdateApiNameEvent() when updateApiName != null:
 return updateApiName(_that.value);case UpdateStartDateEvent() when updateStartDate != null:
 return updateStartDate(_that.value);case UpdateEndDateEvent() when updateEndDate != null:
-return updateEndDate(_that.value);case UpdateIsActiveEvent() when updateIsActive != null:
-return updateIsActive(_that.value);case _:
+return updateEndDate(_that.value);case UpdateStatusEvent() when updateStatus != null:
+return updateStatus(_that.value);case _:
   return orElse();
 
 }
@@ -157,15 +161,16 @@ return updateIsActive(_that.value);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  save,required TResult Function( String value)  updateName,required TResult Function( String value)  updateApiName,required TResult Function( DateTime value)  updateStartDate,required TResult Function( DateTime value)  updateEndDate,required TResult Function( bool value)  updateIsActive,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  create,required TResult Function()  update,required TResult Function( String value)  updateName,required TResult Function( String value)  updateApiName,required TResult Function( DateTime? value)  updateStartDate,required TResult Function( DateTime? value)  updateEndDate,required TResult Function( TerritoryModelStatus value)  updateStatus,}) {final _that = this;
 switch (_that) {
-case SaveEvent():
-return save();case UpdateNameEvent():
+case CreateEvent():
+return create();case UpdateEvent():
+return update();case UpdateNameEvent():
 return updateName(_that.value);case UpdateApiNameEvent():
 return updateApiName(_that.value);case UpdateStartDateEvent():
 return updateStartDate(_that.value);case UpdateEndDateEvent():
-return updateEndDate(_that.value);case UpdateIsActiveEvent():
-return updateIsActive(_that.value);}
+return updateEndDate(_that.value);case UpdateStatusEvent():
+return updateStatus(_that.value);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -179,15 +184,16 @@ return updateIsActive(_that.value);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  save,TResult? Function( String value)?  updateName,TResult? Function( String value)?  updateApiName,TResult? Function( DateTime value)?  updateStartDate,TResult? Function( DateTime value)?  updateEndDate,TResult? Function( bool value)?  updateIsActive,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  create,TResult? Function()?  update,TResult? Function( String value)?  updateName,TResult? Function( String value)?  updateApiName,TResult? Function( DateTime? value)?  updateStartDate,TResult? Function( DateTime? value)?  updateEndDate,TResult? Function( TerritoryModelStatus value)?  updateStatus,}) {final _that = this;
 switch (_that) {
-case SaveEvent() when save != null:
-return save();case UpdateNameEvent() when updateName != null:
+case CreateEvent() when create != null:
+return create();case UpdateEvent() when update != null:
+return update();case UpdateNameEvent() when updateName != null:
 return updateName(_that.value);case UpdateApiNameEvent() when updateApiName != null:
 return updateApiName(_that.value);case UpdateStartDateEvent() when updateStartDate != null:
 return updateStartDate(_that.value);case UpdateEndDateEvent() when updateEndDate != null:
-return updateEndDate(_that.value);case UpdateIsActiveEvent() when updateIsActive != null:
-return updateIsActive(_that.value);case _:
+return updateEndDate(_that.value);case UpdateStatusEvent() when updateStatus != null:
+return updateStatus(_that.value);case _:
   return null;
 
 }
@@ -198,8 +204,8 @@ return updateIsActive(_that.value);case _:
 /// @nodoc
 
 
-class SaveEvent implements TerritoryModelCreatorEvent {
-  const SaveEvent();
+class CreateEvent implements TerritoryModelCreatorEvent {
+  const CreateEvent();
   
 
 
@@ -209,7 +215,7 @@ class SaveEvent implements TerritoryModelCreatorEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SaveEvent);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateEvent);
 }
 
 
@@ -218,7 +224,39 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'TerritoryModelCreatorEvent.save()';
+  return 'TerritoryModelCreatorEvent.create()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class UpdateEvent implements TerritoryModelCreatorEvent {
+  const UpdateEvent();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'TerritoryModelCreatorEvent.update()';
 }
 
 
@@ -366,7 +404,7 @@ class UpdateStartDateEvent implements TerritoryModelCreatorEvent {
   const UpdateStartDateEvent(this.value);
   
 
- final  DateTime value;
+ final  DateTime? value;
 
 /// Create a copy of TerritoryModelCreatorEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -398,7 +436,7 @@ abstract mixin class $UpdateStartDateEventCopyWith<$Res> implements $TerritoryMo
   factory $UpdateStartDateEventCopyWith(UpdateStartDateEvent value, $Res Function(UpdateStartDateEvent) _then) = _$UpdateStartDateEventCopyWithImpl;
 @useResult
 $Res call({
- DateTime value
+ DateTime? value
 });
 
 
@@ -415,10 +453,10 @@ class _$UpdateStartDateEventCopyWithImpl<$Res>
 
 /// Create a copy of TerritoryModelCreatorEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? value = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? value = freezed,}) {
   return _then(UpdateStartDateEvent(
-null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
-as DateTime,
+freezed == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
@@ -432,7 +470,7 @@ class UpdateEndDateEvent implements TerritoryModelCreatorEvent {
   const UpdateEndDateEvent(this.value);
   
 
- final  DateTime value;
+ final  DateTime? value;
 
 /// Create a copy of TerritoryModelCreatorEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -464,7 +502,7 @@ abstract mixin class $UpdateEndDateEventCopyWith<$Res> implements $TerritoryMode
   factory $UpdateEndDateEventCopyWith(UpdateEndDateEvent value, $Res Function(UpdateEndDateEvent) _then) = _$UpdateEndDateEventCopyWithImpl;
 @useResult
 $Res call({
- DateTime value
+ DateTime? value
 });
 
 
@@ -481,10 +519,10 @@ class _$UpdateEndDateEventCopyWithImpl<$Res>
 
 /// Create a copy of TerritoryModelCreatorEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? value = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? value = freezed,}) {
   return _then(UpdateEndDateEvent(
-null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
-as DateTime,
+freezed == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
@@ -494,23 +532,23 @@ as DateTime,
 /// @nodoc
 
 
-class UpdateIsActiveEvent implements TerritoryModelCreatorEvent {
-  const UpdateIsActiveEvent(this.value);
+class UpdateStatusEvent implements TerritoryModelCreatorEvent {
+  const UpdateStatusEvent(this.value);
   
 
- final  bool value;
+ final  TerritoryModelStatus value;
 
 /// Create a copy of TerritoryModelCreatorEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$UpdateIsActiveEventCopyWith<UpdateIsActiveEvent> get copyWith => _$UpdateIsActiveEventCopyWithImpl<UpdateIsActiveEvent>(this, _$identity);
+$UpdateStatusEventCopyWith<UpdateStatusEvent> get copyWith => _$UpdateStatusEventCopyWithImpl<UpdateStatusEvent>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateIsActiveEvent&&(identical(other.value, value) || other.value == value));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateStatusEvent&&(identical(other.value, value) || other.value == value));
 }
 
 
@@ -519,18 +557,18 @@ int get hashCode => Object.hash(runtimeType,value);
 
 @override
 String toString() {
-  return 'TerritoryModelCreatorEvent.updateIsActive(value: $value)';
+  return 'TerritoryModelCreatorEvent.updateStatus(value: $value)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $UpdateIsActiveEventCopyWith<$Res> implements $TerritoryModelCreatorEventCopyWith<$Res> {
-  factory $UpdateIsActiveEventCopyWith(UpdateIsActiveEvent value, $Res Function(UpdateIsActiveEvent) _then) = _$UpdateIsActiveEventCopyWithImpl;
+abstract mixin class $UpdateStatusEventCopyWith<$Res> implements $TerritoryModelCreatorEventCopyWith<$Res> {
+  factory $UpdateStatusEventCopyWith(UpdateStatusEvent value, $Res Function(UpdateStatusEvent) _then) = _$UpdateStatusEventCopyWithImpl;
 @useResult
 $Res call({
- bool value
+ TerritoryModelStatus value
 });
 
 
@@ -538,19 +576,19 @@ $Res call({
 
 }
 /// @nodoc
-class _$UpdateIsActiveEventCopyWithImpl<$Res>
-    implements $UpdateIsActiveEventCopyWith<$Res> {
-  _$UpdateIsActiveEventCopyWithImpl(this._self, this._then);
+class _$UpdateStatusEventCopyWithImpl<$Res>
+    implements $UpdateStatusEventCopyWith<$Res> {
+  _$UpdateStatusEventCopyWithImpl(this._self, this._then);
 
-  final UpdateIsActiveEvent _self;
-  final $Res Function(UpdateIsActiveEvent) _then;
+  final UpdateStatusEvent _self;
+  final $Res Function(UpdateStatusEvent) _then;
 
 /// Create a copy of TerritoryModelCreatorEvent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? value = null,}) {
-  return _then(UpdateIsActiveEvent(
+  return _then(UpdateStatusEvent(
 null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
-as bool,
+as TerritoryModelStatus,
   ));
 }
 

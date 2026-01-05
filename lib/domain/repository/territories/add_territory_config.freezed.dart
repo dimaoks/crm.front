@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AddTerritoryConfig {
 
- String get name; String get apiName; DateTime get dateFrom; DateTime get dateTo; bool get isActive;
+ String get name; String get apiName; DateTime get dateFrom; DateTime get dateTo; TerritoryModelStatus get status;
 /// Create a copy of AddTerritoryConfig
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $AddTerritoryConfigCopyWith<AddTerritoryConfig> get copyWith => _$AddTerritoryCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddTerritoryConfig&&(identical(other.name, name) || other.name == name)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.dateFrom, dateFrom) || other.dateFrom == dateFrom)&&(identical(other.dateTo, dateTo) || other.dateTo == dateTo)&&(identical(other.isActive, isActive) || other.isActive == isActive));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddTerritoryConfig&&(identical(other.name, name) || other.name == name)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.dateFrom, dateFrom) || other.dateFrom == dateFrom)&&(identical(other.dateTo, dateTo) || other.dateTo == dateTo)&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,apiName,dateFrom,dateTo,isActive);
+int get hashCode => Object.hash(runtimeType,name,apiName,dateFrom,dateTo,status);
 
 @override
 String toString() {
-  return 'AddTerritoryConfig(name: $name, apiName: $apiName, dateFrom: $dateFrom, dateTo: $dateTo, isActive: $isActive)';
+  return 'AddTerritoryConfig(name: $name, apiName: $apiName, dateFrom: $dateFrom, dateTo: $dateTo, status: $status)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $AddTerritoryConfigCopyWith<$Res>  {
   factory $AddTerritoryConfigCopyWith(AddTerritoryConfig value, $Res Function(AddTerritoryConfig) _then) = _$AddTerritoryConfigCopyWithImpl;
 @useResult
 $Res call({
- String name, String apiName, DateTime dateFrom, DateTime dateTo, bool isActive
+ String name, String apiName, DateTime dateFrom, DateTime dateTo, TerritoryModelStatus status
 });
 
 
@@ -62,14 +62,14 @@ class _$AddTerritoryConfigCopyWithImpl<$Res>
 
 /// Create a copy of AddTerritoryConfig
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? apiName = null,Object? dateFrom = null,Object? dateTo = null,Object? isActive = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? apiName = null,Object? dateFrom = null,Object? dateTo = null,Object? status = null,}) {
   return _then(_self.copyWith(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,apiName: null == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
 as String,dateFrom: null == dateFrom ? _self.dateFrom : dateFrom // ignore: cast_nullable_to_non_nullable
 as DateTime,dateTo: null == dateTo ? _self.dateTo : dateTo // ignore: cast_nullable_to_non_nullable
-as DateTime,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
-as bool,
+as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as TerritoryModelStatus,
   ));
 }
 
@@ -154,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String apiName,  DateTime dateFrom,  DateTime dateTo,  bool isActive)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String apiName,  DateTime dateFrom,  DateTime dateTo,  TerritoryModelStatus status)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AddTerritoryConfig() when $default != null:
-return $default(_that.name,_that.apiName,_that.dateFrom,_that.dateTo,_that.isActive);case _:
+return $default(_that.name,_that.apiName,_that.dateFrom,_that.dateTo,_that.status);case _:
   return orElse();
 
 }
@@ -175,10 +175,10 @@ return $default(_that.name,_that.apiName,_that.dateFrom,_that.dateTo,_that.isAct
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String apiName,  DateTime dateFrom,  DateTime dateTo,  bool isActive)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String apiName,  DateTime dateFrom,  DateTime dateTo,  TerritoryModelStatus status)  $default,) {final _that = this;
 switch (_that) {
 case _AddTerritoryConfig():
-return $default(_that.name,_that.apiName,_that.dateFrom,_that.dateTo,_that.isActive);case _:
+return $default(_that.name,_that.apiName,_that.dateFrom,_that.dateTo,_that.status);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +195,10 @@ return $default(_that.name,_that.apiName,_that.dateFrom,_that.dateTo,_that.isAct
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String apiName,  DateTime dateFrom,  DateTime dateTo,  bool isActive)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String apiName,  DateTime dateFrom,  DateTime dateTo,  TerritoryModelStatus status)?  $default,) {final _that = this;
 switch (_that) {
 case _AddTerritoryConfig() when $default != null:
-return $default(_that.name,_that.apiName,_that.dateFrom,_that.dateTo,_that.isActive);case _:
+return $default(_that.name,_that.apiName,_that.dateFrom,_that.dateTo,_that.status);case _:
   return null;
 
 }
@@ -210,14 +210,14 @@ return $default(_that.name,_that.apiName,_that.dateFrom,_that.dateTo,_that.isAct
 
 
 class _AddTerritoryConfig implements AddTerritoryConfig {
-  const _AddTerritoryConfig({required this.name, required this.apiName, required this.dateFrom, required this.dateTo, required this.isActive});
+  const _AddTerritoryConfig({required this.name, required this.apiName, required this.dateFrom, required this.dateTo, required this.status});
   
 
 @override final  String name;
 @override final  String apiName;
 @override final  DateTime dateFrom;
 @override final  DateTime dateTo;
-@override final  bool isActive;
+@override final  TerritoryModelStatus status;
 
 /// Create a copy of AddTerritoryConfig
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +229,16 @@ _$AddTerritoryConfigCopyWith<_AddTerritoryConfig> get copyWith => __$AddTerritor
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AddTerritoryConfig&&(identical(other.name, name) || other.name == name)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.dateFrom, dateFrom) || other.dateFrom == dateFrom)&&(identical(other.dateTo, dateTo) || other.dateTo == dateTo)&&(identical(other.isActive, isActive) || other.isActive == isActive));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AddTerritoryConfig&&(identical(other.name, name) || other.name == name)&&(identical(other.apiName, apiName) || other.apiName == apiName)&&(identical(other.dateFrom, dateFrom) || other.dateFrom == dateFrom)&&(identical(other.dateTo, dateTo) || other.dateTo == dateTo)&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,apiName,dateFrom,dateTo,isActive);
+int get hashCode => Object.hash(runtimeType,name,apiName,dateFrom,dateTo,status);
 
 @override
 String toString() {
-  return 'AddTerritoryConfig(name: $name, apiName: $apiName, dateFrom: $dateFrom, dateTo: $dateTo, isActive: $isActive)';
+  return 'AddTerritoryConfig(name: $name, apiName: $apiName, dateFrom: $dateFrom, dateTo: $dateTo, status: $status)';
 }
 
 
@@ -249,7 +249,7 @@ abstract mixin class _$AddTerritoryConfigCopyWith<$Res> implements $AddTerritory
   factory _$AddTerritoryConfigCopyWith(_AddTerritoryConfig value, $Res Function(_AddTerritoryConfig) _then) = __$AddTerritoryConfigCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String apiName, DateTime dateFrom, DateTime dateTo, bool isActive
+ String name, String apiName, DateTime dateFrom, DateTime dateTo, TerritoryModelStatus status
 });
 
 
@@ -266,14 +266,14 @@ class __$AddTerritoryConfigCopyWithImpl<$Res>
 
 /// Create a copy of AddTerritoryConfig
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? apiName = null,Object? dateFrom = null,Object? dateTo = null,Object? isActive = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? apiName = null,Object? dateFrom = null,Object? dateTo = null,Object? status = null,}) {
   return _then(_AddTerritoryConfig(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,apiName: null == apiName ? _self.apiName : apiName // ignore: cast_nullable_to_non_nullable
 as String,dateFrom: null == dateFrom ? _self.dateFrom : dateFrom // ignore: cast_nullable_to_non_nullable
 as DateTime,dateTo: null == dateTo ? _self.dateTo : dateTo // ignore: cast_nullable_to_non_nullable
-as DateTime,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
-as bool,
+as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as TerritoryModelStatus,
   ));
 }
 
