@@ -238,6 +238,14 @@ final class TerritoryModelCreatorBloc extends BaseBloc<TerritoryModelCreatorEven
       validationErrors[TerritoryModelKeys.startDate] = true;
     } else {
       validationErrors.remove(TerritoryModelKeys.startDate);
+
+      // validate end date as well
+      if (event.value != null &&
+          event.value!.isAfter(state.territoryModel.value.dateEnd ?? TerritoryModelCreatorState.maxDate)) {
+        validationErrors[TerritoryModelKeys.endDate] = true;
+      } else {
+        validationErrors.remove(TerritoryModelKeys.endDate);
+      }
     }
 
     final updatedObject = territoryModel.map(
@@ -268,7 +276,7 @@ final class TerritoryModelCreatorBloc extends BaseBloc<TerritoryModelCreatorEven
     );
 
     if (event.value == null ||
-        event.value!.isBefore(TerritoryModelCreatorState.minDate) ||
+        event.value!.isBefore(state.territoryModel.value.dateStart ?? TerritoryModelCreatorState.minDate) ||
         event.value!.isAfter(TerritoryModelCreatorState.maxDate)) {
       validationErrors[TerritoryModelKeys.endDate] = true;
     } else {
