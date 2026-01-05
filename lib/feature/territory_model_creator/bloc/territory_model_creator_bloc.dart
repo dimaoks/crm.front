@@ -2,7 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:platform_admin/common/bloc/base_bloc.dart';
 import 'package:platform_admin/common/bloc/bloc_concurrency/debounce.dart';
+import 'package:platform_admin/common/bloc/effect_mixin.dart';
 import 'package:platform_admin/common/localization/l10n.dart';
+import 'package:platform_admin/common/utils/api_name_converter.dart';
 import 'package:platform_admin/domain/model/modification_decorator.dart';
 import 'package:platform_admin/domain/model/territories/territory_model.dart';
 import 'package:platform_admin/domain/repository/territories/add_territory_config.dart';
@@ -11,13 +13,15 @@ import 'package:platform_admin/domain/repository/territories/update_territory_co
 import 'package:platform_admin/feature/notification/bloc/app_notification.dart';
 import 'package:platform_admin/feature/notification/bloc/app_notification_bloc.dart';
 import 'package:platform_admin/feature/notification/bloc/app_notification_event.dart';
+import 'package:platform_admin/feature/territory_model_creator/bloc/territory_model_creator_effect.dart';
 import 'package:platform_admin/feature/territory_model_creator/bloc/territory_model_creator_event.dart';
 import 'package:platform_admin/feature/territory_model_creator/bloc/territory_model_creator_state.dart';
 import 'package:platform_admin/feature/territory_model_creator/bloc/territory_model_keys.dart';
 import 'package:platform_admin/feature/territory_model_creator/data/edit_territory_model.dart';
 import 'package:uuid/uuid.dart';
 
-final class TerritoryModelCreatorBloc extends BaseBloc<TerritoryModelCreatorEvent, TerritoryModelCreatorState> {
+final class TerritoryModelCreatorBloc extends BaseBloc<TerritoryModelCreatorEvent, TerritoryModelCreatorState>
+    with EffectsMixin<TerritoryModelCreatorEffect, TerritoryModelCreatorState> {
   TerritoryModelCreatorBloc({
     required AppNotificationBloc notificationBloc,
     required TerritoriesRepository territoriesRepository,
@@ -34,7 +38,6 @@ final class TerritoryModelCreatorBloc extends BaseBloc<TerritoryModelCreatorEven
     on<CreateEvent>(_onCreateEvent);
     on<UpdateEvent>(_onUpdateEvent);
     on<UpdateNameEvent>(_onUpdateNameEvent, transformer: debounce(const Duration(milliseconds: 300)));
-    on<UpdateApiNameEvent>(_onUpdateApiNameEvent, transformer: debounce(const Duration(milliseconds: 300)));
     on<UpdateStartDateEvent>(_onUpdateStartDateEvent);
     on<UpdateEndDateEvent>(_onUpdateEndDateEvent);
     on<UpdateStatusEvent>(_onUpdateStatusEvent);
@@ -72,6 +75,7 @@ final class TerritoryModelCreatorBloc extends BaseBloc<TerritoryModelCreatorEven
               ),
             ),
           );
+          addEffect(const ModelUpdatedEffect());
         }
       },
       onError: (error, exception, stackTrace) {
@@ -123,6 +127,7 @@ final class TerritoryModelCreatorBloc extends BaseBloc<TerritoryModelCreatorEven
               ),
             ),
           );
+          addEffect(const ModelCreatedEffect());
         }
       },
       onError: (error, exception, stackTrace) {
@@ -189,34 +194,7 @@ final class TerritoryModelCreatorBloc extends BaseBloc<TerritoryModelCreatorEven
         validationErrors: validationErrors,
       ),
       creating: (state) => state.copyWith(
-        value: state.value.copyWith(name: event.value),
-        validationErrors: validationErrors,
-      ),
-    );
-
-    emit(currentState.copyWith(territoryModel: updatedObject));
-  }
-
-  void _onUpdateApiNameEvent(UpdateApiNameEvent event, Emitter<TerritoryModelCreatorState> emit) {
-    final currentState = state;
-    final territoryModel = state.territoryModel;
-    final validationErrors = territoryModel.maybeMap(
-      orElse: () => <TerritoryModelKeys, bool>{},
-      edited: (state) => {...state.validationErrors ?? {}},
-    );
-
-    final updatedObject = territoryModel.map(
-      notEdited: (state) => ModificationDecorator.edited(
-        value: territoryModel.value,
-        modifiedValue: territoryModel.value.copyWith(apiName: event.value),
-        validationErrors: validationErrors,
-      ),
-      edited: (state) => state.copyWith(
-        modifiedValue: state.modifiedValue.copyWith(apiName: event.value),
-        validationErrors: validationErrors,
-      ),
-      creating: (state) => state.copyWith(
-        value: state.value.copyWith(apiName: event.value),
+        value: state.value.copyWith(name: event.value, apiName: ApiNameConverter.labelToApiName(event.value)),
         validationErrors: validationErrors,
       ),
     );

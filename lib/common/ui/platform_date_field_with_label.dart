@@ -202,7 +202,7 @@ class _PlatformDateFieldWithLabelState extends State<PlatformDateFieldWithLabel>
       }
 
       return date;
-    } catch (_) {
+    } on FormatException catch (_) {
       return null;
     }
   }

@@ -16,14 +16,10 @@ sealed class TerritoryModelCreatorState with _$TerritoryModelCreatorState {
 }
 
 extension TerritoryModelCreatorStateExt on TerritoryModelCreatorState {
-  bool get isSaveAvailable {
-    final result = territoryModel.map(
-      notEdited: (state) => false,
-      edited: (state) => state.valid && state.value != state.modifiedValue,
-      creating: (state) =>
-          state.valid && state.value.name.isNotEmpty && state.value.dateStart != null && state.value.dateEnd != null,
-    );
-
-    return result;
-  }
+  bool get isSaveAvailable => territoryModel.map(
+    notEdited: (state) => false,
+    edited: (state) => state.valid && state.value != state.modifiedValue,
+    creating: (state) =>
+        state.valid && state.value.name.isNotEmpty && state.value.dateStart != null && state.value.dateEnd != null,
+  );
 }

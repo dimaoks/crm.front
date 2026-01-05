@@ -11,8 +11,6 @@ sealed class TerritoryModelCreatorEvent with _$TerritoryModelCreatorEvent {
 
   const factory TerritoryModelCreatorEvent.updateName(String value) = UpdateNameEvent;
 
-  const factory TerritoryModelCreatorEvent.updateApiName(String value) = UpdateApiNameEvent;
-
   const factory TerritoryModelCreatorEvent.updateStartDate(DateTime? value) = UpdateStartDateEvent;
 
   const factory TerritoryModelCreatorEvent.updateEndDate(DateTime? value) = UpdateEndDateEvent;

@@ -209,7 +209,7 @@ class _TerritoriesList extends StatelessWidget {
   ) {
     // Show load more button at the end
     if (index == itemsCount - 1 && showActionItem) {
-      return LoadModeWidget(state: status, showDivider: false, onTap: () => _handleLoadMore());
+      return LoadModeWidget(state: status, showDivider: false, onTap: () => _handleLoadMore(), offset: 46);
     }
 
     // Show territory item

@@ -342,7 +342,7 @@ class _ChildrenList extends StatelessWidget {
   Widget _buildChild(int index) {
     // Show load more button at the end
     if (index == childCount - 1 && showActionItem) {
-      return LoadModeWidget(state: status, showDivider: true, onTap: () => _handleLoadMore());
+      return LoadModeWidget(state: status, showDivider: true, onTap: () => _handleLoadMore(), offset: offset);
     }
 
     // Show child territory

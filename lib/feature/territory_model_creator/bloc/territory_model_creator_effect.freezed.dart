@@ -14,61 +14,30 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TerritoryModelCreatorEffect {
 
- String get message;
-/// Create a copy of TerritoryModelCreatorEffect
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$TerritoryModelCreatorEffectCopyWith<TerritoryModelCreatorEffect> get copyWith => _$TerritoryModelCreatorEffectCopyWithImpl<TerritoryModelCreatorEffect>(this as TerritoryModelCreatorEffect, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TerritoryModelCreatorEffect&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TerritoryModelCreatorEffect);
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,message);
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'TerritoryModelCreatorEffect(message: $message)';
+  return 'TerritoryModelCreatorEffect()';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $TerritoryModelCreatorEffectCopyWith<$Res>  {
-  factory $TerritoryModelCreatorEffectCopyWith(TerritoryModelCreatorEffect value, $Res Function(TerritoryModelCreatorEffect) _then) = _$TerritoryModelCreatorEffectCopyWithImpl;
-@useResult
-$Res call({
- String message
-});
-
-
-
-
-}
-/// @nodoc
-class _$TerritoryModelCreatorEffectCopyWithImpl<$Res>
-    implements $TerritoryModelCreatorEffectCopyWith<$Res> {
-  _$TerritoryModelCreatorEffectCopyWithImpl(this._self, this._then);
-
-  final TerritoryModelCreatorEffect _self;
-  final $Res Function(TerritoryModelCreatorEffect) _then;
-
-/// Create a copy of TerritoryModelCreatorEffect
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? message = null,}) {
-  return _then(_self.copyWith(
-message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
+class $TerritoryModelCreatorEffectCopyWith<$Res>  {
+$TerritoryModelCreatorEffectCopyWith(TerritoryModelCreatorEffect _, $Res Function(TerritoryModelCreatorEffect) __);
 }
 
 
@@ -86,12 +55,12 @@ extension TerritoryModelCreatorEffectPatterns on TerritoryModelCreatorEffect {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ShowSuccessEffect value)?  showSuccess,TResult Function( ShowErrorEffect value)?  showError,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ModelCreatedEffect value)?  modelCreated,TResult Function( ModelUpdatedEffect value)?  modelUpdated,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case ShowSuccessEffect() when showSuccess != null:
-return showSuccess(_that);case ShowErrorEffect() when showError != null:
-return showError(_that);case _:
+case ModelCreatedEffect() when modelCreated != null:
+return modelCreated(_that);case ModelUpdatedEffect() when modelUpdated != null:
+return modelUpdated(_that);case _:
   return orElse();
 
 }
@@ -109,12 +78,12 @@ return showError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ShowSuccessEffect value)  showSuccess,required TResult Function( ShowErrorEffect value)  showError,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ModelCreatedEffect value)  modelCreated,required TResult Function( ModelUpdatedEffect value)  modelUpdated,}){
 final _that = this;
 switch (_that) {
-case ShowSuccessEffect():
-return showSuccess(_that);case ShowErrorEffect():
-return showError(_that);}
+case ModelCreatedEffect():
+return modelCreated(_that);case ModelUpdatedEffect():
+return modelUpdated(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -128,12 +97,12 @@ return showError(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ShowSuccessEffect value)?  showSuccess,TResult? Function( ShowErrorEffect value)?  showError,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ModelCreatedEffect value)?  modelCreated,TResult? Function( ModelUpdatedEffect value)?  modelUpdated,}){
 final _that = this;
 switch (_that) {
-case ShowSuccessEffect() when showSuccess != null:
-return showSuccess(_that);case ShowErrorEffect() when showError != null:
-return showError(_that);case _:
+case ModelCreatedEffect() when modelCreated != null:
+return modelCreated(_that);case ModelUpdatedEffect() when modelUpdated != null:
+return modelUpdated(_that);case _:
   return null;
 
 }
@@ -150,11 +119,11 @@ return showError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String message)?  showSuccess,TResult Function( String message)?  showError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  modelCreated,TResult Function()?  modelUpdated,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case ShowSuccessEffect() when showSuccess != null:
-return showSuccess(_that.message);case ShowErrorEffect() when showError != null:
-return showError(_that.message);case _:
+case ModelCreatedEffect() when modelCreated != null:
+return modelCreated();case ModelUpdatedEffect() when modelUpdated != null:
+return modelUpdated();case _:
   return orElse();
 
 }
@@ -172,11 +141,11 @@ return showError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String message)  showSuccess,required TResult Function( String message)  showError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  modelCreated,required TResult Function()  modelUpdated,}) {final _that = this;
 switch (_that) {
-case ShowSuccessEffect():
-return showSuccess(_that.message);case ShowErrorEffect():
-return showError(_that.message);}
+case ModelCreatedEffect():
+return modelCreated();case ModelUpdatedEffect():
+return modelUpdated();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -190,11 +159,11 @@ return showError(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String message)?  showSuccess,TResult? Function( String message)?  showError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  modelCreated,TResult? Function()?  modelUpdated,}) {final _that = this;
 switch (_that) {
-case ShowSuccessEffect() when showSuccess != null:
-return showSuccess(_that.message);case ShowErrorEffect() when showError != null:
-return showError(_that.message);case _:
+case ModelCreatedEffect() when modelCreated != null:
+return modelCreated();case ModelUpdatedEffect() when modelUpdated != null:
+return modelUpdated();case _:
   return null;
 
 }
@@ -205,133 +174,65 @@ return showError(_that.message);case _:
 /// @nodoc
 
 
-class ShowSuccessEffect implements TerritoryModelCreatorEffect {
-  const ShowSuccessEffect(this.message);
+class ModelCreatedEffect implements TerritoryModelCreatorEffect {
+  const ModelCreatedEffect();
   
 
-@override final  String message;
 
-/// Create a copy of TerritoryModelCreatorEffect
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$ShowSuccessEffectCopyWith<ShowSuccessEffect> get copyWith => _$ShowSuccessEffectCopyWithImpl<ShowSuccessEffect>(this, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowSuccessEffect&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ModelCreatedEffect);
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,message);
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'TerritoryModelCreatorEffect.showSuccess(message: $message)';
+  return 'TerritoryModelCreatorEffect.modelCreated()';
 }
 
 
 }
 
-/// @nodoc
-abstract mixin class $ShowSuccessEffectCopyWith<$Res> implements $TerritoryModelCreatorEffectCopyWith<$Res> {
-  factory $ShowSuccessEffectCopyWith(ShowSuccessEffect value, $Res Function(ShowSuccessEffect) _then) = _$ShowSuccessEffectCopyWithImpl;
-@override @useResult
-$Res call({
- String message
-});
 
 
-
-
-}
-/// @nodoc
-class _$ShowSuccessEffectCopyWithImpl<$Res>
-    implements $ShowSuccessEffectCopyWith<$Res> {
-  _$ShowSuccessEffectCopyWithImpl(this._self, this._then);
-
-  final ShowSuccessEffect _self;
-  final $Res Function(ShowSuccessEffect) _then;
-
-/// Create a copy of TerritoryModelCreatorEffect
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
-  return _then(ShowSuccessEffect(
-null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
-
-}
 
 /// @nodoc
 
 
-class ShowErrorEffect implements TerritoryModelCreatorEffect {
-  const ShowErrorEffect(this.message);
+class ModelUpdatedEffect implements TerritoryModelCreatorEffect {
+  const ModelUpdatedEffect();
   
 
-@override final  String message;
 
-/// Create a copy of TerritoryModelCreatorEffect
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$ShowErrorEffectCopyWith<ShowErrorEffect> get copyWith => _$ShowErrorEffectCopyWithImpl<ShowErrorEffect>(this, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowErrorEffect&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ModelUpdatedEffect);
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,message);
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'TerritoryModelCreatorEffect.showError(message: $message)';
+  return 'TerritoryModelCreatorEffect.modelUpdated()';
 }
 
 
 }
 
-/// @nodoc
-abstract mixin class $ShowErrorEffectCopyWith<$Res> implements $TerritoryModelCreatorEffectCopyWith<$Res> {
-  factory $ShowErrorEffectCopyWith(ShowErrorEffect value, $Res Function(ShowErrorEffect) _then) = _$ShowErrorEffectCopyWithImpl;
-@override @useResult
-$Res call({
- String message
-});
 
 
-
-
-}
-/// @nodoc
-class _$ShowErrorEffectCopyWithImpl<$Res>
-    implements $ShowErrorEffectCopyWith<$Res> {
-  _$ShowErrorEffectCopyWithImpl(this._self, this._then);
-
-  final ShowErrorEffect _self;
-  final $Res Function(ShowErrorEffect) _then;
-
-/// Create a copy of TerritoryModelCreatorEffect
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
-  return _then(ShowErrorEffect(
-null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
-
-}
 
 // dart format on

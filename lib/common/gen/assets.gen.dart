@@ -23,6 +23,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/arrowLeft.svg
   SvgGenImage get arrowLeft => const SvgGenImage('assets/icons/arrowLeft.svg');
 
+  /// File path: assets/icons/arrowsClockwise.svg
+  SvgGenImage get arrowsClockwise => const SvgGenImage('assets/icons/arrowsClockwise.svg');
+
   /// File path: assets/icons/article.svg
   SvgGenImage get article => const SvgGenImage('assets/icons/article.svg');
 
@@ -159,6 +162,7 @@ class $AssetsIconsGen {
   List<SvgGenImage> get values => [
     arrowDown,
     arrowLeft,
+    arrowsClockwise,
     article,
     at,
     bracketsRound,
